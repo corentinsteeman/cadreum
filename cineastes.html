@@ -153,25 +153,98 @@
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:44px;padding-bottom:44px}
   footer .logo{color:var(--white);font-size:24px}
   /* une */
-  .une{background:var(--blue);color:var(--white);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
-  .une .ulabel{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:22px}
-  .ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-  .ucol{display:flex;flex-direction:column;color:var(--white);text-decoration:none;padding:6px clamp(20px,2.6vw,40px) 8px;border-left:1px solid rgba(255,255,255,.35);transition:background .2s}
-  .ucol:first-child{padding-left:0;border-left:0}
-  .ucol:last-child{padding-right:0}
-  .ucol:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-  .ucol .label b{display:inline-block;font-weight:700;padding:4px 10px;border-radius:3px;background:var(--white);color:#0a0a0a;font-size:11px;letter-spacing:.1em;white-space:nowrap}
-  .ucol h2{font-size:clamp(44px,4.6vw,72px);line-height:1.02;margin:20px 0 12px;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
-  .ucol h2 span{display:block}
-  .ucol .by{font-family:'Archivo',sans-serif;font-size:14px;opacity:.8;margin-bottom:14px}
-  .ucol .hook{font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.15;margin-bottom:14px}
-  .ucol .ex{font-size:17px;line-height:1.55;opacity:.92;flex:1}
-  .ucol .more{align-self:flex-start;margin-top:22px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;background:var(--white);color:var(--blue);padding:13px 24px;border-radius:999px}
+  .une{background:var(--blue);color:var(--white);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px);overflow:hidden}
+  .uhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:clamp(20px,3vw,34px)}
+  .uhead h2{font-size:clamp(44px,6vw,88px);line-height:.9}
+  .ulive{display:inline-flex;align-items:center;gap:10px;font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .ulive i,.chip.new i{width:9px;height:9px;border-radius:50%;background:#c8ff2e;box-shadow:0 0 0 0 rgba(200,255,46,.7);animation:u-pulse 1.8s infinite}
+  @keyframes u-pulse{70%{box-shadow:0 0 0 10px rgba(200,255,46,0)}100%{box-shadow:0 0 0 0 rgba(200,255,46,0)}}
+  .ugrid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:18px;min-height:clamp(600px,54vw,760px)}
+  .ucard{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,2.6vw,38px);color:var(--white);text-decoration:none;background:#0a0a0a;box-shadow:0 20px 50px rgba(0,0,30,.25);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  .ucard:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,30,.4)}
+  .ucard .phw{position:absolute;inset:0;z-index:-2;overflow:hidden;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .ucard:hover .phw{transform:scale(1.06)}
+  .ucard .ph{position:absolute;inset:-2%;background-size:cover;background-position:center 30%;animation:u-kb 22s ease-in-out infinite alternate}
+  @keyframes u-kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-1%)}}
+  .ucard .phw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 25%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.94))}
+  .u-crit{grid-row:1/3}
+  .ucard h3{font-size:clamp(34px,3.4vw,54px);line-height:.92;margin:14px 0 10px;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
+  .u-crit h3{font-size:clamp(48px,5.6vw,96px);max-width:12ch}
+  .ucard h3 span{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--white);color:#0a0a0a;padding:5px 10px;border-radius:3px}
+  .chip.new{background:var(--white);color:#0a0a0a}
+  .chip.new i{background:var(--blue);box-shadow:0 0 0 0 rgba(0,0,255,.7);animation-name:u-pulse-b}
+  @keyframes u-pulse-b{70%{box-shadow:0 0 0 10px rgba(0,0,255,0)}100%{box-shadow:0 0 0 0 rgba(0,0,255,0)}}
+  .chip.st{background:var(--blue);color:var(--white);letter-spacing:2px;font-size:13px;padding:3px 9px}
+  .ucard .by{font-family:'Archivo',sans-serif;font-size:14px;opacity:.85;margin-bottom:12px}
+  .ucard .hook{font-style:italic;font-size:clamp(20px,1.9vw,28px);line-height:1.15;margin-bottom:10px}
+  .u-crit .hook{font-size:clamp(24px,2.4vw,36px)}
+  .ucard .ex{font-size:17px;line-height:1.55;opacity:.9;max-width:52ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ucard .more{align-self:flex-start;margin-top:20px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;background:var(--white);color:var(--blue);padding:13px 24px;border-radius:999px;transition:background .2s,color .2s}
+  .ucard:hover .more{background:var(--blue);color:var(--white)}
+  .ucard .go{position:absolute;top:clamp(18px,2vw,26px);right:clamp(18px,2vw,26px);width:52px;height:52px;border-radius:50%;background:var(--white);color:var(--blue);display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;transform:rotate(-45deg);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .2s}
+  .ucard:hover .go{transform:rotate(0) scale(1.08);background:var(--blue);color:var(--white)}
+  .u-cine .go{background:transparent;color:#c8ff2e;box-shadow:inset 0 0 0 2px #c8ff2e}
+  .u-cine:hover .go{background:#c8ff2e;color:#0a0a0a}
+  .u-dos .go{color:#e3263a}
+  .u-dos:hover .go{background:#e3263a;color:var(--white)}
+  .u-dos .chip{background:#e3263a;color:var(--white)}
+  .u-cine{border:0;background:radial-gradient(120% 90% at 100% 0%,#1b1f0d,#0a0a0a 60%);padding-bottom:64px}
+  .u-cine .chip{background:#c8ff2e}
+  .u-cine h3 span{color:#c8ff2e}
+  .u-cine .hook{color:#e9e9e9}
+  .bignum{position:absolute;right:-.04em;bottom:-.2em;z-index:-1;font-size:clamp(150px,16vw,250px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.22);transition:transform .8s cubic-bezier(.2,.7,.2,1),-webkit-text-stroke-color .4s}
+  .u-cine:hover .bignum{transform:translate(-12px,-10px);-webkit-text-stroke-color:rgba(200,255,46,.55)}
+  .fstrip{position:absolute;left:0;right:0;bottom:0;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(200,255,46,.35);background:rgba(200,255,46,.06)}
+  .fstrip>div{display:inline-flex;align-items:center;padding:12px 0;animation:u-mq 26s linear infinite}
+  .fstrip span{font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c8ff2e}
+  .fstrip i{font-style:normal;color:#c8ff2e;margin:0 16px;font-size:11px}
+  @keyframes u-mq{to{transform:translateX(-50%)}}
+  .u-dos h3 span{color:#ff4d5e}
+  .u-dos .ph{background-position:center 0%;transform-origin:50% 0}
+  .u-dos .phw::after{background:linear-gradient(180deg,rgba(10,10,10,.1) 10%,rgba(10,10,10,.75) 45%,rgba(10,10,10,.985) 66%)}
+  .uyear{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px 20px;margin-top:18px;padding:14px 16px 14px 24px;border-radius:8px;background:#0a0a0a;color:#fff;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,30,.3);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .uyear:hover{transform:translateY(-3px)}
+  .uyear::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(200,255,46,.18),transparent);animation:u-sh 4.5s ease-in-out infinite}
+  @keyframes u-sh{0%,55%{left:-40%}100%{left:130%}}
+  .uyear .t{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(24px,2.6vw,34px);line-height:1;white-space:nowrap}
+  .uyear .t span{color:#c8ff2e}
+  .uyear .s{flex:1;font-family:'Archivo',sans-serif;font-size:14px;color:#bdbdbd}
+  .uyear .g{font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;color:#0a0a0a;background:#c8ff2e;border-radius:999px;padding:9px 16px;white-space:nowrap}
+  @media(max-width:760px){.uyear{padding:12px 12px 12px 16px;gap:10px}.uyear .s{display:none}.uyear .t{font-size:24px;flex:1}}
+  @media(prefers-reduced-motion:reduce){.uyear::after{animation:none;display:none}}
+  /* format carré */
+  .ugrid{grid-template-columns:repeat(3,1fr);grid-template-rows:none;min-height:0}
+  .ucard{aspect-ratio:1/1;justify-content:flex-end}
+  .u-crit{grid-row:auto}
+  .ucard .ex{display:none}
+  .ucard h3,.u-crit h3{font-size:clamp(30px,2.7vw,46px);max-width:none;margin:12px 0 8px}
+  .u-crit .hook,.ucard .hook{font-size:clamp(18px,1.55vw,24px)}
+  .ucard .by{font-size:13px;margin-bottom:8px}
+  .ucard .more{margin-top:12px;padding:11px 20px;font-size:14px}
+  .ucard .go{width:46px;height:46px;font-size:20px}
+  .u-cine{padding-bottom:58px}
+  .u-dos .by{display:none}
+  .bignum{font-size:clamp(130px,13vw,210px)}
+  .udots{display:none}
   @media(max-width:900px){
-    .ugrid{grid-template-columns:1fr}
-    .ucol,.ucol:first-child,.ucol:last-child{padding:28px 0;border-left:0;border-top:1px solid rgba(255,255,255,.35)}
-    .ucol:first-child{border-top:0;padding-top:0}
+    .ugrid{display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-left:clamp(20px,5vw,80px);gap:12px;padding-bottom:6px;scrollbar-width:none;margin:0;max-width:none}
+    .ugrid::-webkit-scrollbar{display:none}
+    .ucard{flex:0 0 min(70%,300px);scroll-snap-align:start;padding:18px}
+    .ucard .go{width:40px;height:40px;font-size:17px;top:14px;right:14px}
+    .ucard .hook,.u-crit .hook{font-size:16px;margin-bottom:4px}
+    .ucard .by{font-size:12px;margin-bottom:4px}
+    .ucard .more{margin-top:8px;padding:9px 16px;font-size:13px}
+    .chip{font-size:10px;padding:4px 8px}.chip.st{font-size:11px}
+    .fstrip>div{padding:9px 0}.u-cine{padding-bottom:46px}
+    .ucard:hover{transform:none}
+    .ucard h3,.u-crit h3{font-size:clamp(24px,7vw,32px);margin:8px 0 6px}
+    .udots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+    .udots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,width .3s}
+    .udots i.on{width:22px;border-radius:4px;background:#fff}
   }
+  @media(prefers-reduced-motion:reduce){.ucard .ph,.fstrip>div,.ulive i,.chip.new i{animation:none}}
   /* /une */
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -208,6 +281,22 @@
     nav .nl{font-size:14px}
   }
   /* /nav-std */
+</style>
+<style id="cfilters">
+  .cbar{margin:-8px 0 26px;font-family:'Archivo',sans-serif}
+  .az{display:flex;flex-wrap:wrap;gap:6px}
+  .az button{min-width:34px;height:36px;font:700 14px 'Archivo',sans-serif;color:#c8ff2e;background:transparent;border:1.5px solid rgba(200,255,46,.5);border-radius:6px;cursor:pointer;padding:0 10px;transition:background .2s,color .2s}
+  .az button:hover:not(:disabled){background:rgba(200,255,46,.15)}
+  .az button.on{background:#c8ff2e;color:#0a0a0a;border-color:#c8ff2e}
+  .az button:disabled{opacity:.25;cursor:default}
+  .ctools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  #crand{font:700 14px 'Archivo',sans-serif;background:#c8ff2e;color:#0a0a0a;border:0;border-radius:999px;padding:11px 18px;cursor:pointer;transition:transform .2s}
+  #crand:hover{transform:rotate(-2deg) scale(1.04)}
+  #cq{flex:1 1 220px;max-width:420px;font:16px 'Archivo',sans-serif;padding:11px 18px;border:2px solid #c8ff2e;border-radius:999px;outline:none;background:#151515;color:#fff}
+  .ccount{margin-top:12px;font-size:14px;color:#9e9e9e}
+  .cgrid .ccard.off{display:none!important}
+  .cempty{display:none;font-style:italic;font-size:20px;color:#9e9e9e;padding:30px 0}
+  @media(max-width:640px){.az{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.az::-webkit-scrollbar{display:none}.az button{flex:0 0 auto;min-width:36px;height:36px}}
 </style>
 <style id="mcompact">
 @media(max-width:760px){
@@ -250,254 +339,268 @@
       <h1 class="anton">Tous les ciné<i>astes</i></h1>
       <p>Portraits d'auteurs : biographie, filmographie, et ce qui revient de film en film.</p>
     </div>
+    <div class="cbar">
+      <div class="az" role="group" aria-label="Index alphabétique"><button type="button" data-l="" class="on">Tous</button><button type="button" data-l="A">A</button><button type="button" data-l="B">B</button><button type="button" data-l="C">C</button><button type="button" data-l="D">D</button><button type="button" data-l="E" disabled>E</button><button type="button" data-l="F">F</button><button type="button" data-l="G">G</button><button type="button" data-l="H">H</button><button type="button" data-l="I" disabled>I</button><button type="button" data-l="J">J</button><button type="button" data-l="K">K</button><button type="button" data-l="L">L</button><button type="button" data-l="M">M</button><button type="button" data-l="N">N</button><button type="button" data-l="O" disabled>O</button><button type="button" data-l="P">P</button><button type="button" data-l="Q" disabled>Q</button><button type="button" data-l="R">R</button><button type="button" data-l="S">S</button><button type="button" data-l="T">T</button><button type="button" data-l="U" disabled>U</button><button type="button" data-l="V">V</button><button type="button" data-l="W">W</button><button type="button" data-l="X" disabled>X</button><button type="button" data-l="Y" disabled>Y</button><button type="button" data-l="Z">Z</button></div>
+      <div class="ctools"><input id="cq" type="search" placeholder="Chercher un cinéaste, un film…" aria-label="Chercher un cinéaste"><button type="button" id="crand">🎲 Un cinéaste au hasard</button></div>
+      <p class="ccount" id="ccount"></p>
+    </div>
     <div class="cgrid">
-    <a class="ccard new" href="cineastes/denis-villeneuve.html">
+    <a class="ccard new" data-l="V" href="cineastes/denis-villeneuve.html">
       <span class="label"><b class="nv">Nouveau</b> Portrait n° 47</span>
       <div><h4>Denis <span>Villeneuve</span></h4><em>Le blockbuster en soutane</em></div>
       <span class="films">Incendies · Prisoners · Premier Contact · Dune →</span>
     </a>
-    <a class="ccard" href="cineastes/jean-pierre-jeunet.html">
+    <a class="ccard" data-l="J" href="cineastes/jean-pierre-jeunet.html">
       <span class="label">Portrait n° 46</span>
       <div><h4>Jean-Pierre <span>Jeunet</span></h4><em>Tout ce que tu dois savoir sur Jean-Pierre Jeunet !</em></div>
       <span class="films">Delicatessen · La Cité des enfants perdus · Amélie · Micmacs →</span>
     </a>
-    <a class="ccard" href="cineastes/james-gray.html">
+    <a class="ccard" data-l="G" href="cineastes/james-gray.html">
       <span class="label">Portrait n° 45</span>
       <div><h4>James <span>Gray</span></h4><em>Tout ce que tu dois savoir avant de voir Paper Tiger !</em></div>
       <span class="films">Little Odessa · The Yards · Two Lovers · Paper Tiger →</span>
     </a>
-    <a class="ccard" href="cineastes/sofia-coppola.html">
+    <a class="ccard" data-l="C" href="cineastes/sofia-coppola.html">
       <span class="label">Portrait n° 44</span>
       <div><h4>Sofia <span>Coppola</span></h4><em>Le népotisme a du (très) bon</em></div>
       <span class="films">Virgin Suicides · Lost in Translation · Marie-Antoinette · Priscilla →</span>
     </a>
-    <a class="ccard" href="cineastes/wong-kar-wai.html">
+    <a class="ccard" data-l="W" href="cineastes/wong-kar-wai.html">
       <span class="label">Portrait n° 43</span>
       <div><h4>Wong <span>Kar-wai</span></h4><em>Dans le top 10 des réalisateurs ?</em></div>
       <span class="films">Chungking Express · In the Mood for Love · 2046 →</span>
     </a>
-    <a class="ccard" href="cineastes/charline-bourgeois-tacquet.html">
+    <a class="ccard" data-l="B" href="cineastes/charline-bourgeois-tacquet.html">
       <span class="label">Portrait n° 42</span>
       <div><h4>Charline <span>Bourgeois-Tacquet</span></h4><em>La brillante !</em></div>
       <span class="films">Pauline asservie · Les Amours d'Anaïs · La Vie d'une femme →</span>
     </a>
-    <a class="ccard" href="cineastes/ridley-scott.html">
+    <a class="ccard" data-l="S" href="cineastes/ridley-scott.html">
       <span class="label">Portrait n° 41</span>
       <div><h4>Ridley <span>Scott</span></h4><em>Tu aimes le cinéma de Ridley Scott ?</em></div>
       <span class="films">Alien · Blade Runner · Gladiator · Napoléon →</span>
     </a>
-    <a class="ccard" href="cineastes/gregg-araki.html">
+    <a class="ccard" data-l="A" href="cineastes/gregg-araki.html">
       <span class="label">Portrait n° 40</span>
       <div><h4>Gregg <span>Araki</span></h4><em>Tu aimes le cinéma de Gregg Araki ?</em></div>
       <span class="films">The Doom Generation · Nowhere · Mysterious Skin · Kaboom →</span>
     </a>
-    <a class="ccard" href="cineastes/jane-schoenbrun.html">
+    <a class="ccard" data-l="S" href="cineastes/jane-schoenbrun.html">
       <span class="label">Portrait n° 39</span>
       <div><h4>Jane <span>Schoenbrun</span></h4><em>La Spielberg saphique</em></div>
       <span class="films">World's Fair · I Saw the TV Glow · Camp Miasma →</span>
     </a>
-    <a class="ccard" href="cineastes/arthur-harari.html">
+    <a class="ccard" data-l="H" href="cineastes/arthur-harari.html">
       <span class="label">Portrait n° 38</span>
       <div><h4>Arthur <span>Harari</span></h4><em>Le génie d'Arthur Harari !</em></div>
       <span class="films">Diamant noir · Onoda · L'Inconnue →</span>
     </a>
-    <a class="ccard" href="cineastes/terrence-malick.html">
+    <a class="ccard" data-l="M" href="cineastes/terrence-malick.html">
       <span class="label">Portrait n° 37</span>
       <div><h4>Terrence <span>Malick</span></h4><em>Regard sur Terrence Malick</em></div>
       <span class="films">La Balade sauvage · La Ligne rouge · The Tree of Life · Une vie cachée →</span>
     </a>
-    <a class="ccard" href="cineastes/na-hong-jin.html">
+    <a class="ccard" data-l="N" href="cineastes/na-hong-jin.html">
       <span class="label">Portrait n° 36</span>
       <div><h4>Na <span>Hong-jin</span></h4><em>Meilleur que Bong Joon-ho ?</em></div>
       <span class="films">The Chaser · The Murderer · The Strangers · Hope →</span>
     </a>
-    <a class="ccard" href="cineastes/coralie-fargeat.html">
+    <a class="ccard" data-l="F" href="cineastes/coralie-fargeat.html">
       <span class="label">Portrait n° 35</span>
       <div><h4>Coralie <span>Fargeat</span></h4><em>Au carrefour des sous-genres</em></div>
       <span class="films">Reality+ · Revenge · The Substance →</span>
     </a>
-    <a class="ccard" href="cineastes/ti-west.html">
+    <a class="ccard" data-l="W" href="cineastes/ti-west.html">
       <span class="label">Portrait n° 34</span>
       <div><h4>Ti <span>West</span></h4><em>Tout ce que tu dois savoir avant d'aller voir Scrooge</em></div>
       <span class="films">X · Pearl · MaXXXine · Scrooge →</span>
     </a>
-    <a class="ccard" href="cineastes/lukas-dhont.html">
+    <a class="ccard" data-l="D" href="cineastes/lukas-dhont.html">
       <span class="label">Portrait n° 33</span>
       <div><h4>Lukas <span>Dhont</span></h4><em>Ce que la Belgique fait de mieux</em></div>
       <span class="films">Girl · Close · Coward →</span>
     </a>
-    <a class="ccard" href="cineastes/cesar-diaz.html">
+    <a class="ccard" data-l="D" href="cineastes/cesar-diaz.html">
       <span class="label">Portrait n° 32</span>
       <div><h4>César <span>Díaz</span></h4><em>Regard sur César Díaz</em></div>
       <span class="films">Nuestras madres · Mexico 86 →</span>
     </a>
-    <a class="ccard" href="cineastes/valeska-grisebach.html">
+    <a class="ccard" data-l="G" href="cineastes/valeska-grisebach.html">
       <span class="label">Portrait n° 31</span>
       <div><h4>Valeska <span>Grisebach</span></h4><em>Tu ne la connais pas ? Mais tu vas l'adorer !</em></div>
       <span class="films">Mein Stern · Désir(s) · Western · L'Aventure rêvée →</span>
     </a>
-    <a class="ccard" href="cineastes/marjane-satrapi.html">
+    <a class="ccard" data-l="S" href="cineastes/marjane-satrapi.html">
       <span class="label">Portrait n° 30</span>
       <div><h4>Marjane <span>Satrapi</span></h4><em>Tu aimes le cinéma de Marjane Satrapi ?</em></div>
       <span class="films">Persepolis · Poulet aux prunes · Radioactive · Paradis Paris →</span>
     </a>
-    <a class="ccard" href="cineastes/christopher-nolan.html">
+    <a class="ccard" data-l="N" href="cineastes/christopher-nolan.html">
       <span class="label">Portrait n° 29</span>
       <div><h4>Christopher <span>Nolan</span></h4><em>Tu aimes le cinéma de Christopher Nolan ?</em></div>
       <span class="films">Memento · Inception · Oppenheimer · L'Odyssée →</span>
     </a>
-    <a class="ccard" href="cineastes/sebastien-vanicek.html">
+    <a class="ccard" data-l="V" href="cineastes/sebastien-vanicek.html">
       <span class="label">Portrait n° 28</span>
       <div><h4>Sébastien <span>Vaniček</span></h4><em>Quels sont ses démons ?</em></div>
       <span class="films">Crocs · Vermines · Evil Dead Burn →</span>
     </a>
-    <a class="ccard" href="cineastes/craig-gillespie.html">
+    <a class="ccard" data-l="G" href="cineastes/craig-gillespie.html">
       <span class="label">Portrait n° 27</span>
       <div><h4>Craig <span>Gillespie</span></h4><em>L'homme derrière le nouveau Supergirl</em></div>
       <span class="films">Une fiancée pas comme les autres · Moi, Tonya · Cruella · Supergirl →</span>
     </a>
-    <a class="ccard" href="cineastes/quentin-dupieux.html">
+    <a class="ccard" data-l="D" href="cineastes/quentin-dupieux.html">
       <span class="label">Portrait n° 26</span>
       <div><h4>Quentin <span>Dupieux</span></h4><em>Le mec le plus proactif des années 2020</em></div>
       <span class="films">Rubber · Réalité · Le Daim · Yannick →</span>
     </a>
-    <a class="ccard" href="cineastes/xavier-dolan.html">
+    <a class="ccard" data-l="D" href="cineastes/xavier-dolan.html">
       <span class="label">Portrait n° 25</span>
       <div><h4>Xavier <span>Dolan</span></h4><em>L'enfant prodige</em></div>
       <span class="films">J'ai tué ma mère · Laurence Anyways · Mommy · Juste la fin du monde →</span>
     </a>
-    <a class="ccard" href="cineastes/hirokazu-kore-eda.html">
+    <a class="ccard" data-l="K" href="cineastes/hirokazu-kore-eda.html">
       <span class="label">Portrait n° 24</span>
       <div><h4>Hirokazu <span>Kore-eda</span></h4><em>Peut-il gagner la Palme d'or cette année ?</em></div>
       <span class="films">Nobody Knows · Tel père, tel fils · Une affaire de famille · L'Innocence →</span>
     </a>
-    <a class="ccard" href="cineastes/asghar-farhadi.html">
+    <a class="ccard" data-l="F" href="cineastes/asghar-farhadi.html">
       <span class="label">Portrait n° 23</span>
       <div><h4>Asghar <span>Farhadi</span></h4><em>Peut-il gagner la Palme d'or cette année ?</em></div>
       <span class="films">À propos d'Elly · Une séparation · Le Client · Histoires parallèles →</span>
     </a>
-    <a class="ccard" href="cineastes/steven-spielberg.html">
+    <a class="ccard" data-l="S" href="cineastes/steven-spielberg.html">
       <span class="label">Portrait n° 22</span>
       <div><h4>Steven <span>Spielberg</span></h4><em>Mon premier réalisateur préféré</em></div>
       <span class="films">Les Dents de la mer · E.T. · La Liste de Schindler · The Fabelmans →</span>
     </a>
-    <a class="ccard" href="cineastes/tarkovski.html">
+    <a class="ccard" data-l="T" href="cineastes/tarkovski.html">
       <span class="label">Portrait n° 21</span>
       <div><h4>Andreï <span>Tarkovski</span></h4><em>Regard sur Andreï Tarkovski</em></div>
       <span class="films">Andreï Roublev · Le Miroir · Stalker →</span>
     </a>
-    <a class="ccard" href="cineastes/pedro-almodovar.html">
+    <a class="ccard" data-l="A" href="cineastes/pedro-almodovar.html">
       <span class="label">Portrait n° 20</span>
       <div><h4>Pedro <span>Almodóvar</span></h4><em>Peut-il gagner la Palme d'or cette année ?</em></div>
       <span class="films">Tout sur ma mère · Volver · Douleur et Gloire →</span>
     </a>
-    <a class="ccard" href="cineastes/peter-jackson.html">
+    <a class="ccard" data-l="J" href="cineastes/peter-jackson.html">
       <span class="label">Portrait n° 19</span>
       <div><h4>Peter <span>Jackson</span></h4><em>Pourquoi lui remettre la Palme d'or d'honneur ?</em></div>
       <span class="films">Braindead · Le Seigneur des anneaux · King Kong →</span>
     </a>
-    <a class="ccard" href="cineastes/gus-van-sant.html">
+    <a class="ccard" data-l="V" href="cineastes/gus-van-sant.html">
       <span class="label">Portrait n° 18</span>
       <div><h4>Gus <span>Van Sant</span></h4><em>Les solitudes américaines</em></div>
       <span class="films">My Own Private Idaho · Elephant · Paranoid Park →</span>
     </a>
-    <a class="ccard" href="cineastes/isao-takahata.html">
+    <a class="ccard" data-l="T" href="cineastes/isao-takahata.html">
       <span class="label">Portrait n° 17</span>
       <div><h4>Isao <span>Takahata</span></h4><em>L'autre maître de Ghibli</em></div>
       <span class="films">Le Tombeau des lucioles · Pompoko · Kaguya →</span>
     </a>
-    <a class="ccard" href="cineastes/hayao-miyazaki.html">
+    <a class="ccard" data-l="M" href="cineastes/hayao-miyazaki.html">
       <span class="label">Portrait n° 16</span>
       <div><h4>Hayao <span>Miyazaki</span></h4><em>Humaniste, pacifiste et écologiste</em></div>
       <span class="films">Totoro · Princesse Mononoké · Le Voyage de Chihiro →</span>
     </a>
-    <a class="ccard" href="cineastes/kristoffer-borgli.html">
+    <a class="ccard" data-l="B" href="cineastes/kristoffer-borgli.html">
       <span class="label">Portrait n° 15</span>
       <div><h4>Kristoffer <span>Borgli</span></h4><em>La gêne comme moteur comique</em></div>
       <span class="films">Sick of Myself · Dream Scenario · The Drama →</span>
     </a>
-    <a class="ccard" href="cineastes/maggie-gyllenhaal.html">
+    <a class="ccard" data-l="G" href="cineastes/maggie-gyllenhaal.html">
       <span class="label">Portrait n° 14</span>
       <div><h4>Maggie <span>Gyllenhaal</span></h4><em>De l'actrice à la réalisatrice</em></div>
       <span class="films">The Lost Daughter · The Bride! →</span>
     </a>
-    <a class="ccard" href="cineastes/robert-zemeckis.html">
+    <a class="ccard" data-l="Z" href="cineastes/robert-zemeckis.html">
       <span class="label">Portrait n° 13</span>
       <div><h4>Robert <span>Zemeckis</span></h4><em>La technologie au service du récit</em></div>
       <span class="films">Retour vers le futur · Forrest Gump · Here →</span>
     </a>
-    <a class="ccard" href="cineastes/sam-raimi.html">
+    <a class="ccard" data-l="R" href="cineastes/sam-raimi.html">
       <span class="label">Portrait n° 12</span>
       <div><h4>Sam <span>Raimi</span></h4><em>Le mal se donne toujours en spectacle</em></div>
       <span class="films">Evil Dead · Spider-Man 2 · Send Help →</span>
     </a>
-    <a class="ccard" href="cineastes/bela-tarr.html">
+    <a class="ccard" data-l="T" href="cineastes/bela-tarr.html">
       <span class="label">Portrait n° 11</span>
       <div><h4>Béla <span>Tarr</span></h4><em>Le monde après la chute</em></div>
       <span class="films">Damnation · Le Tango de Satan · Le Cheval de Turin →</span>
     </a>
-    <a class="ccard" href="cineastes/chloe-zhao.html">
+    <a class="ccard" data-l="Z" href="cineastes/chloe-zhao.html">
       <span class="label">Portrait n° 10</span>
       <div><h4>Chloé <span>Zhao</span></h4><em>Humaniste, ou trop douce ?</em></div>
       <span class="films">The Rider · Nomadland · Hamnet →</span>
     </a>
-    <a class="ccard" href="cineastes/jim-jarmusch.html">
+    <a class="ccard" data-l="J" href="cineastes/jim-jarmusch.html">
       <span class="label">Portrait n° 09</span>
       <div><h4>Jim <span>Jarmusch</span></h4><em>L'incomplétude comme éthique</em></div>
       <span class="films">Down by Law · Dead Man · Paterson →</span>
     </a>
-    <a class="ccard" href="cineastes/bi-gan.html">
+    <a class="ccard" data-l="B" href="cineastes/bi-gan.html">
       <span class="label">Portrait n° 08</span>
       <div><h4>Bi <span>Gan</span></h4><em>Le plan-séquence comme conscience</em></div>
       <span class="films">Kaili Blues · Un grand voyage vers la nuit · Résurrection →</span>
     </a>
-    <a class="ccard" href="cineastes/nathan-ambrosioni.html">
+    <a class="ccard" data-l="A" href="cineastes/nathan-ambrosioni.html">
       <span class="label">Portrait n° 07</span>
       <div><h4>Nathan <span>Ambrosioni</span></h4><em>Le cinéaste de l'absence</em></div>
       <span class="films">Les Drapeaux de papier · Toni, en famille · Les enfants vont bien →</span>
     </a>
-    <a class="ccard" href="cineastes/james-cameron.html">
+    <a class="ccard" data-l="C" href="cineastes/james-cameron.html">
       <span class="label">Portrait n° 06</span>
       <div><h4>James <span>Cameron</span></h4><em>La technique au service du monde</em></div>
       <span class="films">Terminator · Titanic · Avatar →</span>
     </a>
-    <a class="ccard" href="cineastes/kaouther-ben-hania.html">
+    <a class="ccard" data-l="B" href="cineastes/kaouther-ben-hania.html">
       <span class="label">Portrait n° 05</span>
       <div><h4>Kaouther <span>Ben Hania</span></h4><em>Regarder, mais à quel prix ?</em></div>
       <span class="films">La Belle et la Meute · Les Filles d'Olfa · La Voix de Hind Rajab →</span>
     </a>
-    <a class="ccard" href="cineastes/park-chan-wook.html">
+    <a class="ccard" data-l="P" href="cineastes/park-chan-wook.html">
       <span class="label">Portrait n° 04</span>
       <div><h4>Park <span>Chan-wook</span></h4><em>La vengeance comme construction méthodique</em></div>
       <span class="films">Old Boy · Mademoiselle · Decision to Leave →</span>
     </a>
-    <a class="ccard" href="cineastes/emerald-fennell.html">
+    <a class="ccard" data-l="F" href="cineastes/emerald-fennell.html">
       <span class="label">Portrait n° 03</span>
       <div><h4>Emerald <span>Fennell</span></h4><em>Le pop comme leurre</em></div>
       <span class="films">Promising Young Woman · Saltburn · Hurlevent →</span>
     </a>
-    <a class="ccard" href="cineastes/cristian-mungiu.html">
+    <a class="ccard" data-l="M" href="cineastes/cristian-mungiu.html">
       <span class="label">Portrait n° 02</span>
       <div><h4>Cristian <span>Mungiu</span></h4><em>Deux Palmes d'or, un plan-séquence</em></div>
       <span class="films">4 mois, 3 semaines, 2 jours · Baccalauréat · Fjord →</span>
     </a>
-    <a class="ccard" href="cineastes/david-lynch.html">
+    <a class="ccard" data-l="L" href="cineastes/david-lynch.html">
       <span class="label">Portrait n° 01</span>
       <div><h4>David <span>Lynch</span></h4><em>L'étrange derrière les façades</em></div>
       <span class="films">Eraserhead · Blue Velvet · Mulholland Drive →</span>
     </a>
     </div>
+    <p class="cempty" id="cempty">Aucun cinéaste ne correspond.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <a class="logo" href="index.html">cadreum</a>
-    <span><a href="critiques.html" style="color:inherit">Critiques</a> · <a href="index.html#cineastes" style="color:inherit">Cinéastes</a> · <a href="index.html#dossiers" style="color:inherit">Dossiers</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="a-propos.html" style="color:inherit">À propos</a></span>
+    <span><a href="critiques.html" style="color:inherit">Critiques</a> · <a href="cineastes.html" style="color:inherit">Cinéastes</a> · <a href="dossiers.html" style="color:inherit">Dossiers</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="a-propos.html" style="color:inherit">À propos</a></span>
     <span>© 2026 cadreum</span>
   </div>
 </footer>
 
+<script id="cfilters-js">(function(){var cards=[].slice.call(document.querySelectorAll('.cgrid .ccard')),l='',q='',cnt=document.getElementById('ccount'),emp=document.getElementById('cempty');
+function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+cards.forEach(function(c){c._t=N(c.textContent)});
+function run(){var n=0,w=N(q).split(/\s+/).filter(Boolean);cards.forEach(function(c){var ok=(!l||c.dataset.l===l)&&w.every(function(t){return c._t.indexOf(t)>-1});c.classList.toggle('off',!ok);if(ok)n++});cnt.textContent=n+' cinéaste'+(n>1?'s':'');emp.style.display=n?'none':'block'}
+document.querySelectorAll('.az button').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;l=b.dataset.l;document.querySelectorAll('.az button').forEach(function(x){x.classList.toggle('on',x===b)});run()})});
+document.getElementById('cq').addEventListener('input',function(e){q=e.target.value;run()});
+document.getElementById('crand').addEventListener('click',function(){var v=cards.filter(function(c){return !c.classList.contains('off')});if(!v.length)v=cards;location.href=v[Math.floor(Math.random()*v.length)].getAttribute('href')});
+run()})();</script>
 <script>
   /* Ajuste la taille des grands titres pour qu'ils ne dépassent jamais du cadre */
   function fitTitles(){
@@ -540,5 +643,6 @@ i.addEventListener('keydown',function(e){var a=r.querySelectorAll('a');if(e.key=
 document.addEventListener('click',function(e){if(!f.contains(e.target))r.classList.remove('on')});})();
 </script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
+<script src="anim.js" defer></script>
 </body>
 </html>

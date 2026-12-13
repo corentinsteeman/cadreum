@@ -153,25 +153,98 @@
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:44px;padding-bottom:44px}
   footer .logo{color:var(--white);font-size:24px}
   /* une */
-  .une{background:var(--blue);color:var(--white);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
-  .une .ulabel{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:22px}
-  .ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-  .ucol{display:flex;flex-direction:column;color:var(--white);text-decoration:none;padding:6px clamp(20px,2.6vw,40px) 8px;border-left:1px solid rgba(255,255,255,.35);transition:background .2s}
-  .ucol:first-child{padding-left:0;border-left:0}
-  .ucol:last-child{padding-right:0}
-  .ucol:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-  .ucol .label b{display:inline-block;font-weight:700;padding:4px 10px;border-radius:3px;background:var(--white);color:#0a0a0a;font-size:11px;letter-spacing:.1em;white-space:nowrap}
-  .ucol h2{font-size:clamp(44px,4.6vw,72px);line-height:1.02;margin:20px 0 12px;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
-  .ucol h2 span{display:block}
-  .ucol .by{font-family:'Archivo',sans-serif;font-size:14px;opacity:.8;margin-bottom:14px}
-  .ucol .hook{font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.15;margin-bottom:14px}
-  .ucol .ex{font-size:17px;line-height:1.55;opacity:.92;flex:1}
-  .ucol .more{align-self:flex-start;margin-top:22px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;background:var(--white);color:var(--blue);padding:13px 24px;border-radius:999px}
+  .une{background:var(--blue);color:var(--white);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px);overflow:hidden}
+  .uhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:clamp(20px,3vw,34px)}
+  .uhead h2{font-size:clamp(44px,6vw,88px);line-height:.9}
+  .ulive{display:inline-flex;align-items:center;gap:10px;font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .ulive i,.chip.new i{width:9px;height:9px;border-radius:50%;background:#c8ff2e;box-shadow:0 0 0 0 rgba(200,255,46,.7);animation:u-pulse 1.8s infinite}
+  @keyframes u-pulse{70%{box-shadow:0 0 0 10px rgba(200,255,46,0)}100%{box-shadow:0 0 0 0 rgba(200,255,46,0)}}
+  .ugrid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:18px;min-height:clamp(600px,54vw,760px)}
+  .ucard{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,2.6vw,38px);color:var(--white);text-decoration:none;background:#0a0a0a;box-shadow:0 20px 50px rgba(0,0,30,.25);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  .ucard:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,30,.4)}
+  .ucard .phw{position:absolute;inset:0;z-index:-2;overflow:hidden;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .ucard:hover .phw{transform:scale(1.06)}
+  .ucard .ph{position:absolute;inset:-2%;background-size:cover;background-position:center 30%;animation:u-kb 22s ease-in-out infinite alternate}
+  @keyframes u-kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-1%)}}
+  .ucard .phw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 25%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.94))}
+  .u-crit{grid-row:1/3}
+  .ucard h3{font-size:clamp(34px,3.4vw,54px);line-height:.92;margin:14px 0 10px;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
+  .u-crit h3{font-size:clamp(48px,5.6vw,96px);max-width:12ch}
+  .ucard h3 span{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--white);color:#0a0a0a;padding:5px 10px;border-radius:3px}
+  .chip.new{background:var(--white);color:#0a0a0a}
+  .chip.new i{background:var(--blue);box-shadow:0 0 0 0 rgba(0,0,255,.7);animation-name:u-pulse-b}
+  @keyframes u-pulse-b{70%{box-shadow:0 0 0 10px rgba(0,0,255,0)}100%{box-shadow:0 0 0 0 rgba(0,0,255,0)}}
+  .chip.st{background:var(--blue);color:var(--white);letter-spacing:2px;font-size:13px;padding:3px 9px}
+  .ucard .by{font-family:'Archivo',sans-serif;font-size:14px;opacity:.85;margin-bottom:12px}
+  .ucard .hook{font-style:italic;font-size:clamp(20px,1.9vw,28px);line-height:1.15;margin-bottom:10px}
+  .u-crit .hook{font-size:clamp(24px,2.4vw,36px)}
+  .ucard .ex{font-size:17px;line-height:1.55;opacity:.9;max-width:52ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ucard .more{align-self:flex-start;margin-top:20px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;background:var(--white);color:var(--blue);padding:13px 24px;border-radius:999px;transition:background .2s,color .2s}
+  .ucard:hover .more{background:var(--blue);color:var(--white)}
+  .ucard .go{position:absolute;top:clamp(18px,2vw,26px);right:clamp(18px,2vw,26px);width:52px;height:52px;border-radius:50%;background:var(--white);color:var(--blue);display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;transform:rotate(-45deg);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .2s}
+  .ucard:hover .go{transform:rotate(0) scale(1.08);background:var(--blue);color:var(--white)}
+  .u-cine .go{background:transparent;color:#c8ff2e;box-shadow:inset 0 0 0 2px #c8ff2e}
+  .u-cine:hover .go{background:#c8ff2e;color:#0a0a0a}
+  .u-dos .go{color:#e3263a}
+  .u-dos:hover .go{background:#e3263a;color:var(--white)}
+  .u-dos .chip{background:#e3263a;color:var(--white)}
+  .u-cine{border:0;background:radial-gradient(120% 90% at 100% 0%,#1b1f0d,#0a0a0a 60%);padding-bottom:64px}
+  .u-cine .chip{background:#c8ff2e}
+  .u-cine h3 span{color:#c8ff2e}
+  .u-cine .hook{color:#e9e9e9}
+  .bignum{position:absolute;right:-.04em;bottom:-.2em;z-index:-1;font-size:clamp(150px,16vw,250px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.22);transition:transform .8s cubic-bezier(.2,.7,.2,1),-webkit-text-stroke-color .4s}
+  .u-cine:hover .bignum{transform:translate(-12px,-10px);-webkit-text-stroke-color:rgba(200,255,46,.55)}
+  .fstrip{position:absolute;left:0;right:0;bottom:0;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(200,255,46,.35);background:rgba(200,255,46,.06)}
+  .fstrip>div{display:inline-flex;align-items:center;padding:12px 0;animation:u-mq 26s linear infinite}
+  .fstrip span{font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c8ff2e}
+  .fstrip i{font-style:normal;color:#c8ff2e;margin:0 16px;font-size:11px}
+  @keyframes u-mq{to{transform:translateX(-50%)}}
+  .u-dos h3 span{color:#ff4d5e}
+  .u-dos .ph{background-position:center 0%;transform-origin:50% 0}
+  .u-dos .phw::after{background:linear-gradient(180deg,rgba(10,10,10,.1) 10%,rgba(10,10,10,.75) 45%,rgba(10,10,10,.985) 66%)}
+  .uyear{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px 20px;margin-top:18px;padding:14px 16px 14px 24px;border-radius:8px;background:#0a0a0a;color:#fff;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,30,.3);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .uyear:hover{transform:translateY(-3px)}
+  .uyear::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(200,255,46,.18),transparent);animation:u-sh 4.5s ease-in-out infinite}
+  @keyframes u-sh{0%,55%{left:-40%}100%{left:130%}}
+  .uyear .t{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(24px,2.6vw,34px);line-height:1;white-space:nowrap}
+  .uyear .t span{color:#c8ff2e}
+  .uyear .s{flex:1;font-family:'Archivo',sans-serif;font-size:14px;color:#bdbdbd}
+  .uyear .g{font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;color:#0a0a0a;background:#c8ff2e;border-radius:999px;padding:9px 16px;white-space:nowrap}
+  @media(max-width:760px){.uyear{padding:12px 12px 12px 16px;gap:10px}.uyear .s{display:none}.uyear .t{font-size:24px;flex:1}}
+  @media(prefers-reduced-motion:reduce){.uyear::after{animation:none;display:none}}
+  /* format carré */
+  .ugrid{grid-template-columns:repeat(3,1fr);grid-template-rows:none;min-height:0}
+  .ucard{aspect-ratio:1/1;justify-content:flex-end}
+  .u-crit{grid-row:auto}
+  .ucard .ex{display:none}
+  .ucard h3,.u-crit h3{font-size:clamp(30px,2.7vw,46px);max-width:none;margin:12px 0 8px}
+  .u-crit .hook,.ucard .hook{font-size:clamp(18px,1.55vw,24px)}
+  .ucard .by{font-size:13px;margin-bottom:8px}
+  .ucard .more{margin-top:12px;padding:11px 20px;font-size:14px}
+  .ucard .go{width:46px;height:46px;font-size:20px}
+  .u-cine{padding-bottom:58px}
+  .u-dos .by{display:none}
+  .bignum{font-size:clamp(130px,13vw,210px)}
+  .udots{display:none}
   @media(max-width:900px){
-    .ugrid{grid-template-columns:1fr}
-    .ucol,.ucol:first-child,.ucol:last-child{padding:28px 0;border-left:0;border-top:1px solid rgba(255,255,255,.35)}
-    .ucol:first-child{border-top:0;padding-top:0}
+    .ugrid{display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-left:clamp(20px,5vw,80px);gap:12px;padding-bottom:6px;scrollbar-width:none;margin:0;max-width:none}
+    .ugrid::-webkit-scrollbar{display:none}
+    .ucard{flex:0 0 min(70%,300px);scroll-snap-align:start;padding:18px}
+    .ucard .go{width:40px;height:40px;font-size:17px;top:14px;right:14px}
+    .ucard .hook,.u-crit .hook{font-size:16px;margin-bottom:4px}
+    .ucard .by{font-size:12px;margin-bottom:4px}
+    .ucard .more{margin-top:8px;padding:9px 16px;font-size:13px}
+    .chip{font-size:10px;padding:4px 8px}.chip.st{font-size:11px}
+    .fstrip>div{padding:9px 0}.u-cine{padding-bottom:46px}
+    .ucard:hover{transform:none}
+    .ucard h3,.u-crit h3{font-size:clamp(24px,7vw,32px);margin:8px 0 6px}
+    .udots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+    .udots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,width .3s}
+    .udots i.on{width:22px;border-radius:4px;background:#fff}
   }
+  @media(prefers-reduced-motion:reduce){.ucard .ph,.fstrip>div,.ulive i,.chip.new i{animation:none}}
   /* /une */
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -208,6 +281,23 @@
     nav .nl{font-size:14px}
   }
   /* /nav-std */
+</style>
+<style id="dfilters">
+  .dbar{margin:-8px 0 26px;font-family:'Archivo',sans-serif}
+  .dchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .dchips::-webkit-scrollbar{display:none}
+  @media(min-width:761px){.dchips{flex-wrap:wrap;overflow:visible}}
+  .dchips button{flex:0 0 auto;font:700 14px 'Archivo',sans-serif;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.75);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .dchips button b{font-weight:700;opacity:.6;margin-left:4px}
+  .dchips button:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+  .dchips button.on{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
+  .dtools{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .dtools input{flex:1 1 220px;font:16px 'Archivo',sans-serif;padding:11px 18px;border:2px solid #0a0a0a;border-radius:999px;outline:none;background:#fff;color:#0a0a0a}
+  .dtools button{font:700 14px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border:0;border-radius:999px;padding:11px 18px;cursor:pointer;transition:transform .2s}
+  .dtools button:hover{transform:rotate(-2deg) scale(1.04)}
+  .dcount{margin-top:12px;font-size:14px;color:#fff;opacity:.85}
+  .dgrid .dcard.off{display:none!important}
+  .dempty{display:none;font-style:italic;font-size:20px;color:#fff;padding:30px 0}
 </style>
 <style id="mcompact">
 @media(max-width:760px){
@@ -250,514 +340,528 @@
       <h1 class="anton">Tous les dos<i>siers</i></h1>
       <p>Un genre, une figure, une obsession : ce qui traverse le cinéma, d'un film et d'une époque à l'autre.</p>
     </div>
+    <div class="dbar">
+      <div class="dchips" role="group" aria-label="Filtrer les dossiers"><button type="button" data-f="" class="on">Tous <b>99</b></button><button type="button" data-f="classements">Classements <b>14</b></button><button type="button" data-f="festivals">Festivals <b>12</b></button><button type="button" data-f="actu">Actu et débats <b>6</b></button><button type="button" data-f="mise-en-scene">Mise en scène <b>8</b></button><button type="button" data-f="horreur">Horreur <b>10</b></button><button type="button" data-f="societe">Société et personnages <b>30</b></button><button type="button" data-f="pop">Pop culture <b>9</b></button><button type="button" data-f="fetes">Fêtes et saisons <b>6</b></button><button type="button" data-f="coulisses">Acteurs et coulisses <b>4</b></button></div>
+      <div class="dtools"><input id="dq" type="search" placeholder="Chercher un dossier…" aria-label="Chercher un dossier"><button type="button" id="drand">🎲 Un dossier au hasard</button></div>
+      <p class="dcount" id="dcount"></p>
+    </div>
     <div class="dgrid">
-      <a class="dcard" href="dossiers/enfants-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/enfants-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/enfants-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/enfants-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 99 · Ranking</span>
         <div><h4>Les meilleurs enfants <span>de 2026</span></h4><em>Déjà tellement de talent</em></div>
         <span class="films">Hamnet · Buddy · Fjord · Le Gâteau du président →</span>
       </a>
-      <a class="dcard" href="dossiers/acteurs-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/acteurs-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/acteurs-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/acteurs-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 98 · Ranking</span>
         <div><h4>Les meilleurs acteurs <span>de 2026</span></h4><em>Les prestations masculines les plus folles</em></div>
         <span class="films">Coward · Blue Moon · L'Être aimé · Notre salut →</span>
       </a>
-      <a class="dcard" href="dossiers/actrices-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/actrices-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/actrices-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/actrices-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 97 · Ranking</span>
         <div><h4>Les meilleures actrices <span>de 2026</span></h4><em>Les prestations féminines les plus folles</em></div>
         <span class="films">Garance · Hamnet · Soudain · Rose →</span>
       </a>
-      <a class="dcard" href="dossiers/top-50-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/top-50-2026/hero.webp') center 25%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/top-50-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/top-50-2026/hero.webp') center 25%/cover">
         <span class="label">Dossier n° 96 · Ranking</span>
         <div><h4>Les 50 meilleurs films <span>de 2026</span></h4><em>Du 50e au 1er</em></div>
         <span class="films">Fjord · L'Odyssée · La Gradiva · Notre salut →</span>
       </a>
-      <a class="dcard" href="dossiers/pires-films-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/pires-films-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/pires-films-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/pires-films-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 95 · Ranking</span>
         <div><h4>Ce que le cinéma <span>a fait de pire en 2026</span></h4><em>Dix films, sans ordre de préférence</em></div>
         <span class="films">Quasimodo · Street Fighter · Nuremberg · Gourou →</span>
       </a>
-      <a class="dcard" href="dossiers/horreur-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/horreur-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/horreur-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/horreur-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 94 · Ranking</span>
         <div><h4>Le meilleur <span>de l'horreur en 2026</span></h4><em>Vous êtes forcément passés à côté de certaines pépites…</em></div>
         <span class="films">Backrooms · Hokum · Buddy · Obsession →</span>
       </a>
-      <a class="dcard" href="dossiers/precocite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/precocite/hero.webp') center 25%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/precocite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/precocite/hero.webp') center 25%/cover">
         <span class="label">Dossier n° 93 · Records</span>
         <div><h4>Les records <span>de précocité</span></h4><em>Ils sont tous plus jeunes que moi…</em></div>
         <span class="films">Louis Malle · Orson Welles · Agnès Varda · Xavier Dolan →</span>
       </a>
-      <a class="dcard" href="dossiers/qui-regarde.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/qui-regarde/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/qui-regarde.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/qui-regarde/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 92 · Jeux de massacre</span>
         <div><h4>Qui regarde <span>les jeux de massacre ?</span></h4><em>On regarde qui meurt, rarement qui regarde</em></div>
         <span class="films">Zaroff · Le Prix du danger · Nerve · Squid Game →</span>
       </a>
-      <a class="dcard" href="dossiers/arene.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/arene/hero.webp') center 40%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/arene.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/arene/hero.webp') center 40%/cover">
         <span class="label">Dossier n° 91 · Jeux de massacre</span>
         <div><h4>L'arène <span>géographie du massacre</span></h4><em>Six terrains pour s'entretuer</em></div>
         <span class="films">Gladiator · Battle Royale · Cube · Squid Game →</span>
       </a>
-      <a class="dcard" href="dossiers/ghibli-jupes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/ghibli-jupes/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/ghibli-jupes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/ghibli-jupes/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 90 · Thématique</span>
         <div><h4>Sous les jupes <span>des filles</span></h4><em>Une question dérangeante, posée aux cinéastes</em></div>
         <span class="films">Shinkai · Miyazaki · Otsuka · Kondō →</span>
       </a>
-      <a class="dcard" href="dossiers/miyazaki-feminisme.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/miyazaki-feminisme/hero.webp') center 40%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/miyazaki-feminisme.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/miyazaki-feminisme/hero.webp') center 40%/cover">
         <span class="label">Dossier n° 89 · Thématique</span>
         <div><h4>Miyazaki <span>et le féminisme</span></h4><em>« Un ami ou un soutien, jamais un sauveur »</em></div>
         <span class="films">Nausicaä · Kiki · Mononoké · Chihiro →</span>
       </a>
-      <a class="dcard" href="dossiers/histoire-queer.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/histoire-queer/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/histoire-queer.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/histoire-queer/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 88 · Cinéma queer</span>
         <div><h4>Du code Hays <span>à Bury Your Gay</span></h4><em>Brève histoire du cinéma queer</em></div>
         <span class="films">Psychose · Boys Don't Cry · The Danish Girl →</span>
       </a>
-      <a class="dcard" href="dossiers/transidentite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/transidentite/hero.webp') center 25%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/transidentite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/transidentite/hero.webp') center 25%/cover">
         <span class="label">Dossier n° 87 · Cinéma queer</span>
         <div><h4>Représentation <span>de la transidentité</span></h4><em>Acteur cis, actrice trans : deux féminités</em></div>
         <span class="films">Laurence Anyways · Wild Side · Emilia Pérez →</span>
       </a>
-      <a class="dcard" href="dossiers/sexploitation.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/sexploitation/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/sexploitation.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/sexploitation/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 86 · Sexploitation</span>
         <div><h4>La sexploitation <span>et ses dérivés</span></h4><em>« Vendre le grésillement, pas le steak »</em></div>
         <span class="films">Russ Meyer · Emmanuelle · Showgirls · Babygirl →</span>
       </a>
-      <a class="dcard" href="dossiers/body-horror-feminin.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/body-horror/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/body-horror-feminin.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/body-horror/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 85 · Body horror</span>
         <div><h4>Le body horror <span>féminin</span></h4><em>Du monstrueux-féminin à la consécration</em></div>
         <span class="films">Possession · Grave · Titane · The Substance →</span>
       </a>
-      <a class="dcard" href="dossiers/psycho-biddy.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/psycho-biddy/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/psycho-biddy.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/psycho-biddy/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 84 · Psycho-biddy</span>
         <div><h4>Qu'est-il arrivé <span>aux vieilles ?</span></h4><em>60 ans de stars changées en monstres</em></div>
         <span class="films">Baby Jane · Carrie · Tatie Danielle · The Substance →</span>
       </a>
-      <a class="dcard" href="dossiers/scrooge.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/scrooge/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="fetes" href="dossiers/scrooge.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/scrooge/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 83 · Noël</span>
         <div><h4>Tous <span>les Scrooge</span></h4><em>De 1901 à Ti West</em></div>
         <span class="films">Zemeckis · Muppets · Hurst · Ti West →</span>
       </a>
-      <a class="dcard" href="dossiers/halloween-famille.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/halloween-famille/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="fetes" href="dossiers/halloween-famille.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/halloween-famille/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 82 · Halloween</span>
         <div><h4>Halloween <span>en famille</span></h4><em>Le catalogue Halloween des enfants</em></div>
         <span class="films">Coco · Coraline · Gremlins · Beetlejuice →</span>
       </a>
-      <a class="dcard" href="dossiers/razzie-awards.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/razzie-awards/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="fetes" href="dossiers/razzie-awards.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/razzie-awards/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 81 · Halloween</span>
         <div><h4>Les Razzie <span>Awards</span></h4><em>Mon marathon d'Halloween</em></div>
         <span class="films">Showgirls · Catwoman · Cats · War of the Worlds →</span>
       </a>
-      <a class="dcard" href="dossiers/twisted-childhood.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/twisted-childhood/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/twisted-childhood.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/twisted-childhood/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 80 · Halloween</span>
         <div><h4>Twisted <span>Childhood Universe</span></h4><em>Ils veulent détruire ton enfance…</em></div>
         <span class="films">Winnie · Bambi · Peter Pan · Pinocchio →</span>
       </a>
-      <a class="dcard" href="dossiers/bilan-fiff-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/bilan-fiff-2026/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/bilan-fiff-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/bilan-fiff-2026/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 79 · Namur</span>
         <div><h4>Merci <span>le FIFF</span></h4><em>Mon palmarès 2026</em></div>
         <span class="films">Congo Boy · L'Estive · Camembert · 15/18 →</span>
       </a>
-      <a class="dcard" href="dossiers/bayards-dor.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/bayards-dor/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/bayards-dor.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/bayards-dor/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 78 · Namur</span>
         <div><h4>Dix Bayards d'or <span>à voir</span></h4><em>Qui a la garde de qui ?</em></div>
         <span class="films">J'ai tué ma mère · M · La Mif · On vous croit →</span>
       </a>
-      <a class="dcard" href="dossiers/fiff-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/fiff-2026/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/fiff-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/fiff-2026/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 77 · Namur</span>
         <div><h4>Que penser <span>du FIFF 2026 ?</span></h4><em>Pourquoi cette édition doit réussir</em></div>
         <span class="films">15/18 · Le Corset · Marie Madeleine · Exile →</span>
       </a>
-      <a class="dcard" href="dossiers/deauville.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/deauville/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/deauville.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/deauville/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 76 · Deauville</span>
         <div><h4>Once upon a time <span>(in) America</span></h4><em>Le festival de Deauville à la maison</em></div>
         <span class="films">Django · La Porte du paradis · Selma · She Said →</span>
       </a>
-      <a class="dcard" href="dossiers/enseignants.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/enseignants/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="fetes" href="dossiers/enseignants.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/enseignants/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 75 · C'est la rentrée</span>
         <div><h4>Films sur <span>l'enseignement</span></h4><em>Vingt films pour la rentrée</em></div>
         <span class="films">Être et avoir · La Salle des profs · Un monde · Un métier sérieux →</span>
       </a>
-      <a class="dcard" href="dossiers/rome.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/rome/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/rome.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/rome/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 74 · Voyage</span>
         <div><h4>Rome <span>sous l'œil du cinéma</span></h4><em>Rome, Cinecittà, Vatican</em></div>
         <span class="films">La Dolce Vita · Le Conformiste · Conclave →</span>
       </a>
-      <a class="dcard" href="dossiers/dead-lesbian-syndrome.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/dead-lesbian-syndrome/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/dead-lesbian-syndrome.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/dead-lesbian-syndrome/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 73 · Séries</span>
         <div><h4>Dead Lesbian <span>Syndrome</span></h4><em>Elles ne vécurent pas heureuses…</em></div>
         <span class="films">Babylon 5 · Les 100 · The Walking Dead · The Last of Us →</span>
       </a>
-      <a class="dcard" href="dossiers/football.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/football/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="fetes" href="dossiers/football.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/football/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 72 · Football mania</span>
         <div><h4>Football <span>mania</span></h4><em>Les meilleurs films sur le football</em></div>
         <span class="films">Goal · Hors jeu · My Name Is Joe · Olive et Tom →</span>
       </a>
-      <a class="dcard" href="dossiers/neon-cannes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/neon-cannes/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/neon-cannes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/neon-cannes/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 71 · Actualité</span>
         <div><h4>Neon <span>et Cannes</span></h4><em>Sept Palmes d'or consécutives</em></div>
         <span class="films">Parasite · Titane · Anora · Fjord →</span>
       </a>
-      <a class="dcard" href="dossiers/maternite-horreur.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/maternite-horreur/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/maternite-horreur.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/maternite-horreur/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 70 · Fête des mères</span>
         <div><h4>La maternité <span>dans l'horreur française</span></h4><em>La Final Mom</em></div>
         <span class="films">Haute Tension · Martyrs · Frontière(s) · À l'intérieur →</span>
       </a>
-      <a class="dcard" href="dossiers/cannes-feminism-washing.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/cannes-feminism-washing/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/cannes-feminism-washing.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/cannes-feminism-washing/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 69 · Cannes</span>
         <div><h4>Feminism washing <span>à Cannes ?</span></h4><em>Une conclusion hâtive</em></div>
         <span class="films">Jurys · Actrices · Réalisatrices →</span>
       </a>
-      <a class="dcard" href="dossiers/disney.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/disney/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="actu" href="dossiers/disney.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/disney/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 68 · Actualité</span>
         <div><h4>De quelle maladie <span>est atteint Disney ?</span></h4><em>(Bien trop)</em></div>
         <span class="films">Toy Story 5 · Frozen III · Avengers · Avatar 4 →</span>
       </a>
-      <a class="dcard" href="dossiers/cannes-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/cannes-2026/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/cannes-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/cannes-2026/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 67 · Cannes</span>
         <div><h4>Les films <span>de la sélection 2026</span></h4><em>Cinéastes, interprètes et synopsis</em></div>
         <span class="films">Fjord · Minotaure · Coward · Soudain →</span>
       </a>
-      <a class="dcard" href="dossiers/projet-derniere-chance.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/projet-derniere-chance/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="actu" href="dossiers/projet-derniere-chance.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/projet-derniere-chance/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 66 · Thématique</span>
         <div><h4>Soutenons <span>les univers tangibles</span></h4><em>Pourquoi aller voir Projet Dernière Chance</em></div>
         <span class="films">Rocky · Hail Mary · Greig Fraser →</span>
       </a>
-      <a class="dcard" href="dossiers/top-ghibli.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/top-ghibli/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/top-ghibli.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/top-ghibli/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 65 · Ranking</span>
         <div><h4>Mon top 15 <span>du Studio Ghibli</span></h4><em>(Je fais ce que je veux)</em></div>
         <span class="films">Totoro · Chihiro · Pompoko · Le Garçon et le Héron →</span>
       </a>
-      <a class="dcard" href="dossiers/yokai-ghibli.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/yokai-ghibli/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/yokai-ghibli.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/yokai-ghibli/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 64 · Thématique</span>
         <div><h4>Les yōkai <span>chez Ghibli</span></h4><em>La tradition face à sa version Ghibli</em></div>
         <span class="films">Chihiro · Mononoké · Pompoko →</span>
       </a>
-      <a class="dcard" href="dossiers/hors-champ.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/hors-champ/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="mise-en-scene" href="dossiers/hors-champ.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/hors-champ/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 63 · Mise en scène</span>
         <div><h4>Le <span>hors-champ</span></h4><em>Ce qu'on voit, ce qu'on devine, ce qui menace</em></div>
         <span class="films">Jaws · Jeanne Dielman · Parasite · Zone of Interest →</span>
       </a>
-      <a class="dcard" href="dossiers/palmes-dor.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/palmes-dor/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/palmes-dor.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/palmes-dor/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 62 · Cannes</span>
         <div><h4>Les Palmes <span>d'or</span></h4><em>Toutes les Palmes depuis 1955</em></div>
         <span class="films">Marty · Taxi Driver · Parasite · Fjord →</span>
       </a>
-      <a class="dcard" href="dossiers/objets-silencieux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/objets-silencieux/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="mise-en-scene" href="dossiers/objets-silencieux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/objets-silencieux/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 61 · Narration</span>
         <div><h4>Les objets <span>silencieux</span></h4><em>&amp; MacGuffin, fusil de Tchekhov</em></div>
         <span class="films">Citizen Kane · Inception · Get Out · Her →</span>
       </a>
-      <a class="dcard" href="dossiers/palestine.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/palestine/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/palestine.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/palestine/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 60 · Thématique</span>
         <div><h4>La Palestine <span>et Gaza à l'écran</span></h4><em>Ce que le cinéma a vu de la Palestine</em></div>
         <span class="films">Farha · No Other Land · La Voix de Hind Rajab · Naza →</span>
       </a>
-      <a class="dcard" href="dossiers/influences-critiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/influences-critiques/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="coulisses" href="dossiers/influences-critiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/influences-critiques/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 59 · Coulisses</span>
         <div><h4>Mes <span>influences critiques</span></h4><em>Ceux qui m'ont appris à regarder</em></div>
         <span class="films">Réalisé sans trucage · Roger Ebert · Le Fossoyeur de Films →</span>
       </a>
-      <a class="dcard" href="dossiers/mecs-gentils.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/mecs-gentils/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/mecs-gentils.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/mecs-gentils/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 58 · Thématique</span>
         <div><h4>Le <span>nice guy syndrome</span></h4><em>Méfiez-vous des mecs gentils</em></div>
         <span class="films">La Nuit du chasseur · Companion · Le Boucher · Les Femmes de Stepford →</span>
       </a>
-      <a class="dcard" href="dossiers/portes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/portes/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/portes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/portes/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 57 · Thématique</span>
         <div><h4>Les portes <span>les plus célèbres du cinéma</span></h4><em>Quelle est la porte la plus célèbre ?</em></div>
         <span class="films">Shining · Narnia · Monstres & Cie · The Truman Show →</span>
       </a>
-      <a class="dcard" href="dossiers/autoroute.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/autoroute/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/autoroute.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/autoroute/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 56 · Thématique</span>
         <div><h4>Et si les autoroutes étaient <span>les plus grands méchants du cinéma ?</span></h4><em>Je te partage ma haine contre les autoroutes</em></div>
         <span class="films">Cars · Roger Rabbit · Crash · Citizen Jane →</span>
       </a>
-      <a class="dcard" href="dossiers/classement-scary-movie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/classement-scary-movie/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/classement-scary-movie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/classement-scary-movie/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 55 · Classement</span>
         <div><h4>Classement <span>Scary Movie</span></h4><em>Une franchise moins bête qu'il n'y paraît ?</em></div>
         <span class="films">Scary Movie 5 · 2 · 4 · 3 · 1 →</span>
       </a>
-      <a class="dcard" href="dossiers/piscine.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/piscine/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/piscine.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/piscine/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 54 · Thématique</span>
         <div><h4>Les piscines <span>au cinéma</span></h4><em>Plouffff : guide des bonnes pratiques</em></div>
         <span class="films">La Piscine · A Bigger Splash · Aftersun · Le Grand Bain →</span>
       </a>
-      <a class="dcard" href="dossiers/premieres-critiques-10-ans.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/premieres-critiques-10-ans/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="coulisses" href="dossiers/premieres-critiques-10-ans.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/premieres-critiques-10-ans/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 53 · Coulisses</span>
         <div><h4>Mes premières critiques <span>ont (presque) dix ans</span></h4><em>La naissance d'une passion</em></div>
         <span class="films">Her · Les Huit Salopards · Amélie Poulain →</span>
       </a>
-      <a class="dcard" href="dossiers/classement-cannes-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/classement-cannes-2026/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/classement-cannes-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/classement-cannes-2026/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 52 · Festival</span>
         <div><h4>Quelques classements <span>des films de la compétition</span></h4><em>Cannes 2026 : on met les films dans des cases</em></div>
         <span class="films">Fjord · Coward · Hope · Moulin →</span>
       </a>
-      <a class="dcard" href="dossiers/reims-polar.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/reims-polar/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/reims-polar.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/reims-polar/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 51 · Festival</span>
         <div><h4>Reims Polar <span>2026</span></h4><em>Festival international du film policier</em></div>
         <span class="films">La Corde au cou · Mata · Les Silences de Riyad · Sham →</span>
       </a>
-      <a class="dcard" href="dossiers/acteurs-realisateurs.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/acteurs-realisateurs/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="coulisses" href="dossiers/acteurs-realisateurs.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/acteurs-realisateurs/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 50 · Portraits croisés</span>
         <div><h4>Les <span>acteurs-réalisateurs</span></h4><em>The actors/directors</em></div>
         <span class="films">Chaplin · Laughton · Gibson · Affleck →</span>
       </a>
-      <a class="dcard" href="dossiers/roles-refuses.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/roles-refuses/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="coulisses" href="dossiers/roles-refuses.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/roles-refuses/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 49 · Anecdotes</span>
         <div><h4>Les acteurs qui ont <span>refusé un rôle culte</span></h4><em>Actors and actresses who turned down a cult role</em></div>
         <span class="films">Will Smith · Travolta · Harrison Ford · Sean Connery →</span>
       </a>
-      <a class="dcard" href="dossiers/classement-spielberg.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/classement-spielberg/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/classement-spielberg.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/classement-spielberg/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 48 · Classement</span>
         <div><h4>Classement <span>de la filmographie de Spielberg</span></h4><em>Top 30 Spielberg films — yes, I've seen everything</em></div>
         <span class="films">Jurassic Park · Ready Player One · La Liste de Schindler · Le Bon Gros Géant →</span>
       </a>
-      <a class="dcard" href="dossiers/plutot-que-gourou.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/plutot-que-gourou/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="actu" href="dossiers/plutot-que-gourou.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/plutot-que-gourou/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 47 · Contre-programmation</span>
         <div><h4>Des films à voir <span>à la place de Gourou</span></h4><em>10 films to watch instead of Guru</em></div>
         <span class="films">The Master · Midsommar · The Witch · Martha Marcy May Marlene →</span>
       </a>
-      <a class="dcard" href="dossiers/tomber-amoureux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/tomber-amoureux/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="fetes" href="dossiers/tomber-amoureux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/tomber-amoureux/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 46 · Saint-Valentin</span>
         <div><h4>Les films qui donnent envie <span>de tomber amoureux</span></h4><em>Films that make you want to fall in love</em></div>
         <span class="films">Before Sunrise · Paterson · Her · Titanic →</span>
       </a>
-      <a class="dcard" href="dossiers/film-pop.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/film-pop/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/film-pop.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/film-pop/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 45 · Inclassables</span>
         <div><h4>Les films <span>impossibles à résumer</span></h4><em>Films that are impossible to summarize</em></div>
         <span class="films">Scott Pilgrim · Everything Everywhere All at Once · Cours, Lola, cours · Je suis un cyborg →</span>
       </a>
-      <a class="dcard" href="dossiers/film-politique.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/film-politique/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/film-politique.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/film-politique/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 44 · Thématique</span>
         <div><h4>La résurgence <span>du film politique</span></h4><em>Du cinéma diffus au cinéma à thèse</em></div>
         <span class="films">A Touch of Sin · Still Life · Résurrection · Les Graines du figuier sauvage →</span>
       </a>
-      <a class="dcard" href="dossiers/acteurs-2025.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/acteurs-2025/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/acteurs-2025.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/acteurs-2025/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 43 · Bilan</span>
         <div><h4>Les visages <span>les plus vus en 2025</span></h4><em>The most seen faces in cinema in 2025</em></div>
         <span class="films">Bouillon · Lottin · Pascal · Cottin →</span>
       </a>
-      <a class="dcard" href="dossiers/francais-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/francais-2026/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="actu" href="dossiers/francais-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/francais-2026/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 42 · Agenda</span>
         <div><h4>Les films français <span>attendus en 2026</span></h4><em>Version cinéma français</em></div>
         <span class="films">L'Affaire Bojarski · Gourou · Marsupilami · Mémoire de fille →</span>
       </a>
-      <a class="dcard" href="dossiers/attendus-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/attendus-2026/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="actu" href="dossiers/attendus-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/attendus-2026/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 41 · Agenda</span>
         <div><h4>Les films les plus attendus <span>de 2026</span></h4><em>Y a du lourd</em></div>
         <span class="films">L'Odyssée · Dune : Troisième partie · Disclosure Day · Werwulf →</span>
       </a>
-      <a class="dcard" href="dossiers/clowns.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/clowns/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/clowns.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/clowns/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 40 · Horreur</span>
         <div><h4>Les <span>clowns</span></h4><em>Le rire qui fait peur</em></div>
         <span class="films">Terrifier · Ça · 31 · American Horror Story : Freak Show →</span>
       </a>
-      <a class="dcard" href="dossiers/monstres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/monstres/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/monstres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/monstres/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 39 · Culture</span>
         <div><h4>Les monstres <span>dans la culture</span></h4><em>Qu'est-ce qu'un monstre ?</em></div>
         <span class="films">Joker · Alien · Elephant Man · Dracula →</span>
       </a>
-      <a class="dcard" href="dossiers/pere-fils.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/pere-fils/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/pere-fils.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/pere-fils/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 38 · Personnages</span>
         <div><h4>Pères, mères, <span>filles et fils</span></h4><em>Trois carrousels sur les liens familiaux</em></div>
         <span class="films">Big Daddy et Hit-Girl · Johnny Marco et Cleo · Calum et Sophie · Bill Dancer et Curly Sue →</span>
       </a>
-      <a class="dcard" href="dossiers/fiff-2025.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/fiff-2025/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/fiff-2025.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/fiff-2025/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 37 · Festivals</span>
         <div><h4>Le FIFF <span>2025</span></h4><em>40e Festival international du film francophone de Namur</em></div>
         <span class="films">Les enfants vont bien · On vous croit · Nino · Exile →</span>
       </a>
-      <a class="dcard" href="dossiers/monstres-del-toro.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/monstres-del-toro/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="horreur" href="dossiers/monstres-del-toro.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/monstres-del-toro/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 36 · Créatures</span>
         <div><h4>Le bestiaire <span>de Del Toro</span></h4><em>Ses monstres et créatures</em></div>
         <span class="films">L'insecte mécanique · Les Judas Breed · Les Reapers · Hellboy →</span>
       </a>
-      <a class="dcard" href="dossiers/communautes-provisoires.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/communautes-provisoires/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/communautes-provisoires.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/communautes-provisoires/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 35 · Thématique</span>
         <div><h4>Les communautés <span>provisoires</span></h4><em>Appartenir à un collectif</em></div>
         <span class="films">Les Huit Salopards · La casa de papel · Reservoir Dogs · La Septième Compagnie →</span>
       </a>
-      <a class="dcard" href="dossiers/rise-and-fall.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/rise-and-fall/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/rise-and-fall.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/rise-and-fall/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 34 · Thématique</span>
         <div><h4>La chute <span>et ses sommets</span></h4><em>De « rise » à « fall »</em></div>
         <span class="films">Boogie Nights · There Will Be Blood · Le Loup de Wall Street · Citizen Kane →</span>
       </a>
-      <a class="dcard" href="dossiers/mentors.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/mentors/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/mentors.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/mentors/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 33 · Personnages</span>
         <div><h4>Le mentor <span>et l'élève</span></h4><em>Relation de transmission ou d'autorité</em></div>
         <span class="films">Terence Fletcher et Andrew Neiman · Pai Mei et Beatrix Kiddo · Maître Shifu et Po · Walt Kowalski et Thao →</span>
       </a>
-      <a class="dcard" href="dossiers/mere-fille.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/mere-fille/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/mere-fille.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/mere-fille/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 32 · Personnages</span>
         <div><h4>Relation <span>mère et fille</span></h4><em>Un lien entre chaos et tendresse</em></div>
         <span class="films">Lorelai et Rory · Georgia et Ginny · Ashley et Hanna · Lucinda et Taylor →</span>
       </a>
-      <a class="dcard" href="dossiers/doudous.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/doudous/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/doudous.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/doudous/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 31 · Pop culture</span>
         <div><h4>Les <span>peluches</span></h4><em>Les meilleurs petits compagnons du cinéma</em></div>
         <span class="films">Lotso · Teddy · Ted · Winnie →</span>
       </a>
-      <a class="dcard" href="dossiers/prix-deauville.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/prix-deauville/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="festivals" href="dossiers/prix-deauville.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/prix-deauville/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 30 · Festivals</span>
         <div><h4>Le Grand Prix <span>de Deauville</span></h4><em>Trente ans de cinéma indépendant américain</em></div>
         <span class="films">Ça tourne à Manhattan · En route vers Manhattan · Sunday · Et plus si affinités →</span>
       </a>
-      <a class="dcard" href="dossiers/chats.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/chats/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/chats.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/chats/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 29 · Animaux</span>
         <div><h4>Les chats <span>célèbres</span></h4><em>Focus sur l'animal moins bien que le chien</em></div>
         <span class="films">Le Chat potté · Figaro · Le Chat du Cheshire · Duchesse, O'Malley, Marie, Toulouse et Berlioz →</span>
       </a>
-      <a class="dcard" href="dossiers/triangles-amoureux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/triangles-amoureux/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/triangles-amoureux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/triangles-amoureux/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 28 · Personnages</span>
         <div><h4>Les triangles <span>amoureux</span></h4><em>Entre complicité et rivalité</em></div>
         <span class="films">Challengers · Materialists · La Favorite · Twilight →</span>
       </a>
-      <a class="dcard" href="dossiers/chiens.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/chiens/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/chiens.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/chiens/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 27 · Animaux</span>
         <div><h4>Les chiens <span>célèbres</span></h4><em>Les meilleurs compagnons du cinéma</em></div>
         <span class="films">Beethoven · Doug · Scooby-Doo · Milo →</span>
       </a>
-      <a class="dcard" href="dossiers/enfants.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/enfants/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/enfants.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/enfants/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 26 · Personnages</span>
         <div><h4>Les enfants <span>espiègles</span></h4><em>Espiègles, malicieux ou insoumis</em></div>
         <span class="films">Kevin McCallister · Matilda Wormwood · Dennis Mitchell · Hugo Cabret →</span>
       </a>
-      <a class="dcard" href="dossiers/voitures-celebres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/voitures-celebres/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/voitures-celebres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/voitures-celebres/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 25 · Pop culture</span>
         <div><h4>Les voitures <span>cultes</span></h4><em>Mes préférées</em></div>
         <span class="films">DeLorean DMC-12 · Aston Martin DB5 · Plymouth Fury 1958 · Ecto-1 (Cadillac ambulance) →</span>
       </a>
-      <a class="dcard" href="dossiers/films-de-voyage.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/films-de-voyage/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/films-de-voyage.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/films-de-voyage/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 24 · Thématique</span>
         <div><h4>Les <span>road movies</span></h4><em>Ces films qui célèbrent l'évasion</em></div>
         <span class="films">Little Miss Sunshine · Une histoire vraie · Nomadland · À bord du Darjeeling Limited →</span>
       </a>
-      <a class="dcard" href="dossiers/cinema-meta.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/cinema-meta/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="mise-en-scene" href="dossiers/cinema-meta.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/cinema-meta/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 23 · Mise en scène</span>
         <div><h4>Le cinéma <span>méta</span></h4><em>La check-list des éléments méta</em></div>
         <span class="films">La Nuit américaine · Huit et demi · The Player · Adaptation →</span>
       </a>
-      <a class="dcard" href="dossiers/effets-pratiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/effets-pratiques/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="mise-en-scene" href="dossiers/effets-pratiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/effets-pratiques/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 22 · Métiers</span>
         <div><h4>Les effets pratiques <span>: les icônes</span></h4><em>Latex, animatroniques et stop-motion</em></div>
         <span class="films">Rick Baker · Stan Winston · Rob Bottin · Dick Smith →</span>
       </a>
-      <a class="dcard" href="dossiers/huis-clos.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/huis-clos/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="mise-en-scene" href="dossiers/huis-clos.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/huis-clos/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 21 · Mise en scène</span>
         <div><h4>Le <span>huis clos</span></h4><em>L'espace comme choix narratif</em></div>
         <span class="films">Les Huit Salopards · Room · The Guilty · Fenêtre sur cour →</span>
       </a>
-      <a class="dcard" href="dossiers/beaute-du-faux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/beaute-du-faux/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="mise-en-scene" href="dossiers/beaute-du-faux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/beaute-du-faux/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 20 · Mise en scène</span>
         <div><h4>La beauté <span>du faux</span></h4><em>Quand le décor ne cache plus son artifice</em></div>
         <span class="films">Georges Méliès · Karel Zeman · Wes Anderson · Pour l'éternité →</span>
       </a>
-      <a class="dcard" href="dossiers/regards-camera.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/regards-camera/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="mise-en-scene" href="dossiers/regards-camera.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/regards-camera/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 19 · Mise en scène</span>
         <div><h4>Les <span>regards-caméra</span></h4><em>Quand le personnage nous regarde</em></div>
         <span class="films">Le plus terrifiant · Le plus poignant · Le plus dérangeant · Le plus cool →</span>
       </a>
-      <a class="dcard" href="dossiers/disputes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/disputes/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="mise-en-scene" href="dossiers/disputes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/disputes/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 18 · Scènes</span>
         <div><h4>Les disputes <span>de couple</span></h4><em>Couples arguments</em></div>
         <span class="films">Stronger · La La Land · Brothers · Le Loup de Wall Street →</span>
       </a>
-      <a class="dcard" href="dossiers/foi-chretienne.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/foi-chretienne/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/foi-chretienne.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/foi-chretienne/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 17 · Thématique</span>
         <div><h4>La foi <span>chrétienne</span></h4><em>Papes, conclaves et prophètes</em></div>
         <span class="films">Les Deux Papes · Habemus Papam · Conclave · The Young Pope →</span>
       </a>
-      <a class="dcard" href="dossiers/qui-peut-jouer-quoi.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/qui-peut-jouer-quoi/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="actu" href="dossiers/qui-peut-jouer-quoi.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/qui-peut-jouer-quoi/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 16 · Débat</span>
         <div><h4>Qui peut <span>jouer quoi ?</span></h4><em>Casting, diversité et fidélité aux récits</em></div>
         <span class="films"> →</span>
       </a>
-      <a class="dcard" href="dossiers/catastrophes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/catastrophes/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/catastrophes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/catastrophes/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 15 · Faits réels</span>
         <div><h4>Les catastrophes <span>inspirées de faits réels</span></h4><em>En mémoire de la catastrophe de Tchernobyl</em></div>
         <span class="films">Chernobyl · Titanic · The Impossible · Deepwater →</span>
       </a>
-      <a class="dcard" href="dossiers/gastronomie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/gastronomie/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="pop" href="dossiers/gastronomie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/gastronomie/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 14 · Humour</span>
         <div><h4>Le guide des bonnes manières <span>à table</span></h4><em>The art of the table</em></div>
         <span class="films">1. Faire participer ses animaux · 2. Manger goulûment · 3. Impliquer ses invités · 4. Garder de la place pour le dessert →</span>
       </a>
-      <a class="dcard" href="dossiers/guerison.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/guerison/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/guerison.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/guerison/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 13 · Thématique</span>
         <div><h4>La guérison <span>à travers les films</span></h4><em>Du corps, du deuil, de l'addiction, de l'âme</em></div>
         <span class="films">Sans plus attendre · Forrest Gump · Intouchables · Pieces of a Woman →</span>
       </a>
-      <a class="dcard" href="dossiers/emancipation.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/emancipation/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/emancipation.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/emancipation/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 12 · Thématique</span>
         <div><h4>L'émancipation <span>à travers les films</span></h4><em>S'affranchir, film par film</em></div>
         <span class="films">Les Évadés · 12 Years a Slave · Les Misérables · Lion →</span>
       </a>
-      <a class="dcard" href="dossiers/parent-enfant.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/parent-enfant/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/parent-enfant.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/parent-enfant/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 11 · Thématique</span>
         <div><h4>Les relations <span>monoparentales</span></h4><em>Un seul parent, toute une vie</em></div>
         <span class="films">Room · Capharnaüm · Sans un bruit · Le Monde de Nemo →</span>
       </a>
-      <a class="dcard" href="dossiers/amities-singulieres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/amities-singulieres/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/amities-singulieres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/amities-singulieres/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 10 · Thématique</span>
         <div><h4>Les amitiés <span>singulières</span></h4><em>Un dragon, un robot, un ballon de volley</em></div>
         <span class="films">Harold et Krokmou · Will et César · Elliott et E.T. · Hogarth et le Géant de fer →</span>
       </a>
-      <a class="dcard" href="dossiers/fin-enfance.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/fin-enfance/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/fin-enfance.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/fin-enfance/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 09 · Thématique</span>
         <div><h4>La fin <span>de l'enfance</span></h4><em>Perdre l'innocence, film par film</em></div>
         <span class="films">Max et les Maximonstres · Alice au pays des merveilles · Pinocchio · The Florida Project →</span>
       </a>
-      <a class="dcard" href="dossiers/top-historique.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/top-historique/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/top-historique.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/top-historique/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 08 · Top 10</span>
         <div><h4>Les films historiques <span>les moins historiques</span></h4><em>Quand Hollywood réécrit l'Histoire</em></div>
         <span class="films">Braveheart · Gladiator · 300 · The Patriot →</span>
       </a>
-      <a class="dcard" href="dossiers/addictions.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/addictions/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/addictions.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/addictions/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 07 · Thématique</span>
         <div><h4>Les addictions <span>à travers les films</span></h4><em>Drogue, alcool, jeu, adrénaline, pouvoir</em></div>
         <span class="films">Requiem for a Dream · Shame · Drunk · Good Time →</span>
       </a>
-      <a class="dcard" href="dossiers/top-ia.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/top-ia/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/top-ia.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/top-ia/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 06 · Top 10</span>
         <div><h4>L'intelligence artificielle <span>et ses dangers</span></h4><em>Dix films qui avaient prévenu</em></div>
         <span class="films">2001 : l'Odyssée de l'espace · Blade Runner · Terminator · Her →</span>
       </a>
-      <a class="dcard" href="dossiers/top-dystopies.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/top-dystopies/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/top-dystopies.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/top-dystopies/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 05 · Top 10</span>
         <div><h4>Les dystopies <span>de plus en plus réelles</span></h4><em>Dix futurs qui ressemblent à notre présent</em></div>
         <span class="films">The Lobster · The Circle · Les Fils de l'homme · Don't Look Up →</span>
       </a>
-      <a class="dcard" href="dossiers/relations-toxiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/relations-toxiques/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/relations-toxiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/relations-toxiques/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 04 · Thématique</span>
         <div><h4>Les relations toxiques <span>à travers les films</span></h4><em>Manipulation, emprise, dépendance</em></div>
         <span class="films">Gone Girl · Phantom Thread · Les Noces rebelles · Invisible Man →</span>
       </a>
-      <a class="dcard" href="dossiers/deuil.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/deuil/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/deuil.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/deuil/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 03 · Thématique</span>
         <div><h4>Le deuil <span>à travers les films</span></h4><em>Les étapes de la perte, film par film</em></div>
         <span class="films">Sans jamais nous connaître · Quelques minutes après minuit · A Ghost Story · Three Billboards : Les Panneaux de la vengeance →</span>
       </a>
-      <a class="dcard" href="dossiers/schizophrenie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/schizophrenie/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/schizophrenie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/schizophrenie/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 02 · Troubles psychiques</span>
         <div><h4>La schizophrénie <span>au cinéma</span></h4><em>Délires, hallucinations, dissociation</em></div>
         <span class="films">Shutter Island · Take Shelter · Donnie Darko · The Lighthouse →</span>
       </a>
-      <a class="dcard" href="dossiers/anorexie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/anorexie/hero.webp') center 30%/cover">
+      <a class="dcard" data-f="societe" href="dossiers/anorexie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('dossiers/img/anorexie/hero.webp') center 30%/cover">
         <span class="label">Dossier n° 01 · Troubles psychiques</span>
         <div><h4>L'anorexie <span>au cinéma</span></h4><em>Rarement un simple trouble alimentaire</em></div>
         <span class="films">To the Bone · The Machinist · Club Zero · Black Swan →</span>
       </a>
     </div>
+    <p class="dempty" id="dempty">Aucun dossier ne correspond.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <a class="logo" href="index.html">cadreum</a>
-    <span><a href="critiques.html" style="color:inherit">Critiques</a> · <a href="index.html#cineastes" style="color:inherit">Cinéastes</a> · <a href="index.html#dossiers" style="color:inherit">Dossiers</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="a-propos.html" style="color:inherit">À propos</a></span>
+    <span><a href="critiques.html" style="color:inherit">Critiques</a> · <a href="cineastes.html" style="color:inherit">Cinéastes</a> · <a href="dossiers.html" style="color:inherit">Dossiers</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="a-propos.html" style="color:inherit">À propos</a></span>
     <span>© 2026 cadreum</span>
   </div>
 </footer>
 
+<script id="dfilters-js">(function(){var cards=[].slice.call(document.querySelectorAll('.dgrid .dcard')),f='',q='',cnt=document.getElementById('dcount'),emp=document.getElementById('dempty');
+function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+cards.forEach(function(c){c._t=N(c.textContent)});
+function run(){var n=0,w=N(q).split(/\s+/).filter(Boolean);cards.forEach(function(c){var ok=(!f||c.dataset.f===f)&&w.every(function(t){return c._t.indexOf(t)>-1});c.classList.toggle('off',!ok);if(ok)n++});cnt.textContent=n+' dossier'+(n>1?'s':'');emp.style.display=n?'none':'block'}
+document.querySelectorAll('.dchips button').forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;document.querySelectorAll('.dchips button').forEach(function(x){x.classList.toggle('on',x===b)});run()})});
+document.getElementById('dq').addEventListener('input',function(e){q=e.target.value;run()});
+document.getElementById('drand').addEventListener('click',function(){var v=cards.filter(function(c){return !c.classList.contains('off')});if(!v.length)v=cards;location.href=v[Math.floor(Math.random()*v.length)].getAttribute('href')});
+run()})();</script>
 <script>
   /* Ajuste la taille des grands titres pour qu'ils ne dépassent jamais du cadre */
   function fitTitles(){
@@ -800,5 +904,6 @@ i.addEventListener('keydown',function(e){var a=r.querySelectorAll('a');if(e.key=
 document.addEventListener('click',function(e){if(!f.contains(e.target))r.classList.remove('on')});})();
 </script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
+<script src="anim.js" defer></script>
 </body>
 </html>

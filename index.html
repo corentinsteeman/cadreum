@@ -154,25 +154,98 @@
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:44px;padding-bottom:44px}
   footer .logo{color:var(--white);font-size:24px}
   /* une */
-  .une{background:var(--blue);color:var(--white);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
-  .une .ulabel{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:22px}
-  .ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-  .ucol{display:flex;flex-direction:column;color:var(--white);text-decoration:none;padding:6px clamp(20px,2.6vw,40px) 8px;border-left:1px solid rgba(255,255,255,.35);transition:background .2s}
-  .ucol:first-child{padding-left:0;border-left:0}
-  .ucol:last-child{padding-right:0}
-  .ucol:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-  .ucol .label b{display:inline-block;font-weight:700;padding:4px 10px;border-radius:3px;background:var(--white);color:#0a0a0a;font-size:11px;letter-spacing:.1em;white-space:nowrap}
-  .ucol h2{font-size:clamp(44px,4.6vw,72px);line-height:1.02;margin:20px 0 12px;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
-  .ucol h2 span{display:block}
-  .ucol .by{font-family:'Archivo',sans-serif;font-size:14px;opacity:.8;margin-bottom:14px}
-  .ucol .hook{font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.15;margin-bottom:14px}
-  .ucol .ex{font-size:17px;line-height:1.55;opacity:.92;flex:1}
-  .ucol .more{align-self:flex-start;margin-top:22px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;background:var(--white);color:var(--blue);padding:13px 24px;border-radius:999px}
+  .une{background:var(--blue);color:var(--white);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px);overflow:hidden}
+  .uhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:clamp(20px,3vw,34px)}
+  .uhead h2{font-size:clamp(44px,6vw,88px);line-height:.9}
+  .ulive{display:inline-flex;align-items:center;gap:10px;font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .ulive i,.chip.new i{width:9px;height:9px;border-radius:50%;background:#c8ff2e;box-shadow:0 0 0 0 rgba(200,255,46,.7);animation:u-pulse 1.8s infinite}
+  @keyframes u-pulse{70%{box-shadow:0 0 0 10px rgba(200,255,46,0)}100%{box-shadow:0 0 0 0 rgba(200,255,46,0)}}
+  .ugrid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:18px;min-height:clamp(600px,54vw,760px)}
+  .ucard{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,2.6vw,38px);color:var(--white);text-decoration:none;background:#0a0a0a;box-shadow:0 20px 50px rgba(0,0,30,.25);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  .ucard:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,30,.4)}
+  .ucard .phw{position:absolute;inset:0;z-index:-2;overflow:hidden;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .ucard:hover .phw{transform:scale(1.06)}
+  .ucard .ph{position:absolute;inset:-2%;background-size:cover;background-position:center 30%;animation:u-kb 22s ease-in-out infinite alternate}
+  @keyframes u-kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-1%)}}
+  .ucard .phw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 25%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.94))}
+  .u-crit{grid-row:1/3}
+  .ucard h3{font-size:clamp(34px,3.4vw,54px);line-height:.92;margin:14px 0 10px;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
+  .u-crit h3{font-size:clamp(48px,5.6vw,96px);max-width:12ch}
+  .ucard h3 span{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--white);color:#0a0a0a;padding:5px 10px;border-radius:3px}
+  .chip.new{background:var(--white);color:#0a0a0a}
+  .chip.new i{background:var(--blue);box-shadow:0 0 0 0 rgba(0,0,255,.7);animation-name:u-pulse-b}
+  @keyframes u-pulse-b{70%{box-shadow:0 0 0 10px rgba(0,0,255,0)}100%{box-shadow:0 0 0 0 rgba(0,0,255,0)}}
+  .chip.st{background:var(--blue);color:var(--white);letter-spacing:2px;font-size:13px;padding:3px 9px}
+  .ucard .by{font-family:'Archivo',sans-serif;font-size:14px;opacity:.85;margin-bottom:12px}
+  .ucard .hook{font-style:italic;font-size:clamp(20px,1.9vw,28px);line-height:1.15;margin-bottom:10px}
+  .u-crit .hook{font-size:clamp(24px,2.4vw,36px)}
+  .ucard .ex{font-size:17px;line-height:1.55;opacity:.9;max-width:52ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ucard .more{align-self:flex-start;margin-top:20px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;background:var(--white);color:var(--blue);padding:13px 24px;border-radius:999px;transition:background .2s,color .2s}
+  .ucard:hover .more{background:var(--blue);color:var(--white)}
+  .ucard .go{position:absolute;top:clamp(18px,2vw,26px);right:clamp(18px,2vw,26px);width:52px;height:52px;border-radius:50%;background:var(--white);color:var(--blue);display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;transform:rotate(-45deg);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .2s}
+  .ucard:hover .go{transform:rotate(0) scale(1.08);background:var(--blue);color:var(--white)}
+  .u-cine .go{background:transparent;color:#c8ff2e;box-shadow:inset 0 0 0 2px #c8ff2e}
+  .u-cine:hover .go{background:#c8ff2e;color:#0a0a0a}
+  .u-dos .go{color:#e3263a}
+  .u-dos:hover .go{background:#e3263a;color:var(--white)}
+  .u-dos .chip{background:#e3263a;color:var(--white)}
+  .u-cine{border:0;background:radial-gradient(120% 90% at 100% 0%,#1b1f0d,#0a0a0a 60%);padding-bottom:64px}
+  .u-cine .chip{background:#c8ff2e}
+  .u-cine h3 span{color:#c8ff2e}
+  .u-cine .hook{color:#e9e9e9}
+  .bignum{position:absolute;right:-.04em;bottom:-.2em;z-index:-1;font-size:clamp(150px,16vw,250px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.22);transition:transform .8s cubic-bezier(.2,.7,.2,1),-webkit-text-stroke-color .4s}
+  .u-cine:hover .bignum{transform:translate(-12px,-10px);-webkit-text-stroke-color:rgba(200,255,46,.55)}
+  .fstrip{position:absolute;left:0;right:0;bottom:0;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(200,255,46,.35);background:rgba(200,255,46,.06)}
+  .fstrip>div{display:inline-flex;align-items:center;padding:12px 0;animation:u-mq 26s linear infinite}
+  .fstrip span{font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c8ff2e}
+  .fstrip i{font-style:normal;color:#c8ff2e;margin:0 16px;font-size:11px}
+  @keyframes u-mq{to{transform:translateX(-50%)}}
+  .u-dos h3 span{color:#ff4d5e}
+  .u-dos .ph{background-position:center 0%;transform-origin:50% 0}
+  .u-dos .phw::after{background:linear-gradient(180deg,rgba(10,10,10,.1) 10%,rgba(10,10,10,.75) 45%,rgba(10,10,10,.985) 66%)}
+  .uyear{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px 20px;margin-top:18px;padding:14px 16px 14px 24px;border-radius:8px;background:#0a0a0a;color:#fff;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,30,.3);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .uyear:hover{transform:translateY(-3px)}
+  .uyear::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(200,255,46,.18),transparent);animation:u-sh 4.5s ease-in-out infinite}
+  @keyframes u-sh{0%,55%{left:-40%}100%{left:130%}}
+  .uyear .t{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(24px,2.6vw,34px);line-height:1;white-space:nowrap}
+  .uyear .t span{color:#c8ff2e}
+  .uyear .s{flex:1;font-family:'Archivo',sans-serif;font-size:14px;color:#bdbdbd}
+  .uyear .g{font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;color:#0a0a0a;background:#c8ff2e;border-radius:999px;padding:9px 16px;white-space:nowrap}
+  @media(max-width:760px){.uyear{padding:12px 12px 12px 16px;gap:10px}.uyear .s{display:none}.uyear .t{font-size:24px;flex:1}}
+  @media(prefers-reduced-motion:reduce){.uyear::after{animation:none;display:none}}
+  /* format carré */
+  .ugrid{grid-template-columns:repeat(3,1fr);grid-template-rows:none;min-height:0}
+  .ucard{aspect-ratio:1/1;justify-content:flex-end}
+  .u-crit{grid-row:auto}
+  .ucard .ex{display:none}
+  .ucard h3,.u-crit h3{font-size:clamp(30px,2.7vw,46px);max-width:none;margin:12px 0 8px}
+  .u-crit .hook,.ucard .hook{font-size:clamp(18px,1.55vw,24px)}
+  .ucard .by{font-size:13px;margin-bottom:8px}
+  .ucard .more{margin-top:12px;padding:11px 20px;font-size:14px}
+  .ucard .go{width:46px;height:46px;font-size:20px}
+  .u-cine{padding-bottom:58px}
+  .u-dos .by{display:none}
+  .bignum{font-size:clamp(130px,13vw,210px)}
+  .udots{display:none}
   @media(max-width:900px){
-    .ugrid{grid-template-columns:1fr}
-    .ucol,.ucol:first-child,.ucol:last-child{padding:28px 0;border-left:0;border-top:1px solid rgba(255,255,255,.35)}
-    .ucol:first-child{border-top:0;padding-top:0}
+    .ugrid{display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-left:clamp(20px,5vw,80px);gap:12px;padding-bottom:6px;scrollbar-width:none;margin:0;max-width:none}
+    .ugrid::-webkit-scrollbar{display:none}
+    .ucard{flex:0 0 min(70%,300px);scroll-snap-align:start;padding:18px}
+    .ucard .go{width:40px;height:40px;font-size:17px;top:14px;right:14px}
+    .ucard .hook,.u-crit .hook{font-size:16px;margin-bottom:4px}
+    .ucard .by{font-size:12px;margin-bottom:4px}
+    .ucard .more{margin-top:8px;padding:9px 16px;font-size:13px}
+    .chip{font-size:10px;padding:4px 8px}.chip.st{font-size:11px}
+    .fstrip>div{padding:9px 0}.u-cine{padding-bottom:46px}
+    .ucard:hover{transform:none}
+    .ucard h3,.u-crit h3{font-size:clamp(24px,7vw,32px);margin:8px 0 6px}
+    .udots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+    .udots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,width .3s}
+    .udots i.on{width:22px;border-radius:4px;background:#fff}
   }
+  @media(prefers-reduced-motion:reduce){.ucard .ph,.fstrip>div,.ulive i,.chip.new i{animation:none}}
   /* /une */
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -210,6 +283,81 @@
   }
   /* /nav-std */
 </style>
+<style id="list8">
+@media(min-width:901px){
+  #critiques .list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,4vw,64px)}
+  #critiques .row{grid-template-columns:1fr auto;grid-template-areas:"yr go" "tt tt" "h h";gap:8px 16px;padding:24px 0;align-items:start}
+  #critiques .row:hover{padding-left:12px;padding-right:12px}
+  #critiques .row .yr{grid-area:yr;font-size:13px;letter-spacing:.04em}
+  #critiques .row>span:nth-child(2){grid-area:tt}
+  #critiques .row .t{font-size:clamp(28px,2.7vw,40px);line-height:.98}
+  #critiques .row .h{grid-area:h;font-size:18px;line-height:1.3}
+  #critiques .row .go{grid-area:go;line-height:1}
+}
+@media(max-width:760px){
+  #critiques .row{padding:10px 0}
+  #critiques .row .yr,#critiques .row .h{display:none}
+  #critiques .row .t{font-size:21px}
+}
+</style>
+<style id="mcarousel">
+@media(max-width:900px){
+  .cgrid,.dgrid{display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scroll-snap-type:x proximity;overscroll-behavior-x:contain;gap:12px;padding:0 clamp(20px,5vw,80px) 6px;margin:0 calc(-1*clamp(20px,5vw,80px));scroll-padding-left:clamp(20px,5vw,80px);scrollbar-width:none}
+  .cgrid::-webkit-scrollbar,.dgrid::-webkit-scrollbar{display:none}
+  .ccard,.dcard,.ccard.new,.dcard.new{flex:0 0 min(66%,280px);aspect-ratio:1/1;min-height:0;grid-column:auto;grid-row:auto;scroll-snap-align:start;justify-content:flex-start;gap:4px;padding:16px}
+  .ccard>.label,.dcard>.label{margin-bottom:auto}
+  .ccard>.label,.dcard>.label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dcard{background-position:center top!important}
+  .ccard>.label,.dcard>.label{align-self:flex-start;max-width:100%;display:inline-block;padding:5px 10px;border-radius:3px;font-size:11px}
+  .ccard>.label{background:#c8ff2e;color:#0a0a0a}
+  .dcard>.label{background:#e3263a;color:#fff}
+  .ccard .nv{background:#0a0a0a;color:#c8ff2e}
+  .dcard .nv{background:#fff;color:#e3263a}
+  .dcard{position:relative;isolation:isolate}
+  .dcard::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.1) 15%,rgba(10,10,10,.7) 48%,rgba(10,10,10,.97) 72%)}
+  .dcard>*{position:relative;z-index:1}
+  .ccard:hover,.dcard:hover{transform:none}
+  .ccard h4,.dcard h4,.ccard.new h4,.dcard.new h4{font-size:clamp(24px,7vw,32px);line-height:.92}
+  .ccard em,.dcard em{display:block;font-size:14px;line-height:1.25;margin-top:4px}
+  .cdots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+  .cdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,width .3s}
+  .cdots i.on{width:22px;border-radius:4px;background:#fff}
+}
+@media(min-width:901px){.cdots{display:none}.cgrid>:nth-child(n+8),.dgrid>:nth-child(n+8){display:none}}
+</style>
+<style id="about-compact">
+#apropos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,64px);align-items:start;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+#apropos h3{font-size:clamp(38px,4.6vw,64px)}
+#apropos .moi{font-size:clamp(19px,1.8vw,25px);margin-top:10px}
+#apropos p{font-size:17px;line-height:1.55}
+#apropos p+p{margin-top:.6em}
+#apropos .ab-links{font-family:'Archivo',sans-serif;font-size:15px}
+#apropos .ab-collab{margin-top:18px;padding:18px 20px;border-radius:8px;background:#0a0a0a;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+#apropos .ab-collab p{flex:1 1 240px;font-size:16px;margin:0;color:#e9e9e9}
+#apropos .ab-collab b{color:#fff}
+#apropos .ab-btn{border:0;background:var(--blue);color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;white-space:nowrap;transition:background .2s,transform .2s}
+#apropos .ab-btn:hover{background:#c8ff2e;color:#0a0a0a;transform:translateY(-2px)}
+@media(max-width:760px){#apropos .wrap{grid-template-columns:1fr;gap:10px;padding-top:32px;padding-bottom:32px}#apropos p{font-size:15px}#apropos .ab-collab{padding:14px 16px}#apropos .ab-btn{font-size:14px;white-space:normal}}
+</style>
+<style id="desk-compact">
+@media(min-width:901px){
+  section.cineastes,section.dossiers{padding:clamp(48px,6vw,80px) 0}
+  section.cineastes .head,section.dossiers .head{margin-bottom:24px}
+  section.cineastes .head h3,section.dossiers .head h3{font-size:clamp(44px,5.4vw,72px)}
+  .cgrid,.dgrid{gap:14px}
+  .ccard{min-height:230px;padding:22px;gap:18px}
+  .ccard.new{min-height:260px}
+  .ccard h4{font-size:clamp(40px,4.2vw,58px)}
+  .ccard.new h4{font-size:clamp(52px,6vw,88px)}
+  .ccard em{font-size:18px}
+  .dcard{min-height:230px;padding:22px;gap:18px}
+  .dcard.new{min-height:0}
+  .dcard h4{font-size:clamp(34px,3.4vw,48px)}
+  .dcard.new h4{font-size:clamp(48px,5.4vw,80px)}
+  .dcard em{font-size:18px}
+  .cmore,.dmore{margin-top:20px}
+}
+</style>
 <style id="mcompact">
 @media(max-width:760px){
   .row{padding:12px 0;gap:2px 12px;align-items:center}
@@ -237,8 +385,8 @@
     <a class="logo" href="index.html">cadreum</a>
     <div class="links">
       <a class="nl" href="critiques.html">Critiques</a>
-      <a class="nl" href="#cineastes">Cinéastes</a>
-      <a class="nl" href="#dossiers">Dossiers</a>
+      <a class="nl" href="cineastes.html">Cinéastes</a>
+      <a class="nl" href="dossiers.html">Dossiers</a>
       <form class="srch" role="search" action="javascript:void(0)" data-root=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher une critique, un cinéaste, un dossier" autocomplete="off"><div class="sres" role="listbox"></div></form>
     </div>
     <a class="handle" href="https://www.instagram.com/cs.cadreum/" target="_blank" rel="noopener">@cs.cadreum</a>
@@ -308,34 +456,69 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <section class="une" id="featured" aria-label="À la une">
-  <p class="wrap ulabel">À la une</p>
+  <div class="wrap uhead"><h2 class="anton">À la une</h2><span class="ulive"><i></i>Les dernières publications</span></div>
   <div class="wrap ugrid">
-    <a class="ucol u-crit" href="critiques/wildwood.html">
-      <p class="label"><b>Dernière critique</b></p>
-      <h2 class="anton">Wildwood : la prophétie de la forêt</h2>
-      <p class="by">de Travis Knight</p>
+    <a class="ucard u-crit" href="critiques/wildwood.html">
+      <span class="phw"><span class="ph" style="background-image:url('critiques/img/wildwood.webp')"></span></span>
+      <span class="go" aria-hidden="true">→</span>
+      <p class="chips"><b class="chip new"><i></i>Dernière critique</b><b class="chip st">★★★★½</b></p>
+      <h3 class="anton">Wildwood : la prophétie de la forêt</h3>
+      <p class="by">de Travis Knight · 5 min de lecture</p>
       <p class="hook">Le chef-d'œuvre d'une dynastie</p>
       <p class="ex">Laika, le studio d'animation, appartient à Phil Knight, cofondateur de Nike, et c'est son fils Travis, animateur de formation, qui le dirige.</p>
-      <span class="more">Lire la critique →</span>
+      <span class="more">Lire la critique</span>
     </a>
-    <a class="ucol u-cine" href="cineastes/denis-villeneuve.html">
-      <p class="label"><b>Cinéaste · Portrait n° 47</b></p>
-      <h2 class="anton">Denis <span>Villeneuve</span></h2>
-      <p class="by">Incendies · Prisoners · Premier Contact · Dune</p>
+    <a class="ucard u-cine" href="cineastes/denis-villeneuve.html">
+      <span class="bignum anton" aria-hidden="true">47</span>
+      <span class="go" aria-hidden="true">→</span>
+      <p class="chips"><b class="chip">Cinéaste · Portrait n° 47</b></p>
+      <h3 class="anton">Denis <span>Villeneuve</span></h3>
       <p class="hook">Le blockbuster en soutane</p>
-      <p class="ex">Né en 1967 à Gentilly, un village de Bécancour près de Trois-Rivières, Denis Villeneuve est l'aîné des quatre enfants d'un notaire et d'une mère au foyer.</p>
-      <span class="more">Lire le portrait →</span>
+      <div class="fstrip" aria-label="Incendies · Prisoners · Premier Contact · Dune"><div><span>Incendies</span><i>✦</i><span>Prisoners</span><i>✦</i><span>Premier Contact</span><i>✦</i><span>Dune</span><i>✦</i><span>Incendies</span><i>✦</i><span>Prisoners</span><i>✦</i><span>Premier Contact</span><i>✦</i><span>Dune</span><i>✦</i><span>Incendies</span><i>✦</i><span>Prisoners</span><i>✦</i><span>Premier Contact</span><i>✦</i><span>Dune</span><i>✦</i><span>Incendies</span><i>✦</i><span>Prisoners</span><i>✦</i><span>Premier Contact</span><i>✦</i><span>Dune</span><i>✦</i></div></div>
     </a>
-    <a class="ucol u-dos" href="dossiers/enfants-2026.html">
-      <p class="label"><b>Dossier n° 99</b></p>
-      <h2 class="anton">Les meilleurs enfants <span>de 2026</span></h2>
-      <p class="by">Hamnet · Buddy · Fjord · Le Gâteau du président</p>
+    <a class="ucard u-dos" href="dossiers/enfants-2026.html">
+      <span class="phw"><span class="ph" style="background-image:url('dossiers/img/enfants-2026/hero.webp')"></span></span>
+      <span class="go" aria-hidden="true">→</span>
+      <p class="chips"><b class="chip">Dossier n° 99</b></p>
+      <h3 class="anton">Les meilleurs enfants <span>de 2026</span></h3>
       <p class="hook">Déjà tellement de talent</p>
-      <p class="ex">Mon top 8 des jeunes interprètes de 2026, des enfants de Hamnet à ceux du Gâteau du président, en passant par Buddy, Fjord et The Plague. Un dossier cadreum.</p>
-      <span class="more">Lire le dossier →</span>
+      <p class="by">Hamnet · Buddy · Fjord · Le Gâteau du président</p>
     </a>
   </div>
+  <div class="wrap udots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  <div class="wrap"><a class="uyear" href="annee-2026.html"><span class="t">Mon année <span>2026</span></span><span class="s">375 films vus, 691 heures de cinéma, mes notes et tous mes classements</span><span class="g">Voir →</span></a></div>
+  <script>(function(){var g=document.querySelector('.ugrid'),d=document.querySelectorAll('.udots i');if(!g||!d.length)return;g.addEventListener('scroll',function(){var c=g.children,k=0,m=1e9;for(var i=0;i<c.length;i++){var x=Math.abs(c[i].getBoundingClientRect().left-g.getBoundingClientRect().left);if(x<m){m=x;k=i}}d.forEach(function(e,i){e.classList.toggle('on',i===k)})},{passive:true})})();</script>
 </section>
 
 <section class="archive" id="critiques">
@@ -373,6 +556,24 @@
         <span><span class="t">Du fioul dans les artères</span><span class="d" style="display:block">de Pierre Le Gall · <span class="nt" title="Note : 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
         <span class="h">Anti-road-movie</span>
         <span class="go">→</span>
+      </a>
+      <a class="row" href="critiques/fatherland.html">
+        <span class="yr">2 décembre 2026</span>
+        <span><span class="t">Fatherland</span><span class="d" style="display:block">de Paweł Pawlikowski · <span class="nt" title="Note : 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
+        <span class="h">Le pardon du père</span>
+        <span class="go">→</span>
+      </a>
+      <a class="row" href="critiques/quasimodo-l-ame-de-paris.html">
+        <span class="yr">27 novembre 2026</span>
+        <span><span class="t">Quasimodo, l'âme de Paris</span><span class="d" style="display:block">de Jean-François Richet · <span class="nt" title="Note : 0,5/5" style="color:var(--blue);letter-spacing:1px">½</span></span></span>
+        <span class="h">Le nanar tient sa scène culte</span>
+        <span class="go">→</span>
+      </a>
+      <a class="row" href="critiques/billie-a-la-croisee-des-mondes.html">
+        <span class="yr">25 novembre 2026</span>
+        <span><span class="t">Billie, à la croisée des mondes</span><span class="d" style="display:block">de Jason Hand, Fawn Veerasunthorn et Josie Trinidad · <span class="nt" title="Note : 2,5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
+        <span class="h">Bien des charmes</span>
+        <span class="go">→</span>
       </a></div>
     <a class="allbtn" href="critiques.html">Toutes les critiques →</a>
   </div>
@@ -385,40 +586,55 @@
       <p>Portraits d'auteurs : biographie, filmographie, et ce qui revient de film en film.</p>
     </div>
     <div class="cgrid" id="cgrid">
-    <a class="ccard new" href="cineastes/denis-villeneuve.html">
+    <a class="ccard new" data-l="V" href="cineastes/denis-villeneuve.html">
       <span class="label"><b class="nv">Nouveau</b> Portrait n° 47</span>
       <div><h4>Denis <span>Villeneuve</span></h4><em>Le blockbuster en soutane</em></div>
       <span class="films">Incendies · Prisoners · Premier Contact · Dune →</span>
     </a>
-    <a class="ccard" href="cineastes/jean-pierre-jeunet.html">
+    <a class="ccard" data-l="J" href="cineastes/jean-pierre-jeunet.html">
       <span class="label">Portrait n° 46</span>
       <div><h4>Jean-Pierre <span>Jeunet</span></h4><em>Tout ce que tu dois savoir sur Jean-Pierre Jeunet !</em></div>
       <span class="films">Delicatessen · La Cité des enfants perdus · Amélie · Micmacs →</span>
     </a>
-    <a class="ccard" href="cineastes/james-gray.html">
+    <a class="ccard" data-l="G" href="cineastes/james-gray.html">
       <span class="label">Portrait n° 45</span>
       <div><h4>James <span>Gray</span></h4><em>Tout ce que tu dois savoir avant de voir Paper Tiger !</em></div>
       <span class="films">Little Odessa · The Yards · Two Lovers · Paper Tiger →</span>
     </a>
-    <a class="ccard" href="cineastes/sofia-coppola.html">
+    <a class="ccard" data-l="C" href="cineastes/sofia-coppola.html">
       <span class="label">Portrait n° 44</span>
       <div><h4>Sofia <span>Coppola</span></h4><em>Le népotisme a du (très) bon</em></div>
       <span class="films">Virgin Suicides · Lost in Translation · Marie-Antoinette · Priscilla →</span>
     </a>
-    <a class="ccard" href="cineastes/wong-kar-wai.html">
+    <a class="ccard" data-l="W" href="cineastes/wong-kar-wai.html">
       <span class="label">Portrait n° 43</span>
       <div><h4>Wong <span>Kar-wai</span></h4><em>Dans le top 10 des réalisateurs ?</em></div>
       <span class="films">Chungking Express · In the Mood for Love · 2046 →</span>
     </a>
-    <a class="ccard" href="cineastes/charline-bourgeois-tacquet.html">
+    <a class="ccard" data-l="B" href="cineastes/charline-bourgeois-tacquet.html">
       <span class="label">Portrait n° 42</span>
       <div><h4>Charline <span>Bourgeois-Tacquet</span></h4><em>La brillante !</em></div>
       <span class="films">Pauline asservie · Les Amours d'Anaïs · La Vie d'une femme →</span>
     </a>
-    <a class="ccard" href="cineastes/ridley-scott.html">
+    <a class="ccard" data-l="S" href="cineastes/ridley-scott.html">
       <span class="label">Portrait n° 41</span>
       <div><h4>Ridley <span>Scott</span></h4><em>Tu aimes le cinéma de Ridley Scott ?</em></div>
       <span class="films">Alien · Blade Runner · Gladiator · Napoléon →</span>
+    </a>
+    <a class="ccard" data-l="A" href="cineastes/gregg-araki.html">
+      <span class="label">Portrait n° 40</span>
+      <div><h4>Gregg <span>Araki</span></h4><em>Tu aimes le cinéma de Gregg Araki ?</em></div>
+      <span class="films">The Doom Generation · Nowhere · Mysterious Skin · Kaboom →</span>
+    </a>
+    <a class="ccard" data-l="S" href="cineastes/jane-schoenbrun.html">
+      <span class="label">Portrait n° 39</span>
+      <div><h4>Jane <span>Schoenbrun</span></h4><em>La Spielberg saphique</em></div>
+      <span class="films">World's Fair · I Saw the TV Glow · Camp Miasma →</span>
+    </a>
+    <a class="ccard" data-l="H" href="cineastes/arthur-harari.html">
+      <span class="label">Portrait n° 38</span>
+      <div><h4>Arthur <span>Harari</span></h4><em>Le génie d'Arthur Harari !</em></div>
+      <span class="films">Diamant noir · Onoda · L'Inconnue →</span>
     </a></div>
     <p class="cmore"><a href="cineastes.html">Tous les cinéastes (47) →</a></p>
   </div>
@@ -431,40 +647,55 @@
       <p>Un genre, une figure, une obsession : ce qui traverse le cinéma, d'un film et d'une époque à l'autre.</p>
     </div>
     <div class="dgrid">
-      <a class="dcard new" href="dossiers/enfants-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/enfants-2026/hero.webp') center 20%/cover">
+      <a class="dcard new" data-f="classements" href="dossiers/enfants-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/enfants-2026/hero.webp') center 20%/cover">
         <span class="label"><b class="nv">Nouveau</b> Dossier n° 99 · Ranking</span>
         <div><h4>Les meilleurs enfants <span>de 2026</span></h4><em>Déjà tellement de talent</em></div>
         <span class="films">Hamnet · Buddy · Fjord · Le Gâteau du président →</span>
       </a>
-      <a class="dcard" href="dossiers/acteurs-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/acteurs-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/acteurs-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/acteurs-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 98 · Ranking</span>
         <div><h4>Les meilleurs acteurs <span>de 2026</span></h4><em>Les prestations masculines les plus folles</em></div>
         <span class="films">Coward · Blue Moon · L'Être aimé · Notre salut →</span>
       </a>
-      <a class="dcard" href="dossiers/actrices-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/actrices-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/actrices-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/actrices-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 97 · Ranking</span>
         <div><h4>Les meilleures actrices <span>de 2026</span></h4><em>Les prestations féminines les plus folles</em></div>
         <span class="films">Garance · Hamnet · Soudain · Rose →</span>
       </a>
-      <a class="dcard" href="dossiers/top-50-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/top-50-2026/hero.webp') center 25%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/top-50-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/top-50-2026/hero.webp') center 25%/cover">
         <span class="label">Dossier n° 96 · Ranking</span>
         <div><h4>Les 50 meilleurs films <span>de 2026</span></h4><em>Du 50e au 1er</em></div>
         <span class="films">Fjord · L'Odyssée · La Gradiva · Notre salut →</span>
       </a>
-      <a class="dcard" href="dossiers/pires-films-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/pires-films-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/pires-films-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/pires-films-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 95 · Ranking</span>
         <div><h4>Ce que le cinéma <span>a fait de pire en 2026</span></h4><em>Dix films, sans ordre de préférence</em></div>
         <span class="films">Quasimodo · Street Fighter · Nuremberg · Gourou →</span>
       </a>
-      <a class="dcard" href="dossiers/horreur-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/horreur-2026/hero.webp') center 20%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/horreur-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/horreur-2026/hero.webp') center 20%/cover">
         <span class="label">Dossier n° 94 · Ranking</span>
         <div><h4>Le meilleur <span>de l'horreur en 2026</span></h4><em>Vous êtes forcément passés à côté de certaines pépites…</em></div>
         <span class="films">Backrooms · Hokum · Buddy · Obsession →</span>
       </a>
-      <a class="dcard" href="dossiers/precocite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/precocite/hero.webp') center 25%/cover">
+      <a class="dcard" data-f="classements" href="dossiers/precocite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/precocite/hero.webp') center 25%/cover">
         <span class="label">Dossier n° 93 · Records</span>
         <div><h4>Les records <span>de précocité</span></h4><em>Ils sont tous plus jeunes que moi…</em></div>
         <span class="films">Louis Malle · Orson Welles · Agnès Varda · Xavier Dolan →</span>
+      </a>
+      <a class="dcard" data-f="horreur" href="dossiers/qui-regarde.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/qui-regarde/hero.webp') center 30%/cover">
+        <span class="label">Dossier n° 92 · Jeux de massacre</span>
+        <div><h4>Qui regarde <span>les jeux de massacre ?</span></h4><em>On regarde qui meurt, rarement qui regarde</em></div>
+        <span class="films">Zaroff · Le Prix du danger · Nerve · Squid Game →</span>
+      </a>
+      <a class="dcard" data-f="horreur" href="dossiers/arene.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/arene/hero.webp') center 40%/cover">
+        <span class="label">Dossier n° 91 · Jeux de massacre</span>
+        <div><h4>L'arène <span>géographie du massacre</span></h4><em>Six terrains pour s'entretuer</em></div>
+        <span class="films">Gladiator · Battle Royale · Cube · Squid Game →</span>
+      </a>
+      <a class="dcard" data-f="societe" href="dossiers/ghibli-jupes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/ghibli-jupes/hero.webp') center 20%/cover">
+        <span class="label">Dossier n° 90 · Thématique</span>
+        <div><h4>Sous les jupes <span>des filles</span></h4><em>Une question dérangeante, posée aux cinéastes</em></div>
+        <span class="films">Shinkai · Miyazaki · Otsuka · Kondō →</span>
       </a>
     </div>
     <p class="dmore"><a href="dossiers.html">Tous les dossiers (99) →</a></p>
@@ -473,12 +704,14 @@
 
 <section class="about" id="apropos">
   <div class="wrap">
-    <h3 class="anton">À propos</h3>
-    <div>
+    <div class="ab-l">
+      <h3 class="anton">À propos</h3>
       <p class="moi">En quête d'explorateurs·rices d'imaginaires &amp; d'architectes du cadre ! Je ne rêve que d'écrire.</p>
-      <p>Retrouvez aussi cadreum sur <a href="https://letterboxd.com/csteeman/" target="_blank" rel="noopener me">Letterboxd</a>, <a href="https://www.senscritique.com/cadreum" target="_blank" rel="noopener me">SensCritique</a> et <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" target="_blank" rel="noopener me">AlloCiné</a>, et chaque critique en carrousel sur Instagram : <a href="https://www.instagram.com/cs.cadreum/" target="_blank" rel="noopener me">@cs.cadreum</a>.</p>
-      <p>Je m'appelle Corentin Steeman, je suis aussi rédacteur pour On se fait un ciné. <a href="a-propos.html">En savoir plus</a>.</p>
-      <p>Pour me contacter : <a href="mailto:corentinsteeman@gmail.com">corentinsteeman@gmail.com</a>.</p>
+    </div>
+    <div class="ab-r">
+      <p>Je m'appelle Corentin Steeman, critique belge, aussi rédacteur pour On se fait un ciné. <a href="a-propos.html">En savoir plus</a>.</p>
+      <p class="ab-links"><a href="https://letterboxd.com/csteeman/" target="_blank" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" target="_blank" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" target="_blank" rel="noopener me">AlloCiné</a> · <a href="https://www.instagram.com/cs.cadreum/" target="_blank" rel="noopener me">Instagram</a></p>
+      <div class="ab-collab"><p><b>Une collaboration ?</b> Projection presse, festival, partenariat ou proposition d'écriture : écrivez-moi.</p><a class="ab-btn" href="mailto:corentinsteeman@gmail.com?subject=Collaboration%20cadreum">✉ corentinsteeman@gmail.com</a></div>
     </div>
   </div>
 </section>
@@ -486,7 +719,7 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="index.html">cadreum</a>
-    <span><a href="critiques.html" style="color:inherit">Critiques</a> · <a href="index.html#cineastes" style="color:inherit">Cinéastes</a> · <a href="index.html#dossiers" style="color:inherit">Dossiers</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="a-propos.html" style="color:inherit">À propos</a></span>
+    <span><a href="critiques.html" style="color:inherit">Critiques</a> · <a href="cineastes.html" style="color:inherit">Cinéastes</a> · <a href="dossiers.html" style="color:inherit">Dossiers</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="a-propos.html" style="color:inherit">À propos</a></span>
     <span>© 2026 cadreum</span>
   </div>
 </footer>
@@ -494,7 +727,7 @@
 <script src="critiques-data.js"></script>
 <script>
 
-  document.getElementById('list').innerHTML = parSortie().slice(0,5).map(c=>rowHTML(c)).join('');
+  document.getElementById('list').innerHTML = parSortie().slice(0,8).map(c=>rowHTML(c)).join('');
 
   // Pour ajouter un cinéaste : une ligne de plus dans cette liste.
   const CINEASTES = [
@@ -552,7 +785,7 @@
       <div><h4>${c.prenom} <span>${c.nom}</span></h4><em>${c.accroche}</em></div>
       <span class="films">${c.films} →</span>
     </a>`;
-  if (!document.querySelector('#cgrid .ccard')) document.getElementById('cgrid').innerHTML = CINEASTES.slice(0,7).map(card).join('');
+  if (!document.querySelector('#cgrid .ccard')) document.getElementById('cgrid').innerHTML = CINEASTES.slice(0,10).map(card).join('');
 </script>
 <script>
   /* Ajuste la taille des grands titres pour qu'ils ne dépassent jamais du cadre */
@@ -582,6 +815,8 @@ document.body.classList.toggle('mast-done',p>=1)}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
 addEventListener('resize',measure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);addEventListener('load',measure);measure();})();
 </script>
+<script id="mcarousel-js">(function(){['cgrid','dgrid'].forEach(function(c){var g=document.querySelector('.'+c);if(!g)return;var n=g.children.length,d=document.createElement('div');d.className='cdots';d.setAttribute('aria-hidden','true');for(var i=0;i<n;i++){var e=document.createElement('i');if(!i)e.className='on';d.appendChild(e)}g.parentNode.insertBefore(d,g.nextSibling);
+g.addEventListener('scroll',function(){var k=0,m=1e9,L=g.getBoundingClientRect().left+parseFloat(getComputedStyle(g).paddingLeft);for(var i=0;i<g.children.length;i++){var x=Math.abs(g.children[i].getBoundingClientRect().left-L);if(x<m){m=x;k=i}}Array.prototype.forEach.call(d.children,function(e,i){e.classList.toggle('on',i===k)})},{passive:true})})})();</script>
 <script id="srch-js">
 (function(){var f=document.querySelector('nav .srch');if(!f)return;var i=f.querySelector('input'),r=f.querySelector('.sres'),root=f.dataset.root||'',D=null,sel=-1,res=[];
 function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
@@ -596,5 +831,7 @@ i.addEventListener('keydown',function(e){var a=r.querySelectorAll('a');if(e.key=
 document.addEventListener('click',function(e){if(!f.contains(e.target))r.classList.remove('on')});})();
 </script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
+<script id="cimg">window.CIMG={"critiques/wildwood.html":"critiques/img/wildwood.webp","critiques/everybody-digs-bill-evans.html":"critiques/img/everybody-digs-bill-evans.webp","critiques/barca-zou.html":"critiques/img/barca-zou.webp","critiques/fatherland.html":"critiques/img/fatherland.webp","critiques/du-fioul-dans-les-arteres.html":"critiques/img/du-fioul-dans-les-arteres.webp","critiques/asterix-le-royaume-de-nubie.html":"critiques/img/asterix-le-royaume-de-nubie.webp","critiques/quasimodo-l-ame-de-paris.html":"critiques/img/quasimodo-l-ame-de-paris.webp","critiques/billie-a-la-croisee-des-mondes.html":"critiques/img/billie-a-la-croisee-des-mondes.webp","critiques/big-girls-dont-cry.html":"critiques/img/big-girls-dont-cry.webp","critiques/hunger-games-lever-de-soleil.html":"critiques/img/hunger-games-lever-de-soleil.webp","critiques/coward.html":"critiques/img/coward.webp","critiques/camembert.html":"critiques/img/camembert.webp"}</script>
+<script src="anim.js" defer></script>
 </body>
 </html>

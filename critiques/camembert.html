@@ -76,7 +76,7 @@
   .part p{font-size:clamp(19px,1.6vw,21px);line-height:1.65}
   .part p + p{margin-top:1.1em}
   .part strong{font-weight:600;color:var(--blue)}
-  .part:first-of-type p:first-child::first-letter{font-family:'Anton',Impact,sans-serif;float:left;font-size:5.4em;line-height:.82;margin:.06em .1em 0 0;color:var(--blue)}
+  .part:first-of-type p:first-child:not(.num)::first-letter,.part:first-of-type .num+h2+p::first-letter{font-family:'Anton',Impact,sans-serif;float:left;font-size:5.4em;line-height:.82;margin:.06em .1em 0 0;color:var(--blue)}
 
   blockquote{max-width:960px;margin:0 auto clamp(72px,9vw,110px);padding:6px 20px 6px clamp(24px,4vw,44px);border-left:8px solid var(--blue);font-family:'Anton',Impact,sans-serif;font-size:clamp(34px,5vw,58px);line-height:1.05;text-transform:uppercase;color:var(--blue)}
   @media (max-width:1000px){blockquote{margin-left:20px;margin-right:20px}}
@@ -163,7 +163,51 @@
   .hero .still-cr i{font-style:italic}
   @media(max-width:700px){.hero.has-still{min-height:0;padding-top:calc(56.25vw + 18px)}.hero.has-still .bg{height:56.25vw;bottom:auto}.hero.has-still::after{bottom:auto;height:56.25vw;background:linear-gradient(0deg,#0a0a0a 0%,rgba(10,10,10,0) 45%)}.hero.has-still .still-cr{top:calc(56.25vw - 22px);bottom:auto;left:auto;right:12px;font-size:10px}.hero.has-poster>.wrap{grid-template-columns:1fr}.hero .pst{width:130px;order:-1}.hero .still-cr{left:clamp(20px,5vw,80px);right:auto}}
 </style>
-<style id="hl-css">article mark.hl{background:linear-gradient(180deg,transparent 58%,rgba(0,0,255,.16) 58%);color:inherit;padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}article strong.kw{font-weight:650}/* h1-fit */h1[style*="--w"]{font-size:min(clamp(56px,22vw,300px),calc((min(100vw,1280px) - 2*clamp(20px,5vw,80px) - 4px) / var(--w)))}/* /h1-fit */</style>
+<style id="hl-css">article mark.hl{background:linear-gradient(180deg,transparent 58%,rgba(0,0,255,.16) 58%);color:inherit;padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}article strong.kw{font-weight:650}</style>
+<style id="ba-css">.hero p.ba{margin:18px 0 0}.hero a.ba-btn{display:inline-flex;align-items:center;gap:9px;font:700 14px 'Archivo',sans-serif;color:#fff;background:#0000ff;border-radius:999px;padding:9px 18px 9px 12px;text-decoration:none;transition:transform .2s,background .2s}.hero a.ba-btn:hover{transform:translateY(-2px);background:#2a2aff}.hero a.ba-btn i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#0000ff;font-style:normal;font-size:10px;padding-left:2px}@media(max-width:700px){.hero p.ba{margin-top:12px}.hero a.ba-btn{font-size:13px;padding:7px 14px 7px 9px}}</style><style id="liens-css">
+.liens{background:var(--black);color:#fff;padding:clamp(40px,6vw,72px) 0}
+.liens h2{color:#fff!important;text-align:left!important;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.4vw,56px);line-height:.95;margin-bottom:clamp(18px,2.4vw,28px)}
+.liens h2 i{font-style:normal;color:#c8ff2e}
+.liens .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px}
+.liens a{position:relative;display:flex;flex-direction:column;gap:8px;min-height:180px;justify-content:flex-end;padding:20px;border-radius:8px;color:#fff;text-decoration:none;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.liens a:hover{transform:translateY(-4px)}
+.liens .lb{align-self:flex-start;font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px;margin-bottom:auto}
+.liens b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,2.6vw,36px);line-height:.95}
+.liens b span{display:block}
+.liens em{font-size:17px;line-height:1.3;color:#e9e9e9}
+.liens .lp{background:radial-gradient(120% 90% at 100% 0%,#1b1f0d,#111 60%);border:2px solid #c8ff2e}
+.liens .lp .lb{background:#c8ff2e;color:#0a0a0a}.liens .lp b span{color:#c8ff2e}
+.liens .ld{background-color:#111;background-size:cover;background-position:center top}
+.liens .ld::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.15),rgba(10,10,10,.75) 50%,rgba(10,10,10,.96) 75%)}
+.liens .ld>*{position:relative}
+.liens .ld .lb{background:#e3263a;color:#fff}.liens .ld b span{color:#ff4d5e}
+@media(max-width:760px){.liens .lg{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;gap:12px;margin:0 calc(-1*clamp(20px,5vw,80px));padding:0 clamp(20px,5vw,80px) 4px;scroll-padding-left:clamp(20px,5vw,80px);scrollbar-width:none}.liens .lg::-webkit-scrollbar{display:none}.liens a{flex:0 0 min(66%,260px);min-height:170px;padding:16px;scroll-snap-align:start}.liens a:hover{transform:none}.liens em{font-size:14px}}
+</style>
+<style id="hero-compact">
+.hero{padding-bottom:clamp(32px,4vw,64px)!important}
+@media(min-width:701px){.hero.has-still{min-height:clamp(380px,60vh,620px)}}
+.hero h1,.hero h1[style*="--w"]{margin:10px 0 14px}
+.hero .meta{margin-top:18px}
+.part>.num{display:none!important}
+.cta{padding:clamp(36px,5vw,64px) 0!important}
+.cta h2{font-size:clamp(30px,4vw,52px)!important;max-width:none!important;margin:0 auto 10px!important}
+.cta p{font-size:clamp(16px,1.6vw,19px)!important;margin-bottom:18px!important}
+.cta .btn{padding:12px 22px!important;font-size:15px!important}
+.cta .share{margin-top:10px!important}
+.cta .shr{margin-top:10px!important;font-size:14px!important}
+@media(max-width:700px){
+  .hero{padding-bottom:22px!important}
+  .hero.has-still{padding-top:calc(56.25vw + 12px)}
+  .hero .kicker{font-size:11px;letter-spacing:.12em}
+  .hero h1,.hero h1[style*="--w"]{margin:6px 0 10px}
+  .hero .hook{font-size:20px;line-height:1.2}
+  .hero .meta{margin-top:12px;font-size:13px}
+  .hero.has-still{min-height:0}
+  .credits .wrap{gap:10px 22px;padding-top:16px;padding-bottom:16px}
+  .credits dt{font-size:10px;margin-bottom:2px}
+  .credits dd{font-size:15px;line-height:1.3}
+}
+</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -193,10 +237,11 @@
   
   
   <div class="wrap">
-    <p class="kicker">Critique — Camembert, de Matthieu Rumani et Nicolas Slomka</p>
+    <p class="kicker">Critique · un film de Matthieu Rumani et Nicolas Slomka</p>
     <h1 style="--w:4.67">Camembert</h1>
     <p class="hook">Un <em>tourbillon</em> de rire</p>
     <p class="meta">Par <a href="../a-propos.html">Corentin Steeman</a> · <a href="https://www.instagram.com/cs.cadreum/" target="_blank" rel="noopener">@cs.cadreum</a> · 3 min de lecture</p>
+    <p class="ba"><a class="ba-btn" href="https://www.allocine.fr/video/player_gen_cmedia=20644362&amp;cfilm=316136.html" target="_blank" rel="noopener"><i>▶</i>Voir la bande-annonce</a></p>
   </div>
 </header>
 
@@ -257,12 +302,13 @@
     <p class="shr" style="font-style:normal;font-family:'Archivo',sans-serif;font-size:15px;margin:18px 0 0">Partager sur <a href="https://wa.me/?text=Camembert%20%3A%20la%20critique%20de%20cadreum%20https%3A//cadreum.fr/critiques/camembert.html" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//cadreum.fr/critiques/camembert.html" target="_blank" rel="noopener" style="color:inherit">Facebook</a> · <a href="https://x.com/intent/post?text=Camembert%20%3A%20la%20critique%20de%20cadreum&amp;url=https%3A//cadreum.fr/critiques/camembert.html" target="_blank" rel="noopener" style="color:inherit">X</a> · <a href="https://bsky.app/intent/compose?text=Camembert%20%3A%20la%20critique%20de%20cadreum%20https%3A//cadreum.fr/critiques/camembert.html" target="_blank" rel="noopener" style="color:inherit">Bluesky</a></p>
   </div>
 </section>
-<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../critiques/15-18.html"><b>15/18</b><span>de Cédric Kahn</span><em>Le soin n&#x27;existe pas →</em></a><a href="../critiques/coward.html"><b>Coward</b><span>de Lukas Dhont</span><em>La tolérance indexée sur leur utilité →</em></a><a href="../critiques/hunger-games-lever-de-soleil.html"><b>Hunger Games : Lever de soleil sur la moisson</b><span>de Francis Lawrence</span><em>Le pouvoir à la table de montage →</em></a><a href="../index.html#dossiers"><b>Les dossiers</b><span>Body horror, cinéma queer, Miyazaki…</span><em>Lire les dossiers →</em></a></div></div></section>
+<section class="liens"><div class="wrap"><h2>Pour aller <i>plus loin</i></h2><div class="lg"><a class="ld" href="../dossiers/top-50-2026.html" style="background-image:url('../dossiers/img/top-50-2026/hero.webp')"><span class="lb">Dossier n° 96</span><b>Les 50 meilleurs films <span>de 2026</span></b><em>Du 50e au 1er</em></a><a class="ld" href="../dossiers/bilan-fiff-2026.html" style="background-image:url('../dossiers/img/bilan-fiff-2026/hero.webp')"><span class="lb">Dossier n° 79</span><b>Merci <span>le FIFF</span></b><em>Mon palmarès 2026</em></a></div></div></section>
+<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../critiques/15-18.html"><b>15/18</b><span>de Cédric Kahn</span><em>Le soin n&#x27;existe pas →</em></a><a href="../critiques/coward.html"><b>Coward</b><span>de Lukas Dhont</span><em>La tolérance indexée sur leur utilité →</em></a><a href="../critiques/hunger-games-lever-de-soleil.html"><b>Hunger Games : Lever de soleil sur la moisson</b><span>de Francis Lawrence</span><em>Le pouvoir à la table de montage →</em></a><a href="../dossiers.html"><b>Les dossiers</b><span>Body horror, cinéma queer, Miyazaki…</span><em>Lire les dossiers →</em></a></div></div></section>
 
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadreum</a>
-    <span><a href="../critiques.html" style="color:inherit">Critiques</a> · <a href="../index.html#cineastes" style="color:inherit">Cinéastes</a> · <a href="../index.html#dossiers" style="color:inherit">Dossiers</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="../a-propos.html" style="color:inherit">À propos</a></span>
+    <span><a href="../critiques.html" style="color:inherit">Critiques</a> · <a href="../cineastes.html" style="color:inherit">Cinéastes</a> · <a href="../dossiers.html" style="color:inherit">Dossiers</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="../a-propos.html" style="color:inherit">À propos</a></span>
     <span>© 2026 cadreum</span>
   </div>
 </footer>
@@ -291,5 +337,6 @@ i.addEventListener('keydown',function(e){var a=r.querySelectorAll('a');if(e.key=
 document.addEventListener('click',function(e){if(!f.contains(e.target))r.classList.remove('on')});})();
 </script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
+<script src="../anim.js" defer></script>
 </body>
 </html>
