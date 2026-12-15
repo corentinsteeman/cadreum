@@ -2,9 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
-<style id="light-only">:root,html{color-scheme:only light}</style>
+<meta name="color-scheme" content="light dark">
+<style id="light-only">:root{color-scheme:light dark}html{background:#fff;color:#0a0a0a}input,select,textarea,button{color-scheme:light}@media (prefers-color-scheme:dark){html{background:#fff}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cadreum · revue belge de critique de cinéma</title>
 <meta name="description" content="Revue de critique cinématographique. Critiques de films, des portraits qui retracent une œuvre entière, des dossiers qui relient les films entre eux.">
@@ -380,7 +379,77 @@
   .ccard .films,.dcard .films{display:none}
 }
 </style>
-</head>
+<style id="cards-v2">/* ===== À la une v2 ===== */
+.une .ucard{border-radius:16px!important;box-shadow:0 24px 60px rgba(0,0,40,.35)!important;justify-content:flex-end!important}
+.une .ucard .go{display:none!important}
+.une .ucard .kick{position:absolute;top:20px;left:22px;z-index:3;font:700 11px 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);color:#fff}
+.une .u-crit .kick{color:#fff;background:#0000ff}
+.une .u-cine .kick{color:#0a0a0a;background:#c8ff2e}
+.une .u-dos .kick{color:#fff;background:#e3263a}
+.une .ucard h3{font-size:clamp(30px,2.7vw,42px)!important;line-height:.95!important;margin:0 0 8px!important}
+.une .ucard .hook{font-size:clamp(17px,1.4vw,20px)!important;margin:0!important}
+.une .ucard .by{margin:0 0 6px!important;opacity:.8}
+.une .ucard .chips{margin:0 0 10px!important}
+.une .ucard .more{display:inline-block!important;align-self:flex-start;margin-top:16px!important;padding:0!important;background:none!important;font:700 14px 'Archivo',sans-serif!important;letter-spacing:.04em;border-bottom:2px solid currentColor;padding-bottom:3px!important;border-radius:0!important}
+.une .u-crit .more{color:#fff!important}.une .u-cine .more{color:#c8ff2e!important}.une .u-dos .more{color:#ff6b7a!important}
+.une .ucard .more:after{content:" →"}
+.une .ucard:hover .more{border-bottom-width:4px}
+.une .u-dos .ph{transform:scale(1.32);transform-origin:50% 42%}
+.une .u-dos .phw:after,.une .u-crit .phw:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 30%,rgba(10,10,10,.6) 58%,rgba(10,10,10,.95) 100%)}
+.une .u-cine{background:radial-gradient(120% 90% at 100% 0%,#3b4a00 0%,#151a03 45%,#0a0a0a 80%)!important;border:0!important;overflow:hidden}
+.une .u-cine .ini{position:absolute;top:-.14em;right:-.04em;font-family:'Anton',Impact,sans-serif;font-size:clamp(190px,19vw,300px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.45);z-index:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.2,1),-webkit-text-stroke-color .4s}
+.une .u-cine:hover .ini{transform:translate(-10px,8px);-webkit-text-stroke-color:rgba(200,255,46,.8)}
+.une .u-cine>*{position:relative;z-index:1}.une .u-cine .ini{position:absolute}.une .u-cine .kick{position:absolute}
+/* ===== Cartes cinéastes v2 ===== */
+a.ccard{position:relative!important;overflow:hidden!important;isolation:isolate;background:#121212!important;border:1px solid #262626!important;outline:0!important;border-radius:14px!important;box-shadow:none!important;justify-content:flex-end!important;transition:background .3s,transform .3s,border-color .3s!important}
+a.ccard:before,a.ccard:after{display:none!important}
+a.ccard .ini{position:absolute;top:-.16em;right:-.02em;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:clamp(130px,12vw,190px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(200,255,46,.28);pointer-events:none;transition:-webkit-text-stroke-color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+a.ccard h4{color:#fff!important;margin:0 0 6px!important}a.ccard h4 span{color:#c8ff2e!important}
+a.ccard em{color:#a9a9a9!important;font-size:16px!important;line-height:1.3!important}
+a.ccard .label{position:absolute;top:16px;left:18px;margin:0!important;padding:0!important;background:none!important}
+a.ccard .nv{background:#0a0a0a!important;color:#c8ff2e!important;border-radius:999px!important;padding:5px 10px!important;font-size:11px!important;letter-spacing:.14em}
+a.ccard:hover{background:#c8ff2e!important;border-color:#c8ff2e!important;transform:translateY(-4px)!important}
+a.ccard:hover h4,a.ccard:hover h4 span,a.ccard:hover em{color:#0a0a0a!important}
+a.ccard:hover .ini{-webkit-text-stroke-color:rgba(10,10,10,.22);transform:translate(-8px,6px)}
+a.ccard.new{background:#c8ff2e!important;border-color:#c8ff2e!important}
+a.ccard.new h4,a.ccard.new h4 span,a.ccard.new em{color:#0a0a0a!important}
+a.ccard.new .ini{-webkit-text-stroke-color:rgba(10,10,10,.18)}
+a.ccard.new:hover{background:#d6ff5c!important}
+@media(min-width:901px){#cineastes a.ccard,.cgrid a.ccard{min-height:200px!important}#cineastes a.ccard.new{min-height:240px!important}}
+/* ===== Cartes dossiers v2 ===== */
+a.dcard{position:relative!important;isolation:isolate;border-radius:14px!important;outline:0!important;overflow:hidden!important;background-size:cover!important;background-repeat:no-repeat!important;background-position:center 30%!important;justify-content:flex-end!important;transition:transform .3s!important}
+a.dcard:after{content:"";position:absolute;inset:0;z-index:-2;background:inherit;background-size:cover;background-repeat:no-repeat;background-position:center 30%;transform:scale(1.42);transform-origin:50% 58%;transition:transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+a.dcard:hover{transform:translateY(-4px)!important}
+a.dcard:hover:after{transform:scale(1.5)}
+a.dcard:before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(10,10,10,.15) 15%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.96) 100%)!important}
+a.dcard .label{position:absolute;top:16px;left:18px;margin:0!important;padding:0!important;background:none!important}
+a.dcard .nv{background:#e3263a!important;color:#fff!important;border-radius:999px!important;padding:5px 10px!important;font-size:11px!important;letter-spacing:.14em}
+a.dcard h4{color:#fff!important;margin:0 0 6px!important}
+a.dcard h4:before{content:"";display:block;width:34px;height:4px;background:#e3263a;margin-bottom:12px;border-radius:2px;transition:width .3s}
+a.dcard:hover h4:before{width:64px}
+a.dcard h4 span{color:#ff5a6a!important}
+a.dcard em{color:rgba(255,255,255,.85)!important}
+.une .u-dos .ph{transform:scale(1.45)!important;transform-origin:50% 40%!important;animation:none!important}
+.une .u-dos .phw{overflow:hidden}
+@media(max-width:760px){.une .ucard .kick{top:14px;left:14px;font-size:10px;padding:5px 9px}.une .ucard h3{font-size:24px!important}.une .ucard .by{display:none!important}.une .ucard .hook{font-size:15px!important}.une .ucard .more{margin-top:10px!important;font-size:13px!important}.une .ucard .chips{margin:0 0 6px!important}.une .u-cine .ini{font-size:170px}}
+
+a.ccard.new,a.dcard.new{padding-top:58px!important}
+a.ccard.new>div,a.dcard.new>div{margin-top:auto}
+.une .ucard.u-cine{padding-bottom:clamp(22px,2.6vw,38px)!important}
+@media(max-width:760px){.une .ucard.u-cine{padding-bottom:18px!important}}
+</style><style id="cards-home">@media(min-width:901px){#dossiers .dgrid>a.dcard:nth-child(n+7){display:none!important}}
+@media(min-width:901px){
+#dossiers .dgrid{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+#dossiers .dgrid>a.dcard{grid-row:auto!important}
+#dossiers .dgrid>a.dcard.new{grid-column:span 8!important;grid-row:span 2!important}
+#dossiers .dgrid>a.dcard:nth-child(2),#dossiers .dgrid>a.dcard:nth-child(3){grid-column:span 4!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4){grid-column:span 3!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4) h4{font-size:clamp(26px,2.2vw,34px)!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4) em{font-size:15px!important}
+#dossiers .dgrid>a.dcard:nth-child(n+7){display:flex!important}
+#dossiers .dgrid>a.dcard:nth-child(n+8){display:none!important}}
+@media(max-width:760px){#cineastes .head p,#dossiers .head p,#cineastes .head em,#dossiers .head em{font-size:15px!important;line-height:1.35!important;margin-top:6px!important;max-width:34ch}#cineastes .head,#dossiers .head{margin-bottom:16px!important;gap:6px!important}}
+</style><style id="home-clean">#list .yr{display:none!important}.ccard>div,.dcard>div{margin-top:auto}</style></head>
 <body>
 
 <nav>
@@ -390,9 +459,9 @@
       <a class="nl" href="critiques.html">Critiques</a>
       <a class="nl" href="cineastes.html">Cinéastes</a>
       <a class="nl" href="dossiers.html">Dossiers</a>
+      <a class="nl" href="qui-a-filme.html">Jeu</a>
       <form class="srch" role="search" action="javascript:void(0)" data-root=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher une critique, un cinéaste, un dossier" autocomplete="off"><div class="sres" role="listbox"></div></form>
     </div>
-    <a class="handle" href="https://www.instagram.com/cs.cadreum/" target="_blank" rel="noopener">@cs.cadreum</a>
   </div>
 </nav>
 
@@ -490,13 +559,42 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <section class="une" id="featured" aria-label="À la une">
-  <div class="wrap uhead"><h2 class="anton">À la une</h2><span class="ulive"><i></i>Les dernières publications</span></div>
+  <div class="wrap uhead"><h2 class="anton">À la une</h2></div>
   <div class="wrap ugrid">
     <a class="ucard u-crit" href="critiques/wildwood.html">
       <span class="phw"><span class="ph" style="background-image:url('critiques/img/wildwood.webp')"></span></span>
-      <span class="go" aria-hidden="true">→</span>
-      <p class="chips"><b class="chip new"><i></i>Dernière critique</b><b class="chip st">★★★★½</b></p>
+      <span class="kick">Critique</span>
+      <p class="chips"><b class="chip st">★★★★½</b></p>
       <h3 class="anton">Wildwood : la prophétie de la forêt</h3>
       <p class="by">de Travis Knight · 5 min de lecture</p>
       <p class="hook">Le chef-d'œuvre d'une dynastie</p>
@@ -504,20 +602,20 @@
       <span class="more">Lire la critique</span>
     </a>
     <a class="ucard u-cine" href="cineastes/denis-villeneuve.html">
-      <span class="bignum anton" aria-hidden="true">47</span>
-      <span class="go" aria-hidden="true">→</span>
-      <p class="chips"><b class="chip">Cinéaste · Portrait n° 47</b></p>
+      <span class="ini" aria-hidden="true">DV</span>
+      <span class="kick">Portrait</span>
+      
       <h3 class="anton">Denis <span>Villeneuve</span></h3>
       <p class="hook">Le blockbuster en soutane</p>
-      <div class="fstrip" aria-label="Incendies · Prisoners · Premier Contact · Dune"><div><span>Incendies</span><i>✦</i><span>Prisoners</span><i>✦</i><span>Premier Contact</span><i>✦</i><span>Dune</span><i>✦</i><span>Incendies</span><i>✦</i><span>Prisoners</span><i>✦</i><span>Premier Contact</span><i>✦</i><span>Dune</span><i>✦</i><span>Incendies</span><i>✦</i><span>Prisoners</span><i>✦</i><span>Premier Contact</span><i>✦</i><span>Dune</span><i>✦</i><span>Incendies</span><i>✦</i><span>Prisoners</span><i>✦</i><span>Premier Contact</span><i>✦</i><span>Dune</span><i>✦</i></div></div>
+      <span class="more">Lire le portrait</span>
     </a>
     <a class="ucard u-dos" href="dossiers/enfants-2026.html">
       <span class="phw"><span class="ph" style="background-image:url('dossiers/img/enfants-2026/hero.webp')"></span></span>
-      <span class="go" aria-hidden="true">→</span>
-      <p class="chips"><b class="chip">Dossier n° 99</b></p>
+      <span class="kick">Dossier</span>
+      
       <h3 class="anton">Les meilleurs enfants <span>de 2026</span></h3>
       <p class="hook">Déjà tellement de talent</p>
-      <p class="by">Hamnet · Buddy · Fjord · Le Gâteau du président</p>
+      <span class="more">Lire le dossier</span>
     </a>
   </div>
   <div class="wrap udots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -531,10 +629,22 @@
       <h3 class="anton">Dernières critiques</h3>
     </div>
     <div class="list" id="list">
-      <a class="row" href="critiques/everybody-digs-bill-evans.html">
-        <span class="yr">9 décembre 2026</span>
-        <span><span class="t">Everybody Digs Bill Evans</span><span class="d" style="display:block">de Grant Gee · <span class="nt" title="Note : 3,5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Le pianiste qui ne joue plus</span>
+      <a class="row" href="critiques/if-i-go.html">
+        <span class="yr">15 décembre 2026</span>
+        <span><span class="t">If I Go</span><span class="d" style="display:block">de Walter Thompson-Hernández · <span class="nt" title="Note : 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
+        <span class="h">Un mythe qui ne doit rien aux Grecs</span>
+        <span class="go">→</span>
+      </a>
+      <a class="row" href="critiques/comment-braquer-une-banque.html">
+        <span class="yr">15 décembre 2026</span>
+        <span><span class="t">Comment braquer une banque</span><span class="d" style="display:block">de David Leitch · <span class="nt" title="Note : 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
+        <span class="h">Tout faire à la fois</span>
+        <span class="go">→</span>
+      </a>
+      <a class="row" href="critiques/nightborn.html">
+        <span class="yr">15 décembre 2026</span>
+        <span><span class="t">Nightborn</span><span class="d" style="display:block">de Hanna Bergholm · <span class="nt" title="Note : 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
+        <span class="h">Une métaphore en toutes lettres</span>
         <span class="go">→</span>
       </a>
       <a class="row" href="critiques/wildwood.html">
@@ -543,40 +653,28 @@
         <span class="h">Le chef-d'œuvre d'une dynastie</span>
         <span class="go">→</span>
       </a>
-      <a class="row" href="critiques/barca-zou.html">
+      <a class="row" href="critiques/clayface.html">
+        <span class="yr">9 décembre 2026</span>
+        <span><span class="t">Clayface</span><span class="d" style="display:block">de James Watkins · <span class="nt" title="Note : 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
+        <span class="h">Une glaise qui ne garde aucune forme</span>
+        <span class="go">→</span>
+      </a>
+      <a class="row" href="critiques/englouti.html">
+        <span class="yr">7 décembre 2026</span>
+        <span><span class="t">Englouti</span><span class="d" style="display:block">de Brian Duffield · <span class="nt" title="Note : 2,5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
+        <span class="h">En apnée, il respirait</span>
+        <span class="go">→</span>
+      </a>
+      <a class="row" href="critiques/le-vertige.html">
+        <span class="yr">7 décembre 2026</span>
+        <span><span class="t">Le Vertige</span><span class="d" style="display:block">de Quentin Dupieux · <span class="nt" title="Note : 1,5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
+        <span class="h">C'est le scénario qu'il faudrait patcher</span>
+        <span class="go">→</span>
+      </a>
+      <a class="row" href="critiques/everybody-digs-bill-evans.html">
         <span class="yr">6 décembre 2026</span>
-        <span><span class="t">Barça Zou</span><span class="d" style="display:block">de Paul Nouhet · <span class="nt" title="Note : 3,5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Un beau souvenir, surtout pour eux</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/asterix-le-royaume-de-nubie.html">
-        <span class="yr">2 décembre 2026</span>
-        <span><span class="t">Astérix - Le Royaume de Nubie</span><span class="d" style="display:block">de Alexandre Heboyan · <span class="nt" title="Note : 1,5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Il oublie de nous faire retomber en enfance</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/du-fioul-dans-les-arteres.html">
-        <span class="yr">2 décembre 2026</span>
-        <span><span class="t">Du fioul dans les artères</span><span class="d" style="display:block">de Pierre Le Gall · <span class="nt" title="Note : 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Anti-road-movie</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/fatherland.html">
-        <span class="yr">2 décembre 2026</span>
-        <span><span class="t">Fatherland</span><span class="d" style="display:block">de Paweł Pawlikowski · <span class="nt" title="Note : 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Le pardon du père</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/quasimodo-l-ame-de-paris.html">
-        <span class="yr">27 novembre 2026</span>
-        <span><span class="t">Quasimodo, l'âme de Paris</span><span class="d" style="display:block">de Jean-François Richet · <span class="nt" title="Note : 0,5/5" style="color:var(--blue);letter-spacing:1px">½</span></span></span>
-        <span class="h">Le nanar tient sa scène culte</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/billie-a-la-croisee-des-mondes.html">
-        <span class="yr">25 novembre 2026</span>
-        <span><span class="t">Billie, à la croisée des mondes</span><span class="d" style="display:block">de Jason Hand, Fawn Veerasunthorn et Josie Trinidad · <span class="nt" title="Note : 2,5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Bien des charmes</span>
+        <span><span class="t">Everybody Digs Bill Evans</span><span class="d" style="display:block">de Grant Gee · <span class="nt" title="Note : 3,5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
+        <span class="h">Le pianiste qui ne joue plus</span>
         <span class="go">→</span>
       </a></div>
     <a class="allbtn" href="critiques.html">Toutes les critiques →</a>
@@ -590,57 +688,38 @@
       <p>Portraits d'auteurs : biographie, filmographie, et ce qui revient de film en film.</p>
     </div>
     <div class="cgrid" id="cgrid">
-    <a class="ccard new" data-l="V" href="cineastes/denis-villeneuve.html">
-      <span class="label"><b class="nv">Nouveau</b> Portrait n° 47</span>
+    <a class="ccard new" data-l="V" href="cineastes/denis-villeneuve.html"><span class="ini" aria-hidden="true">DV</span>
+      <span class="label"><b class="nv">Nouveau</b></span>
       <div><h4>Denis <span>Villeneuve</span></h4><em>Le blockbuster en soutane</em></div>
-      <span class="films">Incendies · Prisoners · Premier Contact · Dune →</span>
     </a>
-    <a class="ccard" data-l="J" href="cineastes/jean-pierre-jeunet.html">
-      <span class="label">Portrait n° 46</span>
+    <a class="ccard" data-l="J" href="cineastes/jean-pierre-jeunet.html"><span class="ini" aria-hidden="true">JJ</span>
       <div><h4>Jean-Pierre <span>Jeunet</span></h4><em>Tout ce que tu dois savoir sur Jean-Pierre Jeunet !</em></div>
-      <span class="films">Delicatessen · La Cité des enfants perdus · Amélie · Micmacs →</span>
     </a>
-    <a class="ccard" data-l="G" href="cineastes/james-gray.html">
-      <span class="label">Portrait n° 45</span>
+    <a class="ccard" data-l="G" href="cineastes/james-gray.html"><span class="ini" aria-hidden="true">JG</span>
       <div><h4>James <span>Gray</span></h4><em>Tout ce que tu dois savoir avant de voir Paper Tiger !</em></div>
-      <span class="films">Little Odessa · The Yards · Two Lovers · Paper Tiger →</span>
     </a>
-    <a class="ccard" data-l="C" href="cineastes/sofia-coppola.html">
-      <span class="label">Portrait n° 44</span>
+    <a class="ccard" data-l="C" href="cineastes/sofia-coppola.html"><span class="ini" aria-hidden="true">SC</span>
       <div><h4>Sofia <span>Coppola</span></h4><em>Le népotisme a du (très) bon</em></div>
-      <span class="films">Virgin Suicides · Lost in Translation · Marie-Antoinette · Priscilla →</span>
     </a>
-    <a class="ccard" data-l="W" href="cineastes/wong-kar-wai.html">
-      <span class="label">Portrait n° 43</span>
+    <a class="ccard" data-l="W" href="cineastes/wong-kar-wai.html"><span class="ini" aria-hidden="true">WK</span>
       <div><h4>Wong <span>Kar-wai</span></h4><em>Dans le top 10 des réalisateurs ?</em></div>
-      <span class="films">Chungking Express · In the Mood for Love · 2046 →</span>
     </a>
-    <a class="ccard" data-l="B" href="cineastes/charline-bourgeois-tacquet.html">
-      <span class="label">Portrait n° 42</span>
+    <a class="ccard" data-l="B" href="cineastes/charline-bourgeois-tacquet.html"><span class="ini" aria-hidden="true">CB</span>
       <div><h4>Charline <span>Bourgeois-Tacquet</span></h4><em>La brillante !</em></div>
-      <span class="films">Pauline asservie · Les Amours d'Anaïs · La Vie d'une femme →</span>
     </a>
-    <a class="ccard" data-l="S" href="cineastes/ridley-scott.html">
-      <span class="label">Portrait n° 41</span>
+    <a class="ccard" data-l="S" href="cineastes/ridley-scott.html"><span class="ini" aria-hidden="true">RS</span>
       <div><h4>Ridley <span>Scott</span></h4><em>Tu aimes le cinéma de Ridley Scott ?</em></div>
-      <span class="films">Alien · Blade Runner · Gladiator · Napoléon →</span>
     </a>
-    <a class="ccard" data-l="A" href="cineastes/gregg-araki.html">
-      <span class="label">Portrait n° 40</span>
+    <a class="ccard" data-l="A" href="cineastes/gregg-araki.html"><span class="ini" aria-hidden="true">GA</span>
       <div><h4>Gregg <span>Araki</span></h4><em>Tu aimes le cinéma de Gregg Araki ?</em></div>
-      <span class="films">The Doom Generation · Nowhere · Mysterious Skin · Kaboom →</span>
     </a>
-    <a class="ccard" data-l="S" href="cineastes/jane-schoenbrun.html">
-      <span class="label">Portrait n° 39</span>
+    <a class="ccard" data-l="S" href="cineastes/jane-schoenbrun.html"><span class="ini" aria-hidden="true">JS</span>
       <div><h4>Jane <span>Schoenbrun</span></h4><em>La Spielberg saphique</em></div>
-      <span class="films">World's Fair · I Saw the TV Glow · Camp Miasma →</span>
     </a>
-    <a class="ccard" data-l="H" href="cineastes/arthur-harari.html">
-      <span class="label">Portrait n° 38</span>
+    <a class="ccard" data-l="H" href="cineastes/arthur-harari.html"><span class="ini" aria-hidden="true">AH</span>
       <div><h4>Arthur <span>Harari</span></h4><em>Le génie d'Arthur Harari !</em></div>
-      <span class="films">Diamant noir · Onoda · L'Inconnue →</span>
     </a></div>
-    <p class="cmore"><a href="cineastes.html">Tous les cinéastes (47) →</a></p>
+    <p class="cmore"><a href="cineastes.html">Tous les cinéastes →</a></p>
   </div>
 </section>
 
@@ -652,57 +731,47 @@
     </div>
     <div class="dgrid">
       <a class="dcard new" data-f="classements" href="dossiers/enfants-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/enfants-2026/hero.webp') center 20%/cover">
-        <span class="label"><b class="nv">Nouveau</b> Dossier n° 99 · Ranking</span>
+        <span class="label"><b class="nv">Nouveau</b></span>
         <div><h4>Les meilleurs enfants <span>de 2026</span></h4><em>Déjà tellement de talent</em></div>
-        <span class="films">Hamnet · Buddy · Fjord · Le Gâteau du président →</span>
       </a>
       <a class="dcard" data-f="classements" href="dossiers/acteurs-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/acteurs-2026/hero.webp') center 20%/cover">
-        <span class="label">Dossier n° 98 · Ranking</span>
+        
         <div><h4>Les meilleurs acteurs <span>de 2026</span></h4><em>Les prestations masculines les plus folles</em></div>
-        <span class="films">Coward · Blue Moon · L'Être aimé · Notre salut →</span>
       </a>
       <a class="dcard" data-f="classements" href="dossiers/actrices-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/actrices-2026/hero.webp') center 20%/cover">
-        <span class="label">Dossier n° 97 · Ranking</span>
+        
         <div><h4>Les meilleures actrices <span>de 2026</span></h4><em>Les prestations féminines les plus folles</em></div>
-        <span class="films">Garance · Hamnet · Soudain · Rose →</span>
       </a>
       <a class="dcard" data-f="classements" href="dossiers/top-50-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/top-50-2026/hero.webp') center 25%/cover">
-        <span class="label">Dossier n° 96 · Ranking</span>
+        
         <div><h4>Les 50 meilleurs films <span>de 2026</span></h4><em>Du 50e au 1er</em></div>
-        <span class="films">Fjord · L'Odyssée · La Gradiva · Notre salut →</span>
       </a>
       <a class="dcard" data-f="classements" href="dossiers/pires-films-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/pires-films-2026/hero.webp') center 20%/cover">
-        <span class="label">Dossier n° 95 · Ranking</span>
+        
         <div><h4>Ce que le cinéma <span>a fait de pire en 2026</span></h4><em>Dix films, sans ordre de préférence</em></div>
-        <span class="films">Quasimodo · Street Fighter · Nuremberg · Gourou →</span>
       </a>
       <a class="dcard" data-f="classements" href="dossiers/horreur-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/horreur-2026/hero.webp') center 20%/cover">
-        <span class="label">Dossier n° 94 · Ranking</span>
+        
         <div><h4>Le meilleur <span>de l'horreur en 2026</span></h4><em>Vous êtes forcément passés à côté de certaines pépites…</em></div>
-        <span class="films">Backrooms · Hokum · Buddy · Obsession →</span>
       </a>
       <a class="dcard" data-f="classements" href="dossiers/precocite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/precocite/hero.webp') center 25%/cover">
-        <span class="label">Dossier n° 93 · Records</span>
+        
         <div><h4>Les records <span>de précocité</span></h4><em>Ils sont tous plus jeunes que moi…</em></div>
-        <span class="films">Louis Malle · Orson Welles · Agnès Varda · Xavier Dolan →</span>
       </a>
       <a class="dcard" data-f="horreur" href="dossiers/qui-regarde.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/qui-regarde/hero.webp') center 30%/cover">
-        <span class="label">Dossier n° 92 · Jeux de massacre</span>
+        
         <div><h4>Qui regarde <span>les jeux de massacre ?</span></h4><em>On regarde qui meurt, rarement qui regarde</em></div>
-        <span class="films">Zaroff · Le Prix du danger · Nerve · Squid Game →</span>
       </a>
       <a class="dcard" data-f="horreur" href="dossiers/arene.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/arene/hero.webp') center 40%/cover">
-        <span class="label">Dossier n° 91 · Jeux de massacre</span>
+        
         <div><h4>L'arène <span>géographie du massacre</span></h4><em>Six terrains pour s'entretuer</em></div>
-        <span class="films">Gladiator · Battle Royale · Cube · Squid Game →</span>
       </a>
       <a class="dcard" data-f="societe" href="dossiers/ghibli-jupes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('dossiers/img/ghibli-jupes/hero.webp') center 20%/cover">
-        <span class="label">Dossier n° 90 · Thématique</span>
+        
         <div><h4>Sous les jupes <span>des filles</span></h4><em>Une question dérangeante, posée aux cinéastes</em></div>
-        <span class="films">Shinkai · Miyazaki · Otsuka · Kondō →</span>
       </a>
     </div>
-    <p class="dmore"><a href="dossiers.html">Tous les dossiers (99) →</a></p>
+    <p class="dmore"><a href="dossiers.html">Tous les dossiers →</a></p>
   </div>
 </section>
 
@@ -784,10 +853,9 @@
     { num: 1, prenom: "David", nom: "Lynch", accroche: "L'étrange derrière les façades", films: "Eraserhead · Blue Velvet · Mulholland Drive", page: "cineastes/david-lynch.html" },
   ];
   const card = c => `
-    <a class="ccard${c.nouveau ? ' new' : ''}" href="${c.page}">
+    <a class="ccard${c.nouveau ? ' new' : ''}" href="${c.page}"><span class="ini" aria-hidden="true">$$</span>
       <span class="label">${c.nouveau ? '<b class="nv">Nouveau</b> ' : ''}Portrait n° ${String(c.num).padStart(2,'0')}</span>
       <div><h4>${c.prenom} <span>${c.nom}</span></h4><em>${c.accroche}</em></div>
-      <span class="films">${c.films} →</span>
     </a>`;
   if (!document.querySelector('#cgrid .ccard')) document.getElementById('cgrid').innerHTML = CINEASTES.slice(0,10).map(card).join('');
 </script>
@@ -835,7 +903,7 @@ i.addEventListener('keydown',function(e){var a=r.querySelectorAll('a');if(e.key=
 document.addEventListener('click',function(e){if(!f.contains(e.target))r.classList.remove('on')});})();
 </script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
-<script id="cimg">window.CIMG={"critiques/wildwood.html":"critiques/img/wildwood.webp","critiques/everybody-digs-bill-evans.html":"critiques/img/everybody-digs-bill-evans.webp","critiques/barca-zou.html":"critiques/img/barca-zou.webp","critiques/fatherland.html":"critiques/img/fatherland.webp","critiques/du-fioul-dans-les-arteres.html":"critiques/img/du-fioul-dans-les-arteres.webp","critiques/asterix-le-royaume-de-nubie.html":"critiques/img/asterix-le-royaume-de-nubie.webp","critiques/quasimodo-l-ame-de-paris.html":"critiques/img/quasimodo-l-ame-de-paris.webp","critiques/billie-a-la-croisee-des-mondes.html":"critiques/img/billie-a-la-croisee-des-mondes.webp","critiques/big-girls-dont-cry.html":"critiques/img/big-girls-dont-cry.webp","critiques/hunger-games-lever-de-soleil.html":"critiques/img/hunger-games-lever-de-soleil.webp","critiques/coward.html":"critiques/img/coward.webp","critiques/camembert.html":"critiques/img/camembert.webp"}</script>
+<script id="cimg">window.CIMG={"critiques/if-i-go.html":"critiques/img/if-i-go.webp","critiques/wildwood.html":"critiques/img/wildwood.webp","critiques/everybody-digs-bill-evans.html":"critiques/img/everybody-digs-bill-evans.webp","critiques/barca-zou.html":"critiques/img/barca-zou.webp","critiques/fatherland.html":"critiques/img/fatherland.webp","critiques/du-fioul-dans-les-arteres.html":"critiques/img/du-fioul-dans-les-arteres.webp","critiques/asterix-le-royaume-de-nubie.html":"critiques/img/asterix-le-royaume-de-nubie.webp","critiques/quasimodo-l-ame-de-paris.html":"critiques/img/quasimodo-l-ame-de-paris.webp","critiques/billie-a-la-croisee-des-mondes.html":"critiques/img/billie-a-la-croisee-des-mondes.webp","critiques/big-girls-dont-cry.html":"critiques/img/big-girls-dont-cry.webp","critiques/hunger-games-lever-de-soleil.html":"critiques/img/hunger-games-lever-de-soleil.webp","critiques/coward.html":"critiques/img/coward.webp"}</script>
 <script src="anim.js" defer></script>
 </body>
 </html>

@@ -2,12 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
-<style id="light-only">:root,html{color-scheme:only light}</style>
+<meta name="color-scheme" content="light dark">
+<style id="light-only">:root{color-scheme:light dark}html{background:#fff;color:#0a0a0a}input,select,textarea,button{color-scheme:light}@media (prefers-color-scheme:dark){html{background:#fff}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon année 2026 au cinéma : stats, notes et classements | cadreum</title>
-<meta name="description" content="Mon année 2026 au cinéma : 375 films vus, 691 heures, 122 critiques, mon podium, mes 5 étoiles, mes pires films et tous mes classements.">
+<meta name="description" content="Mon année 2026 au cinéma : 375 films vus, 691 heures, 124 critiques, mon podium, mes 5 étoiles, mes pires films et tous mes classements.">
 <!-- seo -->
 <link rel="canonical" href="https://cadreum.fr/annee-2026.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -19,14 +18,14 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mon année 2026 au cinéma : stats, notes et classements | cadreum">
-<meta property="og:description" content="Mon année 2026 au cinéma : 375 films vus, 691 heures, 122 critiques, mon podium, mes 5 étoiles, mes pires films et tous mes classements.">
+<meta property="og:description" content="Mon année 2026 au cinéma : 375 films vus, 691 heures, 124 critiques, mon podium, mes 5 étoiles, mes pires films et tous mes classements.">
 <meta property="og:url" content="https://cadreum.fr/annee-2026.html">
 <meta property="og:image" content="https://cadreum.fr/og-cadreum.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mon année 2026 au cinéma : stats, notes et classements | cadreum">
-<meta name="twitter:description" content="Mon année 2026 au cinéma : 375 films vus, 691 heures, 122 critiques, mon podium, mes 5 étoiles, mes pires films et tous mes classements.">
+<meta name="twitter:description" content="Mon année 2026 au cinéma : 375 films vus, 691 heures, 124 critiques, mon podium, mes 5 étoiles, mes pires films et tous mes classements.">
 <meta name="twitter:image" content="https://cadreum.fr/og-cadreum.jpg">
 <!-- /seo -->
 <link rel="alternate" type="application/rss+xml" title="cadreum : nouvelles critiques" href="https://cadreum.fr/feed.xml">
@@ -283,7 +282,77 @@
   }
   /* /nav-std */
 </style>
-<style id="annee-css">
+<style id="cards-v2">/* ===== À la une v2 ===== */
+.une .ucard{border-radius:16px!important;box-shadow:0 24px 60px rgba(0,0,40,.35)!important;justify-content:flex-end!important}
+.une .ucard .go{display:none!important}
+.une .ucard .kick{position:absolute;top:20px;left:22px;z-index:3;font:700 11px 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);color:#fff}
+.une .u-crit .kick{color:#fff;background:#0000ff}
+.une .u-cine .kick{color:#0a0a0a;background:#c8ff2e}
+.une .u-dos .kick{color:#fff;background:#e3263a}
+.une .ucard h3{font-size:clamp(30px,2.7vw,42px)!important;line-height:.95!important;margin:0 0 8px!important}
+.une .ucard .hook{font-size:clamp(17px,1.4vw,20px)!important;margin:0!important}
+.une .ucard .by{margin:0 0 6px!important;opacity:.8}
+.une .ucard .chips{margin:0 0 10px!important}
+.une .ucard .more{display:inline-block!important;align-self:flex-start;margin-top:16px!important;padding:0!important;background:none!important;font:700 14px 'Archivo',sans-serif!important;letter-spacing:.04em;border-bottom:2px solid currentColor;padding-bottom:3px!important;border-radius:0!important}
+.une .u-crit .more{color:#fff!important}.une .u-cine .more{color:#c8ff2e!important}.une .u-dos .more{color:#ff6b7a!important}
+.une .ucard .more:after{content:" →"}
+.une .ucard:hover .more{border-bottom-width:4px}
+.une .u-dos .ph{transform:scale(1.32);transform-origin:50% 42%}
+.une .u-dos .phw:after,.une .u-crit .phw:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 30%,rgba(10,10,10,.6) 58%,rgba(10,10,10,.95) 100%)}
+.une .u-cine{background:radial-gradient(120% 90% at 100% 0%,#3b4a00 0%,#151a03 45%,#0a0a0a 80%)!important;border:0!important;overflow:hidden}
+.une .u-cine .ini{position:absolute;top:-.14em;right:-.04em;font-family:'Anton',Impact,sans-serif;font-size:clamp(190px,19vw,300px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.45);z-index:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.2,1),-webkit-text-stroke-color .4s}
+.une .u-cine:hover .ini{transform:translate(-10px,8px);-webkit-text-stroke-color:rgba(200,255,46,.8)}
+.une .u-cine>*{position:relative;z-index:1}.une .u-cine .ini{position:absolute}.une .u-cine .kick{position:absolute}
+/* ===== Cartes cinéastes v2 ===== */
+a.ccard{position:relative!important;overflow:hidden!important;isolation:isolate;background:#121212!important;border:1px solid #262626!important;outline:0!important;border-radius:14px!important;box-shadow:none!important;justify-content:flex-end!important;transition:background .3s,transform .3s,border-color .3s!important}
+a.ccard:before,a.ccard:after{display:none!important}
+a.ccard .ini{position:absolute;top:-.16em;right:-.02em;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:clamp(130px,12vw,190px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(200,255,46,.28);pointer-events:none;transition:-webkit-text-stroke-color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+a.ccard h4{color:#fff!important;margin:0 0 6px!important}a.ccard h4 span{color:#c8ff2e!important}
+a.ccard em{color:#a9a9a9!important;font-size:16px!important;line-height:1.3!important}
+a.ccard .label{position:absolute;top:16px;left:18px;margin:0!important;padding:0!important;background:none!important}
+a.ccard .nv{background:#0a0a0a!important;color:#c8ff2e!important;border-radius:999px!important;padding:5px 10px!important;font-size:11px!important;letter-spacing:.14em}
+a.ccard:hover{background:#c8ff2e!important;border-color:#c8ff2e!important;transform:translateY(-4px)!important}
+a.ccard:hover h4,a.ccard:hover h4 span,a.ccard:hover em{color:#0a0a0a!important}
+a.ccard:hover .ini{-webkit-text-stroke-color:rgba(10,10,10,.22);transform:translate(-8px,6px)}
+a.ccard.new{background:#c8ff2e!important;border-color:#c8ff2e!important}
+a.ccard.new h4,a.ccard.new h4 span,a.ccard.new em{color:#0a0a0a!important}
+a.ccard.new .ini{-webkit-text-stroke-color:rgba(10,10,10,.18)}
+a.ccard.new:hover{background:#d6ff5c!important}
+@media(min-width:901px){#cineastes a.ccard,.cgrid a.ccard{min-height:200px!important}#cineastes a.ccard.new{min-height:240px!important}}
+/* ===== Cartes dossiers v2 ===== */
+a.dcard{position:relative!important;isolation:isolate;border-radius:14px!important;outline:0!important;overflow:hidden!important;background-size:cover!important;background-repeat:no-repeat!important;background-position:center 30%!important;justify-content:flex-end!important;transition:transform .3s!important}
+a.dcard:after{content:"";position:absolute;inset:0;z-index:-2;background:inherit;background-size:cover;background-repeat:no-repeat;background-position:center 30%;transform:scale(1.42);transform-origin:50% 58%;transition:transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+a.dcard:hover{transform:translateY(-4px)!important}
+a.dcard:hover:after{transform:scale(1.5)}
+a.dcard:before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(10,10,10,.15) 15%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.96) 100%)!important}
+a.dcard .label{position:absolute;top:16px;left:18px;margin:0!important;padding:0!important;background:none!important}
+a.dcard .nv{background:#e3263a!important;color:#fff!important;border-radius:999px!important;padding:5px 10px!important;font-size:11px!important;letter-spacing:.14em}
+a.dcard h4{color:#fff!important;margin:0 0 6px!important}
+a.dcard h4:before{content:"";display:block;width:34px;height:4px;background:#e3263a;margin-bottom:12px;border-radius:2px;transition:width .3s}
+a.dcard:hover h4:before{width:64px}
+a.dcard h4 span{color:#ff5a6a!important}
+a.dcard em{color:rgba(255,255,255,.85)!important}
+.une .u-dos .ph{transform:scale(1.45)!important;transform-origin:50% 40%!important;animation:none!important}
+.une .u-dos .phw{overflow:hidden}
+@media(max-width:760px){.une .ucard .kick{top:14px;left:14px;font-size:10px;padding:5px 9px}.une .ucard h3{font-size:24px!important}.une .ucard .by{display:none!important}.une .ucard .hook{font-size:15px!important}.une .ucard .more{margin-top:10px!important;font-size:13px!important}.une .ucard .chips{margin:0 0 6px!important}.une .u-cine .ini{font-size:170px}}
+
+a.ccard.new,a.dcard.new{padding-top:58px!important}
+a.ccard.new>div,a.dcard.new>div{margin-top:auto}
+.une .ucard.u-cine{padding-bottom:clamp(22px,2.6vw,38px)!important}
+@media(max-width:760px){.une .ucard.u-cine{padding-bottom:18px!important}}
+</style><style id="cards-home">@media(min-width:901px){#dossiers .dgrid>a.dcard:nth-child(n+7){display:none!important}}
+@media(min-width:901px){
+#dossiers .dgrid{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+#dossiers .dgrid>a.dcard{grid-row:auto!important}
+#dossiers .dgrid>a.dcard.new{grid-column:span 8!important;grid-row:span 2!important}
+#dossiers .dgrid>a.dcard:nth-child(2),#dossiers .dgrid>a.dcard:nth-child(3){grid-column:span 4!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4){grid-column:span 3!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4) h4{font-size:clamp(26px,2.2vw,34px)!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4) em{font-size:15px!important}
+#dossiers .dgrid>a.dcard:nth-child(n+7){display:flex!important}
+#dossiers .dgrid>a.dcard:nth-child(n+8){display:none!important}}
+@media(max-width:760px){#cineastes .head p,#dossiers .head p,#cineastes .head em,#dossiers .head em{font-size:15px!important;line-height:1.35!important;margin-top:6px!important;max-width:34ch}#cineastes .head,#dossiers .head{margin-bottom:16px!important;gap:6px!important}}
+</style><style id="home-clean">#list .yr{display:none!important}.ccard>div,.dcard>div{margin-top:auto}</style><style id="annee-css">
 .yr{background:#0a0a0a;color:#fff}
 .yr .wrap{max-width:1180px}
 .yh{padding:clamp(48px,7vw,96px) 0 clamp(28px,4vw,48px);background:radial-gradient(90% 120% at 100% 0%,#1d1df0 0%,#0000ff 35%,#0a0a0a 75%)}
@@ -380,9 +449,9 @@
       <a class="nl" href="critiques.html">Critiques</a>
       <a class="nl" href="cineastes.html">Cinéastes</a>
       <a class="nl" href="dossiers.html">Dossiers</a>
+      <a class="nl" href="qui-a-filme.html">Jeu</a>
       <form class="srch" role="search" action="javascript:void(0)" data-root=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher une critique, un cinéaste, un dossier" autocomplete="off"><div class="sres" role="listbox"></div></form>
     </div>
-    <a class="handle" href="https://www.instagram.com/cs.cadreum/" target="_blank" rel="noopener">@cs.cadreum</a>
   </div>
 </nav>
 
@@ -402,7 +471,7 @@
     <div class="num c3"><b data-n="4">4</b><span>festivals couverts en 2026</span></div>
     <div class="num c1"><b data-n="136">136</b><span>films sortis en 2026</span></div>
   </div>
-  <div class="more2" style="margin-top:16px"><span class="chip2"><b>122</b>&nbsp;critiques</span><span class="chip2"><b>47</b>&nbsp;portraits de cinéastes</span><span class="chip2"><b>99</b>&nbsp;dossiers</span><span class="chip2">et 0 série</span></div>
+  <div class="more2" style="margin-top:16px"><span class="chip2"><b>124</b>&nbsp;critiques</span><span class="chip2"><b>47</b>&nbsp;portraits de cinéastes</span><span class="chip2"><b>99</b>&nbsp;dossiers</span><span class="chip2">et 0 série</span></div>
 </div></section>
 
 <section class="ys"><div class="wrap">
@@ -410,7 +479,7 @@
   <div class="notes">
     <div class="avg">
       <div class="a1"><b>3,35</b><em>ma note moyenne sur Letterboxd (405 notes)</em></div>
-      <div class="a2"><b>3,0</b><em>ma note moyenne dans mes 130 critiques : plus sévère quand j'écris</em></div>
+      <div class="a2"><b>3,0</b><em>ma note moyenne dans mes 133 critiques : plus sévère quand j'écris</em></div>
       <div><b style="color:#fff">12 %</b><em>je fais partie des 12 % de spectateurs AlloCiné qui notent le plus (moyenne AlloCiné : 3,4)</em></div>
     </div>
     <div><div class="hist" id="hist"><div><b>13</b><i style="--h:15%"></i><small>½★</small></div><div><b>15</b><i style="--h:17%"></i><small>1★</small></div><div><b>26</b><i style="--h:30%"></i><small>1½★</small></div><div><b>27</b><i style="--h:31%"></i><small>2★</small></div><div><b>35</b><i style="--h:40%"></i><small>2½★</small></div><div><b>39</b><i style="--h:45%"></i><small>3★</small></div><div><b>59</b><i style="--h:68%"></i><small>3½★</small></div><div><b>87</b><i style="--h:100%"></i><small>4★</small></div><div><b>77</b><i style="--h:89%"></i><small>4½★</small></div><div><b>27</b><i style="--h:31%"></i><small>5★</small></div></div><p class="sub" style="margin:10px 0 0">Répartition de mes 405 notes Letterboxd : le 4 étoiles l'emporte</p></div>
@@ -443,7 +512,7 @@
 <section class="ys"><div class="wrap">
   <h2>Les <i>extrêmes</i></h2>
   <div class="two">
-    <div class="card2 lime"><span class="lb">Mes 5 étoiles</span><b class="n">8 films parfaits</b><div class="more2"><a href="critiques/l-etre-aime.html">L&#x27;Être aimé <span>★★★★★</span></a><a href="critiques/the-drama.html">The Drama <span>★★★★★</span></a><a href="critiques/naza.html">NAZA <span>★★★★★</span></a><a href="critiques/exile.html">Exile <span>★★★★★</span></a><a href="critiques/soudain.html">Soudain <span>★★★★★</span></a><a href="critiques/notre-salut.html">Notre salut <span>★★★★★</span></a><a href="critiques/la-gradiva.html">La Gradiva <span>★★★★★</span></a><a href="critiques/you-can-see-everything.html">You Can See Everything <span>★★★★★</span></a></div><p style="margin-top:12px;font-size:15px">Et 24 films à 5 étoiles sur Letterboxd, dont Le Voyage de Chihiro, La Liste de Schindler, Old Boy et Retour vers le futur.</p></div>
+    <div class="card2 lime"><span class="lb">Mes 5 étoiles</span><b class="n">8 films parfaits</b><div class="more2"><a href="critiques/you-can-see-everything.html">You Can See Everything <span>★★★★★</span></a><a href="critiques/naza.html">NAZA <span>★★★★★</span></a><a href="critiques/notre-salut.html">Notre salut <span>★★★★★</span></a><a href="critiques/exile.html">Exile <span>★★★★★</span></a><a href="critiques/la-gradiva.html">La Gradiva <span>★★★★★</span></a><a href="critiques/soudain.html">Soudain <span>★★★★★</span></a><a href="critiques/l-etre-aime.html">L&#x27;Être aimé <span>★★★★★</span></a><a href="critiques/the-drama.html">The Drama <span>★★★★★</span></a></div><p style="margin-top:12px;font-size:15px">Et 24 films à 5 étoiles sur Letterboxd, dont Le Voyage de Chihiro, La Liste de Schindler, Old Boy et Retour vers le futur.</p></div>
     <div class="card2 red"><span class="lb">Ma ½ étoile</span><b class="n">4 naufrages</b><div class="more2"><a href="critiques/quasimodo-l-ame-de-paris.html">Quasimodo, l&#x27;âme de Paris <span>½</span></a><a href="critiques/ducobu-fantome-saint-potache.html">Ducobu et le fantôme de Saint-Potache <span>½</span></a><a href="critiques/her-private-hell.html">Her Private Hell <span>½</span></a><a href="critiques/retour-a-silent-hill.html">Retour à Silent Hill <span>½</span></a></div><div class="more2"><a href="dossiers/pires-films-2026.html">Ce que le cinéma a fait de pire →</a></div></div>
   </div>
 </div></section>
@@ -460,7 +529,7 @@
 <section class="ys" id="classements"><div class="wrap">
   <h2>Tous mes <i>classements</i></h2>
   <p class="sub">Tous mes classements de 2026.</p>
-  <div class="rk26"><a href="dossiers/enfants-2026.html" style="background-image:url('dossiers/img/enfants-2026/hero.webp')"><span class="lb">Dossier n° 99</span><b>Les meilleurs enfants <span>de 2026</span></b><em>Déjà tellement de talent</em></a><a href="dossiers/acteurs-2026.html" style="background-image:url('dossiers/img/acteurs-2026/hero.webp')"><span class="lb">Dossier n° 98</span><b>Les meilleurs acteurs <span>de 2026</span></b><em>Les prestations masculines les plus folles</em></a><a href="dossiers/actrices-2026.html" style="background-image:url('dossiers/img/actrices-2026/hero.webp')"><span class="lb">Dossier n° 97</span><b>Les meilleures actrices <span>de 2026</span></b><em>Les prestations féminines les plus folles</em></a><a href="dossiers/top-50-2026.html" style="background-image:url('dossiers/img/top-50-2026/hero.webp')"><span class="lb">Dossier n° 96</span><b>Les 50 meilleurs films <span>de 2026</span></b><em>Du 50e au 1er</em></a><a href="dossiers/pires-films-2026.html" style="background-image:url('dossiers/img/pires-films-2026/hero.webp')"><span class="lb">Dossier n° 95</span><b>Ce que le cinéma <span>a fait de pire en 2026</span></b><em>Dix films, sans ordre de préférence</em></a><a href="dossiers/horreur-2026.html" style="background-image:url('dossiers/img/horreur-2026/hero.webp')"><span class="lb">Dossier n° 94</span><b>Le meilleur <span>de l'horreur en 2026</span></b><em>Vous êtes forcément passés à côté de certaines pépites…</em></a></div>
+  <div class="rk26"><a href="dossiers/enfants-2026.html" style="background-image:url('dossiers/img/enfants-2026/hero.webp')"><span class="lb">Dossier</span><b>Les meilleurs enfants <span>de 2026</span></b><em>Déjà tellement de talent</em></a><a href="dossiers/acteurs-2026.html" style="background-image:url('dossiers/img/acteurs-2026/hero.webp')"><span class="lb">Dossier</span><b>Les meilleurs acteurs <span>de 2026</span></b><em>Les prestations masculines les plus folles</em></a><a href="dossiers/actrices-2026.html" style="background-image:url('dossiers/img/actrices-2026/hero.webp')"><span class="lb">Dossier</span><b>Les meilleures actrices <span>de 2026</span></b><em>Les prestations féminines les plus folles</em></a><a href="dossiers/top-50-2026.html" style="background-image:url('dossiers/img/top-50-2026/hero.webp')"><span class="lb">Dossier</span><b>Les 50 meilleurs films <span>de 2026</span></b><em>Du 50e au 1er</em></a><a href="dossiers/pires-films-2026.html" style="background-image:url('dossiers/img/pires-films-2026/hero.webp')"><span class="lb">Dossier</span><b>Ce que le cinéma <span>a fait de pire en 2026</span></b><em>Dix films, sans ordre de préférence</em></a><a href="dossiers/horreur-2026.html" style="background-image:url('dossiers/img/horreur-2026/hero.webp')"><span class="lb">Dossier</span><b>Le meilleur <span>de l'horreur en 2026</span></b><em>Vous êtes forcément passés à côté de certaines pépites…</em></a></div>
   <p class="src">Films vus, séances, notes, mois, records et décennies : mon journal Letterboxd 2026 (au 13 décembre). Heures, moyenne AlloCiné, acteur et cinéaste les plus croisés, désaccord : mon Flashback AlloCiné 2026. Notes des critiques, podium et classements : cadreum.</p>
 </div></section>
 </main>

@@ -79,7 +79,7 @@ if(nv&&window.matchMedia){
 }
 /* 2. Bandeau défilant des dernières critiques (accueil) */
 var mast=d.querySelector('header.mast');
-if(mast&&typeof CRITIQUES!=='undefined'){
+if(false&&mast&&typeof CRITIQUES!=='undefined'){
   var L=CRITIQUES.slice().sort(function(a,c){return (c.sortie||'').localeCompare(a.sortie||'')}).slice(0,14);
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var stars=function(n){n=+n||0;return '★'.repeat(Math.floor(n))+(n%1?'½':'')};
