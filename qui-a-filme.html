@@ -280,6 +280,11 @@
     nav .links{order:3;width:100%;margin-left:0;justify-content:space-between;gap:6px}
     nav .nl{font-size:14px}
   }
+  nav .lang{order:3;margin-left:22px;display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em}
+  nav .lang a{color:#fff;text-decoration:none;padding:6px 10px;line-height:1}
+  nav .lang a.on{background:#fff;color:#0a0a0a}
+  nav .lang a:not(.on):hover{background:rgba(255,255,255,.15)}
+  @media(max-width:780px){nav .lang{order:2;margin-left:auto}nav .lang a{padding:6px 11px}}
   /* /nav-std */
 </style>
 <style id="cards-v2">/* ===== À la une v2 ===== */
@@ -557,6 +562,7 @@ main.at{min-height:calc(100vh - 170px)}
       <a class="nl" href="qui-a-filme.html" aria-current="page">Jeu</a>
       <form class="srch" role="search" action="javascript:void(0)" data-root=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher une critique, un cinéaste, un dossier" autocomplete="off"><div class="sres" role="listbox"></div></form>
     </div>
+    <span class="lang notranslate" translate="no" aria-label="Langue"><a class="on" hreflang="fr" lang="fr" href="https://cadreum.fr/qui-a-filme.html">FR</a><a hreflang="en" lang="en" href="https://cadreum-fr.translate.goog/qui-a-filme.html?_x_tr_sl=fr&amp;_x_tr_tl=en&amp;_x_tr_hl=en" title="Read this page in English (automatic translation)">EN</a></span>
   </div>
 </nav>
 <main class="at"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Qui a filmé ça ? Le jeu des cinéastes</h1>
@@ -684,6 +690,7 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(u
 addEventListener('resize',measure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);addEventListener('load',measure);measure();})();
 </script>
 <script id="srch-js">
+(function(){if(/translate\.goog$/.test(location.hostname)){var l=document.querySelectorAll('nav .lang a');if(l.length==2){l[0].classList.remove('on');l[1].classList.add('on')}}})();
 (function(){var f=document.querySelector('nav .srch');if(!f)return;var i=f.querySelector('input'),r=f.querySelector('.sres'),root=f.dataset.root||'',D=null,sel=-1,res=[];
 function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function load(cb){if(D)return cb();var s=document.createElement('script');s.src=root+'search-index.js';s.onload=function(){D=(window.SEARCH||[]).map(function(x){x.h=N(x.n+' '+x.s+' '+x.k+' '+x.t);x.nn=N(x.n);return x});cb()};document.head.appendChild(s)}
