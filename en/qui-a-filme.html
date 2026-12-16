@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<style id="light-only">:root{color-scheme:light dark}html{background:#fff;color:#0a0a0a}input,select,textarea,button{color-scheme:light}@media (prefers-color-scheme:dark){html{background:#fff}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who shot that? The filmmakers game | cadreum</title>
+<meta name="description" content="Two games and three levels to recognise cadreum&#x27;s 47 filmmakers from their filmography or their recurring motifs.">
+<!-- seo -->
+<link rel="canonical" href="https://cadreum.fr/en/qui-a-filme.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Corentin Steeman (@cs.cadreum)">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="cadreum">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who shot that? The filmmakers game | cadreum">
+<meta property="og:description" content="Two games and three levels to recognise cadreum&#x27;s 47 filmmakers from their filmography or their recurring motifs.">
+<meta property="og:url" content="https://cadreum.fr/en/qui-a-filme.html">
+<meta property="og:image" content="https://cadreum.fr/og-cadreum.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who shot that? The filmmakers game | cadreum">
+<meta name="twitter:description" content="Two games and three levels to recognise cadreum&#x27;s 47 filmmakers from their filmography or their recurring motifs.">
+<meta name="twitter:image" content="https://cadreum.fr/og-cadreum.jpg">
+<!-- /seo -->
+<link rel="alternate" type="application/rss+xml" title="cadreum: new reviews" href="https://cadreum.fr/feed.xml">
+<link rel="preload" href="../fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ff">@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/archivo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/archivo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/archivo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/newsreader-latin-standard-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(../fonts/newsreader-latin-standard-italic.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}a.il{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}a.il:hover{color:#0000ff}.credits .note dd{white-space:nowrap}.credits .stars{letter-spacing:1px}</style>
+<style>
+  :root{--blue:#0000ff;--blue-l:#5c5cff;--black:#0a0a0a;--ink:#202020;--muted:#9e9e9e;--grey:#ededed;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--white);color:var(--ink);font-family:'Newsreader',Georgia,serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,80px)}
+  .anton{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase}
+  .label{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+
+  /* Nav */
+  nav{background:var(--black);color:var(--white);position:sticky;top:0;z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;gap:24px}
+  .logo{font-family:'Anton',Impact,sans-serif;font-size:28px;text-transform:uppercase}
+  .links{display:flex;gap:32px;align-items:center;font-family:'Archivo',sans-serif;font-weight:500;font-size:15px}
+  .links a:hover{color:var(--blue-l)}
+  .handle{font-weight:700;color:var(--blue);background:var(--white);padding:8px 14px;border-radius:999px}
+  .handle:hover{background:var(--blue);color:var(--white)!important}
+  @media(max-width:640px){.links .hide-m{display:none}}
+
+  /* Masthead */
+  .mast{background:var(--black);color:var(--white);padding:clamp(48px,8vw,100px) 0 clamp(40px,6vw,72px)}
+  .mast h1{position:relative;z-index:60;display:inline-block;transform-origin:0 0;will-change:transform}
+  body.js-mast nav .logo{opacity:0;transition:opacity .15s}
+  body.js-mast.mast-done nav .logo{opacity:1}
+  body.js-mast.mast-done #mastTitle{visibility:hidden}
+  .mast h1{font-size:clamp(64px,21vw,320px);line-height:.82;letter-spacing:-.01em}
+  .mast h1 span{color:var(--blue)}
+  .mast .tag{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:28px;border-top:1px solid #333;padding-top:20px;font-family:'Archivo',sans-serif;font-size:15px;color:var(--muted)}
+  .mast .tag em{font-family:'Newsreader',serif;font-style:italic;font-size:22px;color:var(--white)}
+
+  /* Featured */
+  .feat{display:block;background:var(--blue);color:var(--white);transition:background .2s}
+  .feat:hover{background:#0000d6}
+  .feat .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:end;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+  @media(max-width:860px){.feat .wrap{grid-template-columns:1fr}}
+  .feat .label{color:var(--white);opacity:.85}
+  .feat h2{font-size:clamp(72px,12vw,180px);line-height:.86;margin:16px 0 18px}
+  .feat .hook{font-style:italic;font-size:clamp(26px,3.4vw,44px);line-height:1.1}
+  .feat p.ex{font-size:clamp(18px,1.6vw,21px);line-height:1.6;opacity:.95}
+  .feat .more{display:inline-block;margin-top:24px;font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;background:var(--white);color:var(--blue);padding:16px 30px;border-radius:999px}
+
+  /* Archive */
+  section.archive{padding:clamp(64px,9vw,120px) 0}
+  .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
+  .head h3,.head h1{font-size:clamp(48px,7vw,88px);line-height:.9;color:var(--black)}
+  #search{font-family:'Archivo',sans-serif;font-size:16px;padding:14px 20px;border:2px solid var(--black);border-radius:999px;min-width:min(320px,100%);outline:none}
+  #search:focus{border-color:var(--blue)}
+  .list{border-top:3px solid var(--black)}
+  .row{display:grid;grid-template-columns:150px 1fr 1fr auto;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid #d6d6d6;transition:padding .2s,background .2s}
+  .row:hover{background:var(--grey);padding-left:16px;padding-right:16px}
+  .row .yr{font-family:'Archivo',sans-serif;font-weight:700;color:var(--blue);font-size:15px}
+  .row .t{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(28px,3.4vw,44px);line-height:1;color:var(--black)}
+  .row .d{font-family:'Archivo',sans-serif;font-size:14px;color:#666;margin-top:6px;text-transform:none;letter-spacing:0}
+  .row .h{font-style:italic;font-size:20px;line-height:1.35}
+  .row .go{font-family:'Archivo',sans-serif;font-weight:700;color:var(--blue);font-size:22px}
+  @media(max-width:760px){.row{grid-template-columns:1fr auto}.row .yr{grid-column:1/-1}.row .h{grid-column:1/-1;order:3}}
+  .empty{padding:40px 0;font-style:italic;font-size:20px;color:#666;display:none}
+  .allbtn{display:inline-block;margin-top:32px;font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;color:var(--white);background:var(--black);padding:16px 30px;border-radius:999px}
+  .allbtn:hover{background:var(--blue)}
+  .soon{margin-top:28px;font-family:'Archivo',sans-serif;font-size:15px;color:#777}
+
+
+  /* Cinéastes */
+  section.cineastes{background:var(--black);color:var(--white);padding:clamp(64px,9vw,120px) 0}
+  .cineastes .head h3,.cineastes .head h1{color:var(--white)}
+  .cineastes .head h3 i,.cineastes .head h1 i{font-style:normal;color:#c8ff2e}
+  .cineastes .head p{max-width:40ch;font-style:italic;font-size:20px;color:var(--muted)}
+  /* cine-grid */
+  .cmore{margin-top:28px;text-align:center}
+  .cmore a{display:inline-block;background:#c8ff2e;color:#0a0a0a;font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;padding:16px 28px;border-radius:999px;text-decoration:none}
+  .cmore a:hover{background:#fff}
+  /* /cine-grid */
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+  .ccard{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:340px;padding:30px;border:1.5px solid #c8ff2e;border-radius:6px;background:#151515;transition:transform .2s,background .2s}
+  .ccard:hover{transform:translateY(-4px);background:#1b1f0d}
+  .ccard .label{color:#c8ff2e}
+  .ccard h4{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(56px,6vw,80px);line-height:.88}
+  .ccard h4 span{display:block;color:#c8ff2e}
+  .ccard em{font-size:21px;color:#e9e9e9}
+  .ccard.new{grid-column:1/-1;background:linear-gradient(135deg,#1b1f0d,#151515);border-width:3px;min-height:380px}
+  .ccard.new h4{font-size:clamp(64px,9vw,128px)}
+  .ccard .nv{display:inline-block;background:#c8ff2e;color:#0a0a0a;padding:3px 9px;border-radius:3px;margin-right:8px;font-weight:700}
+  .ccard .films{font-family:'Archivo',sans-serif;font-size:14px;color:var(--muted)}
+
+  /* Dossiers */
+  section.dossiers{background:#e3263a;color:#fff;padding:clamp(64px,9vw,120px) 0}
+  .dossiers .head h3{color:#fff}
+  .dossiers .head h3 i{font-style:normal;color:#0a0a0a}
+  .dossiers .head p{max-width:40ch;font-style:italic;font-size:20px;color:#fff;opacity:.85}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+  .dcard{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:340px;padding:30px;border-radius:6px;background:#0a0a0a;color:#fff;transition:transform .2s}
+  /* dos-grid */
+  .dcard.new{grid-column:1/-1;min-height:460px;outline:3px solid #0a0a0a}
+  .dcard.new h4{font-size:clamp(64px,8vw,120px)}
+  @media(min-width:1000px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.dcard.new{grid-column:span 2;grid-row:span 2}}
+  .dcard{min-width:0}.dcard h4{overflow-wrap:anywhere;hyphens:auto}
+  .dcard .nv{display:inline-block;background:#e3263a;color:#fff;padding:3px 9px;border-radius:3px;margin-right:8px;font-weight:700}
+  .dmore{margin-top:28px;text-align:center}
+  .dmore a{display:inline-block;background:#0a0a0a;color:#fff;font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;padding:16px 28px;border-radius:999px;text-decoration:none}
+  .dmore a:hover{background:#fff;color:#0a0a0a}
+  /* /dos-grid */
+  .dcard:hover{transform:translateY(-4px)}
+  .dcard .label{color:#e3263a}
+  .dcard h4{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,4.6vw,64px);line-height:.9}
+  .dcard h4 span{display:block;color:#e3263a}
+  .dcard em{font-size:21px;color:#e9e9e9}
+  .dcard .films{font-family:'Archivo',sans-serif;font-size:14px;color:#9e9e9e}
+
+  /* About */
+  .about{background:var(--grey)}
+  .about .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,5vw,80px);padding-top:clamp(64px,8vw,110px);padding-bottom:clamp(64px,8vw,110px)}
+  @media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+  .about h3{font-size:clamp(48px,7vw,88px);line-height:.9;color:var(--black)}
+  .about p{font-size:clamp(19px,1.7vw,22px);line-height:1.6}
+  .about p+p{margin-top:1em}
+  .about a{color:var(--blue);font-weight:600;border-bottom:2px solid currentColor}
+  .about .moi{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.3}
+
+  footer{background:var(--black);color:var(--muted);font-family:'Archivo',sans-serif;font-size:15px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:44px;padding-bottom:44px}
+  footer .logo{color:var(--white);font-size:24px}
+  /* une */
+  .une{background:var(--blue);color:var(--white);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px);overflow:hidden}
+  .uhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:clamp(20px,3vw,34px)}
+  .uhead h2{font-size:clamp(44px,6vw,88px);line-height:.9}
+  .ulive{display:inline-flex;align-items:center;gap:10px;font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .ulive i,.chip.new i{width:9px;height:9px;border-radius:50%;background:#c8ff2e;box-shadow:0 0 0 0 rgba(200,255,46,.7);animation:u-pulse 1.8s infinite}
+  @keyframes u-pulse{70%{box-shadow:0 0 0 10px rgba(200,255,46,0)}100%{box-shadow:0 0 0 0 rgba(200,255,46,0)}}
+  .ugrid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:18px;min-height:clamp(600px,54vw,760px)}
+  .ucard{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,2.6vw,38px);color:var(--white);text-decoration:none;background:#0a0a0a;box-shadow:0 20px 50px rgba(0,0,30,.25);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  .ucard:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,30,.4)}
+  .ucard .phw{position:absolute;inset:0;z-index:-2;overflow:hidden;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .ucard:hover .phw{transform:scale(1.06)}
+  .ucard .ph{position:absolute;inset:-2%;background-size:cover;background-position:center 30%;animation:u-kb 22s ease-in-out infinite alternate}
+  @keyframes u-kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-1%)}}
+  .ucard .phw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 25%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.94))}
+  .u-crit{grid-row:1/3}
+  .ucard h3{font-size:clamp(34px,3.4vw,54px);line-height:.92;margin:14px 0 10px;text-transform:uppercase;overflow-wrap:break-word;hyphens:auto}
+  .u-crit h3{font-size:clamp(48px,5.6vw,96px);max-width:12ch}
+  .ucard h3 span{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--white);color:#0a0a0a;padding:5px 10px;border-radius:3px}
+  .chip.new{background:var(--white);color:#0a0a0a}
+  .chip.new i{background:var(--blue);box-shadow:0 0 0 0 rgba(0,0,255,.7);animation-name:u-pulse-b}
+  @keyframes u-pulse-b{70%{box-shadow:0 0 0 10px rgba(0,0,255,0)}100%{box-shadow:0 0 0 0 rgba(0,0,255,0)}}
+  .chip.st{background:var(--blue);color:var(--white);letter-spacing:2px;font-size:13px;padding:3px 9px}
+  .ucard .by{font-family:'Archivo',sans-serif;font-size:14px;opacity:.85;margin-bottom:12px}
+  .ucard .hook{font-style:italic;font-size:clamp(20px,1.9vw,28px);line-height:1.15;margin-bottom:10px}
+  .u-crit .hook{font-size:clamp(24px,2.4vw,36px)}
+  .ucard .ex{font-size:17px;line-height:1.55;opacity:.9;max-width:52ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ucard .more{align-self:flex-start;margin-top:20px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;background:var(--white);color:var(--blue);padding:13px 24px;border-radius:999px;transition:background .2s,color .2s}
+  .ucard:hover .more{background:var(--blue);color:var(--white)}
+  .ucard .go{position:absolute;top:clamp(18px,2vw,26px);right:clamp(18px,2vw,26px);width:52px;height:52px;border-radius:50%;background:var(--white);color:var(--blue);display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;transform:rotate(-45deg);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .2s}
+  .ucard:hover .go{transform:rotate(0) scale(1.08);background:var(--blue);color:var(--white)}
+  .u-cine .go{background:transparent;color:#c8ff2e;box-shadow:inset 0 0 0 2px #c8ff2e}
+  .u-cine:hover .go{background:#c8ff2e;color:#0a0a0a}
+  .u-dos .go{color:#e3263a}
+  .u-dos:hover .go{background:#e3263a;color:var(--white)}
+  .u-dos .chip{background:#e3263a;color:var(--white)}
+  .u-cine{border:0;background:radial-gradient(120% 90% at 100% 0%,#1b1f0d,#0a0a0a 60%);padding-bottom:64px}
+  .u-cine .chip{background:#c8ff2e}
+  .u-cine h3 span{color:#c8ff2e}
+  .u-cine .hook{color:#e9e9e9}
+  .bignum{position:absolute;right:-.04em;bottom:-.2em;z-index:-1;font-size:clamp(150px,16vw,250px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.22);transition:transform .8s cubic-bezier(.2,.7,.2,1),-webkit-text-stroke-color .4s}
+  .u-cine:hover .bignum{transform:translate(-12px,-10px);-webkit-text-stroke-color:rgba(200,255,46,.55)}
+  .fstrip{position:absolute;left:0;right:0;bottom:0;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(200,255,46,.35);background:rgba(200,255,46,.06)}
+  .fstrip>div{display:inline-flex;align-items:center;padding:12px 0;animation:u-mq 26s linear infinite}
+  .fstrip span{font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c8ff2e}
+  .fstrip i{font-style:normal;color:#c8ff2e;margin:0 16px;font-size:11px}
+  @keyframes u-mq{to{transform:translateX(-50%)}}
+  .u-dos h3 span{color:#ff4d5e}
+  .u-dos .ph{background-position:center 0%;transform-origin:50% 0}
+  .u-dos .phw::after{background:linear-gradient(180deg,rgba(10,10,10,.1) 10%,rgba(10,10,10,.75) 45%,rgba(10,10,10,.985) 66%)}
+  .uyear{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px 20px;margin-top:18px;padding:14px 16px 14px 24px;border-radius:8px;background:#0a0a0a;color:#fff;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,30,.3);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .uyear:hover{transform:translateY(-3px)}
+  .uyear::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(200,255,46,.18),transparent);animation:u-sh 4.5s ease-in-out infinite}
+  @keyframes u-sh{0%,55%{left:-40%}100%{left:130%}}
+  .uyear .t{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(24px,2.6vw,34px);line-height:1;white-space:nowrap}
+  .uyear .t span{color:#c8ff2e}
+  .uyear .s{flex:1;font-family:'Archivo',sans-serif;font-size:14px;color:#bdbdbd}
+  .uyear .g{font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;color:#0a0a0a;background:#c8ff2e;border-radius:999px;padding:9px 16px;white-space:nowrap}
+  @media(max-width:760px){.uyear{padding:12px 12px 12px 16px;gap:10px}.uyear .s{display:none}.uyear .t{font-size:24px;flex:1}}
+  @media(prefers-reduced-motion:reduce){.uyear::after{animation:none;display:none}}
+  /* format carré */
+  .ugrid{grid-template-columns:repeat(3,1fr);grid-template-rows:none;min-height:0}
+  .ucard{aspect-ratio:1/1;justify-content:flex-end}
+  .u-crit{grid-row:auto}
+  .ucard .ex{display:none}
+  .ucard h3,.u-crit h3{font-size:clamp(30px,2.7vw,46px);max-width:none;margin:12px 0 8px}
+  .u-crit .hook,.ucard .hook{font-size:clamp(18px,1.55vw,24px)}
+  .ucard .by{font-size:13px;margin-bottom:8px}
+  .ucard .more{margin-top:12px;padding:11px 20px;font-size:14px}
+  .ucard .go{width:46px;height:46px;font-size:20px}
+  .u-cine{padding-bottom:58px}
+  .u-dos .by{display:none}
+  .bignum{font-size:clamp(130px,13vw,210px)}
+  .udots{display:none}
+  @media(max-width:900px){
+    .ugrid{display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-left:clamp(20px,5vw,80px);gap:12px;padding-bottom:6px;scrollbar-width:none;margin:0;max-width:none}
+    .ugrid::-webkit-scrollbar{display:none}
+    .ucard{flex:0 0 min(70%,300px);scroll-snap-align:start;padding:18px}
+    .ucard .go{width:40px;height:40px;font-size:17px;top:14px;right:14px}
+    .ucard .hook,.u-crit .hook{font-size:16px;margin-bottom:4px}
+    .ucard .by{font-size:12px;margin-bottom:4px}
+    .ucard .more{margin-top:8px;padding:9px 16px;font-size:13px}
+    .chip{font-size:10px;padding:4px 8px}.chip.st{font-size:11px}
+    .fstrip>div{padding:9px 0}.u-cine{padding-bottom:46px}
+    .ucard:hover{transform:none}
+    .ucard h3,.u-crit h3{font-size:clamp(24px,7vw,32px);margin:8px 0 6px}
+    .udots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+    .udots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,width .3s}
+    .udots i.on{width:22px;border-radius:4px;background:#fff}
+  }
+  @media(prefers-reduced-motion:reduce){.ucard .ph,.fstrip>div,.ulive i,.chip.new i{animation:none}}
+  /* /une */
+  /* nav-std */
+  nav{position:sticky!important;top:0;z-index:50}
+  nav .wrap{display:flex;align-items:center}
+  nav .links{display:flex;gap:32px;align-items:center;margin-left:auto;order:2}
+  nav .handle{order:3;margin-left:32px;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
+  nav .nl{font-family:'Archivo',sans-serif;font-weight:500;font-size:15px;color:#fff;text-decoration:none;white-space:nowrap}
+  nav .nl:hover{opacity:.7}
+  nav .nl[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+  nav .srch{position:relative;display:flex;align-items:center}
+  nav .srch input{font-family:'Archivo',sans-serif;font-size:14px;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px 7px 32px;width:190px;outline:none;transition:border-color .2s,width .2s;-webkit-appearance:none;appearance:none}
+  nav .srch input::placeholder{color:rgba(255,255,255,.65)}
+  nav .srch input:focus{border-color:#fff;width:230px}
+  nav .srch input::-webkit-search-cancel-button{-webkit-appearance:none}
+  nav .srch svg{position:absolute;left:11px;width:14px;height:14px;stroke:#fff;opacity:.75;pointer-events:none}
+  nav .sres{position:absolute;top:calc(100% + 10px);right:0;width:min(380px,92vw);max-height:70vh;overflow:auto;background:#0a0a0a;border:1.5px solid #2a2a2a;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;z-index:60}
+  nav .sres.on{display:block}
+  nav .sres a{display:block;padding:11px 16px;border-bottom:1px solid #1d1d1d;color:#fff;text-decoration:none;font-family:'Archivo',sans-serif}
+  nav .sres a:last-child{border-bottom:0}
+  nav .sres a:hover,nav .sres a.sel{background:#1f0d10}
+  nav .sres .st{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e3263a}
+  nav .sres .sn{display:block;color:#fff!important;font-size:15px;font-weight:600;margin-top:2px;line-height:1.25}
+  nav .sres .ss{display:block;font-size:13px;color:#9a9a9a!important;margin-top:2px;line-height:1.3}
+  nav .sres .sv{padding:14px 16px;font-family:'Archivo',sans-serif;font-size:14px;color:#9a9a9a}
+  @media(max-width:900px) and (min-width:781px){nav .links{gap:18px}nav .handle{margin-left:18px}}
+  @media(max-width:780px){
+    nav .srch{flex:1;min-width:0;margin-left:4px}
+    nav .srch input,nav .srch input:focus{width:100%;font-size:16px;padding:5px 10px 5px 28px}
+    nav .srch svg{left:9px}
+    nav .sres{position:fixed;left:4vw;right:4vw;width:auto;max-height:60vh}
+    nav .wrap{flex-wrap:wrap;row-gap:10px;padding-top:12px!important;padding-bottom:12px!important}
+    nav .handle{order:2;margin-left:auto;font-size:13px;padding:6px 12px}
+    nav .links{order:3;width:100%;margin-left:0;justify-content:space-between;gap:6px}
+    nav .nl{font-size:14px}
+  }
+  nav .lang{order:3;margin-left:22px;display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em}
+  nav .lang a{color:#fff;text-decoration:none;padding:6px 10px;line-height:1}
+  nav .lang a.on{background:#fff;color:#0a0a0a}
+  nav .lang a:not(.on):hover{background:rgba(255,255,255,.15)}
+  @media(max-width:780px){nav .lang{order:2;margin-left:auto}nav .lang a{padding:6px 11px}}
+  /* /nav-std */
+</style>
+<style id="cards-v2">/* ===== À la une v2 ===== */
+.une .ucard{border-radius:16px!important;box-shadow:0 24px 60px rgba(0,0,40,.35)!important;justify-content:flex-end!important}
+.une .ucard .go{display:none!important}
+.une .ucard .kick{position:absolute;top:20px;left:22px;z-index:3;font:700 11px 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);color:#fff}
+.une .u-crit .kick{color:#fff;background:#0000ff}
+.une .u-cine .kick{color:#0a0a0a;background:#c8ff2e}
+.une .u-dos .kick{color:#fff;background:#e3263a}
+.une .ucard h3{font-size:clamp(30px,2.7vw,42px)!important;line-height:.95!important;margin:0 0 8px!important}
+.une .ucard .hook{font-size:clamp(17px,1.4vw,20px)!important;margin:0!important}
+.une .ucard .by{margin:0 0 6px!important;opacity:.8}
+.une .ucard .chips{margin:0 0 10px!important}
+.une .ucard .more{display:inline-block!important;align-self:flex-start;margin-top:16px!important;padding:0!important;background:none!important;font:700 14px 'Archivo',sans-serif!important;letter-spacing:.04em;border-bottom:2px solid currentColor;padding-bottom:3px!important;border-radius:0!important}
+.une .u-crit .more{color:#fff!important}.une .u-cine .more{color:#c8ff2e!important}.une .u-dos .more{color:#ff6b7a!important}
+.une .ucard .more:after{content:" →"}
+.une .ucard:hover .more{border-bottom-width:4px}
+.une .u-dos .ph{transform:scale(1.32);transform-origin:50% 42%}
+.une .u-dos .phw:after,.une .u-crit .phw:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 30%,rgba(10,10,10,.6) 58%,rgba(10,10,10,.95) 100%)}
+.une .u-cine{background:radial-gradient(120% 90% at 100% 0%,#3b4a00 0%,#151a03 45%,#0a0a0a 80%)!important;border:0!important;overflow:hidden}
+.une .u-cine .ini{position:absolute;top:-.14em;right:-.04em;font-family:'Anton',Impact,sans-serif;font-size:clamp(190px,19vw,300px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(200,255,46,.45);z-index:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.2,1),-webkit-text-stroke-color .4s}
+.une .u-cine:hover .ini{transform:translate(-10px,8px);-webkit-text-stroke-color:rgba(200,255,46,.8)}
+.une .u-cine>*{position:relative;z-index:1}.une .u-cine .ini{position:absolute}.une .u-cine .kick{position:absolute}
+/* ===== Cartes cinéastes v2 ===== */
+a.ccard{position:relative!important;overflow:hidden!important;isolation:isolate;background:#121212!important;border:1px solid #262626!important;outline:0!important;border-radius:14px!important;box-shadow:none!important;justify-content:flex-end!important;transition:background .3s,transform .3s,border-color .3s!important}
+a.ccard:before,a.ccard:after{display:none!important}
+a.ccard .ini{position:absolute;top:-.16em;right:-.02em;z-index:-1;font-family:'Anton',Impact,sans-serif;font-size:clamp(130px,12vw,190px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(200,255,46,.28);pointer-events:none;transition:-webkit-text-stroke-color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+a.ccard h4{color:#fff!important;margin:0 0 6px!important}a.ccard h4 span{color:#c8ff2e!important}
+a.ccard em{color:#a9a9a9!important;font-size:16px!important;line-height:1.3!important}
+a.ccard .label{position:absolute;top:16px;left:18px;margin:0!important;padding:0!important;background:none!important}
+a.ccard .nv{background:#0a0a0a!important;color:#c8ff2e!important;border-radius:999px!important;padding:5px 10px!important;font-size:11px!important;letter-spacing:.14em}
+a.ccard:hover{background:#c8ff2e!important;border-color:#c8ff2e!important;transform:translateY(-4px)!important}
+a.ccard:hover h4,a.ccard:hover h4 span,a.ccard:hover em{color:#0a0a0a!important}
+a.ccard:hover .ini{-webkit-text-stroke-color:rgba(10,10,10,.22);transform:translate(-8px,6px)}
+a.ccard.new{background:#c8ff2e!important;border-color:#c8ff2e!important}
+a.ccard.new h4,a.ccard.new h4 span,a.ccard.new em{color:#0a0a0a!important}
+a.ccard.new .ini{-webkit-text-stroke-color:rgba(10,10,10,.18)}
+a.ccard.new:hover{background:#d6ff5c!important}
+@media(min-width:901px){#cineastes a.ccard,.cgrid a.ccard{min-height:200px!important}#cineastes a.ccard.new{min-height:240px!important}}
+/* ===== Cartes dossiers v2 ===== */
+a.dcard{position:relative!important;isolation:isolate;border-radius:14px!important;outline:0!important;overflow:hidden!important;background-size:cover!important;background-repeat:no-repeat!important;background-position:center 30%!important;justify-content:flex-end!important;transition:transform .3s!important}
+a.dcard:after{content:"";position:absolute;inset:0;z-index:-2;background:inherit;background-size:cover;background-repeat:no-repeat;background-position:center 30%;transform:scale(1.42);transform-origin:50% 58%;transition:transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+a.dcard:hover{transform:translateY(-4px)!important}
+a.dcard:hover:after{transform:scale(1.5)}
+a.dcard:before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(10,10,10,.15) 15%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.96) 100%)!important}
+a.dcard .label{position:absolute;top:16px;left:18px;margin:0!important;padding:0!important;background:none!important}
+a.dcard .nv{background:#e3263a!important;color:#fff!important;border-radius:999px!important;padding:5px 10px!important;font-size:11px!important;letter-spacing:.14em}
+a.dcard h4{color:#fff!important;margin:0 0 6px!important}
+a.dcard h4:before{content:"";display:block;width:34px;height:4px;background:#e3263a;margin-bottom:12px;border-radius:2px;transition:width .3s}
+a.dcard:hover h4:before{width:64px}
+a.dcard h4 span{color:#ff5a6a!important}
+a.dcard em{color:rgba(255,255,255,.85)!important}
+.une .u-dos .ph{transform:scale(1.45)!important;transform-origin:50% 40%!important;animation:none!important}
+.une .u-dos .phw{overflow:hidden}
+@media(max-width:760px){.une .ucard .kick{top:14px;left:14px;font-size:10px;padding:5px 9px}.une .ucard h3{font-size:24px!important}.une .ucard .by{display:none!important}.une .ucard .hook{font-size:15px!important}.une .ucard .more{margin-top:10px!important;font-size:13px!important}.une .ucard .chips{margin:0 0 6px!important}.une .u-cine .ini{font-size:170px}}
+
+a.ccard.new,a.dcard.new{padding-top:58px!important}
+a.ccard.new>div,a.dcard.new>div{margin-top:auto}
+.une .ucard.u-cine{padding-bottom:clamp(22px,2.6vw,38px)!important}
+@media(max-width:760px){.une .ucard.u-cine{padding-bottom:18px!important}}
+</style><style id="cards-home">@media(min-width:901px){#dossiers .dgrid>a.dcard:nth-child(n+7){display:none!important}}
+@media(min-width:901px){
+#dossiers .dgrid{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+#dossiers .dgrid>a.dcard{grid-row:auto!important}
+#dossiers .dgrid>a.dcard.new{grid-column:span 8!important;grid-row:span 2!important}
+#dossiers .dgrid>a.dcard:nth-child(2),#dossiers .dgrid>a.dcard:nth-child(3){grid-column:span 4!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4){grid-column:span 3!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4) h4{font-size:clamp(26px,2.2vw,34px)!important}
+#dossiers .dgrid>a.dcard:nth-child(n+4) em{font-size:15px!important}
+#dossiers .dgrid>a.dcard:nth-child(n+7){display:flex!important}
+#dossiers .dgrid>a.dcard:nth-child(n+8){display:none!important}}
+@media(max-width:760px){#cineastes .head p,#dossiers .head p,#cineastes .head em,#dossiers .head em{font-size:15px!important;line-height:1.35!important;margin-top:6px!important;max-width:34ch}#cineastes .head,#dossiers .head{margin-bottom:16px!important;gap:6px!important}}
+</style><style id="home-clean">#list .yr{display:none!important}.ccard>div,.dcard>div{margin-top:auto}</style><style id="jeu-css">.at{background:#0a0a0a;color:#fff}.at .wrap{max-width:1180px}
+.ah{padding:clamp(48px,7vw,96px) 0 clamp(24px,3vw,40px);background:radial-gradient(90% 120% at 100% 0%,#3d4a00 0%,#1a2000 35%,#0a0a0a 75%)}
+.ah .k{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#c8ff2e}
+.ah h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(56px,10vw,150px);line-height:.86;margin:12px 0 16px}
+.ah h1 span{color:#c8ff2e}.ah p{font-style:italic;font-size:clamp(19px,2vw,26px);max-width:36ch;color:#e6e6e6}
+.ah .go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:700 15px 'Archivo',sans-serif;color:#0a0a0a;background:#c8ff2e;border-radius:999px;padding:11px 20px;text-decoration:none;transition:transform .2s}
+.ah .go:hover{transform:translateY(-2px)}
+.gz{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(56px,8vw,110px)}
+.gc{max-width:900px;margin:0 auto}
+.daily{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#c8ff2e,#9ee600);color:#0a0a0a;border-radius:16px;padding:22px 24px;margin-bottom:18px;cursor:pointer;border:0;width:100%;text-align:left;transition:transform .2s}
+.daily:hover{transform:translateY(-3px) rotate(-.3deg)}
+.daily .dk{font:700 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.daily b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,46px);line-height:.95;margin:4px 0}
+.daily span{font-style:italic;font-size:17px}.daily .dgo{margin-left:auto;font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#c8ff2e;border-radius:999px;padding:12px 20px;white-space:nowrap}
+.daily.done{background:#1b1b1b;color:#fff;border:1.5px solid #c8ff2e}.daily.done .dgo{background:#c8ff2e;color:#0a0a0a}
+.gh{font:700 12px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9e9e9e;margin:24px 0 12px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.modes button{position:relative;display:block;text-align:left;color:#fff;background:#151515;border:1.5px solid #2c2c2c;border-radius:14px;padding:18px 18px 16px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s;min-height:150px}
+.modes button:hover{transform:translateY(-4px) rotate(-.4deg);border-color:#c8ff2e;background:#1a1d10}
+.modes i{display:block;font-style:normal;font-size:30px;margin-bottom:10px}
+.modes b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;line-height:1;margin-bottom:6px}
+.modes span{font-size:15px;color:#bdbdbd;font-style:italic;line-height:1.35;display:block}
+.modes em{position:absolute;top:14px;right:14px;font:700 11px 'Archivo',sans-serif;font-style:normal;letter-spacing:.08em;color:#c8ff2e}
+.rules{margin-top:18px;font-size:16px;color:#a9a9a9;font-style:italic;line-height:1.5}
+.rules b{color:#fff;font-style:normal}
+/* plateau */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;font:700 13px 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9e9e9e}
+.hud .lives{font-size:22px;letter-spacing:2px}.hud .lives .lost{filter:grayscale(1);opacity:.25}
+.hud .stage{color:#0a0a0a;background:#c8ff2e;border-radius:999px;padding:6px 12px}
+.hud .score b{color:#c8ff2e;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:0;vertical-align:-4px;display:inline-block}
+.hud .combo{color:#ff9e2e}
+.screen{position:relative;background:#050505;border:1px solid #262626;border-radius:16px;padding:clamp(22px,3.5vw,40px);overflow:hidden}
+.screen:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.clap{display:flex;gap:10px;align-items:center;font:700 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9ab3ff;margin-bottom:10px}
+.clap s{text-decoration:none;display:inline-block;width:34px;height:14px;background:repeating-linear-gradient(-45deg,#fff 0 6px,#0a0a0a 6px 12px);border-radius:2px}
+.tbar{height:6px;background:#1f1f1f;border-radius:6px;overflow:hidden;margin:0 0 18px}.tbar i{display:block;height:100%;width:100%;background:#c8ff2e;transform-origin:left}
+.tbar.hurry i{background:#ff4d5e}
+.gt{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.4vw,52px);line-height:.95;margin:0 0 14px}
+.gp{font-size:clamp(18px,1.9vw,21px);line-height:1.55;color:#e4e4e4;margin:0}
+.gp .mk{color:#333;letter-spacing:-1px;user-select:none}.gp .hole{display:inline-block;min-width:4.5em;text-align:center;color:#0a0a0a;background:#c8ff2e;border-radius:4px;padding:0 6px;font-style:normal;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
+.gp ol.rob{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.gp ol.rob li{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(17px,1.8vw,21px);line-height:1.05;background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:9px 12px;animation:rin .35s ease}
+@keyframes rin{from{opacity:0;transform:translateY(8px) rotate(-2deg)}to{opacity:1;transform:none}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tiles button{position:relative;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(20px,2.4vw,28px);line-height:1;text-align:left;border:0;border-radius:14px;padding:22px 20px 22px 54px;cursor:pointer;transition:transform .15s,filter .2s,opacity .3s;min-height:84px}
+.tiles button:nth-child(1){background:#c8ff2e;color:#0a0a0a}.tiles button:nth-child(2){background:#0000ff;color:#fff}.tiles button:nth-child(3){background:#fff;color:#0a0a0a}.tiles button:nth-child(4){background:#ff4d5e;color:#0a0a0a}
+.tiles button:nth-child(5){background:#9ab3ff;color:#0a0a0a}.tiles button:nth-child(6){background:#ff9e2e;color:#0a0a0a}
+.tiles button:before{content:attr(data-k);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.18);display:grid;place-items:center;font:700 13px 'Archivo',sans-serif}
+.tiles button:hover:not(:disabled){transform:translateY(-4px) scale(1.02)}
+.tiles button:disabled{cursor:default}
+.tiles button.dim{opacity:.18}.tiles button.cut{opacity:0;pointer-events:none;transform:scale(.8)}
+.tiles button.ok{outline:4px solid #fff;outline-offset:3px;animation:win .5s ease}
+.tiles button.ko{animation:shake .45s ease}
+@keyframes win{40%{transform:scale(1.07)}}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.jok{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.jok button{font:700 14px 'Archivo',sans-serif;color:#fff;background:#1b1b1b;border:1.5px solid #444;border-radius:999px;padding:9px 14px;cursor:pointer;transition:border-color .2s}
+.jok button:hover:not(:disabled){border-color:#c8ff2e}.jok button:disabled{opacity:.3;cursor:default;text-decoration:line-through}
+.verdict{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-6deg) scale(.4);font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(44px,8vw,96px);line-height:.9;padding:10px 22px;border:6px solid currentColor;border-radius:10px;opacity:0;pointer-events:none;z-index:4;white-space:nowrap;background:rgba(5,5,5,.85)}
+.verdict.on{animation:stamp .9s ease forwards}.verdict.good{color:#c8ff2e}.verdict.bad{color:#ff4d5e}
+@keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(2)}25%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(1)}}
+.gf{display:none;margin-top:16px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gf.on{display:flex}.gf p{margin:0;font-style:italic;font-size:18px;color:#cfcfcf;flex:1 1 300px}.gf p a{color:#c8ff2e}
+.gn{font:700 15px 'Archivo',sans-serif;color:#0a0a0a;background:#c8ff2e;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+.gn.o{background:none;color:#c8ff2e;border:1.5px solid #c8ff2e}
+.lvup{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.82);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.lvup.on{opacity:1;pointer-events:auto}.lvup div{text-align:center;transform:scale(.8);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}.lvup.on div{transform:none}
+.lvup small{font:700 13px 'Archivo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9ab3ff}
+.lvup b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(54px,10vw,120px);line-height:.9;color:#c8ff2e;margin:10px 0}
+.lvup p{font-style:italic;font-size:19px;color:#e4e4e4;margin:0}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.gend{text-align:center;background:#111;border:1px solid #262626;border-radius:16px;padding:clamp(24px,4vw,44px)}
+.gend .rk{font:700 13px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9ab3ff}
+.gend .big{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(72px,12vw,130px);line-height:.9;color:#c8ff2e;margin:8px 0}
+.gend h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.4vw,48px);margin:0 0 8px}
+.gend p{font-style:italic;font-size:19px;color:#e4e4e4;margin:0 0 8px}.gend small{display:block;font:14px 'Archivo',sans-serif;color:#9e9e9e;margin-bottom:22px}
+.gend .grid{font-size:30px;letter-spacing:4px;margin:6px 0 14px}
+.gend .lk{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.path{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.path span{font:700 11px 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid #333;color:#666}.path span.on{background:#c8ff2e;color:#0a0a0a;border-color:#c8ff2e}
+@media(max-width:760px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.modes button{min-height:0}}
+@media(max-width:520px){.modes{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.tiles button{min-height:62px;padding:16px 16px 16px 50px}.daily .dgo{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.verdict.on,.tiles button.ok,.tiles button.ko,.conf{animation:none}}
+
+#qfc{scroll-margin-top:96px}.gc [hidden]{display:none!important}
+@media(max-width:520px){#qfc{scroll-margin-top:118px}.hud{flex-wrap:nowrap;gap:6px;font-size:11px;letter-spacing:.04em}.hud .lives{font-size:16px;letter-spacing:0}.hud .stage{padding:5px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}.hud .score b{font-size:22px}.hud .combo{display:none}}
+.modes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modes button[aria-pressed=true]{border-color:#c8ff2e;background:#1a1d10;box-shadow:0 0 0 2px #c8ff2e inset}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.lvls button{text-align:left;color:#fff;background:#151515;border:1.5px solid #2c2c2c;border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .2s,transform .2s}
+.lvls button:hover{transform:translateY(-3px);border-color:#c8ff2e}
+.lvls button b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;line-height:1}
+.lvls button span{display:block;font-style:italic;font-size:15px;color:#bdbdbd;margin-top:4px}
+.lvls button[aria-pressed=true]{background:#c8ff2e;border-color:#c8ff2e;color:#0a0a0a}.lvls button[aria-pressed=true] span{color:#2a3300}
+.gstart{font:700 18px 'Archivo',sans-serif;color:#0a0a0a;background:#c8ff2e;border:0;border-radius:999px;padding:15px 30px;cursor:pointer;transition:transform .2s}.gstart:hover{transform:translateY(-3px) rotate(-1deg)}
+.pbar{height:6px;background:#1f1f1f;border-radius:6px;overflow:hidden;margin:0 0 18px}.pbar i{display:block;height:100%;width:0;background:#c8ff2e;transition:width .5s ease}
+.hud .pos b{color:#fff}
+.fl{list-style:none;margin:0;padding:0;columns:2;column-gap:22px}
+.fl li{break-inside:avoid;display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid #1e1e1e;animation:rin .35s ease both}
+.fl li span{font:700 13px 'Archivo',sans-serif;color:#9ab3ff;min-width:38px}.fl li b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(18px,1.9vw,22px);line-height:1.05}
+.rgrp{font:700 11px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9ab3ff;margin:4px 0 8px}.rgrp+ol{margin-bottom:16px}
+.typ{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.typ input{flex:1 1 260px;min-width:0;font:700 20px 'Archivo',sans-serif;color:#fff;background:#151515;border:2px solid #c8ff2e;border-radius:12px;padding:14px 16px}
+.typ input:focus{outline:none;box-shadow:0 0 0 4px rgba(200,255,46,.25)}
+.typ input.ko{border-color:#ff4d5e;animation:shake .45s ease}.typ input.ok{border-color:#c8ff2e;background:#1d2208}
+.tiles.duo button{min-height:110px;font-size:clamp(24px,3vw,34px)}
+@media(max-width:760px){.lvls{grid-template-columns:1fr}.fl{columns:1}}
+@media(max-width:520px){.modes.two{grid-template-columns:1fr}.lvls button b{font-size:20px}}
+@media(max-width:520px){.gp ol.rob{gap:6px}.gp ol.rob li{font-size:15px;padding:6px 9px}.fl li{padding:5px 0}.fl li b{font-size:17px}}
+
+main.at{min-height:calc(100vh - 170px)}
+
+/* ===== Menu v3 ===== */
+.gstep{display:flex;align-items:center;gap:10px;font:700 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9e9e9e;margin:clamp(14px,2.4vw,26px) 0 12px}
+.gstep span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#c8ff2e;color:#0a0a0a;font-size:12px;letter-spacing:0}
+.gstep:after{content:"";flex:1;height:1px;background:#262626}
+.modes.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.modes button{display:flex;flex-direction:column;min-height:0;padding:0 0 20px;overflow:hidden;background:#111;border:1.5px solid #262626;border-radius:18px;transition:border-color .25s,transform .25s,background .25s}
+.modes button:hover{transform:translateY(-4px);border-color:#5d7a12;background:#141710}
+.modes button[aria-pressed=true]{border-color:#c8ff2e;background:#151a08;box-shadow:0 18px 50px -20px rgba(200,255,46,.45)}
+.modes .art{display:block;position:relative;height:132px;margin-bottom:16px;padding:18px 20px;background:linear-gradient(180deg,#1b1b1b,#111);border-bottom:1px solid #222;overflow:hidden}
+.modes button[aria-pressed=true] .art{background:linear-gradient(180deg,#22290c,#151a08);border-bottom-color:#3a4a10}
+.modes .art:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,transparent,#111)}
+.modes button[aria-pressed=true] .art:after{background:linear-gradient(180deg,transparent,#151a08)}
+.af i{display:flex;align-items:center;gap:12px;margin-bottom:9px;font-style:normal}
+.af s{text-decoration:none;font:700 12px 'Archivo',sans-serif;color:#9ab3ff;width:34px;flex:none}
+.af u{display:block;height:10px;border-radius:5px;background:#3a3a3a;transition:background .3s,width .5s}
+.modes button[aria-pressed=true] .af u{background:#c8ff2e}
+.ar{display:flex!important;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.ar i{margin:0!important;display:block;height:26px;border-radius:7px;border:1.5px solid #3a3a3a;background:#1a1a1a;transition:border-color .3s,background .3s}
+.modes button[aria-pressed=true] .ar i{border-color:#c8ff2e;background:#202a06}
+.modes button[aria-pressed=true] .ar i:nth-child(3n){background:#c8ff2e}
+.modes b{padding:0 20px;font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
+.modes .d{display:block;padding:0 20px;font-size:15px;color:#bdbdbd;font-style:italic;line-height:1.35}
+.modes em{position:absolute;top:12px;right:12px;z-index:2;background:#0a0a0a;border-radius:999px;padding:4px 9px;font-size:10px}
+.modes em:empty{display:none}
+.modes button:before{content:"";position:absolute;top:14px;left:14px;z-index:2;width:22px;height:22px;border-radius:50%;border:2px solid #444;background:#0a0a0a;transition:all .25s}
+.modes button[aria-pressed=true]:before{border-color:#c8ff2e;background:#c8ff2e;box-shadow:inset 0 0 0 4px #0a0a0a}
+.modes .art{padding-left:48px}
+.lvls{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:clamp(18px,2.6vw,28px)}
+.lvls button{position:relative;padding:14px 16px 13px;border-radius:14px;background:#111;border-color:#262626}
+.lvls .pw{display:flex;gap:4px;margin-bottom:10px}
+.lvls .pw s{display:block;width:18px;height:6px;border-radius:3px;background:#333}
+.lvls button[data-l="1"] .pw s:nth-child(-n+1),.lvls button[data-l="2"] .pw s:nth-child(-n+2),.lvls button[data-l="3"] .pw s{background:#c8ff2e}
+.lvls button[aria-pressed=true] .pw s{background:rgba(10,10,10,.2)}
+.lvls button[aria-pressed=true][data-l="1"] .pw s:nth-child(-n+1),.lvls button[aria-pressed=true][data-l="2"] .pw s:nth-child(-n+2),.lvls button[aria-pressed=true][data-l="3"] .pw s{background:#0a0a0a}
+.lvls button span{font-size:14px}
+.gstart{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;font:400 clamp(24px,2.6vw,30px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:18px 24px;border-radius:16px;box-shadow:0 18px 50px -18px rgba(200,255,46,.6);transition:transform .2s,box-shadow .2s}
+.gstart:hover{transform:translateY(-3px);box-shadow:0 24px 60px -18px rgba(200,255,46,.8)}
+.gstart s{display:block;width:38px;height:22px;border-radius:3px;background:repeating-linear-gradient(-45deg,#0a0a0a 0 7px,#c8ff2e 7px 14px);border:2px solid #0a0a0a;transform:rotate(-8deg);transform-origin:left bottom;transition:transform .25s}
+.gstart:hover s{transform:rotate(-22deg)}
+.gend .grid{display:flex;justify-content:center;gap:6px;margin:10px 0 16px;font-size:0}
+.gend .grid i{display:block;width:22px;height:22px;border-radius:5px;background:#c8ff2e}.gend .grid i.b{background:#ff4d5e}.gend .grid i.p{background:#3a3a3a}
+@media(max-width:520px){
+.gz{padding-top:14px}
+.gstep{margin:10px 0 8px;font-size:11px}
+.gstep span{width:20px;height:20px;font-size:11px}
+.modes.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.modes button{padding-bottom:12px;border-radius:14px}
+.modes .art{height:64px;margin-bottom:10px;padding:10px 10px 0 36px}
+.modes button:before{top:9px;left:9px;width:18px;height:18px}
+.af i{gap:6px;margin-bottom:5px}.af s{font-size:9px;width:24px}.af u{height:6px}
+.ar{gap:5px}.ar i{height:15px;border-radius:5px}
+.modes b{padding:0 12px;font-size:19px;margin-bottom:4px}
+.modes .d{padding:0 12px;font-size:12.5px;line-height:1.3}
+.modes em{top:auto;bottom:auto;right:8px;top:8px;font-size:9px;padding:3px 6px}
+.lvls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.lvls button{padding:10px 10px 9px;border-radius:12px}
+.lvls .pw{margin-bottom:7px;gap:3px}.lvls .pw s{width:12px;height:5px}
+.lvls button b{font-size:17px}
+.lvls button span{font-size:12px;line-height:1.2}
+.gstart{padding:14px 18px;font-size:22px;border-radius:14px}
+.gstart s{width:30px;height:18px}
+.gend .grid i{width:18px;height:18px}
+}
+</style><style id="mcompact">
+@media(max-width:760px){
+  .row{padding:12px 0;gap:2px 12px;align-items:center}
+  .row:hover{padding-left:0;padding-right:0}
+  .row .yr{font-size:12px}
+  .row .t{font-size:22px;line-height:1.02}
+  .row .d{font-size:12px;margin-top:3px}
+  .row .h{font-size:15px;line-height:1.3}
+  .row .go{font-size:18px}
+  .cgrid,.dgrid{gap:10px}
+  .ccard,.dcard,.ccard.new,.dcard.new{min-height:0;padding:14px 16px;gap:6px;justify-content:flex-start}
+  .ccard.new,.dcard.new{border-width:2px;outline-width:2px}
+  .ccard .label,.dcard .label{font-size:11px;letter-spacing:.1em}
+  .ccard .nv,.dcard .nv{padding:1px 6px;margin-right:6px}
+  .ccard h4,.dcard h4,.ccard.new h4,.dcard.new h4{font-size:30px;line-height:.95}
+  .ccard em,.dcard em{display:block;font-size:14px;line-height:1.3;margin-top:4px}
+  .ccard .films,.dcard .films{display:none}
+}
+</style>
+<link rel="alternate" hreflang="fr" href="https://cadreum.fr/qui-a-filme.html">
+<link rel="alternate" hreflang="en" href="https://cadreum.fr/en/qui-a-filme.html">
+<link rel="alternate" hreflang="x-default" href="https://cadreum.fr/qui-a-filme.html">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">cadreum</a>
+    <div class="links">
+      <a class="nl" href="critiques.html">Reviews</a>
+      <a class="nl" href="cineastes.html">Filmmakers</a>
+      <a class="nl" href="dossiers.html">Features</a>
+      <a class="nl" href="qui-a-filme.html" aria-current="page">Game</a>
+      <form class="srch" role="search" action="javascript:void(0)" data-root=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Search" aria-label="Search a review, a filmmaker, a feature" autocomplete="off"><div class="sres" role="listbox"></div></form>
+    </div>
+    <span class="lang notranslate" translate="no" aria-label="Langue / Language"><a hreflang="fr" lang="fr" href="../qui-a-filme.html">FR</a><a class="on" hreflang="en" lang="en" href="qui-a-filme.html">EN</a></span>
+  </div>
+</nav>
+<main class="at"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Who shot that? The filmmakers game</h1>
+<div class="wrap gz"><div class="gc" id="qfc" aria-live="polite">
+<div id="gmenu">
+<div class="gstep"><span>1</span>The game</div>
+<div class="modes two" id="gmodes">
+<button type="button" data-m="filmo" aria-pressed="true"><span class="art af" aria-hidden="true"><i><s>1997</s><u style="width:78%"></u></i><i><s>2003</s><u style="width:56%"></u></i><i><s>2011</s><u style="width:88%"></u></i><i><s>2019</s><u style="width:64%"></u></i></span><b>The filmography</b><span class="d">Films and their years. Whose career is this?</span></button>
+<button type="button" data-m="robot" aria-pressed="false"><span class="art ar" aria-hidden="true"><i style="width:46%"></i><i style="width:30%"></i><i style="width:38%"></i><i style="width:26%"></i><i style="width:52%"></i><i style="width:34%"></i></span><b>The identikit</b><span class="d">Their obsessions, their directing. Who's hiding behind them?</span></button>
+</div>
+<div class="gstep"><span>2</span>The level</div>
+<div class="lvls" id="glvls">
+<button type="button" data-l="1" aria-pressed="false"><i class="pw" aria-hidden="true"><s></s><s></s><s></s></i><b>Level 1</b><span>Two names</span></button>
+<button type="button" data-l="2" aria-pressed="true"><i class="pw" aria-hidden="true"><s></s><s></s><s></s></i><b>Level 2</b><span>Four names</span></button>
+<button type="button" data-l="3" aria-pressed="false"><i class="pw" aria-hidden="true"><s></s><s></s><s></s></i><b>Level 3</b><span>Your turn to type</span></button>
+</div>
+<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Action!</button>
+</div>
+<div id="gplay" hidden>
+<div class="hud"><span class="pos">Shot <b id="gr">1</b>/10</span><span class="stage" id="gstage"></span><span class="combo" id="gcombo"></span><span class="score">Score <b id="gsc">0</b></span></div>
+<div class="screen" id="gscreen"><div class="verdict" id="gverdict"></div>
+<div class="clap"><s></s><span id="gclap"></span></div><div class="pbar"><i id="gbi"></i></div>
+<h2 class="gt" id="gt"></h2><div class="gp" id="gp"></div>
+<div class="tiles" id="go"></div>
+<form class="typ" id="gtyp" hidden autocomplete="off"><input id="gin" type="text" placeholder="Filmmaker&#x27;s name" aria-label="Filmmaker&#x27;s name" autocomplete="off" autocapitalize="words" spellcheck="false"><button type="submit" class="gn">Submit</button><button type="button" class="gn o" id="gpass">Skip</button></form>
+<div class="gf" id="gf"><p id="gfb"></p><button class="gn" type="button" id="gnext">Next shot →</button></div>
+</div></div>
+<div id="gend" hidden><div class="gend"><div class="rk" id="gmode"></div><span class="big" id="gfin">0</span><h3 id="grank"></h3><div class="grid" id="ggrid"></div><p id="gmsg"></p><small id="gbest"></small><div class="lk"><button class="gn" type="button" id="gagain">Play again</button><button class="gn o" type="button" id="gmenu2">Change game</button><button class="gn o" type="button" id="gshare">Share</button><a class="gn o" href="cineastes.html">All portraits</a></div></div></div>
+</div></div>
+</main>
+<script id="jeu-data">window.QAF={"g": {"arthur-harari": ["Arthur Harari", [["2016", "Dark Diamond"], ["2021", "Onoda"], ["2026", "The Unknown"]], ["Three investigations on the evidence", "Keeping a fiction going", "Men with no assigned place", "A wrong with no court", "The ending frees no one"], ["A screenwriter first", "Genre taken at face value", "Dialogue as a power struggle", "Scope fully embraced", "Actors put through the wringer"]], "asghar-farhadi": ["Asghar Farhadi", [["2003", "Dancing in the Dust"], ["2004", "Beautiful City"], ["2006", "Fireworks Wednesday"], ["2009", "About Elly"], ["2011", "A Separation"], ["2013", "The Past"], ["2016", "The Salesman"], ["2018", "Everybody Knows"], ["2021", "A Hero"]], ["Fragmented truth", "Responsibility without malice", "The collision of value systems", "Honour as symbolic currency", "The performativity of virtue", "Shame as a dramatic engine", "Children as points of impact", "Groups", "Final irresolution"], ["The opening frontal set-up", "The decisive ellipsis", "The camera at eye level", "Narrative multi-perspectivism", "Little or no music", "The dramaturgy of conversation"]], "bela-tarr": ["Béla Tarr", [["1979", "Family Nest"], ["1981", "The Outsider"], ["1982", "Macbeth (TV film)"], ["1982", "The Prefab People"], ["1985", "Almanac of Fall"], ["1988", "Damnation"], ["1994", "Sátántangó"], ["2000", "Werckmeister Harmonies"], ["2007", "The Man from London"], ["2011", "The Turin Horse"]], ["Decomposition", "The illusion of salvation", "Exhaustion", "Moral impotence", "A time that doesn't move forward", "The disappearance of meaning"], ["Black and white", "Very long takes", "Camera movements", "Slow, constrained bodies", "Dramatic minimalism", "Deep frames saturated with emptiness"]], "bi-gan": ["Bi Gan", [["2015", "Kaili Blues"], ["2018", "Long Day's Journey into Night"], ["2025", "Resurrection"]], ["Absence as presence", "Renunciation rather than resolution", "Loving", "Time as a wound", "Memory", "Loss"], ["The long take", "A radical economy of speech", "Temporality", "Editing by resonance", "A fluid glide"]], "cesar-diaz": ["César Díaz", [["2010", "Semillas de cenizas (doc)"], ["2014", "Territorio liberado (doc)"], ["2019", "Our Mothers"], ["2024", "Mexico 86"]], ["The mothers' silence", "Heroic fathers, absent fathers", "Autobiography by proxy", "The cell before the family", "Papers and bones", "The child", "War", "The investigation"], ["Each film bears its date", "Faces that have lived", "No postcard", "Two steps closer", "The massacre is heard"]], "charline-bourgeois-tacquet": ["Charline Bourgeois-Tacquet", [["2018", "Pauline Enslaved"], ["2021", "Anaïs in Love"], ["2026", "A Woman's Life"]], ["The older lover, then the reverse", "Desire as a means of transport", "Sexual orientation as a non-issue", "Settling in at other people's", "The sick mother"], ["The story moves forward on foot", "Talking so as not to stop", "Comedy as a false window", "Writing made to measure for a body", "Summer as general lighting"]], "chloe-zhao": ["Chloé Zhao", [["2015", "Songs My Brothers Taught Me"], ["2017", "The Rider"], ["2020", "Nomadland"], ["2021", "Eternals"], ["2025", "Hamnet"]], ["Deconstructing American myths", "A community without a project", "An identity defined by a disappearance", "Humanism", "Resilience", "Causes off screen"], ["A story built on impediment", "The documentary-fiction hybrid", "The primacy of the real body", "A circular dramaturgy", "Aestheticising precarity", "A contemplative use of landscape"]], "christopher-nolan": ["Christopher Nolan", [["1998", "Following"], ["2000", "Memento"], ["2002", "Insomnia"], ["2005", "Batman Begins"], ["2006", "The Prestige"], ["2008", "The Dark Knight"], ["2010", "Inception"], ["2012", "The Dark Knight Rises"], ["2014", "Interstellar"], ["2017", "Dunkirk"], ["2020", "Tenet"], ["2023", "Oppenheimer"]], ["Time", "Manipulated, fallible memory", "Mourning a beloved woman", "Obsession and sacrifice", "Duality and the double", "The hero's moral ambiguity", "The individual facing History", "Reality"], ["Non-linear structure", "Parallel editing", "The final cross-cutting", "Music", "Large-scale practical effects", "The final twist", "Dense exposition", "Visual style"]], "coralie-fargeat": ["Coralie Fargeat", [["2014", "Reality+"], ["2017", "Revenge"], ["2024", "The Substance"]], [], ["One premise, no way out", "The video store taken at its word", "The guilty get the lines", "Never cut before the nausea", "Macro as a scalpel", "Endurance, not nuance", "Horror in the sweet aisle", "The body in spare parts"]], "craig-gillespie": ["Craig Gillespie", [["2007", "Mr. Woodcock"], ["2007", "Lars and the Real Girl"], ["2011", "Fright Night"], ["2014", "Million Dollar Arm"], ["2016", "The Finest Hours"], ["2017", "I, Tonya"], ["2021", "Cruella"], ["2023", "Dumb Money"]], ["The transgressive woman judged by society", "Class violence and poverty", "Celebrity as a destructive factory", "The characters' loneliness", "The outsider against a system that despises him"], ["Period reconstruction", "The advertising aesthetic", "The black-comedy tone", "Music-video editing", "Direct address", "Casting", "Multiplying points of view"]], "cristian-mungiu": ["Cristian Mungiu", [["2002", "Occident"], ["2007", "4 Months, 3 Weeks and 2 Days"], ["2009", "Tales from the Golden Age"], ["2012", "Beyond the Hills"], ["2016", "Graduation"], ["2022", "R.M.N."], ["2026", "Fjord"]], ["Systemic, invisible oppression", "Control of bodies", "Diffuse, internalised violence", "The legacy of the past", "Moral dilemma and compromise", "The collective as an oppressive entity", "The erasure of traumatic events"], ["The long take", "An observing camera", "No non-diegetic music", "The importance of off-screen space", "Pared-down, functional dialogue", "Minimalist editing", "Light and colour", "Realistic, functional settings", "The refusal of catharsis"]], "david-lynch": ["David Lynch", [["1977", "Eraserhead"], ["1980", "The Elephant Man"], ["1984", "Dune"], ["1986", "Blue Velvet"], ["1990", "Wild at Heart"], ["1992", "Twin Peaks: Fire Walk with Me"], ["1997", "Lost Highway"], ["1999", "A true story"], ["2001", "Mulholland Drive"], ["2006", "Inland Empire"]], ["Dream and reality", "Secrets", "Fractured identities and doubles", "Women in distress", "Liminal spaces", "Symbolic objects", "Everyday life perverted", "Innocence corrupted", "Sexuality", "Male figures", "Love"], ["Laconic, ambiguous dialogue", "Sound design", "Ornate sets", "Fusing realism and surrealism", "Genre transgression", "Dreamlike narrative structures"]], "denis-villeneuve": ["Denis Villeneuve", [["1998", "August 32nd on Earth"], ["2000", "Maelström"], ["2009", "Polytechnique"], ["2010", "Incendies"], ["2013", "Prisoners"], ["2013", "Enemy"], ["2015", "Sicario"], ["2016", "Arrival"], ["2017", "Blade Runner 2049"], ["2021", "Dune"], ["2024", "Dune: Part Two"], ["2026", "Dune: Part Three"]], ["Missing person", "A woman among the guns", "A crawling bestiary", "The Lord's Prayer and the rifle", "Territories", "A messiah", "The cartel and the spice", "Grammar as a weapon", "A preview of destiny"], ["Rereading everything backwards", "Lines like oracles", "Closed faces, open hands", "The man at the foot of the monolith", "Air that's hard to breathe", "The blockbuster in a cassock", "The monster in negative"]], "emerald-fennell": ["Emerald Fennell", [["2020", "Promising Young Woman"], ["2023", "Saltburn"], ["2026", "Wuthering Heights"]], ["The normalisation of evil", "The performativity of gender", "A punitive morality"], ["Pop aesthetics as a decoy", "Genre hybridisation", "Staging the gaze", "Theatrical confrontations"]], "gregg-araki": ["Gregg Araki", [["1987", "Three Bewildered People in the Night"], ["1989", "The Long Weekend (O'Despair)"], ["1992", "The Living End"], ["1993", "Totally F***ed Up"], ["1995", "The Doom Generation"], ["1997", "Nowhere"], ["1999", "Splendor"], ["2004", "Mysterious Skin"], ["2007", "Smiley Face"], ["2010", "Kaboom"], ["2014", "White Bird"], ["2026", "I Want Your Sex"]], ["The apocalypse as weather report", "Drugs open no doors", "No one explains themselves", "The adults are empty boxes", "The trio holds, the couple breaks", "Conspiracy as a form of hope", "The suspense is about the past", "Someone always arrives too late"], ["The setting speaks before the bodies", "The editing stops at the bed", "A soundtrack ahead of the scene", "Violence with no build-up or aftermath", "Every film ends standing still", "Inserts that explain nothing", "A face held as a constant"]], "gus-van-sant": ["Gus Van Sant", [["1985", "Mala Noche"], ["1989", "Drugstore Cowboy"], ["1991", "My Own Private Idaho"], ["1993", "Even Cowgirls Get the Blues"], ["1995", "To Die For"], ["1997", "Good Will Hunting"], ["1998", "Psycho"], ["2000", "Finding Forrester"], ["2002", "Gerry"], ["2003", "Elephant"], ["2005", "Last Days"], ["2007", "Paranoid Park"], ["2008", "Milk"], ["2011", "Restless"], ["2012", "Promised Land"], ["2015", "The Sea of Trees"], ["2018", "Don't Worry, He Won't Get Far on Foot"], ["2025", "Dead Man's Wire"]], ["American solitudes", "Youth in suspension", "Wandering", "The event without a cause", "Visibility", "Death as horizon"], ["Expressive neutrality", "The blend", "Banal settings", "The Steadicam", "Time", "The long take"]], "hayao-miyazaki": ["Hayao Miyazaki", [["1979", "The Castle of Cagliostro"], ["1984", "Nausicaä of the Valley of the Wind"], ["1986", "Castle in the Sky"], ["1988", "My Neighbor Totoro"], ["1989", "Kiki's Delivery Service"], ["1992", "Porco Rosso"], ["1997", "Princess Mononoke"], ["2001", "Spirited Away"], ["2004", "Howl's Moving Castle"], ["2008", "Ponyo"], ["2013", "The Wind Rises"], ["2023", "The Boy and the Heron"]], ["Childhood", "The refusal of black and white", "The marvellous and the real side by side", "Ecology", "War", "Aviation", "The independent woman"], ["Staging verticality", "Movement", "Attention to gesture", "Sensory animation", "Landscape"]], "hirokazu-kore-eda": ["Hirokazu Kore-eda", [["1995", "Maborosi"], ["1998", "After Life"], ["2001", "Distance"], ["2004", "Nobody Knows"], ["2006", "Hana"], ["2008", "Still Walking"], ["2009", "Air Doll"], ["2011", "I Wish"], ["2013", "Like Father, Like Son"], ["2015", "Our Little Sister"], ["2016", "After the Storm"], ["2017", "The Third Murder"], ["2018", "Shoplifters"], ["2019", "The Truth"], ["2022", "Broker"], ["2023", "Monster"], ["2026", "Sheep in the Box"]], ["Family", "Filiation put to the test", "Absence", "Childhood as an absorbent surface", "Diffuse responsibility", "Truth", "The emotional economy of capitalism", "Repair"], ["Modesty", "Domestic space", "Duration", "The frame slightly withdrawn", "Restrained direction of actors"]], "isao-takahata": ["Isao Takahata", [["1968", "Horus: Prince of the Sun"], ["1981", "Chie the Brat"], ["1982", "Gauche the Cellist"], ["1987", "The Story of Yanagawa's Canals"], ["1988", "Grave of the Fireflies"], ["1991", "Only Yesterday"], ["1994", "Pompoko"], ["1999", "My Neighbors the Yamadas"], ["2013", "The Tale of the Princess Kaguya"]], ["Childhood", "The erosion of solidarity", "The ambiguity of adults", "Disappearing worlds", "Care"], ["Graphic registers", "The collective", "The contrast of gentleness and violence", "Settings partly erased", "Naturalism"]], "james-cameron": ["James Cameron", [["1982", "Piranha II: The Spawning"], ["1984", "The Terminator"], ["1986", "Aliens"], ["1989", "The Abyss"], ["1991", "Terminator 2: Judgment Day"], ["1994", "True Lies"], ["1997", "Titanic"], ["2009", "Avatar"], ["2022", "Avatar: The Way of Water"], ["2025", "Avatar: Fire and Ash"]], ["The ambivalence of technology", "Hybrid identity", "Human and machine", "Parenthood", "Heroism", "Social microcosms"], ["Disaster", "Integrated technology", "Extreme materiality", "Expansion and contraction", "The body subjected to matter"]], "james-gray": ["James Gray", [["1994", "Little Odessa"], ["2000", "The Yards"], ["2007", "We Own the Night"], ["2008", "Two Lovers"], ["2013", "The Immigrant"], ["2016", "The Lost City of Z"], ["2019", "Ad Astra"], ["2022", "Armageddon Time"]], ["My brother, my creditor", "The father sits in judgement", "Loving to change address", "Fear of the living room", "The American dream", "The fold has bars", "Guilty by proxy", "Prejudice in a three-piece suit", "Talent", "English as a foreign language"], ["Aeschylus in Queens", "A crime thriller as façade", "Confessions through the grille", "Headliners, heads down", "Rembrandt at the dry cleaner's", "A calendar stopped under Reagan", "The engine off screen"]], "jane-schoenbrun": ["Jane Schoenbrun", [["2021", "We're All Going to the World's Fair"], ["2024", "I Saw the TV Glow"], ["2026", "Teenage Sex and Death at Camp Miasma"]], ["TV as liturgy", "Alone, but networked", "The guide", "The catalogue does the educating", "The body as an ill-fitting costume", "Dying to finally be born"], ["The real film", "Fear", "Speaking only to the lens", "Lit by what they watch", "After bedtime", "A child's-bedroom colour chart", "Handmade monsters", "The score"]], "jean-pierre-jeunet": ["Jean-Pierre Jeunet", [["1991", "Delicatessen"], ["1995", "The City of Lost Children"], ["1997", "Alien Resurrection"], ["2001", "Amélie"], ["2004", "A Very Long Engagement"], ["2009", "Micmacs"], ["2013", "The Young and Prodigious T. S. Spivet"], ["2022", "Bigbug"]], ["Orphans", "Love as a treasure hunt", "Mass-produced monsters", "Evil keeps a shop", "War as a layer cake", "The childhood deposit", "A salvaged family"], ["Carné in the shop window", "Portraits as shopping lists", "Genres as fairy tales", "A voice-over", "The museum of mugs", "A confectioner's palette", "The wide angle at point-blank range", "A jar", "Dominoes as dramaturgy"]], "jim-jarmusch": ["Jim Jarmusch", [["1980", "Permanent Vacation"], ["1984", "Stranger Than Paradise"], ["1986", "Down by Law"], ["1989", "Mystery Train"], ["1991", "Night on Earth"], ["1995", "Dead Man"], ["1999", "Ghost Dog: The Way of the Samurai"], ["2003", "Coffee and Cigarettes"], ["2005", "Broken Flowers"], ["2009", "The Limits of Control"], ["2013", "Only Lovers Left Alive"], ["2016", "Paterson"], ["2019", "The Dead Don't Die"], ["2025", "Father, Mother, Sister, Brother"]], ["Movement without transformation", "The fatigue of cultural myths", "Drifting as a way of life", "A violence without grandeur", "Accepting incompleteness", "Loneliness"], ["Self-contained sequences", "Static shots", "A stretched temporality", "Humour through misfit", "Dysfunctional dialogue", "Flat acting"]], "kaouther-ben-hania": ["Kaouther Ben Hania", [["2010", "Imams Go to School (doc)"], ["2014", "Challat of Tunis"], ["2016", "Zaineb Hates the Snow (doc)"], ["2017", "Beauty and the Dogs"], ["2020", "The Man Who Sold His Skin"], ["2023", "Four Daughters"], ["2025", "The Voice of Hind Rajab"]], ["The friction between truth and representation", "A diffuse institutional violence", "The body as territory", "Testimony as an ethical act", "The impact of procedures", "A critique of media logic", "Displaced identities", "A gaze under ethical tension"], ["The documentary-fiction hybrid", "A visible set-up", "Discontinuous, analytical editing", "Multiple juxtaposed images"]], "kristoffer-borgli": ["Kristoffer Borgli", [["2017", "DRIB"], ["2022", "Sick of Myself"], ["2023", "Dream Scenario"]], ["The attention economy", "An identity shaped by the collective gaze", "Rivalry within the couple and among loved ones"], ["Clinical direction", "The fantastic bursting into everyday life", "Bodies filmed in their vulnerability", "Embarrassment as a comic device", "A disturbed realism"]], "lukas-dhont": ["Lukas Dhont", [["2018", "Girl"], ["2022", "Close"], ["2026", "Coward"]], ["The law of the locker room", "Small acts of cowardice", "Self-harm", "The ambiguity of care", "Inner loneliness", "Peace and war", "Fragile identity", "The social injunction", "Male tenderness", "Identity as performance"], ["Forever the new kids", "Smuggled melodrama", "Speaking low, or not at all", "The imposed calendar", "First-time actors", "The worst happens elsewhere", "Suspended time", "Broad sunshine", "The couple is built in the edit"]], "maggie-gyllenhaal": ["Maggie Gyllenhaal", [["2021", "The Lost Daughter"]], ["Guilt without resolution", "An unreconciled female desire", "Women who fail the norm", "The refusal of black and white"], ["The camera up close", "The past bursting in", "Actresses at the centre"]], "marjane-satrapi": ["Marjane Satrapi", [["2007", "Persepolis (with Vincent Paronnaud)"], ["2011", "Chicken with Plums (with Vincent Paronnaud)"], ["2012", "The Gang of the Jotas"], ["2014", "The Voices"], ["2019", "Radioactive"], ["2024", "Paradis Paris"]], ["The individual against regimes of control", "Exile and double belonging", "Death tamed", "Humour as the politeness of despair"], ["The fairy tale, a truth beyond realism", "Mixing registers"]], "na-hong-jin": ["Na Hong-jin", [["2008", "The Chaser"], ["2010", "The Yellow Sea"], ["2016", "The Wailing"], ["2026", "Hope"]], ["The State as an extra", "Credit, interest, corpses", "Butchery on every floor", "Same trade, different rank", "The convenient culprit", "The gods on voicemail", "Virility running on empty", "The devil prefers the short-sighted"], ["Laid off before the interval", "Bait, hook, landing net", "What the subtitles erase", "Cardio for the damned", "Tonal instability", "Insistent materiality", "Always one murder behind", "Geography as a trap", "The gradual animalisation of bodies"]], "nathan-ambrosioni": ["Nathan Ambrosioni", [["2014", "Hostile"], ["2016", "Therapy"], ["2018", "Paper Flags"], ["2023", "Toni"], ["2025", "The Kids Are Fine"]], ["Motherhood", "Absence as a narrative engine", "Sibling bonds", "Reintegration"], ["An economy of pathos", "Tight framing on faces", "Using the car", "Domestic spaces"]], "park-chan-wook": ["Park Chan-wook", [["1992", "The Moon Is... the Sun's Dream"], ["1997", "Trio"], ["2000", "Joint Security Area"], ["2002", "Sympathy for Mr. Vengeance"], ["2003", "Oldboy"], ["2005", "Lady Vengeance"], ["2006", "I'm a Cyborg, But That's OK"], ["2009", "Thirst"], ["2013", "Stoker"], ["2016", "The Handmaiden"], ["2022", "Decision to Leave"]], ["Violence as a loss of energy", "Language at the origin of disaster", "Desire as a force of disorder", "The impossibility of a neutral truth", "Revenge", "Male figures", "Female figures"], ["The geometrisation of bodies", "Narrative fragmentation", "Space and place", "The primacy of cognitive off-screen space", "An aesthetic of excess"]], "pedro-almodovar": ["Pedro Almodóvar", [["1980", "Pepi, Luci, Bom and Other Girls Like Mom"], ["1982", "Labyrinth of Passion"], ["1983", "Dark Habits"], ["1984", "What Have I Done to Deserve This?"], ["1986", "Matador"], ["1987", "Law of Desire"], ["1988", "Women on the Verge of a Nervous Breakdown"], ["1990", "Tie Me Up! Tie Me Down!"], ["1991", "High Heels"], ["1993", "Kika"], ["1995", "The Flower of My Secret"], ["1997", "Live Flesh"], ["1999", "All About My Mother"], ["2002", "Talk to Her"], ["2004", "Bad Education"], ["2006", "Volver"], ["2009", "Broken Embraces"], ["2011", "The Skin I Live In"], ["2013", "I'm So Excited!"], ["2016", "Julieta"], ["2019", "Pain and Glory"], ["2021", "Parallel Mothers"], ["2024", "The Room Next Door"]], ["In an identity crisis", "The exposed body", "Hyper-emotionality", "Self-aware theatricality", "Moral ambivalence", "The bond with the mother", "Resilience", "Belonging to the margins", "A complex relationship to truth", "Memory and time", "Sexual identities and desires", "Autobiography"], []], "peter-jackson": ["Peter Jackson", [["1987", "Bad Taste"], ["1989", "Meet the Feebles"], ["1992", "Braindead"], ["1994", "Heavenly Creatures"], ["1995", "Forgotten Silver"], ["1996", "The Frighteners"], ["2001", "The Lord of the Rings: The Fellowship of the Ring"], ["2002", "The Lord of the Rings: The Two Towers"], ["2003", "The Lord of the Rings: The Return of the King"], ["2005", "King Kong"], ["2009", "The Lovely Bones"], ["2012", "The Hobbit: An Unexpected Journey"], ["2013", "The Hobbit: The Desolation of Smaug"], ["2014", "The Hobbit: The Battle of the Five Armies"], ["2018", "They Shall Not Grow Old"]], ["Blowing up institutions", "The grotesque", "From the monstrous to the psyche", "Moral ambivalence", "Corrupting temptation", "The innocent facing excess", "The fellowship"], ["Material excess", "Punk, handcrafted filmmaking", "Hybrid registers", "Growing technical mastery", "Alternating intimacy and gigantism", "Dramatic verticality", "Technological gigantism", "The moral architecture of settings", "Staging the gaze", "Expansive duration"]], "quentin-dupieux": ["Quentin Dupieux", [["2001", "Nonfilm"], ["2007", "Steak"], ["2010", "Rubber"], ["2012", "Wrong"], ["2013", "Wrong Cops"], ["2014", "Reality"], ["2018", "Keep an Eye Out"], ["2019", "Deerskin"], ["2020", "Mandibles"], ["2022", "Incredible But True"], ["2022", "Smoking Causes Coughing"], ["2023", "Yannick"], ["2023", "Daaaaaalí !"], ["2024", "The Second Act"], ["2025", "The Piano Accident"], ["2026", "Full Phil"]], ["Absurdity as the inner logic of the world", "A gentle critique of cinema", "Monomaniacal obsession", "Fragile, grotesque masculinity", "Happy stupidity", "The contract between author and viewer", "The failure of reason"], ["Refusing narrative thickness", "Minimalist direction", "The everyday object transformed", "Absurd dialogue", "Film within film", "Casting famous actors"]], "ridley-scott": ["Ridley Scott", [["1977", "The Duellists"], ["1979", "Alien"], ["1982", "Blade Runner"], ["1985", "Legend"], ["1987", "Someone to Watch Over Me"], ["1989", "Black Rain"], ["1991", "Thelma & Louise"], ["1992", "1492: Conquest of Paradise"], ["1996", "White Squall"], ["1997", "G.I. Jane"], ["2000", "Gladiator"], ["2001", "Hannibal"], ["2001", "Black Hawk Down"], ["2003", "Matchstick Men"], ["2005", "Kingdom of Heaven"], ["2006", "A Good Year"], ["2007", "American Gangster"], ["2008", "Body of Lies"], ["2010", "Robin Hood"], ["2012", "Prometheus"], ["2013", "The Counselor"], ["2014", "Exodus: Gods and Kings"], ["2015", "The Martian"], ["2017", "Alien: Covenant"], ["2017", "All the Money in the World"], ["2021", "The Last Duel"], ["2021", "House of Gucci"], ["2023", "Napoleon"], ["2024", "Gladiator II"]], ["No one holds their rank", "The price is learned too late", "No solidarity comes free", "The father is a manufacturer", "The women apply the rules", "The survivor inherits a void", "The meal is a tribunal"], ["Scale crushes the entrance", "The crane rising vertically", "A shaft of light through smoke", "A single colour per world", "Impact at a fast shutter speed", "The crowd in the background", "The sublime needs the petty", "None of his films is finished"]], "robert-zemeckis": ["Robert Zemeckis", [["1978", "I Wanna Hold Your Hand"], ["1980", "Used Cars"], ["1984", "Romancing the Stone"], ["1985", "Back to the Future"], ["1988", "Who Framed Roger Rabbit"], ["1989", "Back to the Future Part II"], ["1990", "Back to the Future Part III"], ["1992", "Death Becomes Her"], ["1994", "Forrest Gump"], ["1997", "Contact"], ["2000", "What Lies Beneath"], ["2000", "Cast Away"], ["2004", "The Polar Express"], ["2007", "Beowulf"], ["2009", "A Christmas Carol"], ["2012", "Flight"], ["2015", "The Walk"], ["2016", "Allied"], ["2018", "Welcome to Marwen"], ["2020", "The Witches"], ["2022", "Pinocchio"], ["2024", "Here"]], ["Time", "The individual facing the great historical narratives", "The quest for contact", "Innocence", "American history", "The collision of rationality and belief"], ["A fascination with technological innovation", "Impossible camera moves", "Legible direction", "The contrast between the marvellous and the real"]], "sam-raimi": ["Sam Raimi", [["1981", "The Evil Dead"], ["1985", "Crimewave"], ["1987", "Evil Dead II"], ["1990", "Darkman"], ["1993", "Army of Darkness"], ["1995", "The Quick and the Dead"], ["1998", "A Simple Plan"], ["1999", "For Love of the Game"], ["2000", "The Gift"], ["2002", "Spider-Man"], ["2004", "Spider-Man 2"], ["2007", "Spider-Man 3"], ["2009", "Drag Me to Hell"], ["2013", "Oz the Great and Powerful"], ["2022", "Doctor Strange in the Multiverse of Madness"]], ["The illusion of rational control", "Responsibility as a burden", "Doubled figures", "A fundamental injustice", "Heroism"], ["The avowed theatricality of the antagonists", "Genre hybridisation", "A hostile urban or domestic space", "The grotesque as a visual engine", "Slapstick bodies", "Expressive editing"]], "sebastien-vanicek": ["Sébastien Vaniček", [["2012", "Marave Nachave (mid-length)"], ["2015", "299 792 458 m/s (short)"], ["2015", "Mayday (short)"], ["2018", "Crocs (short)"], ["2021", "Pas bouger (short)"], ["2023", "Infested"]], ["The fellowship", "Ordinary violence before the extraordinary", "The pet", "Genre as a vehicle for a message"], ["Physical immersion", "The long take as a tool of terror", "Chamber pieces", "Realism as a foundation", "The everyday object as a weapon", "Practical effects rather than all-digital", "French identity"]], "sofia-coppola": ["Sofia Coppola", [["1999", "The Virgin Suicides"], ["2003", "Lost in Translation"], ["2006", "Marie Antoinette"], ["2010", "Somewhere"], ["2013", "The Bling Ring"], ["2017", "The Beguiled"], ["2020", "On the Rocks"], ["2023", "Priscilla"]], ["Five-star boredom", "Lace cages", "Existential drifting", "Hedonism as anaesthetic", "Daddy's a star", "Fourteen", "Unmade beds, nothing done", "Husbands away on business", "Girls in a gang", "The boys look, in vain"], ["Arrive, wait, leave", "Confining framing", "Everything bathed in pastel", "The wardrobe", "The music video takes over", "Versailles goes post-punk", "A static shot on emptiness", "The star plays their reflection"]], "steven-spielberg": ["Steven Spielberg", [["1964", "Firelight"], ["1971", "Duel"], ["1974", "The Sugarland Express"], ["1975", "Jaws"], ["1977", "Close Encounters of the Third Kind"], ["1979", "1941"], ["1981", "Raiders of the Lost Ark"], ["1982", "E.T. the Extra-Terrestrial"], ["1983", "Twilight Zone: The Movie (segment 2)"], ["1984", "Indiana Jones and the Temple of Doom"], ["1985", "The Color Purple"], ["1987", "Empire of the Sun"], ["1989", "Indiana Jones and the Last Crusade"], ["1989", "Always"], ["1991", "Hook"], ["1993", "Jurassic Park"], ["1993", "Schindler's List"], ["1997", "The Lost World: Jurassic Park"], ["1997", "Amistad"], ["1998", "Saving Private Ryan"], ["2001", "A.I. Artificial Intelligence"], ["2002", "Minority Report"], ["2002", "Catch Me If You Can"], ["2004", "The Terminal"], ["2005", "War of the Worlds"], ["2005", "Munich"], ["2008", "Indiana Jones and the Kingdom of the Crystal Skull"], ["2011", "The Adventures of Tintin"], ["2011", "War Horse"], ["2012", "Lincoln"], ["2015", "Bridge of Spies"], ["2016", "The BFG"], ["2017", "The Post"], ["2018", "Ready Player One"], ["2021", "West Side Story"], ["2022", "The Fabelmans"]], ["The child as the central figure of perception", "The absent or failing father", "Encountering the Other", "Moral debt", "The institution as obstacle", "Wonder before worlds", "Adventure", "Technology as a double-edged sword", "Communities in crisis", "A hesitant heroism", "Vulnerable bodies"], ["The gaze as an emotional anchor", "Light from outside", "Handheld camera in sequences of chaos", "The horizontal pan of discovery", "Off-screen space as a generator of fear", "Exposition in a domestic setting", "Alternating saturation and minimalism", "Commemorative epilogues"]], "tarkovski": ["Andreï Tarkovski", [["1962", "Ivan's Childhood"], ["1966", "Andrei Rublev"], ["1972", "Solaris"], ["1975", "Mirror"], ["1979", "Stalker"], ["1983", "Tempo di viaggio"], ["1983", "Nostalghia"], ["1986", "The Sacrifice"]], ["The house you can't move back into", "The father is missing, his voice remains", "Water falls indoors", "A contract signed with no one", "The collective produces, the individual pays", "The body breaks down", "The artist stops working", "A child holds the last shot", "What kills stays off screen"], ["The shot refuses to cut", "The camera leaves the actors", "The image regime", "A story cut into chapters", "Genre as a pass", "Dialogue as sermons", "Two and a half hours, minimum", "The same faces, film after film"]], "terrence-malick": ["Terrence Malick", [["1973", "Badlands"], ["1978", "Days of Heaven"], ["1998", "The Thin Red Line"], ["2005", "The New World"], ["2011", "The Tree of Life"], ["2012", "To the Wonder"], ["2015", "Knight of Cups"], ["2016", "Voyage of Time: Life's Journey"], ["2017", "Song to Song"], ["2019", "A Hidden Life"]], ["A fixed-term Eden", "The house as mourning", "Strangers and pilgrims", "Breaking into America", "The myth of the West revised", "Grace against nature", "Conscience says no", "One soul for all", "The wonder of existing", "A God with no address"], ["The script is optional", "The scissors write the film", "Memories, not scenes", "Whispering", "The sun in the lead role", "The camera at the nape of the neck", "Bodies exposed to reality", "The scene waits", "The rest of the living world", "Hands"]], "ti-west": ["Ti West", [["2005", "The Roost"], ["2007", "Trigger Man"], ["2009", "Cabin Fever 2: Spring Fever"], ["2009", "The House of the Devil"], ["2011", "The Innkeepers"], ["2013", "The Sacrament"], ["2016", "In a Valley of Violence"], ["2022", "X"], ["2022", "Pearl"], ["2024", "MaXXXine"]], ["Hollywood or the axe", "Moral panic", "Gerontocracy at gunpoint", "Lights, camera, massacre", "Families, I hate you", "Everything must go", "The wages of fear", "The moult", "Death, blooper-reel version"], ["An hour-long fuse", "B-movie forger", "The lampshade", "The headliners' graveyard", "Every room but one", "Chit-chat before the slaughterhouse"]], "valeska-grisebach": ["Valeska Grisebach", [["2001", "Be My Star"], ["2006", "Longing"], ["2026", "The Dreamed Adventure"]], ["The wrong with no court", "Everyone wants to be chosen", "Sitting at other people's table", "The man recites a learned role", "Clumsiness", "No authority comes", "Everyone lies about their past", "History fits into a landscape"], ["Faces with no filmography", "The silence before the answer", "Light", "As banal as possible", "The set hasn't been tidied"]], "wong-kar-wai": ["Wong Kar-wai", [["1988", "As Tears Go By"], ["1990", "Days of Being Wild"], ["1994", "Chungking Express"], ["1994", "Ashes of Time"], ["1995", "Fallen Angels"], ["1997", "Happy Together"], ["2000", "In the Mood for Love"], ["2004", "2046"], ["2007", "My Blueberry Nights"], ["2013", "The Grandmaster"]], ["It all starts with adultery", "What goes unsaid", "Rented rooms, never a home", "Night jobs", "Going far so as not to come back", "Feelings have a date"], ["Smoking while waiting", "It rains at every decision", "Two stories that don't touch", "Genre emptied of its engine", "Twenty dresses for ten evenings", "The city as a spotlight", "Step-printing", "Working the dialogue", "Frames within the frame", "Wearing the actor down to a confession"]], "xavier-dolan": ["Xavier Dolan", [["2009", "I Killed My Mother"], ["2010", "Heartbeats"], ["2012", "Laurence Anyways"], ["2013", "Tom at the Farm"], ["2014", "Mommy"], ["2016", "It's Only the End of the World"], ["2018", "The Death and Life of John F. Donovan"], ["2019", "Matthias & Maxime"], ["2022", "The Night Logan Woke Up (series)"]], ["The mother-son relationship", "Thwarted or impossible love", "The weight of the gaze", "The search for identity", "Confinement", "Queer identity", "Youth", "Speech blocked or explosive"], ["Slow motion set to music", "Close-ups of faces and bodies", "Decorative overload and embraced kitsch", "Classical music or opera as a break", "Fashion as a language of identity", "Scenes of conflict"]]}};</script>
+<script id="jeu-js">(function(){
+var G=window.QAF.g,K=Object.keys(G),N=10;
+var NM={filmo:'The filmography',robot:'The identikit'};
+var GOOD=['That\'s a wrap!','One take!','Cut, that\'s perfect!','Masterpiece!','Well spotted!'],BAD=['Continuity error!','Off screen!','Blown take!','Turkey!'];
+var MODE='filmo',LV=2,rd,sc,good,st,bestSt,deck,cur,answered,grid;
+function $(i){return document.getElementById(i)}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function gB(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function sB(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'')}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+var FAMFIRST={wong:1,na:1,bi:1,park:1};
+function cands(name){var w=name.split(/\s+/),c=[norm(name),norm(w[w.length-1])];if(w.length>2)c.push(norm(w.slice(1).join('')),norm(w.slice(-2).join('')));if(FAMFIRST[norm(w[0])])c.push(norm(w[0]),norm(w.slice(1).join(''))+norm(w[0]));if(norm(name)==='andreitarkovski')c.push('tarkovsky','tarkovskiy');return c}
+function match(input,slug){var x=norm(input);if(x.length<2)return false;return cands(G[slug][0]).some(function(c){if(!c)return false;if(x===c)return true;var tol=c.length>=9?2:c.length>=5?1:0;return lev(x,c)<=tol})}
+function render(slug){var g=G[slug];
+ if(MODE==='filmo')return '<ol class="fl">'+g[1].map(function(f,i){return '<li style="animation-delay:'+(i*40)+'ms"><span>'+esc(f[0])+'</span><b>'+esc(f[1])+'</b></li>'}).join('')+'</ol>';
+ var h='';if(g[2].length)h+='<div class="rgrp">What the films tell</div><ol class="rob">'+g[2].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';
+ if(g[3].length)h+='<div class="rgrp">How they\'re filmed</div><ol class="rob">'+g[3].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';return h}
+function start(){rd=0;sc=0;good=0;st=0;bestSt=0;grid=[];
+ deck=sh(K.filter(function(k){return MODE==='filmo'?G[k][1].length>=3:(G[k][2].length+G[k][3].length)>=4})).slice(0,N);
+ $('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gstage').textContent=NM[MODE]+' · Level '+LV;show();$('qfc').scrollIntoView({behavior:'smooth',block:'start'})}
+function hud(){$('gr').textContent=Math.min(rd+1,N);$('gsc').textContent=sc;$('gcombo').textContent=st>=3?'Streak of '+st:'';$('gbi').style.width=(rd/N*100)+'%'}
+function show(){cur=deck[rd];answered=false;hud();
+ $('gclap').textContent='Shot '+(rd+1)+' · '+NM[MODE];$('gt').textContent=MODE==='filmo'?'Whose filmography is this?':'Who\'s behind these recurring motifs?';
+ $('gp').innerHTML=render(cur);$('gf').classList.remove('on');$('gverdict').className='verdict';
+ var o=$('go');o.innerHTML='';o.className='tiles'+(LV===1?' duo':'');
+ if(LV===3){o.hidden=true;$('gtyp').hidden=false;var i=$('gin');i.value='';i.className='';i.disabled=false;setTimeout(function(){i.focus({preventScroll:true})},50)}
+ else{o.hidden=false;$('gtyp').hidden=true;var ch=sh([cur].concat(sh(K.filter(function(k){return k!==cur})).slice(0,LV===1?1:3)));
+  ch.forEach(function(k,i){var b=document.createElement('button');b.type='button';b.textContent=G[k][0];b.dataset.v=k;b.dataset.k=i+1;b.onclick=function(){pick(k===cur,b)};o.appendChild(b)})}}
+function stamp(txt,ok){var v=$('gverdict');v.textContent=txt;v.className='verdict '+(ok?'good':'bad');void v.offsetWidth;v.classList.add('on')}
+function confetti(n){var C=['#c8ff2e','#0000ff','#ff4d5e','#fff','#9ab3ff'];for(var i=0;i<n;i++){var e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=C[i%5];e.style.animationDuration=(1.2+Math.random()*1.4)+'s';e.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(e);setTimeout(function(x){return function(){x.remove()}}(e),3200)}}
+function pick(ok,b,passed){if(answered)return;answered=true;
+ if(LV<3)$('go').querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.dataset.v===cur)x.classList.add('ok');else if(x!==b)x.classList.add('dim')});
+ else{var i=$('gin');i.disabled=true;i.className=ok?'ok':'ko';if(!ok)i.value=G[cur][0]}
+ if(ok){good++;st++;bestSt=Math.max(bestSt,st);var pts=10*LV*(st>=3?2:1);sc+=pts;grid.push('g');stamp(GOOD[Math.floor(Math.random()*GOOD.length)]+' +'+pts,true);if(st===5||st===10)confetti(40)}
+ else{st=0;grid.push(passed?'p':'b');if(b)b.classList.add('ko');stamp(passed?'Cut!':BAD[Math.floor(Math.random()*BAD.length)],false)}
+ rd++;$('gsc').textContent=sc;$('gcombo').textContent=st>=3?'Streak of '+st:'';$('gbi').style.width=(rd/N*100)+'%';
+ $('gfb').innerHTML=(ok?'':'It was <b>'+esc(G[cur][0])+'</b>. ')+'<a href="cineastes/'+cur+'.html">Read the portrait</a>';
+ $('gnext').textContent=rd>=N?'See the credits →':'Next shot →';$('gf').classList.add('on');$('gnext').focus({preventScroll:true})}
+$('gtyp').onsubmit=function(e){e.preventDefault();if(answered)return;var v=$('gin').value.trim();if(!v){$('gin').classList.remove('ko');void $('gin').offsetWidth;$('gin').classList.add('ko');return}pick(match(v,cur),null)};
+$('gpass').onclick=function(){if(!answered)pick(false,null,true)};
+$('gnext').onclick=function(){if(rd>=N)end();else{show();$('qfc').scrollIntoView({behavior:'smooth',block:'start'})}};
+function rank(){var r=good/N;return r===1?'Palme d\'Or':r>=.8?'Grand Prix':r>=.6?'Official Selection':r>=.4?'Un certain regard':r>=.2?'Midnight Screening':'Walked out before the credits'}
+function end(){$('gplay').hidden=true;$('gend').hidden=false;var R=rank();
+ $('gmode').textContent=NM[MODE]+' · Level '+LV;$('gfin').textContent=good+'/'+N;$('grank').textContent=R;$('ggrid').innerHTML=grid.map(function(x){return '<i class="'+x+'"></i>'}).join('');
+ $('gmsg').textContent=sc+' points.'+(bestSt>=3?' Best streak: '+bestSt+' in a row.':'');
+ var k='qaf3-'+MODE+'-'+LV,b=gB(k)||{sc:0,g:0};if(sc>b.sc){sB(k,{sc:sc,g:good});$('gbest').textContent='New record for this game at this level!';confetti(80)}else $('gbest').textContent='Your record: '+b.g+'/'+N+' ('+b.sc+' pts)';
+ if(good===N)confetti(120);
+ $('gshare').textContent='Share';$('gshare').onclick=function(){var t='cadreum · '+NM[MODE]+' · level '+LV+' · '+good+'/'+N+' · '+R+'\n'+grid.map(function(x){return x==='g'?'■':'□'}).join('')+'\n'+location.href.split('#')[0];
+  if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('gshare').textContent='Copied!'}).catch(function(){})};
+ badges();$('qfc').scrollIntoView({behavior:'smooth',block:'start'})}
+function badges(){return;['filmo','robot'].forEach(function(m){var t=[1,2,3].map(function(l){var b=gB('qaf3-'+m+'-'+l);return b?'N'+l+' '+b.g+'/'+N:''}).filter(Boolean);$('b-'+m).textContent=t.length?'Record '+t.join(' · '):''})}
+document.querySelectorAll('#gmodes button').forEach(function(b){b.onclick=function(){MODE=b.dataset.m;document.querySelectorAll('#gmodes button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+document.querySelectorAll('#glvls button').forEach(function(b){b.onclick=function(){LV=+b.dataset.l;document.querySelectorAll('#glvls button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+$('gstart').onclick=start;$('gagain').onclick=start;
+$('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;badges();$('qfc').scrollIntoView({behavior:'smooth',block:'start'})};
+document.addEventListener('keydown',function(e){if($('gplay').hidden)return;if(e.target.tagName==='INPUT'){return}var n=+e.key;if(n>=1&&n<=4&&!answered&&LV<3){var b=$('go').children[n-1];if(b)b.click()}else if((e.key==='Enter'||e.key===' ')&&answered){e.preventDefault();$('gnext').click()}});
+badges()})();</script>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html">cadreum</a>
+    <span><a href="critiques.html" style="color:inherit">Reviews</a> · <a href="cineastes.html" style="color:inherit">Filmmakers</a> · <a href="dossiers.html" style="color:inherit">Features</a> · <a href="https://www.instagram.com/cs.cadreum/" style="color:inherit" rel="noopener">@cs.cadreum</a> · <a href="https://letterboxd.com/csteeman/" style="color:inherit" rel="noopener me">Letterboxd</a> · <a href="https://www.senscritique.com/cadreum" style="color:inherit" rel="noopener me">SensCritique</a> · <a href="https://www.allocine.fr/membre-Z20180315180915633527293/" style="color:inherit" rel="noopener me">AlloCiné</a> · <a href="a-propos.html" style="color:inherit">About</a></span>
+    <span>© 2026 cadreum</span>
+  </div>
+</footer>
+
+<script>
+  /* Ajuste la taille des grands titres pour qu'ils ne dépassent jamais du cadre */
+  function fitTitles(){
+    document.querySelectorAll('.hero h1, .ccard h4, .dcard h4, .film h3').forEach(el=>{
+      el.style.fontSize='';
+      let size=parseFloat(getComputedStyle(el).fontSize), n=0;
+      while(el.scrollWidth>el.clientWidth+1 && size>18 && n<60){size*=0.95;el.style.fontSize=size+'px';n++;}
+    });
+  }
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(fitTitles);
+  window.addEventListener('load',fitTitles);
+  let fitT;window.addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitTitles,120);});
+</script>
+<script id="mast-js">
+(function(){var h=document.getElementById('mastTitle'),l=document.querySelector('nav .logo');if(!h||!l)return;
+var dot=h.querySelector('span'),nav=l.closest('nav'),A=null,tick=false;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.add('js-mast');
+function measure(){h.style.transform='none';var r=h.getBoundingClientRect(),lr=l.getBoundingClientRect(),w=h.firstChild?(function(){var g=document.createRange();g.selectNodeContents(h.firstChild);return g.getBoundingClientRect().width})():r.width;
+A={top:r.top+scrollY,left:r.left,w:w,h:r.height,lt:lr.top,ll:lr.left,lw:lr.width,lh:lr.height};A.end=Math.max(80,A.top-A.lt);update()}
+function update(){tick=false;if(!A)return;var y=scrollY,p=Math.min(1,Math.max(0,y/A.end));
+if(reduce){document.body.classList.toggle('mast-done',p>=1);return}
+var k=1+p*(A.lw/A.w-1),top=A.top-y,tx=p*(A.ll-A.left),ty=p*((A.lt+(A.lh-A.h*A.lw/A.w)/2)-top);
+h.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';if(dot)dot.style.opacity=String(Math.max(0,1-p*1.6));
+document.body.classList.toggle('mast-done',p>=1)}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',measure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);addEventListener('load',measure);measure();})();
+</script>
+<script id="srch-js">
+(function(){var f=document.querySelector('nav .srch');if(!f)return;var i=f.querySelector('input'),r=f.querySelector('.sres'),root=f.dataset.root||'',D=null,sel=-1,res=[];
+function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function load(cb){if(D)return cb();var s=document.createElement('script');s.src=root+'../search-index.js';s.onload=function(){D=(window.SEARCH||[]).map(function(x){x.h=N(x.n+' '+x.s+' '+x.k+' '+x.t);x.nn=N(x.n);return x});cb()};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var q=N(i.value.trim());if(!q){r.classList.remove('on');r.innerHTML='';return}
+var w=q.split(/\s+/);res=D.filter(function(x){return w.every(function(t){return x.h.indexOf(t)>-1})}).map(function(x){var sc=x.nn.indexOf(q)===0?0:(x.nn.indexOf(q)>-1?1:2);return[sc,x]}).sort(function(a,b){return a[0]-b[0]}).map(function(a){return a[1]}).slice(0,8);sel=-1;
+r.innerHTML=res.length?res.map(function(x){return '<a href="'+root+x.u+'"><span class="st">'+esc(x.t)+'</span><span class="sn">'+esc(x.n)+'</span>'+(x.s?'<span class="ss">'+esc(x.s)+'</span>':'')+'</a>'}).join(''):'<div class="sv">Aucun résultat</div>';r.classList.add('on');if(innerWidth<=640){r.style.top=(f.closest('nav').getBoundingClientRect().bottom+6)+'px'}else{r.style.top=''}}
+i.addEventListener('focus',function(){load(function(){if(i.value)run()})});
+i.addEventListener('input',function(){load(run)});
+i.addEventListener('keydown',function(e){var a=r.querySelectorAll('a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!a.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a.forEach(function(x,k){x.classList.toggle('sel',k===sel)})}else if(e.key==='Enter'){e.preventDefault();var t=a[sel>-1?sel:0];if(t)location.href=t.href}else if(e.key==='Escape'){r.classList.remove('on');i.blur()}});
+document.addEventListener('click',function(e){if(!f.contains(e.target))r.classList.remove('on')});})();
+</script>
+<script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
+<script src="../anim.js" defer></script>
+</body>
+</html>

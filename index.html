@@ -454,7 +454,10 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
 #dossiers .dgrid>a.dcard:nth-child(n+7){display:flex!important}
 #dossiers .dgrid>a.dcard:nth-child(n+8){display:none!important}}
 @media(max-width:760px){#cineastes .head p,#dossiers .head p,#cineastes .head em,#dossiers .head em{font-size:15px!important;line-height:1.35!important;margin-top:6px!important;max-width:34ch}#cineastes .head,#dossiers .head{margin-bottom:16px!important;gap:6px!important}}
-</style><style id="home-clean">#list .yr{display:none!important}.ccard>div,.dcard>div{margin-top:auto}</style></head>
+</style><style id="home-clean">#list .yr{display:none!important}.ccard>div,.dcard>div{margin-top:auto}</style><link rel="alternate" hreflang="fr" href="https://cadreum.fr/">
+<link rel="alternate" hreflang="en" href="https://cadreum.fr/en/">
+<link rel="alternate" hreflang="x-default" href="https://cadreum.fr/">
+</head>
 <body>
 
 <nav>
@@ -467,7 +470,7 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
       <a class="nl" href="qui-a-filme.html">Jeu</a>
       <form class="srch" role="search" action="javascript:void(0)" data-root=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher une critique, un cinéaste, un dossier" autocomplete="off"><div class="sres" role="listbox"></div></form>
     </div>
-    <span class="lang notranslate" translate="no" aria-label="Langue"><a class="on" hreflang="fr" lang="fr" href="https://cadreum.fr/">FR</a><a hreflang="en" lang="en" href="https://cadreum-fr.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=en&amp;_x_tr_hl=en" title="Read this page in English (automatic translation)">EN</a></span>
+    <span class="lang notranslate" translate="no" aria-label="Langue / Language"><a class="on" hreflang="fr" lang="fr" href="index.html">FR</a><a hreflang="en" lang="en" href="en/index.html">EN</a></span>
   </div>
 </nav>
 
@@ -476,6 +479,7 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
     <h1 class="anton" id="mastTitle">cadreum<span>.</span></h1>
   </div>
 </header>
+
 
 
 
@@ -898,7 +902,6 @@ addEventListener('resize',measure);if(document.fonts&&document.fonts.ready)docum
 <script id="mcarousel-js">(function(){['cgrid','dgrid'].forEach(function(c){var g=document.querySelector('.'+c);if(!g)return;var n=g.children.length,d=document.createElement('div');d.className='cdots';d.setAttribute('aria-hidden','true');for(var i=0;i<n;i++){var e=document.createElement('i');if(!i)e.className='on';d.appendChild(e)}g.parentNode.insertBefore(d,g.nextSibling);
 g.addEventListener('scroll',function(){var k=0,m=1e9,L=g.getBoundingClientRect().left+parseFloat(getComputedStyle(g).paddingLeft);for(var i=0;i<g.children.length;i++){var x=Math.abs(g.children[i].getBoundingClientRect().left-L);if(x<m){m=x;k=i}}Array.prototype.forEach.call(d.children,function(e,i){e.classList.toggle('on',i===k)})},{passive:true})})})();</script>
 <script id="srch-js">
-(function(){if(/translate\.goog$/.test(location.hostname)){var l=document.querySelectorAll('nav .lang a');if(l.length==2){l[0].classList.remove('on');l[1].classList.add('on')}}})();
 (function(){var f=document.querySelector('nav .srch');if(!f)return;var i=f.querySelector('input'),r=f.querySelector('.sres'),root=f.dataset.root||'',D=null,sel=-1,res=[];
 function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function load(cb){if(D)return cb();var s=document.createElement('script');s.src=root+'search-index.js';s.onload=function(){D=(window.SEARCH||[]).map(function(x){x.h=N(x.n+' '+x.s+' '+x.k+' '+x.t);x.nn=N(x.n);return x});cb()};document.head.appendChild(s)}
