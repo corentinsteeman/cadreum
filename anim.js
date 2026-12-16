@@ -60,7 +60,7 @@ addEventListener('scroll',function(){if(!pt){pt=true;requestAnimationFrame(prog)
 
 /* 1b. Bouton retour (toutes les pages sauf l'accueil) */
 if(!d.querySelector('header.mast')){
-  var bk=d.createElement('button');bk.type='button';bk.className='a-back';var EN=d.documentElement.lang==='en';bk.setAttribute('aria-label',EN?'Go back to the previous page':'Revenir à la page précédente');bk.innerHTML='<b>←</b>'+(EN?'Back':'Retour');
+  var bk=d.createElement('button');bk.type='button';bk.className='a-back';var LG=d.documentElement.lang,BK={en:['Go back to the previous page','Back'],es:['Volver a la página anterior','Volver']}[LG]||['Revenir à la page précédente','Retour'];bk.setAttribute('aria-label',BK[0]);bk.innerHTML='<b>←</b>'+BK[1];
   bk.addEventListener('click',function(){var r=d.referrer,same=false;try{same=r&&new URL(r).origin===location.origin}catch(e){}
     if(same&&history.length>1){history.back();return}
     var m=location.pathname.match(/\/(critiques|cineastes|dossiers)\/[^\/]+$/);location.href=root+(m?m[1]+'.html':'index.html')});

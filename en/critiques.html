@@ -159,7 +159,7 @@
     nav .links{order:3;width:100%;margin-left:0;justify-content:space-between;gap:6px}
     nav .nl{font-size:14px}
   }
-  nav .lang{order:3;margin-left:22px;display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em}
+  nav .lang{order:3;margin-left:22px;display:flex;flex-shrink:0;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em}
   nav .lang a{color:#fff;text-decoration:none;padding:6px 10px;line-height:1}
   nav .lang a.on{background:#fff;color:#0a0a0a}
   nav .lang a:not(.on):hover{background:rgba(255,255,255,.15)}
@@ -187,6 +187,7 @@
 </style>
 <link rel="alternate" hreflang="fr" href="https://cadreum.fr/critiques.html">
 <link rel="alternate" hreflang="en" href="https://cadreum.fr/en/critiques.html">
+<link rel="alternate" hreflang="es" href="https://cadreum.fr/es/critiques.html">
 <link rel="alternate" hreflang="x-default" href="https://cadreum.fr/critiques.html">
 </head>
 <body>
@@ -201,7 +202,7 @@
       <a class="nl" href="qui-a-filme.html">Game</a>
       <form class="srch" role="search" action="javascript:void(0)" data-root=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Search" aria-label="Search a review, a filmmaker, a feature" autocomplete="off"><div class="sres" role="listbox"></div></form>
     </div>
-    <span class="lang notranslate" translate="no" aria-label="Langue / Language"><a hreflang="fr" lang="fr" href="../critiques.html">FR</a><a class="on" hreflang="en" lang="en" href="critiques.html">EN</a></span>
+    <span class="lang notranslate" translate="no" aria-label="Langue / Language / Idioma"><a hreflang="fr" lang="fr" href="../critiques.html">FR</a><a class="on" hreflang="en" lang="en" href="critiques.html">EN</a><a hreflang="es" lang="es" href="../es/critiques.html">ES</a></span>
   </div>
 </nav>
 
@@ -287,13 +288,13 @@
       </a>
       <a class="row" href="critiques/you-can-see-everything.html">
         <span class="yr">December 5, 2026</span>
-        <span><span class="t">You Can See Everything</span><span class="d" style="display:block">by Nathan Fielder et Lance Oppenheim · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
+        <span><span class="t">You Can See Everything</span><span class="d" style="display:block">by Nathan Fielder and Lance Oppenheim · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
         <span class="h">Are you being real right now?</span>
         <span class="go">→</span>
       </a>
       <a class="row" href="critiques/billie-a-la-croisee-des-mondes.html">
         <span class="yr">December 5, 2026</span>
-        <span><span class="t">Hexed</span><span class="d" style="display:block">by Jason Hand, Fawn Veerasunthorn et Josie Trinidad · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
+        <span><span class="t">Hexed</span><span class="d" style="display:block">by Jason Hand, Fawn Veerasunthorn and Josie Trinidad · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
         <span class="h">Plenty of charm</span>
         <span class="go">→</span>
       </a>
@@ -323,7 +324,7 @@
       </a>
       <a class="row" href="critiques/frankelda-c-est-moi.html">
         <span class="yr">November 29, 2026</span>
-        <span><span class="t">I Am Frankelda</span><span class="d" style="display:block">by Arturo et Roy Ambriz · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
+        <span><span class="t">I Am Frankelda</span><span class="d" style="display:block">by Arturo and Roy Ambriz · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
         <span class="h">Patronage disguised as love</span>
         <span class="go">→</span>
       </a>
@@ -341,7 +342,7 @@
       </a>
       <a class="row" href="critiques/wicker.html">
         <span class="yr">November 29, 2026</span>
-        <span><span class="t">Wicker</span><span class="d" style="display:block">by Eleanor Wilson et Alex Huston Fischer · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
+        <span><span class="t">Wicker</span><span class="d" style="display:block">by Eleanor Wilson and Alex Huston Fischer · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
         <span class="h">To each the spouse they deserve</span>
         <span class="go">→</span>
       </a>
@@ -359,7 +360,7 @@
       </a>
       <a class="row" href="critiques/naza.html">
         <span class="yr">November 17, 2026</span>
-        <span><span class="t">NAZA</span><span class="d" style="display:block">by Yuval Abraham et Rachel Szor · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
+        <span><span class="t">NAZA</span><span class="d" style="display:block">by Yuval Abraham and Rachel Szor · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
         <span class="h">We know. You know.</span>
         <span class="go">→</span>
       </a>
@@ -377,7 +378,7 @@
       </a>
       <a class="row" href="critiques/mum-im-alien-pregnant.html">
         <span class="yr">November 11, 2026</span>
-        <span><span class="t">Mum, I'm Alien Pregnant</span><span class="d" style="display:block">by Jordan Mark Windsor et Sean Wallace · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
+        <span><span class="t">Mum, I'm Alien Pregnant</span><span class="d" style="display:block">by Jordan Mark Windsor and Sean Wallace · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
         <span class="h">Old-school gore</span>
         <span class="go">→</span>
       </a>
@@ -389,7 +390,7 @@
       </a>
       <a class="row" href="critiques/camembert.html">
         <span class="yr">November 11, 2026</span>
-        <span><span class="t">Camembert</span><span class="d" style="display:block">by Matthieu Rumani et Nicolas Slomka · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
+        <span><span class="t">Camembert</span><span class="d" style="display:block">by Matthieu Rumani and Nicolas Slomka · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
         <span class="h">A whirlwind of laughter</span>
         <span class="go">→</span>
       </a>
@@ -509,7 +510,7 @@
       </a>
       <a class="row" href="critiques/mochy-le-chien-le-plus-moche-du-monde.html">
         <span class="yr">October 17, 2026</span>
-        <span><span class="t">Yugly</span><span class="d" style="display:block">by Jérémie Degruson et Yanis Belaïd · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
+        <span><span class="t">Yugly</span><span class="d" style="display:block">by Jérémie Degruson and Yanis Belaïd · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
         <span class="h">Fun for kids, forgotten before the credits</span>
         <span class="go">→</span>
       </a>
@@ -539,7 +540,7 @@
       </a>
       <a class="row" href="critiques/ile-des-souvenirs.html">
         <span class="yr">October 11, 2026</span>
-        <span><span class="t">Forgotten Island</span><span class="d" style="display:block">by Joel Crawford et Januel Mercado · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
+        <span><span class="t">Forgotten Island</span><span class="d" style="display:block">by Joel Crawford and Januel Mercado · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
         <span class="h">A fantasy Hangover</span>
         <span class="go">→</span>
       </a>
@@ -809,7 +810,7 @@
       </a>
       <a class="row" href="critiques/toy-story-5.html">
         <span class="yr">June 18, 2026</span>
-        <span><span class="t">Toy Story 5</span><span class="d" style="display:block">by Andrew Stanton et Kenna Harris · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
+        <span><span class="t">Toy Story 5</span><span class="d" style="display:block">by Andrew Stanton and Kenna Harris · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
         <span class="h">That's little, given what the film promised</span>
         <span class="go">→</span>
       </a>
@@ -845,7 +846,7 @@
       </a>
       <a class="row" href="critiques/jim-queen.html">
         <span class="yr">June 4, 2026</span>
-        <span><span class="t">Jim Queen</span><span class="d" style="display:block">by Marco Nguyen et Nicolas Athané · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
+        <span><span class="t">Jim Queen</span><span class="d" style="display:block">by Marco Nguyen and Nicolas Athané · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
         <span class="h">Laughter that wounds</span>
         <span class="go">→</span>
       </a>
@@ -887,7 +888,7 @@
       </a>
       <a class="row" href="critiques/super-mario-galaxy-le-film.html">
         <span class="yr">April 9, 2026</span>
-        <span><span class="t">The Super Mario Galaxy Movie</span><span class="d" style="display:block">by Aaron Horvath et Michael Jelenic · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
+        <span><span class="t">The Super Mario Galaxy Movie</span><span class="d" style="display:block">by Aaron Horvath and Michael Jelenic · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
         <span class="h">An animated showroom</span>
         <span class="go">→</span>
       </a>
@@ -905,7 +906,7 @@
       </a>
       <a class="row" href="critiques/projet-derniere-chance.html">
         <span class="yr">March 25, 2026</span>
-        <span><span class="t">Project Hail Mary</span><span class="d" style="display:block">by Phil Lord et Christopher Miller · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
+        <span><span class="t">Project Hail Mary</span><span class="d" style="display:block">by Phil Lord and Christopher Miller · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
         <span class="h">The strength of the handmade</span>
         <span class="go">→</span>
       </a>
@@ -995,13 +996,13 @@
       </a>
       <a class="row" href="critiques/on-vous-croit.html">
         <span class="yr">October 7, 2025</span>
-        <span><span class="t">We Believe You</span><span class="d" style="display:block">by Charlotte Devillers et Arnaud Dufeys · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
+        <span><span class="t">We Believe You</span><span class="d" style="display:block">by Charlotte Devillers and Arnaud Dufeys · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
         <span class="h">Belief in the conditional</span>
         <span class="go">→</span>
       </a>
       <a class="row" href="critiques/substitution-bring-her-back.html">
         <span class="yr">July 23, 2025</span>
-        <span><span class="t">Bring Her Back</span><span class="d" style="display:block">by Danny et Michael Philippou · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
+        <span><span class="t">Bring Her Back</span><span class="d" style="display:block">by Danny and Michael Philippou · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
         <span class="h">The obsession with repair</span>
         <span class="go">→</span>
       </a>
