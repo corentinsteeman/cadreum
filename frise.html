@@ -952,7 +952,7 @@ body:not(.tton) #fline:before,body:not(.tton) #fline:after{width:12px}
 .fonname input,.fonjoin input{font:700 18px 'Archivo',sans-serif;color:#fff;background:#151515;border:1.5px solid #2a2a2a;border-radius:12px;padding:12px 14px;outline:none}
 .fonname input:focus,.fonjoin input:focus{border-color:#c8ff2e}
 .fonact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:18px 0 6px}
-.fonbig{font:400 22px 'Anton',Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#0a0a0a;background:#c8ff2e;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;box-shadow:0 14px 30px -14px rgba(200,255,46,.7)}
+.fonbig{font:400 19px 'Anton',Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#0a0a0a;background:#c8ff2e;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:0 14px 30px -14px rgba(200,255,46,.7)}
 .fonbig:disabled{opacity:.4;cursor:default}
 .fonor{color:#777;font-size:14px}
 .fonjoin{display:flex;gap:8px}.fonjoin input{width:118px;text-transform:uppercase;letter-spacing:.3em;text-align:center;font-family:'Anton',Impact,sans-serif;font-weight:400}
@@ -1035,6 +1035,17 @@ body:not(.tton) #fline:before,body:not(.tton) #fline:after{width:12px}
 .fon-rank li{display:flex;gap:12px;align-items:baseline;justify-content:space-between;background:#151515;border:1px solid #262626;border-radius:12px;padding:10px 16px;font:700 15px 'Archivo',sans-serif}
 .fon-rank li b{font:400 20px 'Anton',Impact,sans-serif}.fon-rank li.w{border-color:#c8ff2e}.fon-rank li.w b{color:#c8ff2e}
 .fon-endb{display:flex;flex-direction:column;align-items:center;gap:4px}
+@media (max-width:720px){
+ .fonbox{padding:14px}.fonname{max-width:none}.fonname input{font-size:16px;padding:10px 12px}
+ .fonact{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0 4px}
+ .fonact .fonbig{grid-column:1/-1;font-size:17px;padding:11px 16px;box-shadow:0 10px 22px -14px rgba(200,255,46,.7)}
+ .fonor{grid-column:1/-1;text-align:center;font-size:12px;margin:-2px 0}
+ .fonjoin{grid-column:1/-1}.fonjoin input{flex:1;width:auto;min-width:0;font-size:16px;padding:9px 10px}.fonjoin button{padding:9px 16px;font-size:14px}
+ .fonbox .fopts{flex-direction:column;align-items:stretch;gap:8px;margin:12px 0 0}
+ .fonlobby .fonbig{font-size:18px;padding:12px 20px}
+}
+.fopt{justify-content:space-between}.fopt>span{white-space:nowrap}.seg button{white-space:nowrap}
+@media (max-width:720px){.fopt>span{font-size:11px}.seg button{font-size:12px;padding:6px 9px}}
 @media (max-width:720px){.fon .fline.fon-act,.fon .fline.fon-mine{padding:12px 8px}.fon-bar>b{font-size:19px}.fon .fbonus span{display:none}.fon .fbonus:before{content:"★ année ?"}}
 body.fonon{overflow:hidden}
 </style>
