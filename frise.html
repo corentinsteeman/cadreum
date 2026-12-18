@@ -1031,7 +1031,7 @@ body:not(.tton) #fline:before,body:not(.tton) #fline:after{width:12px}
 .fon-end h3 span{color:#c8ff2e}
 .fon-rank{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:min(420px,90vw)}
 .fon-rank li{display:flex;gap:12px;align-items:baseline;justify-content:space-between;background:#151515;border:1px solid #262626;border-radius:12px;padding:10px 16px;font:700 15px 'Archivo',sans-serif}
-.fon-rank li b{font:400 20px 'Anton',Impact,sans-serif}.fon-rank li:first-child{border-color:#c8ff2e}.fon-rank li:first-child b{color:#c8ff2e}
+.fon-rank li b{font:400 20px 'Anton',Impact,sans-serif}.fon-rank li.w{border-color:#c8ff2e}.fon-rank li.w b{color:#c8ff2e}
 .fon-endb{display:flex;flex-direction:column;align-items:center;gap:4px}
 @media (max-width:720px){.fon .fline.fon-act,.fon .fline.fon-mine{padding:12px 8px}.fon-bar>b{font-size:19px}.fon .fbonus span{display:none}.fon .fbonus:before{content:"★ année ?"}}
 body.fonon{overflow:hidden}
@@ -1312,7 +1312,7 @@ function geoTT(plan){var o={},ap=plan[turn],ORD={B:['BL','BR'],T:['TL','TR'],L:[
  return o}
 function seatsTT(){if(!TT||!TT.g)return;var plan=PLAN[P.length],h='',GE=geoTT(plan);
  P.forEach(function(q,i){var g=GE[plan[i]],on=i===turn;
-  h+='<div class="tseat'+(on?' on':'')+(g.rows>1?' r2':'')+'" data-rot="'+(g.rot+TT.br)+'" data-i="'+i+'" style="left:'+(g.cx-g.L/2)+'px;top:'+(g.cy-g.T/2)+'px;width:'+g.L+'px;height:'+g.T+'px;transform:rotate('+g.rot+'deg);--cw:'+g.cw.toFixed(1)+'px;--k:'+(Math.ceil(GOAL/2)*1.1+1.1).toFixed(1)+'"><div class="tsh"><b>'+esc(q.name)+'</b><span>'+q.line.length+'/'+GOAL+'</span><span>'+fmtPts(q.score||0)+' pts</span><span class="k">★ '+q.tok+'</span>'+(on&&q.combo>=2?'<span class="k">Combo ×'+String(Math.min(3,1+(q.combo-1)*.5)).replace('.',',')+'</span>':'')+(CT&&CT.i===i?'<em class="cq">Conteste</em>':'')+(!on&&CT&&CT.i<0&&q.tok>0?'<button type="button" class="tcon" data-con="'+i+'">Je conteste&nbsp;! <small>−1 ★</small></button>':'')+'</div>'+(on?'<i class="tslot"></i>':'<ol class="fline">'+q.line.map(function(k){return card(k,k===STOLE?'stole':'')}).join('')+'</ol>')+'</div>'});
+  h+='<div class="tseat'+(on?' on':'')+(g.rows>1?' r2':'')+'" data-rot="'+(g.rot+TT.br)+'" data-i="'+i+'" style="left:'+(g.cx-g.L/2)+'px;top:'+(g.cy-g.T/2)+'px;width:'+g.L+'px;height:'+g.T+'px;transform:rotate('+g.rot+'deg);--cw:'+g.cw.toFixed(1)+'px;--k:'+(Math.ceil(GOAL/2)*1.1+1.1).toFixed(1)+'"><div class="tsh"><b>'+esc(q.name)+'</b><span>'+q.line.length+'/'+GOAL+'</span><span class="k">★ '+q.tok+'</span>'+(CT&&CT.i===i?'<em class="cq">Conteste</em>':'')+(!on&&CT&&CT.i<0&&q.tok>0?'<button type="button" class="tcon" data-con="'+i+'">Je conteste&nbsp;! <small>−1 ★</small></button>':'')+'</div>'+(on?'<i class="tslot"></i>':'<ol class="fline">'+q.line.map(function(k){return card(k,k===STOLE?'stole':'')}).join('')+'</ol>')+'</div>'});
  var fl=$('fline');$('ftseats').innerHTML=h;var sl=$('ftseats').querySelector('.tslot');if(sl)sl.parentNode.replaceChild(fl,sl);
  // le jeu du joueur actif grossit nettement, puis rétrécit quand son tour est fini
  var chg=TT.lt!==turn&&TT.lt!=null,PS=TT.ps||{};TT.ps={};
@@ -1325,7 +1325,7 @@ function seatsTT(){if(!TT||!TT.g)return;var plan=PLAN[P.length],h='',GE=geoTT(pl
   if(chg&&pv&&!RM&&(pv.transform!==tf||pv.left!==cur.left||pv.width!==cur.width))el.animate([pv,cur],{duration:on?560:420,easing:on?'cubic-bezier(.3,1.3,.5,1)':'ease-in-out'})});
  TT.lt=turn;
  var fi=CT&&CT.i>=0?CT.i:turn,g=TT.g[plan[fi]];TT.rot=g.rot+TT.br;$('ftrot').style.transform='rotate('+g.rot+'deg)'+(fi===turn&&TT.pv&&TT.pv.i===turn?' translateY('+(TT.pv.ty*.85).toFixed(1)+'px)':'');
- if(CT){if(phase!=='reveal')conMsg()}else if(phase!=='reveal')$('ftwho').innerHTML='';
+ if(CT){if(phase!=='reveal')conMsg()}else if(phase!=='reveal')$('ftwho').innerHTML=mode==='multi'&&P.some(function(q){return q.line.length>=GOAL})?'Dernier tour !<small>Quelqu’un a complété sa frise : on finit le tour.</small>':'';
 }
 function hud(){
  var p=P[turn];
@@ -1480,10 +1480,10 @@ function reveal(s){
  render(ok?{ok:true}:{ok:false,at:at,steal:cok});hud();
  $('flive').textContent=F[cur][0]+', '+lab(cur)+'. '+(ok?'Bien placé.':'Mal placé.')+(exact?(isD()?' Mois exact':' Année exacte')+' : une étoile de plus.':'');
  if(cok){cq.line.splice(truePos(cq.line,y),0,cur);cq.score=(cq.score||0)+150}
- var won=p.line.length>=GOAL||(cok&&cq.line.length>=GOAL),over=(mode==='solo'&&lives<=0)||won||!deck.length;
+ var won=p.line.length>=GOAL||(cok&&cq.line.length>=GOAL),fin=mode==='multi'&&P.some(function(q){return q.line.length>=GOAL}),over=mode==='solo'?(lives<=0||won||!deck.length):((fin&&turn===P.length-1)||!deck.length);
  later(function(){
-  stamp(cok?'Volée !':ok?(exact?'Pile !':'Bien vu !'):'Raté !',ok||cok);if(cq)$('ftwho').innerHTML=cok?'Carte pour <span>'+esc(cq.name)+'</span><small>+150 pts</small>':ok?'<span>'+esc(cq.name)+'</span> perd sa ★<small>'+esc(p.name)+' avait raison</small>':'Personne n’a vu juste<small>La carte est défaussée</small>';
-  if(cok){sfx('exact');buzz([15,40,15])}else if(ok){sfx(exact?'exact':'ok',cmb);buzz(exact?[15,40,15]:15);if(!RM)popPts(pts,cmb);var pb=$('fpts');pb.classList.remove('bump');void pb.offsetWidth;pb.classList.add('bump')}else{sfx('bad');buzz([70,50,70])}
+  stamp(cok?'Volée !':ok?(exact?'Pile !':'Bien vu !'):'Raté !',ok||cok);if(cq)$('ftwho').innerHTML=cok?'Carte pour <span>'+esc(cq.name)+'</span>':ok?'<span>'+esc(cq.name)+'</span> perd sa ★<small>'+esc(p.name)+' avait raison</small>':'Personne n’a vu juste<small>La carte est défaussée</small>';
+  if(cok){sfx('exact');buzz([15,40,15])}else if(ok){sfx(exact?'exact':'ok',cmb);buzz(exact?[15,40,15]:15);if(!RM&&mode!=='multi')popPts(pts,cmb);var pb=$('fpts');pb.classList.remove('bump');void pb.offsetWidth;pb.classList.add('bump')}else{sfx('bad');buzz([70,50,70])}
   hud();
   fly($('fline').querySelector('.land'),function(){
    if(cok){STOLE=cur;seatsTT();STOLE=-1}
@@ -1528,13 +1528,14 @@ function finish(){
    showDay(H[n0]);return}
   if(won)confetti();sfx(won?'win':'lose');buzz(won?[30,40,30,40,90]:[120]);
  }else{
-  var order=P.slice().sort(function(a,b){return b.line.length-a.line.length||(b.score||0)-(a.score||0)}),w=order[0];sfx('win');buzz([30,40,30,40,90]);
-  $('frank').textContent=w.name+' gagne';
-  $('fmsg').textContent=order.map(function(q,i){return (i+1)+'. '+q.name+' ('+q.line.length+' · '+fmtPts(q.score||0)+' pts)'}).join(' · ');
+  var order=P.slice().sort(function(a,b){return b.line.length-a.line.length}),w=order[0],W=order.filter(function(q){return q.line.length>=Math.max(GOAL,1)});if(!W.length)W=order.filter(function(q){return q.line.length===w.line.length});
+  var wn=W.map(function(q){return q.name}),wt=wn.length>1?wn.slice(0,-1).join(', ')+' et '+wn[wn.length-1]+' gagnent':wn[0]+' gagne';sfx('win');buzz([30,40,30,40,90]);
+  $('frank').textContent=wt;
+  $('fmsg').textContent=order.map(function(q){return (1+order.filter(function(o){return o.line.length>q.line.length}).length)+'. '+q.name+' ('+q.line.length+' film'+(q.line.length>1?'s':'')+')'}).join(' · ');
   $('fbest').textContent='';
   $('fsum').innerHTML=w.line.map(function(i){return card(i)}).join('');
-  lastR={kicker:DN[dk]+' · '+P.length+' joueurs',title:w.name+' gagne',sub:order.map(function(q){return q.name+' '+q.line.length}).join(' · '),line:w.line.slice(),cta:'Une revanche ?',
-   text:w.name+' a gagné La frise de cadreum ('+DN[dk]+') avec '+w.line.length+' films dans l’ordre. À vous : https://cadreum.fr/frise.html'};
+  lastR={kicker:DN[dk]+' · '+P.length+' joueurs',title:wt,sub:order.map(function(q){return q.name+' '+q.line.length}).join(' · '),line:w.line.slice(),cta:'Une revanche ?',
+   text:wt+' à La frise de cadreum ('+DN[dk]+'), avec '+w.line.length+' films dans l’ordre. À vous : https://cadreum.fr/frise.html'};
   confetti();
  }
  $('qfc').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1732,8 +1733,9 @@ function hostResolve(st){var act=st.order[st.turn],line=st.lines[act],y=F[st.cur
  st.res={ok:ok?1:0,cok:cok?1:0,ex:ex?1:0,at:ok?st.sel:(cok?cs.s:truePos(line,y)),k:st.cur,pts:pts,by:act,cu:cs?cs.u:''};
  st.ph='reveal';st.n++;st.dl=0;hostWrite(st);var n=st.n;
  hostLater(function(){var s2=hostSt();if(!s2||s2.n!==n)return;hostNext(s2)},RM?1400:2800)}
-function hostNext(st){var win=st.order.filter(function(u){return st.lines[u].length>=st.goal});if(win.length||!st.deck.length)return hostEnd(st);
+function hostNext(st){var fin=st.order.some(function(u){return st.lines[u].length>=st.goal});if(!st.deck.length)return hostEnd(st);
  var t=st.turn;for(var i=0;i<st.order.length;i++){t=(t+1)%st.order.length;if(pl(st.order[t]))break}
+ if(fin&&t<=st.turn)return hostEnd(st);
  st.turn=t;st.cur=st.deck.pop();st.ph='place';st.sel=-1;st.cs=null;st.res=null;st.gy='';st.t0=NET.now();st.n++;hostWrite(st)}
 function hostEnd(st){st.ph='end';st.n++;hostWrite(st,{status:'end'})}
 function hostWatch(){// un joueur absent pendant son tour : on passe son tour
@@ -1754,15 +1756,16 @@ function lineHTML(line,o){var h='',st=o.st;for(var s=0;s<=line.length;s++){
    if(!(o.res&&o.res.cok&&s===o.cs))h+='<li class="'+c+'"><button type="button" data-s="'+s+'"'+(o.click&&s!==o.dis?'':' disabled')+' aria-label="Placer ici"><span class="p">+</span><span class="m">'+(s===o.cs?esc(pName(st.cs.u)):'Ici')+'</span></button></li>'}
   if(s<line.length)h+=card(line[s],o.res&&o.res.ok&&o.ghost&&line[s]===o.res.k?'good':'')}
  return h}
-function stampHTML(res,act){if(!res)return '';if(res.cok)return '<span class="fon-stamp steal">Volée par '+esc(pName(res.cu))+' !</span>';if(res.ok)return '<span class="fon-stamp">'+(res.ex?'Pile ! +★':'Bien vu !')+(res.pts?' +'+res.pts:'')+'</span>';return '<span class="fon-stamp bad">Raté !</span>'}
+function stampHTML(res,act){if(!res)return '';if(res.cok)return '<span class="fon-stamp steal">Volée par '+esc(pName(res.cu))+' !</span>';if(res.ok)return '<span class="fon-stamp">'+(res.ex?'Pile ! +★':'Bien vu !')+'</span>';return '<span class="fon-stamp bad">Raté !</span>'}
 function renderOn(){var r=ON.room,st=normSt(r&&r.st?JSON.parse(JSON.stringify(r.st)):null);if(!st)return;setDeck(r.cfg.deck);
  var me=ON.me,act=st.order[st.turn],mine=act===me,ph=st.ph,res=st.res||null,csu=st.cs&&st.cs.u,cs=st.cs&&st.cs.s>=0?st.cs.s:-1;
  $('foncode2').textContent=ON.code;
  // les autres joueurs
- $('fonopp').innerHTML=st.order.filter(function(u){return u!==me}).map(function(u){return '<div class="fon-p'+(u===act&&ph!=='end'?' on':'')+(pl(u)?'':' off')+'"><header><b>'+esc(pName(u))+'</b><span>'+st.lines[u].length+'/'+st.goal+'</span><span>'+fmtPts(st.sc[u])+' pts</span><span class="k">★ '+st.tok[u]+'</span></header><ol class="fline mini">'+st.lines[u].map(function(k){return card(k,res&&res.cok&&res.cu===u&&k===res.k?'stole':'')}).join('')+'</ol></div>'}).join('');
+ $('fonopp').innerHTML=st.order.filter(function(u){return u!==me}).map(function(u){return '<div class="fon-p'+(u===act&&ph!=='end'?' on':'')+(pl(u)?'':' off')+'"><header><b>'+esc(pName(u))+'</b><span>'+st.lines[u].length+'/'+st.goal+'</span><span class="k">★ '+st.tok[u]+'</span></header><ol class="fline mini">'+st.lines[u].map(function(k){return card(k,res&&res.cok&&res.cu===u&&k===res.k?'stole':'')}).join('')+'</ol></div>'}).join('');
  // texte central
  var who='';
- if(ph==='place')who=mine?'<span>À toi !</span><small>Glisse ou touche + pour placer la carte sur ta frise.</small>':'Au tour de <span>'+esc(pName(act))+'</span>';
+ var fin=st.order.some(function(u){return st.lines[u].length>=st.goal});
+ if(ph==='place')who=(mine?'<span>À toi !</span>':'Au tour de <span>'+esc(pName(act))+'</span>')+(fin?'<small>Dernier tour : quelqu’un a complété sa frise.</small>':(mine?'<small>Glisse ou touche + pour placer la carte sur ta frise.</small>':''));
  else if(ph==='con')who='Quelqu’un conteste ? <span class="cd">'+Math.max(0,Math.ceil((st.dl-NET.now())/1000))+'</span>';
  else if(ph==='cpick')who='<span>'+esc(pName(csu))+'</span> conteste'+(csu===me?'<small>Choisis une autre place sur la frise de '+esc(pName(act))+'.</small>':'<small>Il choisit une autre place… <span class="cd"></span></small>');
  else if(ph==='reveal')who=res&&res.cok?'Carte pour <span>'+esc(pName(res.cu))+'</span>':res&&res.ok?'<span>'+esc(pName(act))+'</span> a vu juste':esc(pName(act))+' s’est trompé';
@@ -1780,7 +1783,7 @@ function renderOn(){var r=ON.room,st=normSt(r&&r.st?JSON.parse(JSON.stringify(r.
  mEl.innerHTML=lineHTML(myLine,{st:st,sel:mine&&ph!=='place'?st.sel:-1,cs:mine?cs:-1,res:mine&&ph==='reveal'?res:null,ghost:mine&&ph==='reveal',click:(mine&&ph==='place')||(ph==='cpick'&&csu===me&&false),dis:-9});
  mEl.className='fline fon-mine'+(mine&&ph==='place'?' go':'');fitOn(mEl);
  $('fonmebox').classList.toggle('on',mine&&ph!=='end');
- $('fonme').textContent=pName(me);$('fonmes').textContent=myLine.length+'/'+st.goal+' · '+fmtPts(st.sc[me]||0)+' pts · ★ '+(st.tok[me]||0)+(st.cmb[me]>=2?' · combo ×'+String(Math.min(3,1+(st.cmb[me]-1)*.5)).replace('.',','):'');
+ $('fonme').textContent=pName(me);$('fonmes').textContent=myLine.length+'/'+st.goal+' · ★ '+(st.tok[me]||0);
  $('fontools').hidden=!(mine&&ph==='place');$('fonpass').disabled=!(st.tok[me]>0);
  // sons, nouveau tour
  if(st.n!==ON.lastN){var prevN=ON.lastN;ON.lastN=st.n;
@@ -1788,11 +1791,12 @@ function renderOn(){var r=ON.room,st=normSt(r&&r.st?JSON.parse(JSON.stringify(r.
   else if(ph==='place'&&mine&&ON.lastTurnKey!==st.turn+':'+st.cur){ON.lastTurnKey=st.turn+':'+st.cur;sfx('pick');buzz(15);$('fonex').value=''}
   else if(ph==='con'&&!mine&&st.tok[me]>0)sfx('flip')}
  // fin
- if(ph==='end'||r.status==='end'){var ord=st.order.slice().sort(function(a,b){return (st.lines[b].length-st.lines[a].length)||(st.sc[b]-st.sc[a])}),w=ord[0];
-  $('fonendt').innerHTML=w===me?'<span>Tu gagnes !</span>':'<span>'+esc(pName(w))+'</span> gagne';
-  $('fonrank').innerHTML=ord.map(function(u,i){return '<li><span>'+(i+1)+'. <b>'+esc(pName(u))+'</b></span><span>'+st.lines[u].length+' films · '+fmtPts(st.sc[u])+' pts</span></li>'}).join('');
+ if(ph==='end'||r.status==='end'){var ord=st.order.slice().sort(function(a,b){return st.lines[b].length-st.lines[a].length}),w=ord[0],W=ord.filter(function(u){return st.lines[u].length>=st.goal});if(!W.length)W=ord.filter(function(u){return st.lines[u].length===st.lines[w].length});
+  var iw=W.indexOf(me)>=0,others=W.filter(function(u){return u!==me}).map(pName);
+  $('fonendt').innerHTML=iw?(others.length?'<span>Victoire partagée !</span>':'<span>Tu gagnes !</span>'):(W.length>1?'<span>'+W.map(function(u){return esc(pName(u))}).join(', ').replace(/, ([^,]*)$/,' et $1')+'</span> gagnent':'<span>'+esc(pName(w))+'</span> gagne');
+  $('fonrank').innerHTML=ord.map(function(u){return '<li'+(W.indexOf(u)>=0?' class="w"':'')+'><span>'+(1+ord.filter(function(o){return st.lines[o].length>st.lines[u].length}).length)+'. <b>'+esc(pName(u))+'</b></span><span>'+st.lines[u].length+' film'+(st.lines[u].length>1?'s':'')+'</span></li>'}).join('');
   $('fonagain').hidden=!ON.host;$('fonendw').textContent=ON.host?'':'En attente que '+esc(pName(r.host))+' relance une partie…';
-  if($('fonend').hidden){$('fonend').hidden=false;sfx(w===me?'win':'lose')}}
+  if($('fonend').hidden){$('fonend').hidden=false;sfx(iw?'win':'lose')}}
  else $('fonend').hidden=true;
 }
 $('fonmine').addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(!b||b.disabled)return;var st=ON.room&&ON.room.st;if(!st||st.ph!=='place'||st.order[st.turn]!==ON.me)return;
