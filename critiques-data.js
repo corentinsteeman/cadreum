@@ -1,5 +1,6 @@
 // Liste de toutes les critiques du site. Pour en ajouter une : une ligne de plus.
 const CRITIQUES = [
+    { titre: "Dune : Troisième partie", cineaste: "Denis Villeneuve", sortie: "2026-12-16", accroche: "Le procès du messie", page: "critiques/dune-troisieme-partie.html", note: 4, pub: "2026-12-19", likes: 10 },
     { titre: "Avengers: Doomsday", cineaste: "Anthony et Joe Russo", sortie: "2026-12-16", accroche: "Trente-six héros pour rien", page: "critiques/avengers-doomsday.html", note: 0.5, pub: "2026-12-18", likes: 6 },
     { titre: "If I Go", cineaste: "Walter Thompson-Hernández", sortie: "2027-01-06", accroche: "Un mythe qui ne doit rien aux Grecs", page: "critiques/if-i-go.html", note: 4, pub: "2026-12-15", likes: 1 },
     { titre: "Comment braquer une banque", cineaste: "David Leitch", sortie: "2026-11-11", accroche: "Tout faire à la fois", page: "critiques/comment-braquer-une-banque.html", note: 2, pub: "2026-12-15", likes: 8 },
