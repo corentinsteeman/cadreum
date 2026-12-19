@@ -6,7 +6,7 @@ var FINE=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').mat
 var me=d.currentScript||d.querySelector('script[src$="anim.js"]');
 var root=me?(me.getAttribute('src')||'').replace(/anim\.js.*$/,''):'';
 var E='cubic-bezier(.2,.7,.2,1)';
-var css=''
+var css='@media(max-width:700px){.hero .kicker{margin-bottom:.9em!important}.hero.has-still .bg{clip-path:inset(0 0 2px 0);transform:none!important}.hero.has-still::after{height:calc(56.25vw + 3px)!important;background:linear-gradient(0deg,#0a0a0a 0%,#0a0a0a 4%,rgba(10,10,10,0) 50%)!important}}'
 +'.a-prog{position:fixed;top:0;left:0;right:0;height:3px;background:#c8ff2e;transform-origin:0 50%;transform:scaleX(0);z-index:1000;pointer-events:none}'
 +'.rv{opacity:0;transform:translateY(28px);transition:opacity .7s '+E+',transform .8s '+E+'!important;transition-delay:var(--rd,0s)!important}'
 +'.rv.in{opacity:1;transform:none}'
@@ -99,7 +99,7 @@ if(h1){var i=0;(function split(n){Array.prototype.slice.call(n.childNodes).forEa
   else if(c.nodeType===1&&!/^(BR|IMG|SVG)$/.test(c.tagName))split(c)})})(h1);
   var dl=.25+i*.065;d.querySelectorAll('.hero .kicker,.hero .hook,.hero .meta,.hero .by,.hero .stars').forEach(function(e,k){if(e.closest('h1'))return;e.classList.add('a-f');e.style.setProperty('--dl',(k<1&&e.classList.contains('kicker')?0:dl+k*.08)+'s')});
   var bg=d.querySelector('.hero .bg');
-  if(bg){var hero=bg.closest('.hero'),bt=false;var par=function(){bt=false;var y=scrollY;if(y<hero.offsetHeight+200)bg.style.transform='translateY('+(y*.28)+'px)'};addEventListener('scroll',function(){if(!bt){bt=true;requestAnimationFrame(par)}},{passive:true})}
+  if(bg&&!bg.closest('.hero').classList.contains('has-still')){var hero=bg.closest('.hero'),bt=false;var par=function(){bt=false;var y=scrollY;if(y<hero.offsetHeight+200)bg.style.transform='translateY('+(y*.28)+'px)'};addEventListener('scroll',function(){if(!bt){bt=true;requestAnimationFrame(par)}},{passive:true})}
 }
 
 /* 4. Apparitions au défilement */

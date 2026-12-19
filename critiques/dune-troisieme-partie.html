@@ -157,6 +157,7 @@
 <style id="um-css">.logo .um,.wm .um{color:#0000ff;font-weight:inherit}.wm{font-weight:inherit}</style>
 
 
+
 <style id="still-css">
   .hero h1,.hero h1[style*="--w"]{font-size:min(clamp(44px,8vw,116px),calc((min(100vw,1280px) - 2*clamp(20px,5vw,80px) - 4px) / var(--w,1)));line-height:.9;margin:16px 0 20px}
   .hero .hook{font-size:clamp(22px,2.6vw,36px);max-width:26ch}
@@ -175,7 +176,7 @@
   .hero .still-cr i{font-style:italic}
   @media(max-width:700px){.hero.has-still{min-height:0;padding-top:calc(56.25vw + 18px)}.hero.has-still .bg{height:56.25vw;bottom:auto}.hero.has-still::after{bottom:auto;height:56.25vw;background:linear-gradient(0deg,#0a0a0a 0%,rgba(10,10,10,0) 45%)}.hero.has-still .still-cr{top:calc(56.25vw - 22px);bottom:auto;left:auto;right:12px;font-size:10px}.hero.has-poster>.wrap{grid-template-columns:1fr}.hero .pst{width:130px;order:-1}.hero .still-cr{left:clamp(20px,5vw,80px);right:auto}}
 </style>
-<style id="hl-css">article mark.hl{background:linear-gradient(180deg,transparent 58%,rgba(0,0,255,.2) 58%);color:inherit;padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}article strong.kw{font-weight:650}</style>
+<style id="hl-css">article mark.hl{background:linear-gradient(180deg,transparent 58%,rgba(0,0,255,.2) 58%);color:inherit;padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}article strong.kw{font-weight:650}/* h1-fit */h1[style*="--w"]{font-size:min(clamp(56px,22vw,300px),calc((min(100vw,1280px) - 2*clamp(20px,5vw,80px) - 4px) / var(--w)))}/* /h1-fit */</style>
 <style id="ba-css">.hero p.ba{margin:18px 0 0}.hero a.ba-btn{display:inline-flex;align-items:center;gap:9px;font:700 14px 'Archivo',sans-serif;color:#fff;background:#0000ff;border-radius:999px;padding:9px 18px 9px 12px;text-decoration:none;transition:transform .2s,background .2s}.hero a.ba-btn:hover{transform:translateY(-2px);background:#2a2aff}.hero a.ba-btn i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#0000ff;font-style:normal;font-size:10px;padding-left:2px}@media(max-width:700px){.hero p.ba{margin-top:12px}.hero a.ba-btn{font-size:13px;padding:7px 14px 7px 9px}}</style><style id="liens-css">
 .liens{background:var(--black);color:#fff;padding:clamp(40px,6vw,72px) 0}
 .liens h2{color:#fff!important;text-align:left!important;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.4vw,56px);line-height:.95;margin-bottom:clamp(18px,2.4vw,28px)}
@@ -244,6 +245,7 @@
 
 <header class="hero has-still" id="top">
   <!--st--><img class="bg" src="img/dune-troisieme-partie.webp" width="1200" height="675" alt="Image du film Dune : Troisième partie (Dune: Part Three), de Denis Villeneuve" fetchpriority="high" decoding="async"><p class="still-cr">Image : <i>Dune : Troisième partie</i> © Warner Bros.</p><!--/st-->
+  
   <div class="wrap">
     <p class="kicker">Critique · un film de Denis Villeneuve</p>
     <h1 style="--w:3.87">Dune : Troisième partie</h1>
@@ -267,19 +269,19 @@
   <section class="part col">
     <p class="num">01 —</p>
     <h2>Le héros qu'il ne fallait pas aimer</h2>
-    <p>Frank Herbert s’est souvent plaint qu’on lise <em>Dune</em> comme l’histoire d’un héros. <mark class="hl">C’est pour détromper ces lecteurs et pour les mettre en garde contre les hommes providentiels qu’il a publié en 1969 <em>Le Messie de Dune</em>.</mark> Hollywood, qui a fait fortune avec ce même héros, en tire aujourd’hui le dernier volet de la trilogie de <strong class="kw"><a class="il" href="../cineastes/denis-villeneuve.html">Denis Villeneuve</a></strong> qui adapte librement le roman avec Brian K. Vaughan et confie l’image à Linus Sandgren.</p>
+    <p><strong class="kw">Frank Herbert</strong> s’est souvent plaint qu’on lise <em>Dune</em> comme l’histoire d’un héros. <mark class="hl">C’est pour détromper ces lecteurs et pour les mettre en garde contre les <strong class="kw">hommes providentiels</strong> qu’il a publié en 1969 <em>Le Messie de Dune</em>.</mark> Hollywood, qui a fait fortune avec ce même héros, en tire aujourd’hui le dernier volet de la trilogie de <a class="il" href="../cineastes/denis-villeneuve.html">Denis Villeneuve</a> qui adapte librement le roman avec <strong class="kw">Brian K. Vaughan</strong> et confie l’image à <strong class="kw">Linus Sandgren</strong>.</p>
   </section>
 
   <section class="part col">
     <p class="num">02 —</p>
     <h2>Vingt ans de règne</h2>
-    <p><mark class="hl">Près de vingt ans ont passé depuis le film précédent.</mark> Paul (<strong class="kw">Timothée Chalamet</strong>) règne en empereur sans pitié, sa guerre sainte a fait des milliards de morts, et il s’appuie sur sa sœur Alia, qu’Anya Taylor-Joy, cantonnée jusque-là à une apparition, peut enfin jouer. Sa propre épouse, Irulan (<strong class="kw">Florence Pugh</strong>), complote pour le renverser avec Scytale, un métamorphe auquel Robert Pattinson prête tous les visages nécessaires. Même les morts reprennent du service. Tué dans le premier film, le maître d’armes Duncan Idaho revient sous la forme d’un clone baptisé Hayt, qui a son corps sans ses souvenirs, et <strong class="kw">Jason Momoa</strong>, absent du deuxième volet, retrouve le rôle. Une industrie qui vit de ses héros peut-elle apprendre au public à s’en méfier ?</p>
+    <p><mark class="hl">Près de vingt ans ont passé depuis le film précédent.</mark> Paul (<strong class="kw">Timothée Chalamet</strong>) règne en empereur sans pitié, sa <strong class="kw">guerre sainte</strong> a fait des milliards de morts, et il s’appuie sur sa sœur Alia, qu’<strong class="kw">Anya Taylor-Joy</strong>, cantonnée jusque-là à une apparition, peut enfin jouer. Sa propre épouse, Irulan (<strong class="kw">Florence Pugh</strong>), complote pour le renverser avec Scytale, un métamorphe auquel <strong class="kw">Robert Pattinson</strong> prête tous les visages nécessaires. Même les morts reprennent du service. Tué dans le premier film, le maître d’armes Duncan Idaho revient sous la forme d’un clone baptisé Hayt, qui a son corps sans ses souvenirs, et <strong class="kw">Jason Momoa</strong>, absent du deuxième volet, retrouve le rôle. Une industrie qui vit de ses héros peut-elle apprendre au public à s’en méfier ?</p>
   </section>
 
   <section class="part col">
     <p class="num">03 —</p>
     <h2>Dix-sept ans dans un raccord</h2>
-    <p>La première réponse de Villeneuve tient dans une coupe. <mark class="hl">Dans un souvenir au coin du feu, du temps du film précédent, Jessica explique à son fils que pour en finir avec la violence, il faudra aller au-delà de la cruauté.</mark> Un carton annonce ensuite que des années ont passé et la caméra découvre un monde calciné. Dix-sept ans de guerre sainte tiennent dans ce raccord, si bien qu’on peine à reconnaître dans le despote le jeune homme suivi pendant plus de cinq heures. Montrer la chute aurait imposé un arc de personnage, avec ses étapes, ses tentations et ses circonstances atténuantes, sur le modèle d’Anakin Skywalker, et Villeneuve abandonne volontiers cette pédagogie du basculement aux franchises qui vivent de leurs figurines.</p>
+    <p>La première réponse de Villeneuve tient dans <strong class="kw">une coupe</strong>. <mark class="hl">Dans un souvenir au coin du feu, du temps du film précédent, Jessica explique à son fils que pour en finir avec la violence, il faudra aller au-delà de la cruauté.</mark> Un carton annonce ensuite que des années ont passé et la caméra découvre un monde calciné. Dix-sept ans de guerre sainte tiennent dans ce raccord, si bien qu’on peine à reconnaître dans le despote le jeune homme suivi pendant plus de cinq heures. Montrer la chute aurait imposé un arc de personnage, avec ses étapes, ses tentations et ses circonstances atténuantes, sur le modèle d’Anakin Skywalker, et Villeneuve abandonne volontiers cette pédagogie du basculement aux franchises qui vivent de leurs figurines.</p>
   </section>
 
   <section class="part col">
@@ -291,7 +293,7 @@
   <section class="part col">
     <p class="num">05 —</p>
     <h2>Le débarquement des agresseurs</h2>
-    <p><mark class="hl">La guerre sainte continue pourtant et le film en montre un épisode d’une vingtaine de minutes.</mark> Sur Enfeil, une planète battue par les orages, les Fremen, ce peuple du désert rallié à Paul, débarquent sous la pluie derrière leur chef Stilgar. La mêlée tangue entre des gros plans anxieux et de longues focales granuleuses où la fumée et la poussière brûlante épaississent l’image, dans un vacarme qui fait trembler les fauteuils. Le spectateur reconnaît la grammaire du débarquement en Normandie, que le cinéma américain réserve d’ordinaire à la guerre juste, puis comprend peu à peu qu’il se trouve dans la barge des agresseurs. Paul n’est pas sur la plage. La mise en scène est brillante et dispose de plein de belles trouvailles comme ce bouclier traversé difficilement.</p>
+    <p><mark class="hl">La guerre sainte continue pourtant et le film en montre un épisode d’une vingtaine de minutes.</mark> Sur Enfeil, une planète battue par les orages, les Fremen, ce peuple du désert rallié à Paul, débarquent sous la pluie derrière leur chef Stilgar. La mêlée tangue entre des gros plans anxieux et de longues focales granuleuses où la fumée et la poussière brûlante épaississent l’image, dans un vacarme qui fait trembler les fauteuils. Le spectateur reconnaît la grammaire du <strong class="kw">débarquement en Normandie</strong>, que le cinéma américain réserve d’ordinaire à la guerre juste, puis comprend peu à peu qu’il se trouve dans la <strong class="kw">barge des agresseurs</strong>. Paul n’est pas sur la plage. La mise en scène est brillante et dispose de plein de belles trouvailles comme ce bouclier traversé difficilement.</p>
   </section>
 
   <section class="part col">
@@ -304,37 +306,37 @@
   <section class="part col">
     <p class="num">07 —</p>
     <h2>Les acteurs entrent par effraction</h2>
-    <p>Les acteurs la font entrer par effraction. <mark class="hl">Zendaya donne à Chani une dureté sans fissure et le film n’a rien de plus précieux.</mark> Anya Taylor-Joy dévore chacune de ses scènes. Quant à la chaleur, elle vient de Jason Momoa, si bien que le personnage le plus humain du film est un clone.</p>
+    <p>Les acteurs la font entrer par effraction. <mark class="hl"><strong class="kw">Zendaya</strong> donne à Chani une dureté sans fissure et le film n’a rien de plus précieux.</mark> Anya Taylor-Joy dévore chacune de ses scènes. Quant à la chaleur, elle vient de Jason Momoa, si bien que le personnage le plus humain du film est un clone.</p>
   </section>
 
   <section class="part col">
     <p class="num">08 —</p>
     <h2>Le labyrinthe de l'empereur</h2>
-    <p><mark class="hl">L’empereur, lui, se terre au fond d’un labyrinthe.</mark> Pour l’approcher, Irulan est enduite d’argile, puis doit avancer seule dans l’obscurité, et c’est la seule fois où la conspiration se met en scène au lieu de se raconter. Une épouse doit partir en expédition pour retrouver son mari, et l’on comprend sans un mot à quel point le trône s’est éloigné des vivants. Villeneuve associe ce dédale au mythe de Thésée et au subconscient de Paul mais il ressemble surtout au film, le plus noir des trois, où chacun soupçonne tout le monde et où chaque pièce sent la fosse commune.</p>
+    <p><mark class="hl">L’empereur, lui, se terre au fond d’un <strong class="kw">labyrinthe</strong>.</mark> Pour l’approcher, Irulan est enduite d’argile, puis doit avancer seule dans l’obscurité, et c’est la seule fois où la conspiration se met en scène au lieu de se raconter. Une épouse doit partir en expédition pour retrouver son mari, et l’on comprend sans un mot à quel point le trône s’est éloigné des vivants. Villeneuve associe ce dédale au mythe de Thésée et au subconscient de Paul mais il ressemble surtout au film, le plus noir des trois, où chacun soupçonne tout le monde et où chaque pièce sent la fosse commune.</p>
   </section>
 
   <section class="part col">
     <p class="num">09 —</p>
     <h2>La guerre dans le viseur</h2>
-    <p>D'ailleurs, on regarde sans cesse à travers quelque chose. Jumelles, télescopes et viseurs encadrent une bonne part des plans, dans la lignée de Paul Virilio, pour qui la guerre et le cinéma relevaient d’une même logistique de la perception. Le guet-apens tendu à l’empereur dans le quartier des vétérans pousse ce principe jusqu’à l’aveuglement. L’image sombre dans le noir, et pendant plusieurs minutes on observe le rendez-vous depuis le toit où Hayt et Alia montent la garde, en plissant les yeux avec eux. Puis le brûle-pierre, une arme atomique dont l’éclair détruit la vue, libère une colonne de lumière si violente qu’on se protège les yeux de la main. <mark class="hl">On étouffe un peu dans ce film, mais il tient son public au collet, et d’abord par les yeux.</mark></p>
+    <p>D'ailleurs, on regarde sans cesse à travers quelque chose. Jumelles, télescopes et viseurs encadrent une bonne part des plans, dans la lignée de <strong class="kw">Paul Virilio</strong>, pour qui la guerre et le cinéma relevaient d’une même logistique de la perception. Le guet-apens tendu à l’empereur dans le quartier des vétérans pousse ce principe jusqu’à l’aveuglement. L’image sombre dans le noir, et pendant plusieurs minutes on observe le rendez-vous depuis le toit où Hayt et Alia montent la garde, en plissant les yeux avec eux. Puis le brûle-pierre, une arme atomique dont l’éclair détruit la vue, libère une colonne de lumière si violente qu’on se protège les yeux de la main. <mark class="hl">On étouffe un peu dans ce film, mais il tient son public au collet, et d’abord par les yeux.</mark></p>
   </section>
 
   <section class="part col">
     <p class="num">10 —</p>
     <h2>Le poids des choses</h2>
-    <p>Les yeux ne sont pas seuls à payer. Quand Scytale change de forme, le mixage pousse au premier plan un fracas d’os, et la métamorphose, que les effets numériques rendent d’ordinaire indolore, prend un coût physique. Tout le reste a un poids. Les décors ont été construits chaque fois que c’était possible, les extérieurs tournés en plein air, et chaque objet de ce monde étranger, jusqu’aux machines de guerre, semble avoir un usage et une histoire. <mark class="hl">Le film est tourné en pellicule, à l’exception du désert, capté surtout en numérique parce que l’argentique le rendait trop romantique.</mark> Ces dunes sans grain ni douceur, qui refusent la carte postale, donnent les plus belles images de la trilogie.</p>
+    <p>Les yeux ne sont pas seuls à payer. Quand Scytale change de forme, le mixage pousse au premier plan un fracas d’os, et la métamorphose, que les effets numériques rendent d’ordinaire indolore, prend un coût physique. Tout le reste a un poids. Les décors ont été construits chaque fois que c’était possible, les extérieurs tournés en plein air, et chaque objet de ce monde étranger, jusqu’aux machines de guerre, semble avoir un usage et une histoire. <mark class="hl">Le film est <strong class="kw">tourné en pellicule</strong>, à l’exception du désert, capté surtout en numérique parce que l’argentique le rendait trop romantique.</mark> Ces dunes sans grain ni douceur, qui refusent la carte postale, donnent les plus belles images de la trilogie.</p>
   </section>
 
   <section class="part col">
     <p class="num">11 —</p>
     <h2>Le casse du ver des sables</h2>
-    <p>C’est là que les conjurés frappent l’empereur au portefeuille. <mark class="hl">Ils comptent voler un ver des sables et l’élever sur une autre planète pour briser le monopole de l’épice, la ressource dont dépend tout l’empire et que seul Arrakis produit.</mark> Le déterrement de la bête, réglé avec une minutie d’ingénieur qui finit par hypnotiser, s’étire sur ce qui ressemble à une seule et interminable journée. La mise en scène applique à un être vivant la procédure minutée du film de casse, et l’enjeu le plus abstrait de la saga, un monopole, devient une affaire de mécanique et de sueur. Brillant.</p>
+    <p>C’est là que les conjurés frappent l’empereur au portefeuille. <mark class="hl">Ils comptent voler un ver des sables et l’élever sur une autre planète pour briser le monopole de l’épice, la ressource dont dépend tout l’empire et que seul Arrakis produit.</mark> Le déterrement de la bête, réglé avec une minutie d’ingénieur qui finit par hypnotiser, s’étire sur ce qui ressemble à une seule et interminable journée. La mise en scène applique à un être vivant la procédure minutée du <strong class="kw">film de casse</strong>, et l’enjeu le plus abstrait de la saga, un monopole, devient une affaire de mécanique et de sueur. Brillant.</p>
   </section>
 
   <section class="part col">
     <p class="num">12 —</p>
     <h2>Le procès des fidèles</h2>
-    <p>Le ver que les conjurés veulent voler rappelle celui que Paul chevauchait dans le deuxième volet, sous les vivats des Fremen. <mark class="hl">Revue depuis ce troisième film, la scène a tout d'une actualité de propagande, et la guerre de libération qu'on avait applaudie devient l'acte de naissance d'un empire colonial, qui faisait déjà de la foi une arme.</mark> La grande saga de science-fiction de la décennie s'offre ainsi le luxe de désavouer ses propres images. Villeneuve ne renonce pas pour autant à séduire. Il drape ses tyrans comme des mannequins de haute couture et laisse le spectacle nous emporter, avant de nous apprendre dans quel camp il nous avait embarqués. Herbert avait piégé ses lecteurs de la même façon, en leur faisant aimer Paul avant de leur reprocher de l'avoir aimé. Le procès du messie se retourne alors contre ses fidèles, et le spectateur découvre qu'il était du nombre. En tout cela, je passe un bon moment !</p>
+    <p>Le ver que les conjurés veulent voler rappelle celui que Paul chevauchait dans le deuxième volet, sous les vivats des Fremen. <mark class="hl">Revue depuis ce troisième film, la scène a tout d'une actualité de propagande, et la guerre de libération qu'on avait applaudie devient l'acte de naissance d'un <strong class="kw">empire colonial</strong>, qui faisait déjà de la foi une arme.</mark> La grande saga de science-fiction de la décennie s'offre ainsi le luxe de <strong class="kw">désavouer ses propres images</strong>. Villeneuve ne renonce pas pour autant à séduire. Il drape ses tyrans comme des mannequins de haute couture et laisse le spectacle nous emporter, avant de nous apprendre dans quel camp il nous avait embarqués. Herbert avait piégé ses lecteurs de la même façon, en leur faisant aimer Paul avant de leur reprocher de l'avoir aimé. Le procès du messie se retourne alors contre ses fidèles, et le spectateur découvre qu'il était du nombre. En tout cela, je passe un bon moment !</p>
   </section>
 
 </article>
