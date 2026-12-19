@@ -1,8 +1,8 @@
 {
- "name": "cadreum · jeux",
- "short_name": "cadreum jeux",
+ "name": "Plein cadre · les jeux de cadreum",
+ "short_name": "Plein cadre",
  "id": "/jeux/",
- "description": "La frise et Qui a filmé ça ?, les jeux de cinéma de cadreum.",
+ "description": "Plein cadre, les jeux de cinéma de cadreum : La frise et Qui a filmé ça ?",
  "lang": "fr",
  "start_url": "./index.html",
  "scope": "./",

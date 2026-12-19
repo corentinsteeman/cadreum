@@ -287,6 +287,26 @@
   @media(max-width:780px){nav .lang{order:2;margin-left:auto}nav .lang a{padding:6px 11px}}
   /* /nav-std */
 </style>
+<style id="frl-css">.fstar{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,40px);margin:0 0 clamp(30px,4vw,48px);padding:clamp(22px,3.4vw,40px);border-radius:26px;background:radial-gradient(circle at 18% 30%,rgba(200,255,46,.22) 0,rgba(200,255,46,0) 55%),linear-gradient(135deg,#141b08,#0c0c0c 70%);border:1.5px solid #5d7a12;box-shadow:0 30px 80px -40px rgba(200,255,46,.6);overflow:hidden}
+.fsk{position:absolute;top:16px;left:18px;font:700 11px 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#0a0a0a;background:#c8ff2e;border-radius:999px;padding:5px 12px;z-index:2}
+.fsfan{position:relative;display:block;height:clamp(190px,24vw,280px);text-decoration:none}
+.fsfan i{position:absolute;left:50%;bottom:4%;width:clamp(82px,10vw,124px);aspect-ratio:3/4;margin-left:calc(clamp(82px,10vw,124px)/-2);border-radius:14px;display:flex;align-items:center;justify-content:center;transform-origin:50% 120%;box-shadow:0 18px 30px -14px rgba(0,0,0,.9),inset 0 0 0 1px rgba(0,0,0,.15);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.fsfan i b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(24px,3vw,36px);color:#0a0a0a}
+.fsfan .c1{background:linear-gradient(150deg,#ffd76a,#f29e1f);transform:rotate(-24deg) translateY(10px)}
+.fsfan .c2{background:linear-gradient(150deg,#ff9cc2,#ff3d7f);transform:rotate(-12deg)}
+.fsfan .c3{background:linear-gradient(150deg,#8fb8ff,#2b6bff);transform:rotate(12deg)}
+.fsfan .c4{background:linear-gradient(150deg,#ff9a9e,#ff3b55);transform:rotate(24deg) translateY(10px)}
+.fsfan .q{z-index:2;background:radial-gradient(circle at 30% 20%,#2b3a00 0,#0d0d0d 60%);border:2px solid #c8ff2e;box-shadow:0 0 0 4px #0a0a0a,0 0 40px -4px rgba(200,255,46,.6),0 24px 40px -16px rgba(0,0,0,.9);transform:translateY(-14px);animation:fsq 3.4s ease-in-out infinite}
+.fsfan .q b{color:#c8ff2e;font-size:clamp(48px,6vw,72px);text-shadow:0 0 20px rgba(200,255,46,.5)}
+@keyframes fsq{50%{transform:translateY(-22px) rotate(2deg)}}
+.fstar:hover .c1{transform:rotate(-30deg) translate(-14px,14px)}.fstar:hover .c2{transform:rotate(-15deg) translateX(-8px)}.fstar:hover .c3{transform:rotate(15deg) translateX(8px)}.fstar:hover .c4{transform:rotate(30deg) translate(14px,14px)}
+.fsh{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(64px,9vw,128px);line-height:.88;color:#fff}.fsh span{color:#c8ff2e}
+.fsp{margin:12px 0 0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:clamp(17px,1.7vw,21px);line-height:1.35;color:#d6d6d6}
+.fsm{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.fsm em{font:700 12px 'Archivo',sans-serif;font-style:normal;letter-spacing:.04em;color:#c8ff2e;background:rgba(200,255,46,.08);border:1px solid #3a4a10;border-radius:999px;padding:5px 11px}
+.fsb{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}.fsb .gn{font-size:17px;padding:13px 22px}
+.fother{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}.fother span{font:700 11px 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#777}.fother b{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,36px);line-height:1;color:#fff}
+@media (max-width:720px){.fstar{grid-template-columns:1fr;padding:46px 18px 22px;text-align:center}.fsfan{height:180px}.fsm,.fsb{justify-content:center}.fsb .gn{flex:1;min-width:0}.fsapp{margin:14px 0 0;text-align:center}.fsapp a{display:inline-flex;align-items:center;gap:8px;font:700 14px "Archivo",sans-serif;color:#c8ff2e;text-decoration:none;border-bottom:1px solid rgba(200,255,46,.35);padding-bottom:2px}.fsapp a:hover{border-bottom-color:#c8ff2e}.fsapp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}.fsb .gn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;line-height:1.1}@media(max-width:520px){.fsb .gn{font-size:15px;padding:13px 12px}}}
+@media (prefers-reduced-motion:reduce){.fsfan .q{animation:none}.fsfan i{transition:none}}</style>
 <style id="um-css">.logo .um,.wm .um{color:#0000ff;font-weight:inherit}.wm{font-weight:inherit}</style>
 <style id="cards-v2">/* ===== À la une v2 ===== */
 .une .ucard{border-radius:16px!important;box-shadow:0 24px 60px rgba(0,0,40,.35)!important;justify-content:flex-end!important}
@@ -573,6 +593,16 @@ main.at{min-height:calc(100vh - 170px)}
 <main class="at"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Qui a filmé ça ? Le jeu des cinéastes</h1>
 <div class="wrap gz"><div class="gc" id="qfc" aria-live="polite">
 <div id="gmenu">
+<div class="fstar">
+<span class="fsk">Le jeu star</span>
+<a class="fsfan" href="frise.html" tabindex="-1" aria-hidden="true"><i class="c1"><b>1939</b></i><i class="c2"><b>1972</b></i><i class="q"><b>?</b></i><i class="c3"><b>1994</b></i><i class="c4"><b>2019</b></i></a>
+<div class="fstx"><h2 class="fsh">La <span>frise</span></h2>
+<p class="fsp">Remets les films dans l’ordre du temps. Seul, à plusieurs autour d’une tablette, ou chaque jour avec la frise du jour.</p>
+<p class="fsm"><em>10 paquets</em><em>Un défi chaque mois</em><em>De 2 à 8 joueurs</em></p>
+<p class="fsb"><a class="gn" href="frise.html">Jouer</a><a class="gn o" href="frise.html#jour">La frise du jour</a></p>
+<p class="fsapp"><a href="/jeux/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span>Installer l’appli sur ton téléphone</span></a></p></div>
+</div>
+<div class="fother"><span>Et aussi</span><b>Qui a filmé ça&nbsp;?</b></div>
 <div class="gstep"><span>1</span>Le jeu</div>
 <div class="modes two" id="gmodes">
 <button type="button" data-m="filmo" aria-pressed="true"><span class="art af" aria-hidden="true"><i><s>1997</s><u style="width:78%"></u></i><i><s>2003</s><u style="width:56%"></u></i><i><s>2011</s><u style="width:88%"></u></i><i><s>2019</s><u style="width:64%"></u></i></span><b>La filmographie</b><span class="d">Des films et leurs années. À qui appartient cette carrière&nbsp;?</span></button>
