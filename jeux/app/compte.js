@@ -59,7 +59,7 @@ function signOut(){return load().then(function(){return X.signOut(auth)}).then(f
 function reauth(u){if(NATIVE)return nativeToken().then(function(t){return X.reauthenticateWithCredential(u,X.GoogleAuthProvider.credential(t))});
  return X.reauthenticateWithPopup(u,new X.GoogleAuthProvider())}
 function del(){return user().then(function(u){if(!u){ls(K,null);return}
- var c=(me()||{}).code;return X.get(X.ref(db,'friends/'+u.uid)).then(function(sn){var fr=Object.keys(sn.val()||{});return Promise.all(fr.map(function(f){return X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){})}))},function(){}).then(function(){return Promise.all([X.remove(X.ref(db,'friends/'+u.uid)),X.remove(X.ref(db,'requests/'+u.uid)),X.remove(X.ref(db,'profiles/'+u.uid)),c?X.remove(X.ref(db,'codes/'+c)):null].map(function(p){return p&&p.catch(function(){})}))}).then(function(){return X.remove(X.ref(db,'users/'+u.uid))}).then(function(){ls('pc-amis-att',null);return X.deleteUser(u).catch(function(e){if(e&&e.code==='auth/requires-recent-login')return reauth(u).then(function(){return X.deleteUser(u)});throw e})})
+ var c=(me()||{}).code;return X.get(X.ref(db,'friends/'+u.uid)).then(function(sn){var fr=Object.keys(sn.val()||{});return Promise.all(fr.map(function(f){return Promise.all([X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){}),X.remove(X.ref(db,'invites/'+f+'/'+u.uid)).catch(function(){})])}))},function(){}).then(function(){return Promise.all([X.remove(X.ref(db,'friends/'+u.uid)),X.remove(X.ref(db,'requests/'+u.uid)),X.remove(X.ref(db,'profiles/'+u.uid)),X.remove(X.ref(db,'mydefis/'+u.uid)),X.remove(X.ref(db,'invites/'+u.uid)),c?X.remove(X.ref(db,'codes/'+c)):null].map(function(p){return p&&p.catch(function(){})}))}).then(function(){return X.remove(X.ref(db,'users/'+u.uid))}).then(function(){ls('pc-amis-att',null);return X.deleteUser(u).catch(function(e){if(e&&e.code==='auth/requires-recent-login')return reauth(u).then(function(){return X.deleteUser(u)});throw e})})
  }).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
 function oops(e){var c=e&&(e.code||e.message)||'';
  if(/popup-closed|cancelled-popup|canceled|cancelled|USER_CANCELED|annul/i.test(c))return '';
@@ -108,7 +108,7 @@ function offer(box){if(me()||ls(ASK)||!box||box.querySelector('.acof'))return;
 
 /* fin de partie : sauvegarde si connecté, sinon proposition (une seule fois) */
 var tm=null;
-function ended(box){if(me()){clearTimeout(tm);tm=setTimeout(function(){sync().catch(function(){})},1500)}else offer(box)}
+function ended(box){if(me()){clearTimeout(tm);tm=setTimeout(function(){sync().catch(function(){})},1500);if(W.PC_DEFI&&W.PC_DEFI.playing&&!W.PC_DEFI.done)finishDefi(box);else challengeCard(box)}else offer(box)}
 function watch(){['gend','fend'].forEach(function(id){var e=d.getElementById(id);if(!e)return;
  new MutationObserver(function(){if(!e.hidden)ended(e.querySelector('.gend')||e)}).observe(e,{attributes:true,attributeFilter:['hidden']})})}
 
@@ -170,23 +170,28 @@ function friends(el){style();if(!d.getElementById('am-css')){var s=d.createEleme
   if(!NATIVE)load().catch(function(){});
   el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acm');b.disabled=true;signIn().then(function(){friends(el);var a=d.getElementById('acct');if(a)card(a)},function(e){b.disabled=false;m.textContent=oops(e)})};return}
  el.innerHTML='<div class="ame">Chargement de tes amis…</div>';
- var U;user().then(function(u){if(!u){ls(K,null);friends(el);return}U=u;return Promise.all([code(u),loadFriends(u)])}).then(function(r){if(!r)return;draw(r[0],r[1])},function(e){el.innerHTML='<div class="ame">'+(oops(e)||'Impossible de charger tes amis.')+'<br><button type="button" class="acg" style="margin-top:12px">Réessayer</button></div>';el.querySelector('button').onclick=function(){friends(el)}});
- function draw(c,D){var T=dN(),meP=profile();meP.uid=U.uid;
+ var U;user().then(function(u){if(!u){ls(K,null);friends(el);return}U=u;return Promise.all([code(u),loadFriends(u),loadDefis(u).catch(function(){return[]}),loadInv(u).catch(function(){return[]})])}).then(function(r){if(!r)return;draw(r[0],r[1],r[2],r[3])},function(e){el.innerHTML='<div class="ame">'+(oops(e)||'Impossible de charger tes amis.')+'<br><button type="button" class="acg" style="margin-top:12px">Réessayer</button></div>';el.querySelector('button').onclick=function(){friends(el)}});
+ function draw(c,D,DF,IV){style3();var T=dN(),meP=profile();meP.uid=U.uid;var SEC=defiSection(U,DF||[]);IV=IV||[];DEF_N=SEC.n;INV_N=IV.length;nb();
   var rows=D.list.filter(function(x){return x.p}).map(function(x){var p=x.p;p.uid=x.uid;return p});rows.push(Object.assign(meP,{me:1}));
   rows.sort(function(a,b){return (b.xp||0)-(a.xp||0)});
   var att=JSON.parse(ls('pc-amis-att')||'{}'),wait=D.list.filter(function(x){return !x.p});
   var h='<div class="ac"><b>Ton code ami</b><small>Donne-le à tes amis, ou envoie-leur le lien.</small><div class="amc"><b>'+esc(c)+'</b><button type="button" class="sh">Partager</button></div>'
    +'<div class="amf"><input id="amin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code d’un ami" value="'+esc(inv||'')+'"><button type="button" class="ad">Ajouter</button></div><p class="acm" aria-live="polite"></p></div>';
   if(D.req.length){h+='<div class="amh">Demandes reçues</div>';D.req.forEach(function(r){h+='<div class="amr" data-u="'+esc(r.uid)+'"><span><b>'+esc(r.name)+'</b> veut t’ajouter</span><button type="button" class="ok">Accepter</button><button type="button" class="no">Refuser</button></div>'})}
+  h+=invSection(IV)+SEC.h;
+  if(D.list.some(function(x){return x.p}))h+='<div class="amfr"><div><b>La frise <span>à plusieurs</span></b><small>Crée une salle : tes amis reçoivent l’invitation ici, dans leur onglet Amis, et vous jouez en direct.</small></div><button type="button" class="go">Créer une salle</button></div>';
   h+='<div class="amh">Classement</div><div class="aml">';
   rows.forEach(function(p,i){var j=p.jour,fj=j&&j.n===T?'<span class="fj ok">Frise du jour : '+(j.won?'10/10':(j.placed||0)+'/10')+'</span>':'<span class="fj">Frise du jour : à jouer</span>';
-   h+='<div class="amp'+(p.me?' me':'')+'" data-u="'+esc(p.uid)+'"><span class="rk">'+(i+1)+'</span><i>'+esc((p.name||'?').charAt(0).toUpperCase())+'</i><div class="ab"><b>'+esc(p.me?'Toi':p.name)+'</b><small>Niv. '+(p.lvl||1)+(p.title?' · '+esc(p.title):'')+'</small><small>'+(p.games||0)+' partie'+((p.games||0)>1?'s':'')+(p.run?' · '+p.run+' j d’affilée':'')+'</small>'+fj+'</div>'
+   h+='<div class="amp'+(p.me?' me':'')+'" data-u="'+esc(p.uid)+'"><span class="rk">'+(i+1)+'</span><i>'+esc((p.name||'?').charAt(0).toUpperCase())+'</i><div class="ab"><b>'+esc(p.me?'Toi':p.name)+'</b><small>Niv. '+(p.lvl||1)+(p.title?' · '+esc(p.title):'')+(!p.me&&tally(U,DF||[],p.uid)?' · Défis '+tally(U,DF||[],p.uid):'')+'</small><small>'+(p.games||0)+' partie'+((p.games||0)>1?'s':'')+(p.run?' · '+p.run+' j d’affilée':'')+'</small>'+fj+'</div>'
     +'<div class="ax"><b>'+(p.xp||0).toLocaleString('fr-FR')+'</b><small>XP</small></div>'+(p.me?'':'<button type="button" class="x" aria-label="Retirer">×</button>')+'</div>'});
   h+='</div>';
   if(wait.length){h+='<div class="amh">Invitations envoyées</div><div class="aml">';wait.forEach(function(x){h+='<div class="amp wait" data-u="'+esc(x.uid)+'"><i>?</i><div class="ab"><b>Code '+esc(att[x.uid]||'')+'</b><small>En attente de son accord</small></div><button type="button" class="x" aria-label="Annuler">×</button></div>'});h+='</div>'}
   if(rows.length<2&&!wait.length)h+='<div class="ame" style="margin-top:12px">Pas encore d’amis. Partage ton code : dès qu’un ami accepte, vous voyez vos niveaux, vos séries et votre frise du jour.</div>';
   el.innerHTML=h;var m=el.querySelector('.acm'),inp=el.querySelector('#amin');
   el.querySelector('.sh').onclick=function(){share(c)};
+  var fg=el.querySelector('.amfr .go');if(fg)fg.onclick=function(){location.href='frise.html#inviter'};
+  [].forEach.call(el.querySelectorAll('.dfr button[data-r]'),function(b){b.onclick=function(){b.disabled=true;joinInv(U,{uid:b.getAttribute('data-f'),room:b.getAttribute('data-r')})}});
+  [].forEach.call(el.querySelectorAll('.dfr button[data-i]'),function(b){b.onclick=function(){location.href=b.getAttribute('data-g')+'.html?defi='+b.getAttribute('data-i')}});
   el.querySelector('.ad').onclick=function(){var b=this;b.disabled=true;m.textContent='';
    addFriend(U,inp.value).then(function(){try{sessionStorage.removeItem('pc-ami-inv')}catch(e){}if(/ami=/.test(location.hash))history.replaceState(null,'',location.pathname);inv='';friends(el)},function(e){b.disabled=false;var c=e&&e.message;
     m.textContent=c==='code'?'Un code ami a 6 caractères.':c==='introuvable'?'Ce code n’existe pas. Vérifie-le avec ton ami.':c==='soi'?'C’est ton propre code !':(oops(e)||'L’ajout n’a pas abouti.')})};
@@ -196,8 +201,116 @@ function friends(el){style();if(!d.getElementById('am-css')){var s=d.createEleme
   [].forEach.call(el.querySelectorAll('.amp .x'),function(b){var row=b.closest('.amp'),f=row.getAttribute('data-u'),nm=(row.querySelector('.ab b')||{}).textContent||'';
    b.onclick=function(){var go=function(ok){if(ok)unfriend(U,f).then(function(){var p=JSON.parse(ls('pc-amis-att')||'{}');delete p[f];ls('pc-amis-att',JSON.stringify(p));friends(el)},function(e){m.textContent=oops(e)})};
     if(W.PC&&PC.ask)PC.ask(row.classList.contains('wait')?'Annuler l’invitation ?':'Retirer '+nm+' ?','Vous ne verrez plus la progression l’un de l’autre.','Retirer','Annuler',go);else go(confirm('Retirer ?'))}})}}
-W.PCAcct={friends:friends,me:me,sync:sync,signIn:signIn,signOut:signOut,del:del,card:card,offer:offer,merge:merge};
-function boot(){watch();var am=d.getElementById('amis');if(am){friends(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
+
+/* ---- défis : « Bats mon score » ---- */
+var GN={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',sixdegres:'Six degrés',passeport:'Passeport'};
+function page(){return (location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')}
+function nid(){return Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36)}
+function pts(x){var sc=(x&&x.score)||0;return (x&&x.big&&x.big!==String(sc)?x.big+' · ':'')+sc.toLocaleString('fr-FR')+' pt'+(sc>1?'s':'')}
+function lab(D){var g=GN[D.game]||D.game,m=D.mode||'';return m&&m.indexOf(g)===0?m:g+(m?' · '+m:'')}
+function de(n){n=n||'ton ami';return /^[aeiouyhéèêàâîïôœ]/i.test(n)?'d’'+n:'de '+n}
+function sendDefi(u,f,fname){var R=W.PC_RES,id=nid(),now=Date.now();
+ var o={from:u.uid,to:f,fromName:pname(),toName:fname||'',game:page(),mode:String(R.mode||''),cfg:(W.PC&&PC.lastCfg)||[],seed:(W.PC&&PC.seedVal)>>>0,s1:{score:+R.score||0,big:String(R.big||''),rank:String(R.rank||'')},t:X.serverTimestamp()};
+ return X.set(X.ref(db,'defis/'+id),o).then(function(){return Promise.all([X.set(X.ref(db,'mydefis/'+u.uid+'/'+id),now),X.set(X.ref(db,'mydefis/'+f+'/'+id),now)])}).then(function(){return id})}
+function loadDefis(u){return X.get(X.ref(db,'mydefis/'+u.uid)).then(function(s){var m=s.val()||{},ids=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,30);
+ return Promise.all(ids.map(function(id){return X.get(X.ref(db,'defis/'+id)).then(function(x){var v=x.val();if(v)v.id=id;return v},function(){return null})}))}).then(function(a){return a.filter(Boolean)})}
+function verdict(D,meUid){var mine=D.from===meUid?D.s1:D.s2,his=D.from===meUid?D.s2:D.s1;if(!mine||!his)return null;return mine.score>his.score?'g':mine.score<his.score?'p':'e'}
+function defiLink(D){return 'https://cadreum.fr/jeux/app/'+D.game+'.html?defi='+D.id}
+function tell(D){var t=D.fromName+' te défie sur Moteur ! ('+(GN[D.game]||D.game)+') : '+pts(D.s1)+' à battre. Relève le défi :';
+ var url=defiLink(D);if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share({title:'Moteur !',text:t,url:url}).catch(function(){});
+ if(navigator.share)return navigator.share({title:'Moteur !',text:t,url:url}).catch(function(){});if(navigator.clipboard)return navigator.clipboard.writeText(t+' '+url)}
+
+var css3='.dsh{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}.dsh>div{width:min(520px,100%);max-height:80vh;overflow:auto;padding:20px 16px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#141518;text-align:left}'
++'.dsh h3{font:400 28px/1 Anton,sans-serif;text-transform:uppercase;color:#fff;margin:0 0 6px}.dsh h3 span{color:#c8ff2e}.dsh p{margin:0 0 14px;color:#a9a9af;font-size:14px}'
++'.dsh .df{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-top:8px;border:0;border-radius:16px;background:#202227;color:#fff;text-align:left;cursor:pointer;font:600 15.5px Archivo,system-ui,sans-serif}'
++'.dsh .df i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#2b2e35;font:400 18px Anton,sans-serif;font-style:normal}.dsh .df small{display:block;color:#8d8d92;font-weight:500;font-size:12.5px}'
++'.dsh .dc{width:100%;height:46px;margin-top:14px;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#e4e4e8;font:700 15px Archivo,system-ui,sans-serif;cursor:pointer}'
++'.dbn{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:linear-gradient(120deg,#2a3d06,#15191d);box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.35);text-align:left}'
++'.dbn b{display:block;font:400 22px/1.1 Anton,sans-serif;text-transform:uppercase;color:#fff}.dbn b span{color:#c8ff2e}.dbn small{display:block;margin-top:4px;color:#c9d0b6;font-size:13.5px;line-height:1.4}'
++'.dres{text-align:center}.dres b{font:400 34px/1 Anton,sans-serif;text-transform:uppercase}.dres.g b{color:#c8ff2e}.dres.p b{color:#ff8a8a}'
++'.am .dfr{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#1b1d21;margin-top:8px}.am .dfr span{flex:1;min-width:0;font-size:14px;color:#e4e4e8;line-height:1.35}.am .dfr span small{display:block;color:#8d8d92;font-size:12.5px}'
++'.am .dfr .tg{flex:none;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800}.am .dfr .tg.g{background:rgba(200,255,46,.15);color:#c8ff2e}.am .dfr .tg.p{background:rgba(255,90,90,.14);color:#ff8a8a}.am .dfr .tg.e,.am .dfr .tg.w{background:rgba(255,255,255,.08);color:#c9c9ce}'
++'.am .dfr button{flex:none;border:0;border-radius:12px;height:40px;padding:0 14px;font:700 14px Archivo,system-ui,sans-serif;background:#c8ff2e;color:#0a0a0a;cursor:pointer}'
++'.tabs button[data-v="v-amis"]{position:relative}.tabs button[data-n]::after{content:attr(data-n);position:absolute;top:2px;left:calc(50% + 10px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff4d5e;color:#fff;font:800 11px/18px Archivo,sans-serif;letter-spacing:0}';
+css3+='.amfr{display:flex;align-items:center;gap:12px;margin-top:14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#2a1d4a,#1b1d22);border:1px solid #3d2f66}.amfr>div{flex:1;min-width:0}.amfr b{display:block;font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff}.amfr b span{color:#c8ff2e}.amfr small{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:#b9b6c8}.amfr .go{flex:none;font:700 14px Archivo,sans-serif;color:#111;background:#c8ff2e;border:0;border-radius:12px;padding:12px 14px;cursor:pointer}'
+ +'.dfr.inv{border:1px solid #c8ff2e55}.dsh,.dsh p,.fonfr p{font-family:Archivo,sans-serif}.fonfr p{font-style:normal}'
+ +'.fonfr{margin-top:10px;text-align:center}.fonfr p{margin:8px 0 0;font-size:13px;color:#c8ff2e;min-height:0}.fonfr p:empty{display:none}.df[disabled]{opacity:.55}'
+ +'.ivt{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;padding:12px 12px 12px 16px;border-radius:16px;background:#202227;border:1px solid #c8ff2e;box-shadow:0 12px 30px rgba(0,0,0,.5);color:#fff;font:15px Archivo,sans-serif;animation:ivt .3s ease-out}.ivt span{flex:1;min-width:0}.ivt small{display:block;color:#9a9aa2;font-size:12px;margin-top:2px}.ivt .j{font:700 14px Archivo,sans-serif;background:#c8ff2e;color:#111;border:0;border-radius:10px;padding:10px 12px;cursor:pointer}.ivt .x{background:none;border:0;color:#9a9aa2;font-size:22px;padding:4px 6px;cursor:pointer}@keyframes ivt{from{opacity:0;transform:translateY(14px)}}';
+function style3(){style();if(d.getElementById('df-css'))return;var s=d.createElement('style');s.id='df-css';s.textContent=css3;d.head.appendChild(s)}
+
+function pickFriend(cb,O){O=O||{};style3();var o=d.createElement('div');o.className='dsh';o.innerHTML='<div><h3>'+(O.t||'Défier <span>un ami</span>')+'</h3><p>'+(O.s||'Ton ami jouera exactement la même partie que toi.')+'</p><div class="dl"><p>Chargement…</p></div><button type="button" class="dc">Annuler</button></div>';
+ d.body.appendChild(o);var close=function(){o.remove()};o.querySelector('.dc').onclick=close;o.onclick=function(e){if(e.target===o)close()};
+ user().then(function(u){return loadFriends(u)}).then(function(D){var L=D.list.filter(function(x){return x.p}),box=o.querySelector('.dl');
+  if(!L.length){box.innerHTML='<p>Ajoute d’abord un ami dans l’onglet Amis : il faut qu’il ait accepté.</p>';return}
+  var DN=O.done||{};box.innerHTML=L.map(function(x){var dn=DN[x.uid];return '<button type="button" class="df" data-u="'+esc(x.uid)+'" data-n="'+esc(x.p.name)+'"'+(dn?' disabled':'')+'><i>'+esc((x.p.name||'?').charAt(0).toUpperCase())+'</i><span>'+esc(x.p.name)+'<small>'+(dn?esc(O.doneTxt||'Déjà fait'):'Niv. '+(x.p.lvl||1)+' · '+(x.p.xp||0).toLocaleString('fr-FR')+' XP')+'</small></span></button>'}).join('');
+  [].forEach.call(box.querySelectorAll('.df'),function(b){b.onclick=function(){close();cb(b.getAttribute('data-u'),b.getAttribute('data-n'))}})},function(e){o.querySelector('.dl').innerHTML='<p>'+(oops(e)||'Impossible de charger tes amis.')+'</p>'})}
+
+function challengeCard(box){if(!box||box.querySelector('.acdf'))return;style3();var R=W.PC_RES;if(!R||!W.PC||PC.seedVal==null)return;
+ var el=d.createElement('div');el.className='ac acof acdf';
+ el.innerHTML='<b>Bats mon score</b><small>Envoie cette partie à un ami : mêmes films, même ordre. À lui de faire mieux que tes '+esc(pts(R))+'.</small><div class="acb"><button type="button" class="acg" style="background:#c8ff2e;color:#0a0a0a">Défier un ami</button></div><p class="acm" aria-live="polite"></p>';
+ box.appendChild(el);var m=el.querySelector('.acm');
+ el.querySelector('.acg').onclick=function(){pickFriend(function(f,fn){m.textContent='Envoi…';user().then(function(u){return sendDefi(u,f,fn)}).then(function(id){
+  var D={id:id,game:page(),fromName:pname(),s1:{score:R.score,big:R.big}};
+  el.innerHTML='<b>Défi envoyé à '+esc(fn)+' !</b><small>Le défi l’attend dans son onglet Amis. Envoie-lui un message pour qu’il le relève plus vite.</small><div class="acb"><button type="button" class="acg" style="background:#c8ff2e;color:#0a0a0a">Prévenir '+esc(fn)+'</button></div>';
+  el.querySelector('.acg').onclick=function(){tell(D)}},function(e){m.textContent=oops(e)||'Le défi n’a pas pu partir.'})})}}
+
+function finishDefi(box){var D=W.PC_DEFI,R=W.PC_RES;if(!D||!D.playing||D.done||!R)return;D.done=true;
+ user().then(function(u){var s2={score:+R.score||0,big:String(R.big||''),rank:String(R.rank||''),t:Date.now()};return X.set(X.ref(db,'defis/'+D.id+'/s2'),s2).then(function(){return s2})}).then(function(s2){
+  var v=s2.score>D.s1.score?'g':s2.score<D.s1.score?'p':'e';style3();var el=d.createElement('div');el.className='ac acof dres '+v;
+  el.innerHTML='<b>'+(v==='g'?'Défi gagné !':v==='p'?'Défi perdu':'Égalité')+'</b><small>Toi : '+esc(pts(s2))+'<br>'+esc(D.fromName)+' : '+esc(pts(D.s1))+'</small>';
+  if(box)box.appendChild(el);try{el.scrollIntoView({block:'nearest'})}catch(e){}},function(e){D.done=false})}
+
+function defiBoot(){var m=location.search.match(/[?&]defi=([a-z0-9]+)/i);if(!m)return;var id=m[1],menu=d.getElementById('gmenu')||d.getElementById('fmenu');if(!menu)return;style3();
+ var bn=d.createElement('div');bn.className='dbn';bn.innerHTML='<b>Défi <span>en cours…</span></b>';menu.insertBefore(bn,menu.firstChild);
+ if(!me()){bn.innerHTML='<b>Un ami te <span>défie</span></b><small>Connecte-toi pour relever son défi.</small><div class="acb" style="margin-top:10px"><button type="button" class="acg">'+G+'Continuer avec Google</button></div>';
+  if(!NATIVE)load().catch(function(){});bn.querySelector('.acg').onclick=function(){signIn().then(function(){location.reload()},function(e){})};return}
+ user().then(function(u){if(!u)throw new Error('compte');return X.get(X.ref(db,'defis/'+id)).then(function(s){var D=s.val();if(!D||D.to!==u.uid)throw new Error('introuvable');D.id=id;return D})}).then(function(D){
+  if(D.s2){bn.innerHTML='<b>Défi <span>déjà relevé</span></b><small>Toi : '+esc(pts(D.s2))+' · '+esc(D.fromName)+' : '+esc(pts(D.s1))+'. Tu peux rejouer librement.</small>';return}
+  W.PC_DEFI={id:id,seed:D.seed>>>0,cfg:D.cfg||[],s1:D.s1,fromName:D.fromName||'Ton ami'};if(W.PC&&PC.applyCfg)PC.applyCfg(D.cfg);
+  bn.innerHTML='<b>Défi <span>'+esc(de(D.fromName))+'</span></b><small>'+esc(lab(D))+' · score à battre : '+esc(pts(D.s1))+'. Exactement la même partie, une seule tentative.</small>'},
+  function(e){bn.innerHTML='<b>Défi <span>introuvable</span></b><small>Ce défi ne t’est pas destiné, ou il a été supprimé.</small>'})}
+
+function defiSection(U,list){var me1=U.uid,rec=[],wait=[],done=[];
+ list.forEach(function(D){if(D.to===me1&&!D.s2)rec.push(D);else if(D.from===me1&&!D.s2)wait.push(D);else if(D.s2)done.push(D)});
+ var h='';if(!rec.length&&!wait.length&&!done.length)return{h:'',n:0};
+ h+='<div class="amh">Défis</div>';
+ rec.forEach(function(D){h+='<div class="dfr"><span><b>'+esc(D.fromName)+'</b> te défie<small>'+esc(lab(D))+' · '+esc(pts(D.s1))+' à battre</small></span><button type="button" data-g="'+esc(D.game)+'" data-i="'+esc(D.id)+'">Relever</button></div>'});
+ wait.forEach(function(D){h+='<div class="dfr"><span>En attente de <b>'+esc(D.toName||'ton ami')+'</b><small>'+esc(lab(D))+' · ton score : '+esc(pts(D.s1))+'</small></span><span class="tg w">…</span></div>'});
+ done.slice(0,6).forEach(function(D){var v=verdict(D,me1),other=D.from===me1?(D.toName||'ton ami'):D.fromName,mine=D.from===me1?D.s1:D.s2,his=D.from===me1?D.s2:D.s1;
+  h+='<div class="dfr"><span>Contre <b>'+esc(other)+'</b><small>'+esc(lab(D))+' · '+((mine&&mine.score)||0).toLocaleString('fr-FR')+' à '+((his&&his.score)||0).toLocaleString('fr-FR')+' pts</small></span><span class="tg '+v+'">'+(v==='g'?'Gagné':v==='p'?'Perdu':'Égalité')+'</span></div>'});
+ return{h:h,n:rec.length}}
+function tally(U,list,f){var w=0,l=0;list.forEach(function(D){if(!D.s2)return;if(!((D.from===U.uid&&D.to===f)||(D.from===f&&D.to===U.uid)))return;var v=verdict(D,U.uid);if(v==='g')w++;else if(v==='p')l++});return (w||l)?w+'-'+l:''}
+var DEF_N=0,INV_N=0;function nb(){badge(DEF_N+INV_N)}
+function badge(n){var tb=d.querySelector('[data-v="v-amis"]');if(!tb)return;if(n)tb.setAttribute('data-n',n>9?'9+':String(n));else tb.removeAttribute('data-n')}
+
+/* ---- La frise à plusieurs : invitations ---- */
+var FRESH=30*60*1000;
+function sendInvite(u,f,c){return X.set(X.ref(db,'invites/'+f+'/'+u.uid),{name:pname(),room:c,t:Date.now()})}
+function invList(u,v){var now=Date.now(),L=[];Object.keys(v||{}).forEach(function(k){var x=v[k]||{};if(/^[A-Z]{4}$/.test(x.room||'')&&now-(x.t||0)<FRESH)L.push({uid:k,name:x.name||'Un ami',room:x.room,t:x.t||now});else X.remove(X.ref(db,'invites/'+u.uid+'/'+k)).catch(function(){})});return L.sort(function(a,b){return b.t-a.t})}
+function loadInv(u){return X.get(X.ref(db,'invites/'+u.uid)).then(function(s){return invList(u,s.val())})}
+function ago(t){var m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'à l’instant':'il y a '+m+' min'}
+function joinInv(u,i){var go=function(){location.href='frise.html#salle='+i.room};var t=setTimeout(go,900);X.remove(X.ref(db,'invites/'+u.uid+'/'+i.uid)).then(function(){clearTimeout(t);go()},function(){})}
+function invSection(L){if(!L.length)return '';return '<div class="amh">Invitations</div>'+L.map(function(i){return '<div class="dfr inv"><span><b>'+esc(i.name)+'</b> t’invite à La frise<small>Salle '+esc(i.room)+' · '+ago(i.t)+'</small></span><button type="button" data-r="'+esc(i.room)+'" data-f="'+esc(i.uid)+'">Rejoindre</button></div>'}).join('')}
+function lobby(e){var D=e&&e.detail||{},c=D.code,lb=d.getElementById('fonlobby'),sh=d.getElementById('fonshare');if(!lb||!sh)return;var old=lb.querySelector('.fonfr');
+ if(!c){if(old)old.remove();return}if(!me())return;if(old&&old.getAttribute('data-c')===c)return;if(old)old.remove();style3();
+ var w=d.createElement('div');w.className='fonfr';w.setAttribute('data-c',c);w.innerHTML='<button type="button" class="fonshare">Inviter un ami de Moteur !</button><p aria-live="polite"></p>';
+ sh.parentNode.insertBefore(w,sh.nextSibling);var sent={},p=w.querySelector('p');
+ function upd(){var n=Object.keys(sent).map(function(k){return sent[k]});p.textContent=n.length?'Invitation envoyée à '+(n.length>1?n.slice(0,-1).join(', ')+' et '+n[n.length-1]:n[0])+'. Elle l’attend dans son onglet Amis.':''}
+ function go(f,n){p.textContent='Envoi…';user().then(function(u){if(!u)throw new Error('compte');return sendInvite(u,f,c)}).then(function(){sent[f]=n;upd()},function(er){p.textContent=oops(er)||'L’invitation n’est pas partie. Réessaie.'})}
+ function open(){pickFriend(go,{t:'Inviter <span>un ami</span>',s:'Il reçoit l’invitation dans son onglet Amis, avec le code de la salle.',done:sent,doneTxt:'Invité ✓'})}
+ w.querySelector('button').onclick=open;if(D.inviter&&D.host)setTimeout(open,350)}
+var IT=null;
+function toast(i,u){style3();var o=d.querySelector('.ivt');if(o)o.remove();o=d.createElement('div');o.className='ivt';o.setAttribute('role','status');
+ o.innerHTML='<span><b>'+esc(i.name)+'</b> t’invite à La frise<small>Salle '+esc(i.room)+'</small></span><button type="button" class="j">Rejoindre</button><button type="button" class="x" aria-label="Fermer">×</button>';
+ d.body.appendChild(o);o.querySelector('.j').onclick=function(){this.disabled=true;joinInv(u,i)};o.querySelector('.x').onclick=function(){o.remove()};clearTimeout(IT);IT=setTimeout(function(){o.remove()},15000)}
+function liveInv(am){if(!me())return;user().then(function(u){if(!u||!X.onValue)return;var first=true;
+ X.onValue(X.ref(db,'invites/'+u.uid),function(s){var L=invList(u,s.val()),seen={};try{seen=JSON.parse(sessionStorage.getItem('pc-inv-seen')||'{}')}catch(e){}
+  var n=L.length!==INV_N;INV_N=L.length;nb();var vis=am&&am.offsetParent!==null&&am.closest('.view.on');
+  var fresh=L.filter(function(i){return !seen[i.uid+i.t]});fresh.forEach(function(i){seen[i.uid+i.t]=1});try{sessionStorage.setItem('pc-inv-seen',JSON.stringify(seen))}catch(e){}
+  if(vis){if((n||fresh.length)&&!first&&!am.querySelector('input:focus'))friends(am)}else if(fresh.length)toast(fresh[0],u);first=false},function(){})}).catch(function(){})}
+d.addEventListener('pc-room',lobby);
+W.PCAcct={pickFriend:pickFriend,loadDefis:loadDefis,friends:friends,me:me,sync:sync,signIn:signIn,signOut:signOut,del:del,card:card,offer:offer,merge:merge};
+function boot(){watch();defiBoot();var am=d.getElementById('amis');if(am){friends(am);liveInv(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){var t=d.querySelector('.ivt');if(t)t.remove();if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
  if(me())sync().then(function(ch){if(ch)location.reload();else card(el)},function(){card(el)})}}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boot();
 })();

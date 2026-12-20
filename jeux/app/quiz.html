@@ -235,7 +235,7 @@ var G=window.QAF.g,K=Object.keys(G),N=10,NM={filmo:'La filmographie',robot:'Le p
 var GOOD=['Dans la boîte !','Prise unique !','Coupez, c’est parfait !','Chef-d’œuvre !','Bien vu !'],BAD=['Faux raccord !','Hors champ !','Prise ratée !','Navet !'];
 var MODE='filmo',LV=2,rd,sc,good,st,bestSt,deck,cur,answered,grid,t0,tick,times,autoT;
 var $=function(i){return document.getElementById(i)};
-function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor((window.PC&&PC.rnd?PC.rnd():Math.random())*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 function gB(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function sB(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -309,7 +309,7 @@ function trophy(r){var lvl=r===1?0:r>=.8?1:r>=.6?2:3,col=['#ffd23f','#c8ff2e','#
  :'<g fill="'+col+'"><path d="M48 24h54v20c0 18-12 30-27 30S48 62 48 44z"/><path d="M48 30H34c0 16 8 24 18 24M102 30h14c0 16-8 24-18 24" fill="none" stroke="'+col+'" stroke-width="6"/><rect x="69" y="72" width="12" height="18"/><rect x="54" y="90" width="42" height="10" rx="3"/><rect x="48" y="102" width="54" height="12" rx="3"/></g><text x="75" y="56" text-anchor="middle" font-family="Anton,sans-serif" font-size="26" fill="#0a0a0a">'+(lvl===1?'2':lvl===2?'3':'4')+'</text>')
  +'<g fill="#fff"><path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M124 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>'}
 function end(){clearInterval(tick);clearInterval(RV);$('gplay').hidden=true;$('gend').hidden=false;window.scrollTo(0,0);var R=rank(),r=good/N;
- window.PC_LAST={r:good/N,s:good,win:good>=5,lv:LV};$('trophy').innerHTML=trophy(r);$('gmode').textContent=NM[MODE]+' · '+LVN[LV];$('gfin').textContent=good+'/'+N;$('grank').textContent=R;
+ window.PC_LAST={r:good/N,s:good,win:good>=5,lv:LV};window.PC_RES={score:sc,big:good+'/'+N,rank:R,mode:NM[MODE]+' · '+LVN[LV]};$('trophy').innerHTML=trophy(r);$('gmode').textContent=NM[MODE]+' · '+LVN[LV];$('gfin').textContent=good+'/'+N;$('grank').textContent=R;
  $('ggrid').innerHTML=grid.map(function(x,i){return '<i class="'+x+'" style="animation-delay:'+(300+i*60)+'ms"></i>'}).join('');
  $('gpts').textContent=sc;$('gser').textContent=bestSt;$('gtime').textContent=(times.reduce(function(a,b){return a+b},0)/Math.max(1,times.length)).toFixed(1).replace('.',',')+' s';
  var k='qaf3-'+MODE+'-'+LV,b=gB(k)||{sc:0,g:0},gb=$('gbest');

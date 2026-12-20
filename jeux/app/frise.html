@@ -1272,7 +1272,7 @@ function dayMenu(){$('fdgo').textContent=hist()[dayN()]?'Voir mon résultat':'Jo
 var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var MD=false,mode='solo',lvl=1,names=['',''],P=[],turn=0,deck=[],cur=-1,sel=-1,phase='place',nfilm=0,lives=LIVES,lastRes=null;
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor((window.PC&&PC.rnd?PC.rnd():Math.random())*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function Y(i){return F[i][2]}
 function dec(i){return 'd'+ck(Y(i))+(isD()?' dt':'')}
 function press(box,el){[].forEach.call(box.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b===el?'true':'false')})}
@@ -1581,7 +1581,7 @@ function finish(){
   var n=P[0].line.length,err=LIVES-lives,won=n>=GOAL,r;window.PC_LAST={r:Math.min(1,n/GOAL),s:n,win:won};
   if(won)r=err===0?['Palme d’or','Dix films, zéro faute. Rien ne t’échappe.']:err===1?['Tête d’affiche','Frise complète avec une seule erreur.']:['Premier rôle','Frise complète, sur le fil.'];
   else r=n<=3?['Figurant','Tout le monde commence quelque part.']:n<=6?['Second rôle','La frise prend forme.']:['Presque&nbsp;!','Il ne manquait pas grand-chose.'];
-  var score=P[0].score||0,pk=rkey()+'-pts',best=parseInt(store(pk)||'0',10),rec=score>best&&!daily;if(rec)store(pk,String(score));
+  var score=P[0].score||0,pk=rkey()+'-pts',best=parseInt(store(pk)||'0',10),rec=score>best&&!daily;if(rec)store(pk,String(score));window.PC_RES=daily?null:{score:score,big:n+'/'+GOAL,rank:r[0].replace('&nbsp;',' '),mode:(MD?'Défi du mois · ':'')+DN[dk]};
   var txt=function(v){return fmtPts(v)+' pts'};
   $('frank').innerHTML=r[0];
   $('fmsg').textContent=(won?'':n+' film'+(n>1?'s':'')+' sur '+GOAL+'. ')+r[1];
@@ -1733,6 +1733,7 @@ function setDeck(k){if(!DK[k])k='classiques';dk=k;F=DK[k]}
 $('fogoals').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ON.goal=+b.getAttribute('data-g');press($('fogoals'),b)});
 $('focons').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ON.con=b.getAttribute('data-c')==='1';press($('focons'),b)});
 try{$('fonn').value=store('cadreum-frise-nom')||''}catch(e){}
+try{if(!$('fonn').value){var ac=JSON.parse(localStorage.getItem('pc-acct')||'null');if(ac&&ac.name)$('fonn').value=String(ac.name).split(' ')[0].slice(0,16)}}catch(e){}
 $('foncode').addEventListener('input',function(){this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)});
 $('foncode').addEventListener('keydown',function(e){if(e.key==='Enter')$('fonjoin').click()});
 function needName(){var n=oName();if(!n){onErr('Écris ton prénom pour que les autres te reconnaissent.');$('fonn').focus();return null}try{localStorage.setItem('cadreum-frise-nom',n)}catch(e){}return n}
@@ -1903,6 +1904,12 @@ addEventListener('resize',function(){if(!$('fon').hidden){[$('fonmine'),$('fonac
   var mr=$('fonmine').getBoundingClientRect();if(e.clientY<mr.top-140)best=-1;
   if(best!==drag.s){drag.s=best;[].forEach.call($('fonmine').querySelectorAll('.slot'),function(li){li.classList.toggle('sel',+li.firstChild.getAttribute('data-s')===best)});fitOn($('fonmine'))}});
  addEventListener('pointerup',function(){if(!drag)return;var d=drag;drag=null;d.g.remove();d.c.style.visibility='';if(d.s>=0){var b=$('fonmine').querySelector('button[data-s="'+d.s+'"]');if(b){b.disabled=false;b.click()}}else[].forEach.call($('fonmine').querySelectorAll('.slot.sel'),function(li){li.classList.remove('sel')})})})();
+// invitations entre amis : le compte (compte.js) écoute l'entrée et la sortie de salle
+(function(){var e0=enterRoom,l0=leaveRoom;function emit(){try{document.dispatchEvent(new CustomEvent('pc-room',{detail:{code:ON.code,host:ON.host,inviter:!!ON.inviter}}))}catch(e){}}
+ enterRoom=function(){var r=e0.apply(this,arguments);emit();ON.inviter=false;return r};leaveRoom=function(){var r=l0.apply(this,arguments);ON.inviter=false;emit();return r}})();
+// depuis l'onglet Amis : frise.html#inviter crée une salle puis ouvre la liste d'amis
+(function(){if(!/inviter/.test(window.PCH||location.hash))return;setTimeout(function(){var b=$('fmodes').querySelector('[data-m="online"]');if(b)b.click();ON.inviter=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ if(oName())$('foncreate').click();else{$('fonn').focus();onErr('Écris ton prénom puis touche « Créer une salle ».')}$('fonl').scrollIntoView({block:'center'})},80)})();
 // lien d'invitation : frise.html#salle=CODE
 (function(){var m=location.hash.match(/salle=([A-Za-z]{4})/);if(!m)return;setTimeout(function(){var b=$('fmodes').querySelector('[data-m="online"]');if(b)b.click();$('foncode').value=m[1].toUpperCase();if(oName())$('fonjoin').click();else{$('fonn').focus();onErr('Écris ton prénom puis touche « Rejoindre ».')}$('fonl').scrollIntoView({block:'center'})},80)})();
 })();</script>

@@ -79,7 +79,7 @@ function pool(){var keys=LV<3?['classiques','classiquesX','horreur','d2000','d20
 var P,sc,good,bad,st,bestSt,left,tEnd,tick,pair,busy,grid;
 function gap(){return LV===1?Math.max(8,24-good|0):Math.max(1,18-good*1.2|0)}
 function next(){var g=gap(),a,b,n=0;do{a=J.pick(P);b=J.pick(P);n++}while((a===b||Math.abs(a[2]-b[2])<1||(Math.abs(a[2]-b[2])>g+25&&n<60)||(Math.abs(a[2]-b[2])<(LV===1?g:Math.min(g,6))&&n<120))&&n<200);
- pair=Math.random()<.5?[a,b]:[b,a];busy=false;$('arena').classList.remove('rv');
+ pair=(window.PC&&PC.rnd?PC.rnd():Math.random())<.5?[a,b]:[b,a];busy=false;$('arena').classList.remove('rv');
  [0,1].forEach(function(i){var c=$('c'+i),f=pair[i];c.className='fc '+(i?'in2':'in');c.disabled=false;c.innerHTML='<b>'+J.esc(f[0])+'</b><em>'+J.esc(f[1])+'</em><small>'+f[2]+'</small>';J.fit(c.querySelector('b'),32,16)})}
 function choose(i){if(busy)return;busy=true;var ok=pair[i][2]<=pair[1-i][2],c=$('c'+i),o=$('c'+(1-i));$('arena').classList.add('rv');c.disabled=o.disabled=true;
  if(ok){good++;st++;bestSt=Math.max(bestSt,st);var p=st>=5?2:1;sc+=p;c.classList.add('ok');o.classList.add('dim');J.good(Math.min(st,6));grid.push('g')}

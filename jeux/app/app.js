@@ -5,6 +5,18 @@ var d=document,B=d.body,PAGE=B.getAttribute('data-pc')||'hub';
 var $=function(i){return d.getElementById(i)};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 window.PC={ls:ls,native:NATIVE};
+/* tirages du contenu des parties : graine connue, pour rejouer exactement la même partie (défis) */
+var _NR=Math.random,_SR=null;
+PC.rnd=function(){return _SR?_SR():_NR()};
+PC.seed=function(n){var a=n>>>0;PC.seedVal=a;_SR=function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+PC.menuCfg=function(){var M=d.getElementById('gmenu')||d.getElementById('fmenu'),out=[];if(!M)return out;
+ [].forEach.call(M.querySelectorAll('button[aria-pressed="true"]'),function(b){var at=[].filter.call(b.attributes,function(x){return /^data-/.test(x.name)})[0],p=b.parentElement&&b.parentElement.closest('[id]');
+  if(b.id)out.push({id:b.id});else if(at&&p)out.push({p:p.id,a:at.name,v:at.value})});return out};
+PC.applyCfg=function(cfg){(cfg||[]).forEach(function(c){var b=c.id?d.getElementById(c.id):d.querySelector('#'+c.p+' button['+c.a+'="'+String(c.v).replace(/"/g,'')+'"]');if(b&&b.getAttribute('aria-pressed')!=='true'&&!b.hidden)b.click()})};
+d.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#gstart,#gagain,#fstart,#fagain');if(!b)return;
+ var D=window.PC_DEFI;window.PC_RES=null;
+ if(D&&!D.done){PC.applyCfg(D.cfg);PC.seed(D.seed);PC.lastCfg=D.cfg;D.playing=true}
+ else{if(D)window.PC_DEFI=null;PC.seed(Math.floor(_NR()*4294967296));PC.lastCfg=PC.menuCfg()}},true);
 
 /* ---------- sauvegarde : copie de la progression dans le stockage natif d'Android ---------- */
 var MK='plein-cadre-ok',SK='pc-save',LSP=Storage.prototype,saveT=0;

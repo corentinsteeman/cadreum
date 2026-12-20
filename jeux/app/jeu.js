@@ -2,8 +2,9 @@
 (function(){
 var J=window.J={};
 var $=J.$=function(i){return document.getElementById(i)};
-J.sh=function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
-J.pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+J.R=function(){return window.PC&&PC.rnd?PC.rnd():Math.random()};
+J.sh=function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(J.R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+J.pick=function(a){var r=(a===J.GOOD||a===J.BAD)?Math.random():J.R();return a[Math.floor(r*a.length)]};
 J.esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
 J.get=function(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 J.set=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -29,7 +30,7 @@ J.trophy=function(r){var lvl=r>=1?0:r>=.8?1:r>=.6?2:3,col=['#ffd23f','#c8ff2e','
  +'<g fill="#fff"><path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M124 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>'};
 /* écran de fin commun */
 J.LVN={1:'Novice',2:'Intermédiaire',3:'Cinéphile'};J.lx=function(x,l){return Math.round(x*({1:.8,2:1,3:1.3}[l]||1))};
-J.end=function(o){window.PC_LAST={r:o.ratio||0,s:+o.score||0,win:(o.ratio||0)>0};$('gplay').hidden=true;var e=$('gend');e.hidden=false;e.setAttribute('data-xp',String(o.xp||10));window.scrollTo(0,0);
+J.end=function(o){window.PC_LAST={r:o.ratio||0,s:+o.score||0,win:(o.ratio||0)>0};window.PC_RES={score:+o.score||0,big:String(o.big),rank:o.rank,mode:o.mode};$('gplay').hidden=true;var e=$('gend');e.hidden=false;e.setAttribute('data-xp',String(o.xp||10));window.scrollTo(0,0);
  $('trophy').innerHTML=J.trophy(o.ratio);$('gmode').textContent=o.mode;$('grank').textContent=o.rank;$('gfin').textContent=o.big;
  var g=$('ggrid');g.style.setProperty('--n',o.grid.length);g.innerHTML=o.grid.map(function(x,i){return '<i class="'+x+'" style="animation-delay:'+(300+i*60)+'ms"></i>'}).join('');
  o.stats.forEach(function(s,i){$('st'+i).textContent=s[0];$('sl'+i).textContent=s[1]});
