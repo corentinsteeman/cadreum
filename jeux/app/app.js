@@ -85,7 +85,8 @@ try{Object.defineProperty(navigator,'vibrate',{configurable:true,writable:true,v
   return nv?nv(p):false}})}catch(e){}
 function tap(s){if(!VIB())return;if(NATIVE&&P.Haptics)P.Haptics.impact({style:s||'LIGHT'}).catch(function(){})}
 PC.tap=tap;
-d.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('button,a,[role=button],.pct-t'))tap()},{passive:true});
+/* un vrai appui seulement (l'événement click ne part pas quand on fait défiler) */
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a,[role=button],.pct-t');if(b&&!b.disabled&&b.getAttribute('aria-disabled')!=='true')tap()},true);
 
 /* ---------- partage natif (le WebView Android n’a pas navigator.share) ---------- */
 if(NATIVE&&P.Share){

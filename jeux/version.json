@@ -1,7 +1,7 @@
 {
-  "code": 42,
-  "version": "1.41",
+  "code": 43,
+  "version": "1.42",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "6,7 Mo",
-  "notes": "La connexion Google marche maintenant dans l’appli."
+  "notes": "Connexion Google corrigée, et plus de vibrations quand tu fais défiler."
 }
