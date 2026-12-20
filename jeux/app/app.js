@@ -133,7 +133,7 @@ function hash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0
 var QP={
  vary3:{t:'Joue à 3 jeux différents',n:3,f:function(e,D){return D.first?1:0}},
  play4:{t:'Termine 4 parties, tous jeux confondus',n:4,f:function(){return 1}},
- great:{t:'Réussis une partie à 80 % ou plus',n:1,f:function(e){return e.r>=.8?1:0}},
+ great:{t:'Réussis une partie à 80 % ou plus',n:1,f:function(e){return e.r>=.8?1:0}},
  frise:{t:'Termine une partie de La frise',n:1,f:function(e){return e.g==='frise'?1:0}},
  quiz:{t:'Fais 6/10 ou plus à Qui a filmé ça ?',n:1,f:function(e){return e.g==='quiz'&&e.r>=.6?1:0}},
  six:{t:'Relie un duo dans Six degrés',n:1,f:function(e){return e.g==='sixdegres'&&e.win?1:0}},

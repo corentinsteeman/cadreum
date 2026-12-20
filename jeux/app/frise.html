@@ -1361,7 +1361,7 @@ function layoutTT(){
  var q=$('ftquit');q.style.cssText=port?'top:10px;right:10px':'top:10px;left:10px';var sb=$('ftt').querySelector('.tsnd');sb.style.cssText=port?'position:absolute;z-index:3;bottom:10px;right:10px':'position:absolute;z-index:3;top:10px;right:10px';
  seatsTT();
 }
-// quand c'est son tour, un joueur qui partage son bord de table prend 70 % de la longueur
+// quand c'est son tour, un joueur qui partage son bord de table prend 70 % de la longueur
 function geoTT(plan){var o={},ap=plan[turn],ORD={B:['BL','BR'],T:['TL','TR'],L:['LT','LB'],R:['RT','RB']};
  plan.forEach(function(p){o[p]=TT.g[p]});
  var e=ap[0],pr=ORD[e];if(ap.length===2&&pr&&plan.indexOf(pr[0])>=0&&plan.indexOf(pr[1])>=0){
@@ -1504,14 +1504,14 @@ function fly(target,done){
   document.body.appendChild(el2);hc.style.visibility='hidden';
   var dx=(a.left+a.width/2)-cx,dy=(a.top+a.height/2)-cy,sc=vw/ow;
   var an2=el2.animate([{transform:'translate('+dx+'px,'+dy+'px) rotate('+r0+'deg) scale('+sc+')'},{transform:'translate('+(dx*.4)+'px,'+(dy*.4)+'px) rotate('+((r0+r1)/2)+'deg) scale('+((sc+ss)/2*1.1)+')',offset:.5},{transform:'rotate('+r1+'deg) scale('+ss+')'}],{duration:650,easing:'cubic-bezier(.45,0,.2,1)'});
-  an2.onfinish=function(){el2.remove();target.classList.remove('land');done()};return}
+  var fin2=false,end2=function(){if(fin2)return;fin2=true;el2.remove();target.classList.remove('land');done()};an2.onfinish=end2;later(end2,950);return}
  if(src)src.remove();
  var el=document.createElement('div');el.className='fly '+target.className.replace(/\bland\b/,'');el.innerHTML=target.innerHTML;
  el.style.cssText='position:fixed;z-index:80;margin:0;left:'+b.left+'px;top:'+b.top+'px;width:'+b.width+'px;height:'+b.height+'px';
  document.body.appendChild(el);hc.style.visibility='hidden';
  var dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;
  var an=el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',borderRadius:'16px'},{transform:'translate('+(dx*.45)+'px,'+(dy*.45-40)+'px) scale('+((sx+1)/2)+','+((sy+1)/2)+') rotate(-6deg)',offset:.45},{transform:'none'}],{duration:620,easing:'cubic-bezier(.45,0,.2,1)'});
- an.onfinish=function(){el.remove();target.classList.remove('land');done()};
+ var fin1=false,end1=function(){if(fin1)return;fin1=true;el.remove();target.classList.remove('land');done()};an.onfinish=end1;later(end1,920);
 }
 var CT=null,CTI=0,STOLE=-1;
 function canCon(){return mode==='multi'&&TT&&CON&&P.some(function(q,i){return i!==turn&&q.tok>0})}

@@ -97,7 +97,7 @@ function start(){P=pool();sc=0;good=0;bad=0;st=0;bestSt=0;grid=[];busy=true;$('g
 function end(){cancelAnimationFrame(tick);busy=true;var tot=good+bad,r=Math.min(1,good/30),R2=good>=30?'Palme d’or':good>=24?'Grand Prix':good>=18?'Sélection officielle':good>=12?'Un certain regard':good>=6?'Séance de minuit':'Sortie avant le générique';
  var gr=grid.slice(-20);
  J.end({ratio:r,mode:'Duel · '+J.LVN[LV],rank:R2,big:String(sc),grid:gr.length?gr:['b'],key:DK[LV],score:sc,save:{g:good},xp:J.lx(5+good*2,LV),
-  stats:[[good,'Bonnes réponses'],[tot?Math.round(good/tot*100)+' %':'0 %','Précision'],[bestSt,'Meilleure série']],recTxt:function(b){return b.sc+' points'},share:'Duel · '+J.LVN[LV]+' · '+sc+' points en 60 secondes · '+R2});recs()}
+  stats:[[good,'Bonnes réponses'],[tot?Math.round(good/tot*100)+' %':'0 %','Précision'],[bestSt,'Meilleure série']],recTxt:function(b){return b.sc+' points'},share:'Duel · '+J.LVN[LV]+' · '+sc+' points en 60 secondes · '+R2});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();

@@ -1,7 +1,7 @@
 {
-  "code": 44,
-  "version": "1.43",
+  "code": 45,
+  "version": "1.44",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "6,7 Mo",
-  "notes": "Les nouvelles versions te sont proposées dès leur sortie."
+  "notes": "La frise ne peut plus se bloquer en pleine partie, et d’autres corrections."
 }
