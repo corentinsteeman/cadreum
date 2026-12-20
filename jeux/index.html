@@ -33,7 +33,7 @@ a{color:inherit}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
 .logo{font:400 26px/1 Anton,Impact,sans-serif;text-decoration:none;letter-spacing:.01em}.logo span{color:#2b4bff}
-.top nav a{font-weight:700;font-size:14px;color:#b3b3b8;text-decoration:none;margin-left:18px}.top nav a:hover{color:#fff}
+.top nav a{font-weight:700;font-size:14px;color:#b3b3b8;text-decoration:none;margin-left:18px}.top nav a:hover{color:#fff}.top nav a[aria-current]{color:#c8ff2e}
 .hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,6vw,64px) 0 clamp(28px,5vw,56px)}
 .hero img{width:clamp(120px,22vw,220px);height:auto;border-radius:22.5%;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);animation:fl 5s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-8px) rotate(-1.5deg)}}
@@ -68,13 +68,13 @@ h1 span{color:var(--lime)}
 .st b{display:block;font-size:16px}.st p{font-size:14px;color:#a9a9af;margin-top:6px}
 footer{margin-top:clamp(48px,7vw,80px);padding:28px 0 40px;border-top:1px solid #1f1f22;font-size:14px;color:#7d7d84;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
 footer a{color:#b3b3b8}
-@media (max-width:640px){.hero{grid-template-columns:1fr;text-align:center;justify-items:center}.lead{margin:0 auto}.cta{justify-content:center}.b{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:1fr}.h span{flex-basis:100%}.top nav a.hide{display:none}}
+@media (max-width:640px){.hero{grid-template-columns:1fr;text-align:center;justify-items:center}.lead{margin:0 auto}.cta{justify-content:center}.b{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:1fr}.h span{flex-basis:100%}.top nav a{margin-left:12px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="w">
-<header class="top"><a class="logo" href="/">CADRE<span>UM</span></a><nav><a class="hide" href="/critiques.html">Critiques</a><a class="hide" href="/cineastes.html">Cinéastes</a><a href="#jeux">Les jeux</a></nav></header>
+<header class="top"><a class="logo" href="../index.html">CADRE<span>UM</span></a><nav><a href="../critiques.html">Critiques</a><a href="../cineastes.html">Cinéastes</a><a href="../dossiers.html">Dossiers</a><a href="index.html" aria-current="page">Jeu</a></nav></header>
 <section class="hero">
  <img src="icon-maskable-512.png?v=moteur1" width="512" height="512" alt="Icône de l’appli Moteur !">
  <div>

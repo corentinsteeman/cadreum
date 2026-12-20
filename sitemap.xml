@@ -289,11 +289,7 @@
   <url><loc>https://cadreum.fr/dossiers/twisted-childhood.html</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://cadreum.fr/dossiers/img/twisted-childhood/og.jpg</image:loc></image:image></url>
   <url><loc>https://cadreum.fr/dossiers/voitures-celebres.html</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/og.jpg</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c02.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c03.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c04.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c05.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c06.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c07.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c08.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c09.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/voitures-celebres/c10.webp</image:loc></image:image></url>
   <url><loc>https://cadreum.fr/dossiers/yokai-ghibli.html</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/og.jpg</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk2a.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk2b.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk3a.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk4a.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk4b.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk3b.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk5a.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk5b.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk6a.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk6b.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk7a.webp</image:loc></image:image><image:image><image:loc>https://cadreum.fr/dossiers/img/yokai-ghibli/yk7b.webp</image:loc></image:image></url>
-  <url><loc>https://cadreum.fr/frise.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cadreum.fr/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://cadreum.fr/jeux/frise.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://cadreum.fr/jeux/index.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://cadreum.fr/qui-a-filme.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://cadreum.fr/en/a-propos.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/en/annee-2026.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/en/atlas.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -488,7 +484,6 @@
   <url><loc>https://cadreum.fr/en/dossiers/pires-films-2026.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/en/dossiers/top-50-2026.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/en/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://cadreum.fr/en/qui-a-filme.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/es/a-propos.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/es/annee-2026.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/es/atlas.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -683,5 +678,5 @@
   <url><loc>https://cadreum.fr/es/dossiers/pires-films-2026.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/es/dossiers/top-50-2026.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/es/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://cadreum.fr/es/qui-a-filme.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cadreum.fr/jeux/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

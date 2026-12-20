@@ -874,7 +874,7 @@ if(location.hash==='#confidentialite')setTimeout(function(){$('cfgo').click()},3
  var row=$('ntf')&&$('ntf').closest('.row');if(row)row.hidden=true;if($('ntfh'))$('ntfh').hidden=true;
  if($('cfprog'))$('cfprog').textContent='Niveau, XP, records, séries, réglages et prénom sont enregistrés dans ce navigateur uniquement (stockage local), sans cookie ni compte. Vider les données du site dans ton navigateur les efface.';if($('cfnot'))$('cfnot').hidden=true;
  var sv=$('svst');if(sv)sv.textContent='Ton niveau, tes records et tes séries sont gardés dans ce navigateur. Exporte-les pour ne rien perdre.';
- if(location.pathname.indexOf('/jeux/app/')>=0){var b=document.createElement('a');b.className='bsite';b.href='../';
+ if(location.pathname.indexOf('/jeux/app/')>=0){var b=document.createElement('a');b.className='bsite';b.href='../index.html';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Retour au site</span><b>CADRE<i>UM</i></b>';
   var v=$('v-play');v.insertBefore(b,v.firstChild)}
 })();
