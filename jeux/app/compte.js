@@ -388,7 +388,7 @@ function finishLink(box){var D=W.PC_DEFI,R=W.PC_RES;if(!D||!R)return;D.done=true
 
 /* ---- mise à jour : la version publiée sur cadreum.fr/jeux/version.json ---- */
 function verCheck(){if(!NATIVE||!d.getElementById('v-play'))return;var A=C.Plugins&&C.Plugins.App;
- var last=+(ls('pc-upd-t')||0);if(Date.now()-last<6*36e5&&!ls('pc-upd-v'))return;ls('pc-upd-t',String(Date.now()));
+ if(d.querySelector('.upd'))return;var last=+(ls('pc-upd-t')||0);if(Date.now()-last<6e5&&!ls('pc-upd-v'))return;ls('pc-upd-t',String(Date.now()));
  Promise.all([A&&A.getInfo?A.getInfo().catch(function(){return{}}):Promise.resolve({}),fetch('https://cadreum.fr/jeux/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})]).then(function(r){
   var cur=+(r[0]&&r[0].build)||0,V=r[1]||{};if(!cur||!(+V.code>cur)){ls('pc-upd-v',null);return}ls('pc-upd-v',String(V.code));
   if(+(ls('pc-upd-skip')||0)===+V.code&&Date.now()<+(ls('pc-upd-until')||0))return;
@@ -398,7 +398,7 @@ function verCheck(){if(!NATIVE||!d.getElementById('v-play'))return;var A=C.Plugi
   el.querySelector('.later').onclick=function(){ls('pc-upd-skip',String(V.code));ls('pc-upd-until',String(Date.now()+3*864e5));el.remove()};
   el.querySelector('.acg').onclick=function(){track('maj/cliquee');setTimeout(function(){location.href=apk},150)}}).catch(function(){})}
 W.PCAcct={pickFriend:pickFriend,loadDefis:loadDefis,friends:friends,me:me,sync:sync,signIn:signIn,signOut:signOut,del:del,card:card,offer:offer,merge:merge};
-function boot(){watch();defiBoot();linkBoot();verCheck();if(d.getElementById('v-play')){var dk=new Date().toDateString();if(ls('pc-gc-day')!==dk){ls('pc-gc-day',dk);track('ouverture')}}if(PN&&me()){pushListen();if(W.PC_HUB!==0&&d.getElementById('acct')&&!ls('pc-push-ask')){ls('pc-push-ask','1');pushInit(true)}else pushInit(false)}var am=d.getElementById('amis');if(am){friends(am);liveInv(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){var t=d.querySelector('.ivt');if(t)t.remove();if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
+function boot(){watch();defiBoot();linkBoot();verCheck();try{var AP=NATIVE&&C.Plugins&&C.Plugins.App;if(AP&&AP.addListener)AP.addListener('resume',function(){verCheck()})}catch(e){}if(d.getElementById('v-play')){var dk=new Date().toDateString();if(ls('pc-gc-day')!==dk){ls('pc-gc-day',dk);track('ouverture')}}if(PN&&me()){pushListen();if(W.PC_HUB!==0&&d.getElementById('acct')&&!ls('pc-push-ask')){ls('pc-push-ask','1');pushInit(true)}else pushInit(false)}var am=d.getElementById('amis');if(am){friends(am);liveInv(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){var t=d.querySelector('.ivt');if(t)t.remove();if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
  if(me())sync().then(function(ch){if(ch)location.reload();else card(el)},function(){card(el)})}}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boot();
 })();
