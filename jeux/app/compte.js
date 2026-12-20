@@ -20,7 +20,7 @@ function load(){if(X)return Promise.resolve(X);if(loading)return loading;
 function user(){return load().then(function(){return new Promise(function(ok){var off=X.onAuthStateChanged(auth,function(u){off();ok(u)})})})}
 
 /* ---- ce qui voyage d'un appareil à l'autre ---- */
-var SKIP=/^(pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
+var SKIP=/^(pc-push|pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
 function mine(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(/^pc-/.test(k)||/^cadreum-frise/.test(k))&&!SKIP.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
 function num(v){return v!=null&&v!==''&&isFinite(v)?+v:null}
 function obj(v){try{var o=JSON.parse(v);return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
@@ -55,11 +55,11 @@ function signIn(){
  else if(X)p=X.signInWithPopup(auth,new X.GoogleAuthProvider());  /* appel direct : la fenêtre doit s'ouvrir pendant le clic */
  else p=load().then(function(){return X.signInWithPopup(auth,new X.GoogleAuthProvider())});
  return p.then(function(c){var u=c.user;ls(K,JSON.stringify({uid:u.uid,name:u.displayName||'',email:u.email||''}));ls(ASK,'1');return sync()})}
-function signOut(){return load().then(function(){return X.signOut(auth)}).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
+function signOut(){return user().then(function(u){return pushDrop(u)},function(){}).then(function(){return X.signOut(auth)}).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
 function reauth(u){if(NATIVE)return nativeToken().then(function(t){return X.reauthenticateWithCredential(u,X.GoogleAuthProvider.credential(t))});
  return X.reauthenticateWithPopup(u,new X.GoogleAuthProvider())}
 function del(){return user().then(function(u){if(!u){ls(K,null);return}
- var c=(me()||{}).code;return X.get(X.ref(db,'friends/'+u.uid)).then(function(sn){var fr=Object.keys(sn.val()||{});return Promise.all(fr.map(function(f){return Promise.all([X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){}),X.remove(X.ref(db,'invites/'+f+'/'+u.uid)).catch(function(){})])}))},function(){}).then(function(){return Promise.all([X.remove(X.ref(db,'friends/'+u.uid)),X.remove(X.ref(db,'requests/'+u.uid)),X.remove(X.ref(db,'profiles/'+u.uid)),X.remove(X.ref(db,'mydefis/'+u.uid)),X.remove(X.ref(db,'invites/'+u.uid)),c?X.remove(X.ref(db,'codes/'+c)):null].map(function(p){return p&&p.catch(function(){})}))}).then(function(){return X.remove(X.ref(db,'users/'+u.uid))}).then(function(){ls('pc-amis-att',null);return X.deleteUser(u).catch(function(e){if(e&&e.code==='auth/requires-recent-login')return reauth(u).then(function(){return X.deleteUser(u)});throw e})})
+ var c=(me()||{}).code;return X.get(X.ref(db,'friends/'+u.uid)).then(function(sn){var fr=Object.keys(sn.val()||{});return Promise.all(fr.map(function(f){return Promise.all([X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){}),X.remove(X.ref(db,'invites/'+f+'/'+u.uid)).catch(function(){})])}))},function(){}).then(function(){return Promise.all([X.remove(X.ref(db,'friends/'+u.uid)),X.remove(X.ref(db,'requests/'+u.uid)),X.remove(X.ref(db,'profiles/'+u.uid)),X.remove(X.ref(db,'mydefis/'+u.uid)),X.remove(X.ref(db,'invites/'+u.uid)),X.remove(X.ref(db,'push/'+u.uid)),c?X.remove(X.ref(db,'codes/'+c)):null].map(function(p){return p&&p.catch(function(){})}))}).then(function(){return X.remove(X.ref(db,'users/'+u.uid))}).then(function(){ls('pc-amis-att',null);ls('pc-push-k',null);return X.deleteUser(u).catch(function(e){if(e&&e.code==='auth/requires-recent-login')return reauth(u).then(function(){return X.deleteUser(u)});throw e})})
  }).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
 function oops(e){var c=e&&(e.code||e.message)||'';
  if(/popup-closed|cancelled-popup|canceled|cancelled|USER_CANCELED|annul/i.test(c))return '';
@@ -77,6 +77,7 @@ var css='.acg{display:flex;align-items:center;justify-content:center;gap:10px;wi
 +'.ac .acl .acd{background:rgba(255,80,80,.12);color:#ff8a8a}.ac .acm{margin-top:8px;font-size:13px;color:#ffd23f;min-height:0}.ac .acm:empty{display:none}'
 +'.ac .acu{display:flex;align-items:center;gap:12px}.ac .acu i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#c8ff2e;color:#0a0a0a;font:400 20px Anton,sans-serif;font-style:normal}'
 +'.acof{margin:18px 0 0}.acof .later{background:none;border:0;color:#8d8d92;font:600 14px Archivo,system-ui,sans-serif;height:40px;cursor:pointer}';
+css+='.acn button{font:700 13px Archivo,sans-serif;color:#c8ff2e;background:none;border:1px solid #c8ff2e;border-radius:999px;padding:4px 10px;margin-left:6px;cursor:pointer}.acn button[disabled]{opacity:.5}';
 function style(){if(d.getElementById('ac-css'))return;var s=d.createElement('style');s.id='ac-css';s.textContent=css;d.head.appendChild(s)}
 
 function card(el){style();var a=me();el.classList.add('ac');
@@ -84,13 +85,13 @@ function card(el){style();var a=me();el.classList.add('ac');
   +'<div class="acb"><button type="button" class="acg">'+G+'Continuer avec Google</button></div><p class="acm" aria-live="polite"></p>';
   if(!NATIVE)load().catch(function(){});
   el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acm');b.disabled=true;m.textContent='';
-   signIn().then(function(ch){if(ch&&W.PC_HUB){location.reload();return}card(el)},function(e){b.disabled=false;m.textContent=oops(e)})};
+   signIn().then(function(ch){pushInit(true);if(ch&&W.PC_HUB){location.reload();return}card(el)},function(e){b.disabled=false;m.textContent=oops(e)})};
   return}
  var t=a.sync?'Progression synchronisée.':'Synchronisation…';
  el.innerHTML='<div class="acu"><i>'+esc((a.name||a.email||'?').trim().charAt(0).toUpperCase())+'</i><div><b>'+esc(a.name||'Connecté')+'</b><small>'+esc(a.email)+'</small></div></div>'
-  +'<small class="acs">Connecté avec Google. '+t+'</small>'
+  +'<small class="acs">Connecté avec Google. '+t+'</small>'+(PN?'<small class="acs acn"></small>':'')
   +'<div class="acb acl"><button type="button" class="aco">Se déconnecter</button><button type="button" class="acd">Supprimer mon compte</button></div><p class="acm" aria-live="polite"></p>';
- var m=el.querySelector('.acm');
+ var m=el.querySelector('.acm');notifRow(el.querySelector('.acn'));
  el.querySelector('.aco').onclick=function(){signOut().then(function(){card(el)},function(e){m.textContent=oops(e)})};
  el.querySelector('.acd').onclick=function(){
   var go=function(ok){if(!ok)return;m.textContent='Suppression…';del().then(function(){card(el);var m2=el.querySelector('.acm');if(m2)m2.textContent='Compte supprimé. Ta progression reste sur cet appareil.'},function(e){m.textContent=oops(e)||'Suppression annulée.'})};
@@ -131,8 +132,8 @@ function code(u){var a=me()||{};if(a.code)return Promise.resolve(a.code);
 function addFriend(u,c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6)return Promise.reject(new Error('code'));
  return X.get(X.ref(db,'codes/'+c)).then(function(s){var f=s.val();if(!f)throw new Error('introuvable');if(f===u.uid)throw new Error('soi');
   return X.set(X.ref(db,'friends/'+u.uid+'/'+f),true).then(function(){return X.set(X.ref(db,'requests/'+f+'/'+u.uid),{name:pname(),t:X.serverTimestamp()})})
-   .then(function(){var p=JSON.parse(ls('pc-amis-att')||'{}');p[f]=c;ls('pc-amis-att',JSON.stringify(p));return f})})}
-function accept(u,f){return X.set(X.ref(db,'friends/'+u.uid+'/'+f),true).then(function(){return X.remove(X.ref(db,'requests/'+u.uid+'/'+f))})}
+   .then(function(){var p=JSON.parse(ls('pc-amis-att')||'{}');p[f]=c;ls('pc-amis-att',JSON.stringify(p));notify('ami',f);return f})})}
+function accept(u,f){return X.set(X.ref(db,'friends/'+u.uid+'/'+f),true).then(function(){notify('ami-ok',f);return X.remove(X.ref(db,'requests/'+u.uid+'/'+f))})}
 function refuse(u,f){return X.remove(X.ref(db,'requests/'+u.uid+'/'+f))}
 function unfriend(u,f){return X.remove(X.ref(db,'friends/'+u.uid+'/'+f)).then(function(){return X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){})})}
 function loadFriends(u){return Promise.all([X.get(X.ref(db,'friends/'+u.uid)),X.get(X.ref(db,'requests/'+u.uid))]).then(function(r){
@@ -211,7 +212,7 @@ function lab(D){var g=GN[D.game]||D.game,m=D.mode||'';return m&&m.indexOf(g)===0
 function de(n){n=n||'ton ami';return /^[aeiouyhéèêàâîïôœ]/i.test(n)?'d’'+n:'de '+n}
 function sendDefi(u,f,fname){var R=W.PC_RES,id=nid(),now=Date.now();
  var o={from:u.uid,to:f,fromName:pname(),toName:fname||'',game:page(),mode:String(R.mode||''),cfg:(W.PC&&PC.lastCfg)||[],seed:(W.PC&&PC.seedVal)>>>0,s1:{score:+R.score||0,big:String(R.big||''),rank:String(R.rank||'')},t:X.serverTimestamp()};
- return X.set(X.ref(db,'defis/'+id),o).then(function(){return Promise.all([X.set(X.ref(db,'mydefis/'+u.uid+'/'+id),now),X.set(X.ref(db,'mydefis/'+f+'/'+id),now)])}).then(function(){return id})}
+ return X.set(X.ref(db,'defis/'+id),o).then(function(){return Promise.all([X.set(X.ref(db,'mydefis/'+u.uid+'/'+id),now),X.set(X.ref(db,'mydefis/'+f+'/'+id),now)])}).then(function(){notify('defi',f,id);return id})}
 function loadDefis(u){return X.get(X.ref(db,'mydefis/'+u.uid)).then(function(s){var m=s.val()||{},ids=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,30);
  return Promise.all(ids.map(function(id){return X.get(X.ref(db,'defis/'+id)).then(function(x){var v=x.val();if(v)v.id=id;return v},function(){return null})}))}).then(function(a){return a.filter(Boolean)})}
 function verdict(D,meUid){var mine=D.from===meUid?D.s1:D.s2,his=D.from===meUid?D.s2:D.s1;if(!mine||!his)return null;return mine.score>his.score?'g':mine.score<his.score?'p':'e'}
@@ -251,11 +252,11 @@ function challengeCard(box){if(!box||box.querySelector('.acdf'))return;style3();
  box.appendChild(el);var m=el.querySelector('.acm');
  el.querySelector('.acg').onclick=function(){pickFriend(function(f,fn){m.textContent='Envoi…';user().then(function(u){return sendDefi(u,f,fn)}).then(function(id){
   var D={id:id,game:page(),fromName:pname(),s1:{score:R.score,big:R.big}};
-  el.innerHTML='<b>Défi envoyé à '+esc(fn)+' !</b><small>Le défi l’attend dans son onglet Amis. Envoie-lui un message pour qu’il le relève plus vite.</small><div class="acb"><button type="button" class="acg" style="background:#c8ff2e;color:#0a0a0a">Prévenir '+esc(fn)+'</button></div>';
+  el.innerHTML='<b>Défi envoyé à '+esc(fn)+' !</b><small>Il reçoit une notification s’il a l’appli Moteur !, et le défi l’attend dans son onglet Amis. Tu peux aussi lui envoyer le lien.</small><div class="acb"><button type="button" class="acg" style="background:#c8ff2e;color:#0a0a0a">Prévenir '+esc(fn)+'</button></div>';
   el.querySelector('.acg').onclick=function(){tell(D)}},function(e){m.textContent=oops(e)||'Le défi n’a pas pu partir.'})})}}
 
 function finishDefi(box){var D=W.PC_DEFI,R=W.PC_RES;if(!D||!D.playing||D.done||!R)return;D.done=true;
- user().then(function(u){var s2={score:+R.score||0,big:String(R.big||''),rank:String(R.rank||''),t:Date.now()};return X.set(X.ref(db,'defis/'+D.id+'/s2'),s2).then(function(){return s2})}).then(function(s2){
+ user().then(function(u){var s2={score:+R.score||0,big:String(R.big||''),rank:String(R.rank||''),t:Date.now()};return X.set(X.ref(db,'defis/'+D.id+'/s2'),s2).then(function(){if(D.from)notify('defi-fini',D.from,D.id);return s2})}).then(function(s2){
   var v=s2.score>D.s1.score?'g':s2.score<D.s1.score?'p':'e';style3();var el=d.createElement('div');el.className='ac acof dres '+v;
   el.innerHTML='<b>'+(v==='g'?'Défi gagné !':v==='p'?'Défi perdu':'Égalité')+'</b><small>Toi : '+esc(pts(s2))+'<br>'+esc(D.fromName)+' : '+esc(pts(D.s1))+'</small>';
   if(box)box.appendChild(el);try{el.scrollIntoView({block:'nearest'})}catch(e){}},function(e){D.done=false})}
@@ -266,7 +267,7 @@ function defiBoot(){var m=location.search.match(/[?&]defi=([a-z0-9]+)/i);if(!m)r
   if(!NATIVE)load().catch(function(){});bn.querySelector('.acg').onclick=function(){signIn().then(function(){location.reload()},function(e){})};return}
  user().then(function(u){if(!u)throw new Error('compte');return X.get(X.ref(db,'defis/'+id)).then(function(s){var D=s.val();if(!D||D.to!==u.uid)throw new Error('introuvable');D.id=id;return D})}).then(function(D){
   if(D.s2){bn.innerHTML='<b>Défi <span>déjà relevé</span></b><small>Toi : '+esc(pts(D.s2))+' · '+esc(D.fromName)+' : '+esc(pts(D.s1))+'. Tu peux rejouer librement.</small>';return}
-  W.PC_DEFI={id:id,seed:D.seed>>>0,cfg:D.cfg||[],s1:D.s1,fromName:D.fromName||'Ton ami'};if(W.PC&&PC.applyCfg)PC.applyCfg(D.cfg);
+  W.PC_DEFI={id:id,from:D.from,seed:D.seed>>>0,cfg:D.cfg||[],s1:D.s1,fromName:D.fromName||'Ton ami'};if(W.PC&&PC.applyCfg)PC.applyCfg(D.cfg);
   bn.innerHTML='<b>Défi <span>'+esc(de(D.fromName))+'</span></b><small>'+esc(lab(D))+' · score à battre : '+esc(pts(D.s1))+'. Exactement la même partie, une seule tentative.</small>'},
   function(e){bn.innerHTML='<b>Défi <span>introuvable</span></b><small>Ce défi ne t’est pas destiné, ou il a été supprimé.</small>'})}
 
@@ -285,7 +286,7 @@ function badge(n){var tb=d.querySelector('[data-v="v-amis"]');if(!tb)return;if(n
 
 /* ---- La frise à plusieurs : invitations ---- */
 var FRESH=30*60*1000;
-function sendInvite(u,f,c){return X.set(X.ref(db,'invites/'+f+'/'+u.uid),{name:pname(),room:c,t:Date.now()})}
+function sendInvite(u,f,c){return X.set(X.ref(db,'invites/'+f+'/'+u.uid),{name:pname(),room:c,t:Date.now()}).then(function(){notify('frise',f,c)})}
 function invList(u,v){var now=Date.now(),L=[];Object.keys(v||{}).forEach(function(k){var x=v[k]||{};if(/^[A-Z]{4}$/.test(x.room||'')&&now-(x.t||0)<FRESH)L.push({uid:k,name:x.name||'Un ami',room:x.room,t:x.t||now});else X.remove(X.ref(db,'invites/'+u.uid+'/'+k)).catch(function(){})});return L.sort(function(a,b){return b.t-a.t})}
 function loadInv(u){return X.get(X.ref(db,'invites/'+u.uid)).then(function(s){return invList(u,s.val())})}
 function ago(t){var m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'à l’instant':'il y a '+m+' min'}
@@ -295,7 +296,7 @@ function lobby(e){var D=e&&e.detail||{},c=D.code,lb=d.getElementById('fonlobby')
  if(!c){if(old)old.remove();return}if(!me())return;if(old&&old.getAttribute('data-c')===c)return;if(old)old.remove();style3();
  var w=d.createElement('div');w.className='fonfr';w.setAttribute('data-c',c);w.innerHTML='<button type="button" class="fonshare">Inviter un ami de Moteur !</button><p aria-live="polite"></p>';
  sh.parentNode.insertBefore(w,sh.nextSibling);var sent={},p=w.querySelector('p');
- function upd(){var n=Object.keys(sent).map(function(k){return sent[k]});p.textContent=n.length?'Invitation envoyée à '+(n.length>1?n.slice(0,-1).join(', ')+' et '+n[n.length-1]:n[0])+'. Elle l’attend dans son onglet Amis.':''}
+ function upd(){var n=Object.keys(sent).map(function(k){return sent[k]});p.textContent=n.length?'Invitation envoyée à '+(n.length>1?n.slice(0,-1).join(', ')+' et '+n[n.length-1]:n[0])+'. Notification sur son téléphone s’il a l’appli, et l’invitation l’attend dans son onglet Amis.':''}
  function go(f,n){p.textContent='Envoi…';user().then(function(u){if(!u)throw new Error('compte');return sendInvite(u,f,c)}).then(function(){sent[f]=n;upd()},function(er){p.textContent=oops(er)||'L’invitation n’est pas partie. Réessaie.'})}
  function open(){pickFriend(go,{t:'Inviter <span>un ami</span>',s:'Il reçoit l’invitation dans son onglet Amis, avec le code de la salle.',done:sent,doneTxt:'Invité ✓'})}
  w.querySelector('button').onclick=open;if(D.inviter&&D.host)setTimeout(open,350)}
@@ -309,8 +310,36 @@ function liveInv(am){if(!me())return;user().then(function(u){if(!u||!X.onValue)r
   var fresh=L.filter(function(i){return !seen[i.uid+i.t]});fresh.forEach(function(i){seen[i.uid+i.t]=1});try{sessionStorage.setItem('pc-inv-seen',JSON.stringify(seen))}catch(e){}
   if(vis){if((n||fresh.length)&&!first&&!am.querySelector('input:focus'))friends(am)}else if(fresh.length)toast(fresh[0],u);first=false},function(){})}).catch(function(){})}
 d.addEventListener('pc-room',lobby);
+
+/* ---- notifications des amis : serveur Apps Script « Moteur ! notifications » ---- */
+var SRV='https://script.google.com/macros/s/AKfycbxl94H6vRsuFW3YZBIQR0f-r7nV_877F6paqwy9ST3qeuSYWMUYiPA29cWNbIrDEG3OfA/exec';
+function notify(type,to,ref){if(!me())return Promise.resolve(null);
+ return user().then(function(u){return u&&u.getIdToken?u.getIdToken():null}).then(function(t){if(!t)return null;
+  return fetch(SRV,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({idToken:t,type:type,to:to||'',ref:ref||''})}).then(function(r){return r.json()})}).catch(function(){return null})}
+var PN=NATIVE&&C.Plugins&&C.Plugins.PushNotifications,pnOn=false,pnReg=false,pnCh=false;
+function hkey(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 'd'+(h>>>0).toString(36)}
+function pushSave(tk){user().then(function(u){if(!u)return;var k=hkey(tk),old=ls('pc-push-k');if(old&&old!==k)X.remove(X.ref(db,'push/'+u.uid+'/'+old)).catch(function(){});ls('pc-push-k',k);return X.set(X.ref(db,'push/'+u.uid+'/'+k),{tok:tk,t:Date.now()})}).catch(function(){})}
+function pushDrop(u){var k=ls('pc-push-k');ls('pc-push-k',null);return u&&k?X.remove(X.ref(db,'push/'+u.uid+'/'+k)).catch(function(){}):Promise.resolve()}
+function safeUrl(u){return typeof u==='string'&&/^[a-z]+\.html([?#][A-Za-z0-9=#&._-]*)?$/.test(u)?u:null}
+function banner(t,b,u){style3();var o=d.querySelector('.ivt');if(o)o.remove();o=d.createElement('div');o.className='ivt';o.setAttribute('role','status');
+ o.innerHTML='<span><b>'+esc(t)+'</b><small>'+esc(b)+'</small></span>'+(u?'<button type="button" class="j">Voir</button>':'')+'<button type="button" class="x" aria-label="Fermer">×</button>';
+ d.body.appendChild(o);if(u)o.querySelector('.j').onclick=function(){location.href=u};o.querySelector('.x').onclick=function(){o.remove()};clearTimeout(IT);IT=setTimeout(function(){o.remove()},12000)}
+function pushListen(){if(!PN||pnOn)return;pnOn=true;
+ try{PN.addListener('registration',function(t){if(t&&t.value)pushSave(t.value)});
+  PN.addListener('pushNotificationActionPerformed',function(a){var u=safeUrl(a&&a.notification&&a.notification.data&&a.notification.data.url);if(u)location.href=u});
+  PN.addListener('pushNotificationReceived',function(n){if(n)banner(n.title||'Moteur !',n.body||'',safeUrl(n.data&&n.data.url))})}catch(e){}}
+function pushInit(ask){if(!PN||!me())return Promise.resolve('off');pushListen();
+ if(!pnCh)try{pnCh=true;PN.createChannel({id:'amis',name:'Amis et défis',description:'Défis, invitations à La frise et demandes d’ami',importance:4,visibility:1,vibration:true}).catch(function(){})}catch(e){}
+ return PN.checkPermissions().then(function(p){if(p.receive==='granted'||!ask)return p.receive;return PN.requestPermissions().then(function(r){return r.receive})})
+  .then(function(st){if(st==='granted'&&!pnReg){pnReg=true;PN.register().catch(function(){pnReg=false})}return st}).catch(function(){return 'off'})}
+function notifRow(el){if(!el)return;
+ pushInit(false).then(function(st){var on=st==='granted';
+  el.innerHTML=(on?'Notifications des amis activées.':'Notifications des amis désactivées.')+' <button type="button">'+(on?'Tester':'Activer')+'</button>';
+  el.querySelector('button').onclick=function(){var b=this;b.disabled=true;
+   if(!on)pushInit(true).then(function(s2){if(s2==='granted')notifRow(el);else{el.textContent='Autorise les notifications de Moteur ! dans les réglages Android, puis reviens ici.'}});
+   else notify('test').then(function(r){el.textContent=r&&r.sent?'Notification de test envoyée.':r&&r.ok?'Ton téléphone s’enregistre encore. Réessaie dans quelques secondes.':'Le serveur n’a pas répondu. Vérifie ta connexion.';setTimeout(function(){notifRow(el)},5000)})}})}
 W.PCAcct={pickFriend:pickFriend,loadDefis:loadDefis,friends:friends,me:me,sync:sync,signIn:signIn,signOut:signOut,del:del,card:card,offer:offer,merge:merge};
-function boot(){watch();defiBoot();var am=d.getElementById('amis');if(am){friends(am);liveInv(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){var t=d.querySelector('.ivt');if(t)t.remove();if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
+function boot(){watch();defiBoot();if(PN&&me()){pushListen();if(W.PC_HUB!==0&&d.getElementById('acct')&&!ls('pc-push-ask')){ls('pc-push-ask','1');pushInit(true)}else pushInit(false)}var am=d.getElementById('amis');if(am){friends(am);liveInv(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){var t=d.querySelector('.ivt');if(t)t.remove();if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
  if(me())sync().then(function(ch){if(ch)location.reload();else card(el)},function(){card(el)})}}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boot();
 })();
