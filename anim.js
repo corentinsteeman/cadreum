@@ -18,6 +18,7 @@ var css='@media(max-width:700px){.hero .kicker{margin-bottom:.9em!important}.her
 +'.hero .bg{animation:a-kb 2.6s '+E+' backwards;will-change:transform}'
 +'@keyframes a-kb{from{transform:scale(1.14);opacity:.2}}'
 +'#mastTitle span{animation:a-rec 2.6s ease-in-out infinite}'
++'.hero h1 .a-w{display:inline-block;color:inherit}'
 +'@keyframes a-rec{50%{text-shadow:0 0 .22em rgba(92,92,255,.95),0 0 .6em rgba(0,0,255,.6)}}'
 +'.a-tick{position:relative;background:#c8ff2e;color:#0a0a0a;overflow:hidden;white-space:nowrap;border-top:2px solid #0a0a0a;border-bottom:2px solid #0a0a0a}'
 +'.a-tick .tr{display:inline-flex;align-items:center;animation:a-mq var(--dur,70s) linear infinite;will-change:transform}'
@@ -51,6 +52,7 @@ var css='@media(max-width:700px){.hero .kicker{margin-bottom:.9em!important}.her
 +'@media (max-width:760px){nav{transition:transform .35s '+E+'}nav.a-nh{transform:translateY(-100%)}}'
 +'.a-back.hid{transform:translateY(80px);opacity:0;pointer-events:none}'
 +'@media (prefers-reduced-motion:reduce){.a-tick{overflow-x:auto}.a-tick .tr{animation:none}#mastTitle span{animation:none}.hero .bg{animation:none}}';
+if(/\/dossiers\//.test(location.pathname))css+='@media(max-width:700px){header.hero{position:relative}header.hero::before{content:"";position:absolute;inset:0;background:rgba(10,10,10,.6);pointer-events:none}header.hero>.wrap{position:relative}}';
 var st=d.createElement('style');st.id='anim-css';st.textContent=css;d.head.appendChild(st);
 
 /* 1. Barre de progression de lecture */
