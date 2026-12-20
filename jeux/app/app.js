@@ -1,0 +1,272 @@
+/* Moteur ! : couche « appli native » commune (retour Android, vibrations, partage, transitions, XP) */
+(function(){
+var C=window.Capacitor,P=(C&&C.Plugins)||{},NATIVE=!!(C&&C.isNativePlatform&&C.isNativePlatform());
+var d=document,B=d.body,PAGE=B.getAttribute('data-pc')||'hub';
+var $=function(i){return d.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+window.PC={ls:ls,native:NATIVE};
+
+/* ---------- sauvegarde : copie de la progression dans le stockage natif d'Android ---------- */
+var MK='plein-cadre-ok',SK='pc-save',LSP=Storage.prototype,saveT=0;
+function snap(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k!==MK)o[k]=localStorage.getItem(k)}}catch(e){}return o}
+function saveNow(){clearTimeout(saveT);saveT=0;if(!(NATIVE&&P.Preferences))return;
+  try{P.Preferences.set({key:SK,value:JSON.stringify({v:1,t:Date.now(),d:snap()})}).catch(function(){})}catch(e){}}
+function soon(){if(!saveT)saveT=setTimeout(saveNow,700)}
+['setItem','removeItem','clear'].forEach(function(m){var f=LSP[m];LSP[m]=function(){var r=f.apply(this,arguments);if(this===window.localStorage)soon();return r}});
+d.addEventListener('visibilitychange',function(){if(d.hidden&&saveT)saveNow()});
+window.addEventListener('pagehide',function(){if(saveT)saveNow()});
+PC.saveNow=saveNow;PC.snap=snap;
+if(NATIVE&&P.Preferences){
+  if(ls(MK))soon();
+  else P.Preferences.get({key:SK}).then(function(r){var o=null;try{o=JSON.parse(r&&r.value||'null')}catch(e){}
+    var dd=o&&o.d,ks=dd?Object.keys(dd):[];
+    if(ks.length&&!ls('pc-xp')&&!ls('pc-games')){ks.forEach(function(k){try{localStorage.setItem(k,dd[k])}catch(e){}});ls(MK,'1');location.reload();return}
+    ls(MK,'1');saveNow()}).catch(function(){ls(MK,'1')});
+}
+/* ---------- rappel quotidien : notifications locales, sans serveur ---------- */
+var LN=P.LocalNotifications,NID=[];for(var ni=0;ni<14;ni++)NID.push({id:7100+ni});
+function dN(t){return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(2026,11,17))/864e5)+1}
+function doneToday(){var n=dN(new Date());try{var H=JSON.parse(ls('cadreum-frise-hist')||'{}')||{},o=JSON.parse(ls('cadreum-frise-jour')||'null');return!!(H[n]||(o&&o.n===n))}catch(e){return false}}
+var BODY=['Dix films, trois vies. À toi de les remettre dans l’ordre.','La même frise pour tout le monde. Fais mieux que les autres.','Deux minutes, dix films, une seule chance par jour.','Les cartes sont mélangées. Remets le cinéma dans l’ordre.','Nouvelle frise, nouveaux pièges. Prêt pour la séance ?'];
+PC.notif={
+ on:function(){return ls('pc-notif')!=='0'},
+ hour:function(){var h=+ls('pc-notif-h');return h>=0&&h<24&&ls('pc-notif-h')!==null?h:18},
+ ask:function(){ls('pc-notif-asked','1');if(!(NATIVE&&LN))return Promise.resolve('web');
+  return LN.requestPermissions().then(function(p){return p.display}).catch(function(){return 'denied'})},
+ perm:function(){if(!(NATIVE&&LN))return Promise.resolve('web');return LN.checkPermissions().then(function(p){return p.display}).catch(function(){return 'denied'})},
+ plan:function(){if(!(NATIVE&&LN))return Promise.resolve('web');
+  return LN.cancel({notifications:NID}).catch(function(){}).then(function(){if(!PC.notif.on())return 'off';
+   return PC.notif.perm().then(function(st){if(st!=='granted')return st;
+    var H=PC.notif.hour(),now=new Date(),run=PC.run?PC.run():{s:0},L=[],first=true;
+    for(var d=0;d<14;d++){var t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,H,0,0);if(t<=now||(d===0&&doneToday()))continue;var n=dN(t);
+     var body=first&&run.s>=2&&d<=1?'Ta série de '+run.s+' jours est en jeu. Dix films, trois vies.':BODY[n%BODY.length];first=false;
+     L.push({id:7100+d,channelId:'quotidien',title:'La frise n°'+n+' est arrivée',body:body,schedule:{at:t,allowWhileIdle:true},smallIcon:'ic_stat_pleincadre',iconColor:'#C8FF2E',extra:{go:'frise.html#jour'}})}
+    return LN.schedule({notifications:L}).then(function(){return 'ok'})})}).catch(function(){return 'err'})}};
+if(NATIVE&&LN){
+ try{LN.createChannel({id:'quotidien',name:'La frise du jour',description:'Un rappel par jour quand la nouvelle frise arrive',importance:4,visibility:1,vibration:true}).catch(function(){})}catch(e){}
+ LN.addListener('localNotificationActionPerformed',function(a){var g=a&&a.notification&&a.notification.extra&&a.notification.extra.go;if(g&&PC.go)PC.go(g)});
+}
+/* export et import d'un fichier de progression */
+function stamp(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+PC.exportSave=function(){var txt=JSON.stringify({app:'plein-cadre',v:1,date:new Date().toISOString(),data:snap()}),name='moteur-progression-'+stamp()+'.json';
+  if(NATIVE&&P.Filesystem&&P.Share)return P.Filesystem.writeFile({path:name,data:txt,directory:'CACHE',encoding:'utf8'})
+    .then(function(w){return P.Share.share({files:[w.uri],title:'Ma progression Moteur !',dialogTitle:'Enregistrer ou envoyer ta progression'})})
+    .catch(function(e){if(!/cancel/i.test(String(e&&e.message||e)))throw e});
+  var a=d.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;d.body.appendChild(a);a.click();a.remove();return Promise.resolve()};
+PC.readSave=function(txt){var o=JSON.parse(txt);if(!o||o.app!=='plein-cadre'||!o.data||typeof o.data!=='object')throw new Error('fichier');return o};
+PC.applySave=function(o){var del=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k!==MK&&k!=='cadreum-frise-son'&&k!=='pc-vib')del.push(k)}
+  del.forEach(function(k){localStorage.removeItem(k)});
+  Object.keys(o.data).forEach(function(k){if(typeof o.data[k]==='string')try{localStorage.setItem(k,o.data[k])}catch(e){}});
+  ls(MK,'1');saveNow()};
+
+/* ---------- vibrations ---------- */
+var VIB=function(){return ls('pc-vib')!=='0'};
+var nv=navigator.vibrate?navigator.vibrate.bind(navigator):null;
+try{Object.defineProperty(navigator,'vibrate',{configurable:true,writable:true,value:function(p){
+  if(!VIB())return false;
+  if(NATIVE&&P.Haptics){var t=Array.isArray(p)?p.reduce(function(a,b,i){return i%2?a:a+b},0):+p||20;
+    P.Haptics.vibrate({duration:Math.max(15,Math.min(400,t))}).catch(function(){});return true}
+  return nv?nv(p):false}})}catch(e){}
+function tap(s){if(!VIB())return;if(NATIVE&&P.Haptics)P.Haptics.impact({style:s||'LIGHT'}).catch(function(){})}
+PC.tap=tap;
+d.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('button,a,[role=button],.pct-t'))tap()},{passive:true});
+
+/* ---------- partage natif (le WebView Android n’a pas navigator.share) ---------- */
+if(NATIVE&&P.Share){
+  var share=function(o){o=o||{};
+    if(o.files&&o.files.length&&P.Filesystem){var f=o.files[0];
+      return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(f)})
+      .then(function(b64){return P.Filesystem.writeFile({path:(f.name||'moteur.png'),data:b64,directory:'CACHE'})})
+      .then(function(w){return P.Share.share({files:[w.uri],text:o.text||'',dialogTitle:'Partager'})})}
+    return P.Share.share({title:o.title,text:o.text,url:o.url,dialogTitle:'Partager'})};
+  try{Object.defineProperty(navigator,'share',{configurable:true,writable:true,value:share})}catch(e){}
+  try{Object.defineProperty(navigator,'canShare',{configurable:true,writable:true,value:function(){return true}})}catch(e){}
+}
+
+/* ---------- transitions entre écrans ---------- */
+function go(u,rep){B.classList.add('pc-out');setTimeout(function(){rep?location.replace(u):(location.href=u)},180)}
+PC.go=go;
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('download'))return;
+  var h=a.getAttribute('href');if(!h||h.charAt(0)==='#')return;
+  e.preventDefault();if(/^https?:/.test(h)){location.href=h;return}go(h)});
+window.addEventListener('pageshow',function(){B.classList.remove('pc-out')});
+
+/* ---------- boîte de dialogue maison ---------- */
+function ask(t,sub,yes,no,cb){var o=d.createElement('div');o.className='pc-dlg';
+  o.innerHTML='<div class="pc-dlg-c"><b>'+t+'</b>'+(sub?'<p>'+sub+'</p>':'')+'<div><button type="button" class="pc-no">'+no+'</button><button type="button" class="pc-yes">'+yes+'</button></div></div>';
+  B.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});
+  function close(){o.classList.remove('on');setTimeout(function(){o.remove()},200)}
+  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.pc-no'))close();if(e.target.closest('.pc-yes')){close();cb()}});
+  PC._dlg=close}
+PC.ask=ask;
+
+/* ---------- Carrière : XP communs à tous les jeux ---------- */
+function lvl(x){var n=1;while(x>=50*n*(n+1))n++;return n}
+PC.lvl=lvl;PC.need=function(n){return 50*n*(n+1)};PC.base=function(n){return 50*(n-1)*n};
+var TITLES=[[1,'Spectateur'],[3,'Habitué des salles'],[5,'Cinéphile'],[8,'Ciné-clubiste'],[11,'Critique en herbe'],[15,'Programmateur'],[20,'Critique'],[26,'Sélectionneur'],[33,'Juré'],[40,'Président du jury'],[50,'Légende du cinéma']];
+function title(L){var t=TITLES[0][1];TITLES.forEach(function(x){if(L>=x[0])t=x[1]});return t}
+function nextTitle(L){for(var i=0;i<TITLES.length;i++)if(TITLES[i][0]>L)return TITLES[i];return null}
+PC.title=title;PC.nextTitle=nextTitle;
+var GAMES={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',sixdegres:'Six degrés',passeport:'Passeport'};
+PC.GAMES=GAMES;
+function J(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
+function day(o){var t=new Date(Date.now()-(o||0)*864e5);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function hash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+/* défis du jour : un défi de variété, un défi propre à un jeu, un défi de régularité ou d'exploit */
+var QP={
+ vary3:{t:'Joue à 3 jeux différents',n:3,f:function(e,D){return D.first?1:0}},
+ play4:{t:'Termine 4 parties, tous jeux confondus',n:4,f:function(){return 1}},
+ great:{t:'Réussis une partie à 80 % ou plus',n:1,f:function(e){return e.r>=.8?1:0}},
+ frise:{t:'Termine une partie de La frise',n:1,f:function(e){return e.g==='frise'?1:0}},
+ quiz:{t:'Fais 6/10 ou plus à Qui a filmé ça ?',n:1,f:function(e){return e.g==='quiz'&&e.r>=.6?1:0}},
+ six:{t:'Relie un duo dans Six degrés',n:1,f:function(e){return e.g==='sixdegres'&&e.win?1:0}},
+ pass:{t:'Tamponne 7 passeports sur 10',n:1,f:function(e){return e.g==='passeport'&&e.r>=.7?1:0}},
+ pm:{t:'Atteins 8 d’affilée à Plus ou moins',n:1,f:function(e){return e.g==='plusmoins'&&e.s>=8?1:0}},
+ duel:{t:'Joue 2 parties de Duel',n:2,f:function(e){return e.g==='duel'?1:0}},
+ intrus:{t:'Trouve 6 intrus ou plus',n:1,f:function(e){return e.g==='intrus'&&e.r>=.6?1:0}},
+ auteur:{t:'Termine une Frise d’un auteur',n:1,f:function(e){return e.g==='auteur'?1:0}}};
+var QG=['frise','quiz','six','pass','pm','duel','intrus','auteur'],QX=['play4','great'],QR=40,QALL=60;
+function today(){var D=J('pc-day');var d0=day();if(!D||D.d!==d0){var h=hash(d0);D={d:d0,games:{},n:0,q:[{id:'vary3',p:0},{id:QG[h%QG.length],p:0},{id:QX[(h>>5)%QX.length],p:0}],all:false};ls('pc-day',JSON.stringify(D))}return D}
+PC.today=function(){var D=today();return D.q.map(function(q){var Q=QP[q.id];return{t:Q.t,n:Q.n,p:Math.min(q.p,Q.n),done:q.p>=Q.n,xp:QR}})};
+PC.run=function(){var R=J('pc-run')||{s:0,best:0,last:''};if(R.last!==day()&&R.last!==day(1))R.s=0;return R};
+PC.byGame=function(){return J('pc-xpg')||{}};PC.plays=function(){return J('pc-gpl')||{}};PC.hist=function(){return J('pc-hist')||{}};PC.day=day;
+/* ev = {g: jeu, x: XP de base, r: réussite 0-1, s: score, win} */
+function award(ev){var D=today(),lines=[],base=Math.max(5,Math.round(ev.x||10)),tot=base,first=!D.games[ev.g];
+ lines.push([base,GAMES[ev.g]||'Partie']);
+ var R=J('pc-run')||{s:0,best:0,last:''},d0=day();
+ if(D.n===0){if(R.last===day(1))R.s++;else if(R.last!==d0)R.s=1;R.last=d0;R.best=Math.max(R.best||0,R.s);ls('pc-run',JSON.stringify(R));tot+=20;lines.push([20,'Première séance du jour'])}
+ else if(first){tot+=10;lines.push([10,'Nouveau jeu du jour'])}
+ if(R.s>1){var m=Math.round(base*Math.min(.3,(R.s-1)*.05));if(m>0){tot+=m;lines.push([m,'Série de '+R.s+' jours'])}}
+ D.games[ev.g]=(D.games[ev.g]||0)+1;D.n++;
+ var done=[];D.q.forEach(function(q){var Q=QP[q.id];if(q.p>=Q.n)return;q.p+=Q.f(ev,{first:first});if(q.p>=Q.n){done.push(Q.t);tot+=QR;lines.push([QR,'Défi : '+Q.t])}});
+ if(!D.all&&D.q.every(function(q){return q.p>=QP[q.id].n})){D.all=true;tot+=QALL;lines.push([QALL,'Les 3 défis du jour'])}
+ ls('pc-day',JSON.stringify(D));
+ var xp0=+ls('pc-xp')||0,xp=xp0+tot;ls('pc-xp',String(xp));ls('pc-lvseen',String(lvl(xp)));ls('pc-games',String((+ls('pc-games')||0)+1));
+ var G=J('pc-xpg')||{};G[ev.g]=(G[ev.g]||0)+tot;ls('pc-xpg',JSON.stringify(G));
+ var GP=J('pc-gpl')||{};GP[ev.g]=(GP[ev.g]||0)+1;ls('pc-gpl',JSON.stringify(GP));
+ var HI=J('pc-hist')||{},hd=HI[D.d]||{x:0,n:0};hd.x+=tot;hd.n++;HI[D.d]=hd;var hk=Object.keys(HI).sort();while(hk.length>120)delete HI[hk.shift()];ls('pc-hist',JSON.stringify(HI));
+ if(D.all&&!D.allc){D.allc=1;ls('pc-day',JSON.stringify(D));ls('pc-allq',String((+ls('pc-allq')||0)+1))}
+ show(tot,lines,xp0,xp,done);setTimeout(refreshChip,900)}
+PC.award=award;
+function lvChip(){var x=+ls('pc-xp')||0,L=lvl(x),f=(x-PC.base(L))/(PC.need(L)-PC.base(L));return '<span class="pclv" aria-label="Niveau '+L+'"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="p" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="'+(94.2*(1-f)).toFixed(1)+'"/></svg><b>'+L+'</b></span>'}
+function refreshChip(){var c=d.querySelector('.pclv');if(c)c.outerHTML=lvChip()}
+function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),b0=PC.base(L),b1=PC.need(L),f0=L>L0?0:(xp0-b0)/(b1-b0),f1=(xp-b0)/(b1-b0);
+ var t=d.createElement('div');t.className='pc-gain';
+ t.innerHTML='<div class="pc-gh"><b>+'+tot+' XP</b><span>Niveau '+L+' · '+title(L)+'</span></div><div class="pc-gb"><i style="width:'+Math.round(f0*100)+'%"></i></div><ul>'+lines.map(function(l,i){return '<li style="animation-delay:'+(250+i*130)+'ms"><span>'+l[1]+'</span><em>+'+l[0]+'</em></li>'}).join('')+'</ul>';
+ B.appendChild(t);requestAnimationFrame(function(){t.classList.add('on');setTimeout(function(){t.querySelector('.pc-gb i').style.width=Math.round(f1*100)+'%'},350)});
+ var close=function(){t.classList.remove('on');setTimeout(function(){t.remove()},400)};t.onclick=close;setTimeout(close,2600+lines.length*500);
+ if(done.length)setTimeout(function(){tap('MEDIUM')},700);
+ if(L>L0)setTimeout(function(){lvUp(L,title(L)!==title(L0))},1400)}
+function lvUp(L,newT){var u=d.createElement('div');u.className='pc-lvup';var nx=nextTitle(L);
+ u.innerHTML='<div><small>Niveau supérieur</small><b>'+L+'</b><p>'+(newT?'Nouveau titre : <strong>'+title(L)+'</strong>':title(L))+'</p>'+(nx?'<em>Prochain titre au niveau '+nx[0]+' : '+nx[1]+'</em>':'')+'<button type="button">Continuer</button></div>';
+ B.appendChild(u);requestAnimationFrame(function(){u.classList.add('on')});tap('HEAVY');
+ u.onclick=function(e){if(e.target===u||e.target.tagName==='BUTTON'){u.classList.remove('on');setTimeout(function(){u.remove()},300)}}}
+function vis(id){var e=$(id);return !!(e&&!e.hidden&&getComputedStyle(e).display!=='none')}
+PC.vis=vis;
+
+/* ---------- barre du haut des écrans de jeu ---------- */
+var ENTRY=window.PCH||'';
+window.PC_PASS=Math.min(screen.width,screen.height)<700;
+if(PAGE!=='hub'){
+  var bar=d.createElement('div');bar.className='pcbar';
+  var T={frise:'La <span>frise</span>',quiz:'Qui a filmé <span>ça&nbsp;?</span>',intrus:'L’<span>intrus</span>',auteur:'La frise d’un <span>auteur</span>',duel:'<span>Duel</span>',plusmoins:'Plus ou <span>moins</span>',sixdegres:'Six <span>degrés</span>',passeport:'<span>Passeport</span>'}[PAGE]||'';
+  bar.innerHTML='<button type="button" class="pcbk" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="pc-ch" d="M15 5l-7 7 7 7"/><path class="pc-x" d="M6 6l12 12M18 6L6 18"/></svg></button><h1 class="pct">'+T+'</h1>'+lvChip();
+  B.insertBefore(bar,B.firstChild);bar.querySelector('.pcbk').addEventListener('click',back);
+  var played=false,rewarded=false;
+  var watch=function(){var play=PAGE==='frise'?(vis('fplay')||(vis('fon')&&!vis('fonend'))):vis('gplay');
+    B.classList.toggle('pc-play',play);B.classList.toggle('pc-onl',PAGE==='frise'&&vis('fon'));
+    var end=PAGE==='frise'?(vis('fend')||vis('fonend')):vis('gend');B.classList.toggle('pc-end',end);
+    if(play){played=true;rewarded=false;window.PC_LAST=null}
+    if(end&&played&&!rewarded){rewarded=true;played=false;var L=window.PC_LAST||{},ev={g:PAGE,r:L.r!=null?L.r:.5,s:L.s||0,win:!!L.win};
+      if(PAGE==='frise'){var p=parseInt(($('fpts')||{}).textContent||'0',10)||0;ev.x=vis('fonend')?30:Math.min(80,15+Math.round(p/40))*({1:.8,2:1,3:1.3}[L.lv]||1)}
+      else if(PAGE==='quiz'){var g=parseInt((($('gfin')||{}).textContent||'0').split('/')[0],10)||0;ev.x=(10+g*5)*({1:.8,2:1,3:1.3}[L.lv]||1);ev.r=g/10;ev.s=g;ev.win=g>=5}
+      else ev.x=+($('gend').getAttribute('data-xp')||10);
+      award(ev);if(PAGE==='frise'&&PC.notif)setTimeout(function(){PC.notif.plan()},800)}};
+  new MutationObserver(watch).observe(B,{attributes:true,subtree:true,attributeFilter:['hidden','class']});
+  watch();
+}
+function leave(){if(ENTRY)go('index.html',true);else go(PAGE+'.html',true)}
+function overlay(){
+  if(PC._dlg){var c=PC._dlg;PC._dlg=null;c();return true}
+  var o=['fmod','fshot'];for(var i=0;i<o.length;i++)if(vis(o[i])){$(o[i]).hidden=true;return true}
+  if(PC.sheet&&PC.sheet())return true;
+  return false}
+function back(){
+  if(window.PCShot&&PCShot.isOpen()){PCShot.close();return}
+  if(overlay())return;
+  if(PC.esc&&PC.esc())return;
+  if(PAGE==='hub'){if(P.App)P.App.exitApp();return}
+  if(PAGE==='frise'){
+    if(vis('fon')){var q=$('fonq');if(q)q.click();return}
+    if(vis('fplay')||d.querySelector('#fturn.on')){ask('Abandonner la partie ?','Ta progression dans cette partie sera perdue.','Abandonner','Continuer',leave);return}
+    if(vis('fend')){if(ENTRY)go('index.html',true);else $('fmenu2').click();return}
+  }
+  if(PAGE!=='frise'&&PAGE!=='hub'){
+    if(vis('gplay')){ask('Abandonner la partie ?','Ton score ne sera pas enregistré.','Abandonner','Continuer',function(){go(PAGE+'.html',true)});return}
+    if(vis('gend')){$('gmenu2').click();return}
+  }
+  go('index.html',true)}
+PC.back=back;
+/* ---------- menus des jeux : remis en forme ---------- */
+function icons(sel,ic,sub){[].forEach.call(d.querySelectorAll(sel),function(b){var m=b.getAttribute('data-m');if(!ic[m])return;
+  b.insertAdjacentHTML('afterbegin','<i class="pc-ic"><svg viewBox="0 0 24 24">'+ic[m]+'</svg></i>');var s=b.querySelector('.d');if(s&&sub[m])s.textContent=sub[m]})}
+function modes(sel,M){[].forEach.call(d.querySelectorAll(sel),function(b){var m=M[b.getAttribute('data-m')];if(!m)return;
+  [].forEach.call(b.querySelectorAll('.art,b,.d,.pc-ic'),function(x){x.remove()});
+  b.classList.add('pc-mode');b.insertAdjacentHTML('beforeend','<svg class="pc-mi" viewBox="0 0 72 48" aria-hidden="true">'+m[2]+'</svg><b class="pc-mt">'+m[0]+'</b><span class="pc-ms">'+m[1]+'</span><i class="pc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>')})}
+if(PAGE!=='hub'){var fade=d.createElement('div');fade.className='pc-fade';B.appendChild(fade);
+  ['fstart','gstart'].forEach(function(id){var s=$(id);if(s)B.appendChild(s)})}
+if(PAGE==='frise'&&$('fmenu')){
+  modes('#fmodes button',{
+    solo:['Solo','10 films, 3 vies','<rect x="23" y="7" width="26" height="36" rx="5" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.5"/><path d="M31.5 20.5c0-2.6 2-4.3 4.4-4.3s4.3 1.6 4.3 3.9c0 3.2-4.4 3.4-4.4 6.6M35.8 31.4v.3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>'],
+    multi:['À plusieurs','2 à 8 joueurs','<circle cx="36" cy="15" r="6.5" fill="currentColor"/><path d="M24 40c1.2-7.4 5.8-11 12-11s10.8 3.6 12 11z" fill="currentColor"/><circle cx="17" cy="20" r="5" fill="currentColor" fill-opacity=".5"/><path d="M7 40c.9-6 4.6-8.8 10-8.8 2 0 3.7.4 5.1 1.2-1.8 2.1-2.9 4.6-3.4 7.6z" fill="currentColor" fill-opacity=".5"/><circle cx="55" cy="20" r="5" fill="currentColor" fill-opacity=".5"/><path d="M65 40c-.9-6-4.6-8.8-10-8.8-2 0-3.7.4-5.1 1.2 1.8 2.1 2.9 4.6 3.4 7.6z" fill="currentColor" fill-opacity=".5"/>'],
+    online:['En ligne','Chacun son écran','<rect x="6" y="10" width="20" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="46" y="10" width="20" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 37h6M53 37h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M30 22c3.6-3 8.4-3 12 0M32.6 26.6c2-1.6 4.8-1.6 6.8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="31" r="2" fill="currentColor"/>']});
+  var fm=$('fmenu'),deckStep=null,modeStep=null;
+  [].forEach.call(fm.children,function(c){if(!c.classList.contains('gstep'))return;var n=c.nextElementSibling;if(n&&n.id==='fdecks')deckStep=c;if(n&&n.id==='fmodes')modeStep=c});
+  if(deckStep&&modeStep){[modeStep,$('fmodes'),$('fplayers'),$('fonl')].forEach(function(n){if(n)fm.insertBefore(n,deckStep)});modeStep.classList.add('pc-first')}
+  if(ENTRY==='#mois'){var mb=$('fmon');if(mb&&!mb.hidden){mb.click();setTimeout(function(){$('fstart').click()},120)}}
+  var pm=/^#paquet=(\w+)/.exec(ENTRY);if(pm){var pb=d.querySelector('#fdecks button[data-k="'+pm[1]+'"]');if(pb)pb.click()}
+}
+if(PAGE==='quiz'&&$('gmenu')){
+  modes('#gmodes button',{
+    filmo:['La filmographie','Une carrière, un nom','<g fill="currentColor"><rect x="14" y="9" width="7" height="5" rx="2"/><rect x="25" y="9" width="34" height="5" rx="2.5"/><rect x="14" y="19" width="7" height="5" rx="2" fill-opacity=".6"/><rect x="25" y="19" width="26" height="5" rx="2.5" fill-opacity=".6"/><rect x="14" y="29" width="7" height="5" rx="2" fill-opacity=".4"/><rect x="25" y="29" width="30" height="5" rx="2.5" fill-opacity=".4"/><rect x="14" y="39" width="7" height="5" rx="2" fill-opacity=".25"/><rect x="25" y="39" width="20" height="5" rx="2.5" fill-opacity=".25"/></g>'],
+    robot:['Le portrait-robot','Ses obsessions, son style','<circle cx="36" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M18 44c1.8-8 8.4-12 18-12s16.2 4 18 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M25 18h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><text x="36" y="25" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="11" fill="currentColor">?</text>']});
+}
+/* ---------- parties à plusieurs : couleurs des joueurs, disposition au choix ---------- */
+if(PAGE==='frise'&&$('ftable')){
+  var COLS=['#c8ff2e','#ff4d8d','#5b7bff','#ffd23f','#2ee6c8','#ff8a3d','#b07bff','#ff4d5e'],ORD=[];
+  var col=function(n){var i=ORD.indexOf(n);if(i<0){i=0;for(var k=0;k<n.length;k++)i=(i*31+n.charCodeAt(k))%8}return COLS[i%8]};
+  var ini=function(n){var w=n.trim().split(/\s+/);return (w.length>1&&/^\d+$/.test(w[w.length-1])?w[w.length-1]:n.trim().charAt(0)).toUpperCase()};
+  var av=function(n){return '<i class="pc-av" style="--c:'+col(n)+'">'+ini(n)+'</i>'};
+  /* choix de la disposition */
+  var LAY=ls('pc-layout')||(window.PC_PASS?'tour':'table');
+  var fp=$('fplayers');if(fp){fp.insertAdjacentHTML('afterbegin','<p class="gstep pc-first">La disposition</p><div class="pc-lays">'
+    +'<button type="button" data-l="tour" class="pc-mode"><svg class="pc-mi" viewBox="0 0 72 48"><rect x="26" y="5" width="20" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M33 36h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M8 24c3-5 8-7 13-6M64 24c-3-5-8-7-13-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M18 14l3 4-5 1M54 14l-3 4 5 1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="pc-mt">Chacun son tour</b><span class="pc-ms">On se passe le téléphone</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>'
+    +'<button type="button" data-l="table" class="pc-mode"><svg class="pc-mi" viewBox="0 0 72 48"><rect x="16" y="10" width="40" height="28" rx="9" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2.5"/><rect x="29" y="18" width="14" height="12" rx="2.5" fill="currentColor"/><circle cx="36" cy="4" r="3.2" fill="currentColor"/><circle cx="36" cy="44" r="3.2" fill="currentColor"/><circle cx="8" cy="24" r="3.2" fill="currentColor"/><circle cx="64" cy="24" r="3.2" fill="currentColor"/></svg><b class="pc-mt">Autour de la table</b><span class="pc-ms">Tablette posée au milieu</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button></div>');
+    var setLay=function(l){LAY=l;ls('pc-layout',l);[].forEach.call(fp.querySelectorAll('.pc-lays button'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-l')===l))})};
+    setLay(LAY);fp.querySelector('.pc-lays').addEventListener('click',function(e){var x=e.target.closest('button');if(x){setLay(x.getAttribute('data-l'));tap()}})}
+  var fs=$('fstart');if(fs)fs.addEventListener('click',function(){ORD=[].map.call(d.querySelectorAll('#fpls input'),function(i){return (i.value.trim()||i.placeholder||'').trim()});
+    window.PC_PASS=LAY==='tour';B.classList.toggle('pc-pass',window.PC_PASS)},true);
+  B.classList.toggle('pc-pass',LAY==='tour');window.PC_PASS=LAY==='tour';
+  /* sièges de la table : la couleur de chaque joueur */
+  var seats=function(){var t=$('ftseats');if(!t)return;[].forEach.call(t.querySelectorAll('.tseat'),function(se){var n=(se.querySelector('.tsh b')||{}).textContent||'';se.style.setProperty('--c',col(n))})};
+  new MutationObserver(function(){var t=$('ftseats');if(t&&!t.__pc){t.__pc=1;new MutationObserver(seats).observe(t,{childList:true});seats()}}).observe(B,{childList:true});
+  var busy=false;
+  var deco=function(){if(busy)return;busy=true;
+    var t=$('ftable');if(t&&t.querySelector('.seat')){var h='';
+      [].forEach.call(t.querySelectorAll('.seat'),function(se){var n=(se.querySelector('.sh b')||{}).textContent||'',sp=se.querySelectorAll('.sh span'),c=sp[0]?sp[0].textContent:'',k=se.querySelector('.sh .k'),tok=k?k.textContent.replace(/\D/g,''):'0';
+        h+='<div class="ps'+(se.classList.contains('next')?' nx':'')+'" style="--c:'+col(n)+'">'+av(n)+'<div class="pn"><b>'+n.replace(/</g,'&lt;')+'</b><span>'+c+' · ★ '+tok+'</span></div><div class="pk">'+(se.querySelector('.sl')||{}).innerHTML+'</div>'+(se.classList.contains('next')?'<em>Suivant</em>':'')+'</div>'});
+      t.innerHTML='<div class="pt">'+h+'</div>'}
+    var m=$('fmine'),nm=m&&m.querySelector('b span');if(nm&&!m.querySelector('.pc-av')){var n2=nm.textContent;m.style.setProperty('--c',col(n2));m.insertAdjacentHTML('afterbegin',av(n2));$('fplay').style.setProperty('--pcc',col(n2))}
+    busy=false};
+  new MutationObserver(deco).observe($('ftable'),{childList:true});new MutationObserver(deco).observe($('fmine'),{childList:true});
+  var ft=$('fturn');
+  if(ft){new MutationObserver(function(){if(!ft.classList.contains('on'))return;var n=$('fturnn').textContent,c=col(n),box=ft.firstElementChild;
+    ft.style.setProperty('--c',c);var a=box.querySelector('.pc-av');if(a)a.remove();box.insertAdjacentHTML('afterbegin',av(n));
+    var first=/premier/i.test($('fturnk').textContent);$('fturnk').textContent=first?'Premier joueur':'Passe le téléphone à';
+    var m2=/(\d+)\s+film/.exec($('fturnp').textContent),got=m2?+m2[1]:0,G=parseInt(($('fgoal')||{}).textContent.replace(/\D/g,''),10)||10,dots='';
+    for(var k=0;k<G;k++)dots+='<i class="'+(k<got?'on':'')+'"></i>';var ex=box.querySelector('.pc-dots');if(ex)ex.remove();$('fturnp').insertAdjacentHTML('afterend','<div class="pc-dots">'+dots+'</div>');
+    $('fgo').textContent=first?'C’est parti':'Je suis prêt';tap('MEDIUM')}).observe(ft,{attributes:true,attributeFilter:['class']})}
+}
+if(P.App){P.App.addListener('backButton',back);
+  P.App.addListener('pause',function(){try{var a=window.__pcAC;a&&a.suspend()}catch(e){}})}
+})();

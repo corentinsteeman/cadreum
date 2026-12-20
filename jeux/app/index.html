@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Moteur !</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:block}
+:root{--lime:#c8ff2e;--blue:#2b4bff;--pink:#ff4d8d;--red:#ff4d5e;--yel:#ffd23f;--bg:#08080a;--card:#141416;--line:#232326;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:#fff;height:100%}
+body{font-family:'Archivo',system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none;overflow:hidden;animation:pc-in .3s ease-out both}
+body.pc-out{opacity:0;transform:scale(.985);transition:opacity .18s,transform .18s}
+@keyframes pc-in{from{opacity:0}}
+input{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:active,.tile:active,.hero:active{transform:scale(.97);transition:transform .07s}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.33;animation:drift 18s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){width:340px;height:340px;background:var(--lime);left:-140px;top:-120px;opacity:.16}
+.bgfx i:nth-child(2){width:380px;height:380px;background:var(--blue);right:-180px;top:240px;animation-duration:22s;opacity:.28}
+.bgfx i:nth-child(3){width:300px;height:300px;background:var(--pink);left:-120px;bottom:-80px;animation-duration:26s;opacity:.14}
+@keyframes drift{to{transform:translate(40px,60px) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.app{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+.views{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(14px + var(--sat)) 16px 24px;opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .22s,transform .26s cubic-bezier(.2,.8,.2,1);scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{opacity:1;transform:none;pointer-events:auto}
+.view.left{transform:translateX(-24px)}
+/* profil */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ring{position:relative;width:54px;height:54px;flex:none}
+.ring svg{width:54px;height:54px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .tr{stroke:#2a2a2d}.ring .pr{stroke:var(--lime);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 22px 'Anton',sans-serif}
+.who{flex:1;min-width:0}
+.who b{display:block;font:400 20px/1.05 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{font-size:13px;color:#9b9b9f;font-weight:500}
+.chip{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:16px}
+.chip svg{width:22px;height:22px}
+.chip.hot{box-shadow:inset 0 0 0 1.5px #5a3410;background:#1d130a}
+/* titres */
+.h{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 12px}
+.h b{font:700 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d92}
+.h span{font-size:13px;color:#6c6c70;font-weight:500}
+/* défi du jour : un ticket de cinéma */
+.hero{position:relative;display:block;width:100%;text-align:left;border-radius:26px;overflow:hidden;
+  background:linear-gradient(160deg,#1f2a07 0%,#121608 46%,#0e0f0b 100%);
+  -webkit-mask:radial-gradient(13px at 0 calc(100% - 104px),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(13px at 100% calc(100% - 104px),#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(13px at 0 calc(100% - 104px),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(13px at 100% calc(100% - 104px),#0000 97%,#000) right/51% 100% no-repeat;
+  animation:rise .5s .05s cubic-bezier(.2,.8,.2,1) both}
+.hero:before{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.28),inset 0 1px 0 rgba(255,255,255,.08);pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.hero .top-s{position:relative;padding:20px 20px 18px;min-height:206px}
+.hero .hart{position:absolute;right:-2px;top:30px;width:190px;height:206px;pointer-events:none}
+.hero .k{position:relative;display:inline-flex;align-items:center;gap:6px;font:700 11px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--lime);border-radius:999px;padding:5px 10px}
+.hero .k i{width:7px;height:7px;border-radius:50%;background:#0a0a0a;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h2{position:relative;font:400 44px/.9 'Anton',sans-serif;text-transform:uppercase;margin:14px 0 8px;max-width:52%}
+.hero h2 span{color:var(--lime)}
+.hero .s{position:relative;font-size:14px;line-height:1.35;color:#c4cfa3;font-weight:500;max-width:48%}
+.hero .res{position:relative;display:flex;gap:6px;margin-top:12px}
+.hero .res i{width:22px;height:22px;border-radius:7px;background:#2b2b2e}
+.hero .res i.g{background:var(--lime)}.hero .res i.r{background:var(--red)}
+.hero .stub{position:relative;padding:18px 20px 16px;background:rgba(0,0,0,.28)}
+.hero .stub:before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:2px dashed rgba(200,255,46,.25)}
+.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:16px;background:var(--lime);color:#0a0a0a;font:700 18px 'Archivo',sans-serif;overflow:hidden;box-shadow:0 12px 26px -12px rgba(200,255,46,.8),inset 0 -3px 0 rgba(0,0,0,.18)}
+.cta svg{width:20px;height:20px}
+.cta:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.4s ease-in-out 1.2s infinite}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.cta.done{background:#24242a;color:#fff;box-shadow:inset 0 0 0 1.5px #34343a}.cta.done:after{display:none}
+.timer{display:flex;justify-content:center;gap:6px;margin-top:10px;font-size:13px;color:#a9b58a;font-weight:500}
+.timer b{color:#fff;font-variant-numeric:tabular-nums}
+.float{animation:float 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes float{50%{transform:translateY(-6px)}}
+.twk{animation:twk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.twk.d2{animation-delay:.8s}.twk.d3{animation-delay:1.6s}
+@keyframes twk{50%{opacity:.25;transform:scale(.6)}}
+/* cartes de jeu : illustration en haut, texte en bas */
+.tile{position:relative;display:block;width:100%;padding:0;text-align:left;border-radius:26px;overflow:hidden;margin-bottom:14px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both;background:#121214}
+.tile:after{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12);pointer-events:none}
+.tile .art{display:block;width:100%;height:auto;aspect-ratio:360/152}
+.tile .bd{position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px 16px}
+.tile .tx{flex:1;min-width:0}
+.tile h3{font:400 30px/.95 'Anton',sans-serif;text-transform:uppercase}
+.tile p{font-size:14px;line-height:1.35;font-weight:500;margin-top:6px;color:rgba(255,255,255,.72)}
+.tile .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tile .tags span{font:700 11px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.1)}
+.tile .tags span.rk{background:rgba(200,255,46,.16);color:var(--lime)}
+.tile .go{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a;box-shadow:0 10px 22px -10px rgba(0,0,0,.8)}
+.tile .go svg{width:22px;height:22px;margin-left:2px}
+.t1{background:linear-gradient(180deg,#141a4a 0%,#0f1230 100%);animation-delay:.12s}
+.t2{background:linear-gradient(180deg,#3d0c22 0%,#1c0812 100%);animation-delay:.18s}
+.t1 .go{background:#8fa2ff}.t2 .go{background:#ff8ab3}
+/* défi du mois : carte horizontale */
+.t3{display:flex;align-items:center;gap:4px;background:linear-gradient(120deg,#ffd23f 0%,#ffae2b 55%,#f07c13 100%);animation-delay:.24s;padding:0}
+.t3 .art{flex:none;width:128px;height:150px}
+.t3 .bd{flex:1;padding:16px 16px 16px 0;align-items:center}
+.t3 h3{font-size:28px;color:#1b1100}.t3 p{color:rgba(27,17,0,.72)}
+.t3 .tags span{background:rgba(27,17,0,.14);color:#1b1100}
+.t3 .go{width:46px;height:46px;background:#1b1100;color:var(--yel)}
+.t3:after{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.xg{display:grid;gap:10px}
+.xt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px 12px 12px;border-radius:22px;overflow:hidden;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.xt:after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none}
+.xt svg.xa{flex:none;width:86px;height:86px}
+.xt .tx{flex:1;min-width:0}
+.xt h3{font:400 24px/1 'Anton',sans-serif;text-transform:uppercase}
+.xt p{font-size:13px;line-height:1.3;font-weight:500;margin-top:4px;color:rgba(255,255,255,.75)}
+.xt .tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.xt .tags span{font:700 10.5px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.28)}
+.xt .tags span.rk{background:rgba(200,255,46,.18);color:var(--lime)}
+.xt .go{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a}
+.xt .go svg{width:18px;height:18px;margin-left:2px}
+.x1{background:linear-gradient(120deg,#5a1414 0%,#2a0b0b 100%);animation-delay:.2s}.x1 .go{background:#ff8a8a}
+.x2{background:linear-gradient(120deg,#0b4a44 0%,#082522 100%);animation-delay:.25s}.x2 .go{background:#7af0e3}
+.x3{background:linear-gradient(120deg,#3a1a6e 0%,#170b30 100%);animation-delay:.3s}.x3 .go{background:#c9a6ff}
+.x4{background:linear-gradient(120deg,#6b4a00 0%,#2a1c00 100%);animation-delay:.35s}.x4 .go{background:#ffd23f}
+.x5{background:linear-gradient(120deg,#0e2a6e 0%,#060f2c 100%);animation-delay:.4s}.x5 .go{background:#8fa2ff}
+.x6{background:linear-gradient(120deg,#5c1a1f 0%,#250a0c 100%);animation-delay:.45s}.x6 .go{background:#ff9a9a}
+/* stats */
+.title{font:400 40px/.95 'Anton',sans-serif;text-transform:uppercase;margin:8px 2px 4px}
+.title span{color:var(--lime)}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:12px}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.big b{display:block;font:400 30px/1 'Anton',sans-serif}
+.big span{font-size:11px;color:#8d8d92;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.lvl{display:flex;align-items:center;gap:14px}
+.lvl .ring{width:70px;height:70px}.lvl .ring svg{width:70px;height:70px}.lvl .ring b{font-size:28px}
+.bar{height:10px;border-radius:99px;background:#26262a;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lime),#8fe000);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.dist div{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:#b5b5b9;font-weight:600}
+.dist span{width:74px;flex:none}
+.dist i{display:block;height:24px;border-radius:8px;background:#2c2c31;color:#fff;font-style:normal;font-size:12px;line-height:24px;text-align:right;padding-right:8px;min-width:28px}
+.dist i.hi{background:var(--lime);color:#0a0a0a}
+.recs div{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.recs div:first-child{border-top:0}
+.recs b{font:400 20px 'Anton',sans-serif;color:var(--lime)}
+.empty{color:#7c7c80;font-size:14px;text-align:center;padding:10px 0}
+/* réglages */
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-weight:600}
+.row:first-child{border-top:0}
+.row small{display:block;color:#8d8d92;font-weight:500;font-size:13px;margin-top:2px}
+.sw{position:relative;width:54px;height:32px;border-radius:99px;background:#34343a;flex:none;transition:background .2s}
+.sw:after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.2,1.2,.3,1)}
+.sw[aria-checked=true]{background:var(--lime)}.sw[aria-checked=true]:after{transform:translateX(22px);background:#0a0a0a}
+.row.name{flex-direction:column;align-items:stretch;text-align:center;gap:12px}
+.row input{width:100%;height:50px;border-radius:14px;border:0;background:#222226;color:#fff;font:400 22px 'Anton',sans-serif;letter-spacing:.02em;text-transform:uppercase;padding:0 12px;text-align:center}
+.row input::placeholder{color:#55555b}
+.row input:focus{outline:2px solid var(--lime)}
+.danger{width:100%;height:52px;border-radius:16px;background:#2a1215;color:#ff6b78;font-weight:700;margin-top:6px}
+.ver{text-align:center;color:#5f5f63;font-size:12px;margin-top:18px}
+.ver a{color:#8d8d92}
+/* barre d’onglets */
+.tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 12px calc(8px + var(--sab));background:rgba(12,12,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#77777c}
+.tabs button span.ic{display:grid;place-items:center;width:56px;height:32px;border-radius:99px;transition:background .2s}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:#fff}
+.tabs button[aria-selected=true] span.ic{background:#26310a;color:var(--lime)}
+/* dialogues (partagés avec app.js) */
+.pc-dlg{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;background:rgba(0,0,0,0);transition:background .2s}
+.pc-dlg.on{background:rgba(0,0,0,.6)}
+.pc-dlg-c{width:100%;background:#151515;border-radius:28px 28px 0 0;padding:26px 20px calc(20px + var(--sab));transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.pc-dlg.on .pc-dlg-c{transform:none}
+.pc-dlg-c b{display:block;font:400 28px/1.05 'Anton',sans-serif;text-transform:uppercase}
+.pc-dlg-c p{color:#a5a5a5;margin-top:8px;font-size:15px}
+.pc-dlg-c div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pc-dlg-c button{height:54px;border-radius:16px;font-weight:700;font-size:16px}
+.pc-no{background:#262626}.pc-yes{background:var(--red);color:#0a0a0a}
+.lvup{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;background:rgba(0,0,0,.75);opacity:0;pointer-events:none;transition:opacity .25s}
+.lvup.on{opacity:1;pointer-events:auto}
+.lvup div{text-align:center;transform:scale(.6);transition:transform .5s cubic-bezier(.2,1.6,.3,1)}
+.lvup.on div{transform:none}
+.lvup small{font:700 13px 'Archivo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
+.lvup b{display:block;font:400 120px/1 'Anton',sans-serif;margin:6px 0}
+.lvup p{color:#bbb}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.quests{margin:4px 0 18px;padding:14px 14px 10px;border-radius:22px;background:linear-gradient(160deg,#17171a,#111113);box-shadow:inset 0 0 0 1.5px #26262a}
+.qh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.qh b{font:400 20px/1 'Anton',sans-serif;text-transform:uppercase}
+.qh span{font-size:12.5px;font-weight:700;color:var(--lime)}
+.qr{display:flex;align-items:center;gap:12px;padding:8px 0}
+.qr+.qr{border-top:1px solid #222226}
+.qr .qc{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #3a3a40}
+.qr.done .qc{background:var(--lime);box-shadow:none}
+.qr .qc svg{width:14px;height:14px;fill:none;stroke:#0a0a0a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.qr .qt{flex:1;min-width:0}
+.qr .qt b{display:block;font-size:14.5px;font-weight:600;line-height:1.25}
+.qr.done .qt b{color:#8d8d92;text-decoration:line-through}
+.qr .qb{height:5px;border-radius:9px;background:#26262a;margin-top:6px;overflow:hidden}
+.qr .qb i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .8s}
+.qr em{flex:none;font-style:normal;font:700 12px 'Archivo',sans-serif;color:#c9c9ce;background:#222226;border-radius:999px;padding:4px 8px}
+.qr.done em{color:#0a0a0a;background:var(--lime)}
+.qf{margin:6px 0 0;font-size:12px;color:#7d7d83}
+.xpg .xr{display:flex;align-items:center;gap:10px;padding:6px 0}
+.xpg .xr span{flex:none;width:44%;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpg .xr i{flex:1;height:8px;border-radius:9px;background:#26262a;overflow:hidden}
+.xpg .xr i b{display:block;height:100%;border-radius:9px;background:var(--lime)}
+.xpg .xr em{flex:none;width:58px;text-align:right;font-style:normal;font-size:13px;font-weight:700;color:#c9c9ce}
+.xpg p{margin:0;font-size:14px;color:#8d8d92}
+.pass2{position:relative;margin-top:14px;border-radius:26px;padding:18px 18px 16px;background:radial-gradient(120% 120% at 100% 0%,rgba(200,255,46,.22),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(43,75,255,.28),transparent 60%),#141416;box-shadow:inset 0 0 0 1.5px #2a2a2e;overflow:hidden}
+.pass2:before,.pass2:after{content:"";position:absolute;top:96px;width:22px;height:22px;border-radius:50%;background:#0a0a0a}
+.pass2:before{left:-11px}.pass2:after{right:-11px}
+.p2t small{display:block;font:700 10.5px 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9b9b9f}
+.p2t b{display:block;font:400 34px/1 'Anton',sans-serif;text-transform:uppercase;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2t span{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:var(--lime);color:#0a0a0a;font:700 12.5px 'Archivo',sans-serif}
+.p2r{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:16px;border-top:2px dashed #2c2c31}
+.ring.big2{width:74px;height:74px}.ring.big2 svg{width:74px;height:74px}.ring.big2 b{font-size:30px}
+.p2b{flex:1;min-width:0}
+.p2l{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:#a9a9b0;margin-bottom:8px}
+.p2l span:first-child{color:#fff}
+.p2s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.p2s div{border-radius:16px;background:rgba(255,255,255,.05);padding:10px 6px;text-align:center}
+.p2s b{display:block;font:400 24px/1 'Anton',sans-serif}
+.p2s span{display:block;margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8d8d92}
+.h span{font-size:12.5px;font-weight:700;color:#8d8d92}
+.wkb{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px}
+.wkb div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.wkb i{display:block;width:100%;max-width:30px;min-height:4px;border-radius:8px 8px 4px 4px;background:#2a2a2e;transform-origin:bottom;animation:wkg .7s cubic-bezier(.2,.8,.2,1) both}
+.wkb i.on{background:linear-gradient(180deg,var(--lime),#7fae00)}
+.wkb div.td i.on{background:linear-gradient(180deg,#fff,var(--lime))}
+.wkb em{font-style:normal;font-size:10.5px;font-weight:700;color:#c9c9ce;min-height:13px}
+.wkb span{font-size:11.5px;font-weight:700;color:#7d7d83;text-transform:uppercase}
+.wkb div.td span{color:var(--lime)}
+@keyframes wkg{from{transform:scaleY(0)}}
+.bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bdg .bd{position:relative;border-radius:20px;padding:14px 8px 12px;text-align:center;background:#141416;box-shadow:inset 0 0 0 1.5px #26262a}
+.bdg .bd .bi{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font:400 22px/1 'Anton',sans-serif;color:#0a0a0a}
+.bdg .bd b{display:block;font-size:12.5px;font-weight:700;line-height:1.2}
+.bdg .bd small{display:block;margin-top:4px;font-size:10.5px;line-height:1.25;color:#7d7d83}
+.bdg .bd.off .bi{background:#232327!important;color:#4a4a50;box-shadow:inset 0 0 0 2px #2e2e33}
+.bdg .bd.off b{color:#6d6d74}
+.bdg .bd.on{box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.35)}
+.bdg .bd.on .bi{box-shadow:0 0 22px rgba(200,255,46,.25)}
+.gms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gm{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;padding:14px;border-radius:22px;text-align:left;overflow:hidden;color:#fff}
+.gm:active{transform:scale(.98)}
+.gm i{position:absolute;right:-10px;top:-14px;font:400 74px/1 'Anton',sans-serif;opacity:.16;font-style:normal}
+.gm b{font:400 19px/1.02 'Anton',sans-serif;text-transform:uppercase;max-width:90%}
+.gm .rc{margin-top:auto;font:400 22px/1 'Anton',sans-serif}
+.gm .rc small{font:700 11px 'Archivo',sans-serif;opacity:.75;margin-left:3px}
+.gm .mt{font-size:11.5px;font-weight:700;opacity:.75}
+.gm.nv .rc{font:700 12.5px 'Archivo',sans-serif;opacity:.7}
+.allr{margin-top:22px}
+.allr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;height:50px;border-radius:16px;box-shadow:inset 0 0 0 1.5px #2a2a2e;font-weight:700;font-size:14.5px;color:#c9c9ce}
+.allr summary::-webkit-details-marker{display:none}
+.allr[open] summary{margin-bottom:12px}
+.quests{position:relative;overflow:hidden;background:radial-gradient(120% 100% at 100% 0%,rgba(200,255,46,.12),transparent 55%),linear-gradient(160deg,#17190f,#111113 70%);box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.18)}
+.qh .qk{display:inline-flex;align-items:center;gap:6px;font:700 10.5px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--lime);border-radius:999px;padding:5px 10px}
+.qh .qk i{width:6px;height:6px;border-radius:50%;background:#0a0a0a}
+.qh{align-items:center!important;margin-bottom:6px!important;flex-wrap:wrap;gap:6px 10px}.qh .qk,#qx{white-space:nowrap}
+.sv .svh{display:flex;gap:12px;align-items:center}
+.sv .svi{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(200,255,46,.12);color:var(--lime)}
+.sv .svi svg{width:22px;height:22px}
+.sv .svh b{display:block;font-size:15px}.sv .svh small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:#8a8a90}
+.sv .svb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sv .svb button{height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14.5px;background:#1c1c20;color:#fff;box-shadow:inset 0 0 0 1.5px #2c2c31}
+.sv .svb button:first-child{background:var(--lime);color:#0a0a0a;box-shadow:none}
+.sv .svb button:active{transform:scale(.97)}
+.sv .svb svg{width:18px;height:18px}
+.sv .svn{margin-top:12px;font-size:12px;line-height:1.4;color:#6f6f75;text-align:center}
+.crb{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;margin-bottom:12px}
+.crb:active{transform:scale(.98)}
+.cri{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(143,162,255,.14);color:#8fa2ff}.cri svg{width:21px;height:21px}
+.crt{flex:1;min-width:0}.crt b{display:block;font-size:15px}.crt small{display:block;margin-top:3px;font-size:12.5px;color:#8a8a90}
+.crc{flex:none;width:18px;height:18px;color:#5f5f66}
+.crp{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:calc(var(--sat) + 12px) 16px calc(var(--sab) + 40px);animation:crin .28s cubic-bezier(.2,.8,.2,1)}
+.crp[hidden]{display:none}
+@keyframes crin{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.crtop{height:52px;display:flex;align-items:center}
+.crx{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:#fff}.crx svg{width:20px;height:20px}
+.crl{font-size:14.5px;line-height:1.5;color:#b3b3b8;margin:10px 2px 0}.crl b{color:#fff}
+.crs{padding:4px 16px}
+.cr{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.cr:first-child{border-top:0}
+.crd{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.cr b{display:block;font-size:14.5px}.cr small{display:block;margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7d7d84}
+.cr p{margin-top:6px;font-size:13px;line-height:1.45;color:#a9a9af}
+.crlic{margin-top:6px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.crlic summary{padding:14px 16px;font-weight:700;font-size:14px;cursor:pointer;list-style:none}.crlic summary::-webkit-details-marker{display:none}
+.crlic summary:after{content:"+";float:right;color:var(--lime);font-size:18px;line-height:1}.crlic[open] summary:after{content:"–"}
+.crlic pre{margin:0;padding:0 16px 16px;white-space:pre-wrap;font:11px/1.45 ui-monospace,Menlo,monospace;color:#8a8a90;max-height:50vh;overflow:auto}
+.crn{margin:18px 4px 0;font-size:12px;line-height:1.5;color:#6f6f75;text-align:center}.crn a{color:#a9a9af}
+.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#1d2a07 0%,#0b0d08 45%,#08080a 100%);padding:calc(var(--sat) + 10px) 0 calc(var(--sab) + 18px);transition:opacity .35s,transform .35s}
+.onb[hidden]{display:none}.onb.out{opacity:0;transform:scale(1.03)}
+.onb-top{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 20px}
+.onb-dots{display:flex;gap:7px}.onb-dots i{width:8px;height:8px;border-radius:99px;background:#2c2c31;transition:width .3s,background .3s}.onb-dots i.on{width:26px;background:var(--lime)}
+.onb-skip{height:38px;padding:0 16px;border-radius:99px;font-weight:700;font-size:14px;color:#a9a9af;background:rgba(255,255,255,.06);transition:opacity .2s}.onb-skip.off{opacity:0;pointer-events:none}
+.onb-view{flex:1;overflow:hidden;touch-action:pan-y}
+.onb-track{display:flex;height:100%;width:300%;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.onb-s{width:33.3334%;height:100%;display:flex;flex-direction:column;padding:0 24px}
+.onb-art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.onb-art svg{width:100%;max-width:340px;max-height:100%;overflow:visible}
+.onb-tx{padding-bottom:6px}
+.onb-k{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:99px;background:var(--lime);color:#0a0a0a;font:700 11px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.onb-k:before{content:"";width:6px;height:6px;border-radius:50%;background:#0a0a0a;animation:onbp 1.6s infinite}
+@keyframes onbp{50%{opacity:.25}}
+.onb h2{font:400 clamp(38px,11vw,48px)/.95 'Anton',sans-serif;text-transform:uppercase;margin:14px 0 10px}
+.onb h2 em{font-style:normal;color:var(--lime)}
+.onb-tx p{font-size:16px;line-height:1.45;color:#b9b9be;max-width:30ch}
+.onb-bot{padding:14px 24px 0}
+.onb-go{width:100%;height:60px;border-radius:20px;background:var(--lime);color:#0a0a0a;display:flex;align-items:center;justify-content:center;gap:10px;font:400 24px/1 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 14px 34px -12px rgba(200,255,46,.55);transition:transform .15s}
+.onb-go:active{transform:scale(.97)}.onb-go svg{width:22px;height:22px}
+/* animations des dessins, jouées quand l'écran est affiché */
+.onb-s .ob-c,.onb-s .ob-x,.onb-s .ob-t{opacity:0}
+.onb-s.on .ob-c{animation:obpop .5s cubic-bezier(.3,1.6,.5,1) both,obfl 3.4s ease-in-out .6s infinite}
+.onb-s.on .ob-c1{animation-delay:.15s,.7s}.onb-s.on .ob-c2{animation-delay:.25s,1s}.onb-s.on .ob-c3{animation-delay:.35s,1.3s}.onb-s.on .ob-c4{animation-delay:.45s,1.6s}
+.onb-s .ob-f1,.onb-s .ob-f2,.onb-s .ob-f3{transform-box:fill-box;transform-origin:50% 100%}
+.onb-s.on .ob-f1{animation:obin1 .6s cubic-bezier(.2,.8,.2,1) both}.onb-s.on .ob-f2{animation:obin2 .6s cubic-bezier(.2,.8,.2,1) .05s both}.onb-s.on .ob-f3{animation:obin3 .7s cubic-bezier(.3,1.5,.5,1) .12s both}
+@keyframes obin1{from{transform:translate(40px,10px) rotate(10deg);opacity:0}}
+@keyframes obin2{from{transform:translate(-40px,10px) rotate(-10deg);opacity:0}}
+@keyframes obin3{from{transform:translateY(40px) scale(.8);opacity:0}}
+.onb-s .ob-c,.onb-s .ob-x,.onb-s .ob-t{transform-box:fill-box;transform-origin:center}
+@keyframes obpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes obfl{50%{transform:translateY(-6px)}}
+.onb-s.on .ob-x{animation:obxp 2.6s ease-in-out infinite}
+.onb-s.on .ob-x2{animation-delay:.5s}.onb-s.on .ob-x3{animation-delay:1s}
+@keyframes obxp{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:none}70%{opacity:1;transform:none}100%{opacity:0;transform:scale(.85)}}
+.onb-s.on .ob-ring{animation:obring 1.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes obring{to{stroke-dashoffset:96}}
+.onb-s.on .ob-t{animation:obpop .5s cubic-bezier(.3,1.6,.5,1) 1.4s both}
+.onb-art3{padding:8px 0}
+.onb-card{position:relative;width:min(100%,320px);aspect-ratio:1.6;border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#d8ff5a 0%,#c8ff2e 45%,#9bd10f 100%);color:#0a0a0a;box-shadow:0 30px 60px -24px rgba(200,255,46,.5);transform:rotate(-4deg);overflow:hidden}
+.onb-card:before,.onb-card:after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#0b0d08}
+.onb-card:before{left:-13px}.onb-card:after{right:-13px}
+.onb-s.on .onb-card{animation:obcard .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes obcard{from{transform:rotate(-14deg) translateY(30px);opacity:0}}
+.onb-ch,.onb-cf{display:flex;justify-content:space-between;font:700 10.5px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.onb-card b{font:400 clamp(34px,10vw,44px)/1 'Anton',sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:2px dashed rgba(10,10,10,.35);padding-bottom:8px}
+.onb-card b.ph{opacity:.35}
+.onb-in{display:block;margin-top:4px}
+.onb-in input{width:100%;height:58px;border-radius:18px;background:#141416;box-shadow:inset 0 0 0 2px #2c2c31;padding:0 18px;font:700 19px 'Archivo',sans-serif;color:#fff;transition:box-shadow .2s}
+.onb-in input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--lime)}
+.onb-sm{margin-top:10px;font-size:13px!important;color:#7d7d84!important}
+@media (max-height:520px){.onb-art3{display:none}.onb-s .onb-art{flex:0 0 0;overflow:hidden}}
+.onb.kb .onb-art3{flex:0 1 auto}.onb.kb .onb-card{width:min(100%,220px);transform:rotate(-3deg)}
+@media (max-height:640px){.onb h2{font-size:34px;margin:10px 0 6px}.onb-tx p{font-size:14.5px}.onb-go{height:54px}}
+@media (prefers-reduced-motion:reduce){.onb *{animation:none!important;transition:none!important}.onb-s .ob-c,.onb-s .ob-x,.onb-s .ob-t{opacity:1}.ob-ring{stroke-dashoffset:96}}
+.ntfh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;padding:0 0 14px;font-weight:600;font-size:14px;color:#8a8a90}
+.ntfh[hidden]{display:none}
+.ntfc{display:flex;gap:6px}
+.ntfc button{white-space:nowrap;height:38px;min-width:48px;padding:0 9px;border-radius:12px;background:#1c1c20;box-shadow:inset 0 0 0 1.5px #2c2c31;font-weight:700;font-size:13.5px;color:#d0d0d4}
+.ntfc button[aria-checked="true"]{background:var(--lime);color:#0a0a0a;box-shadow:none}
+.ntfs-w{color:#ff8a8a!important}
+@media (min-width:700px){
+.view{padding-left:max(16px,calc((100% - 600px)/2));padding-right:max(16px,calc((100% - 600px)/2))}
+.tabs{padding-left:max(12px,calc((100% - 520px)/2));padding-right:max(12px,calc((100% - 520px)/2))}
+.crp{padding-left:max(16px,calc((100% - 600px)/2));padding-right:max(16px,calc((100% - 600px)/2))}
+.onb-s{padding-left:max(24px,calc((100vw - 520px)/2));padding-right:max(24px,calc((100vw - 520px)/2))}
+.onb-bot,.onb-top{padding-left:max(24px,calc((100% - 520px)/2));padding-right:max(24px,calc((100% - 520px)/2))}
+}
+.webapp{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#2d3740,#15191d);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1)}
+.webapp img{flex:none;width:44px;height:44px;border-radius:12px}
+.webapp span{flex:1;min-width:0}.webapp b{display:block;font-size:15px}.webapp small{display:block;font-size:12.5px;color:#a9a9af;margin-top:2px}
+.webapp i{flex:none;font-style:normal;font:700 13px 'Archivo',sans-serif;padding:9px 12px;border-radius:12px;background:var(--lime);color:#0a0a0a}
+</style>
+<link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
+</head>
+<body data-pc="hub">
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+<div class="app">
+<div class="views">
+
+<section class="view on" id="v-play">
+  <div class="top">
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 54 54"><circle class="tr" cx="27" cy="27" r="23"/><circle class="pr" id="rg1" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="lv1">1</b></div>
+    <div class="who"><b id="nm">Joueur</b><span id="xp1">0 XP</span></div>
+    <div class="chip" id="streak" aria-label="Jours de jeu d’affilée"><svg viewBox="0 0 24 24" fill="#ff8a1f"><path d="M12 2c1 3.6-1.6 5.2-1.6 7.7 0 1.3.9 2.3 2 2.3 1.6 0 2.4-1.5 2.1-3.6 2.6 1.8 4.5 4.6 4.5 8 0 4-3.3 6.6-7 6.6s-7-2.6-7-6.6c0-5 4.9-7.1 7-14.4z"/></svg><span id="st">0</span></div>
+  </div>
+  <div class="quests" id="quests"><div class="qh"><span class="qk"><i></i>Défis du jour</span><span id="qx"></span></div><div id="ql"></div></div>
+
+  <button class="hero" type="button" id="day">
+    <div class="top-s">
+    <svg class="hart" viewBox="0 0 200 206" aria-hidden="true">
+      <defs>
+        <linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9bcff"/><stop offset="1" stop-color="#2b4bff"/></linearGradient>
+        <linearGradient id="hp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb0cf"/><stop offset="1" stop-color="#ff2f73"/></linearGradient>
+        <linearGradient id="hy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+        <linearGradient id="hbeam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".35"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></linearGradient>
+        <radialGradient id="hsh"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <g id="holes" fill="#fff" fill-opacity=".45"><rect x="7" y="5" width="6" height="5" rx="1.5"/><rect x="19" y="5" width="6" height="5" rx="1.5"/><rect x="31" y="5" width="6" height="5" rx="1.5"/><rect x="43" y="5" width="6" height="5" rx="1.5"/><rect x="7" y="84" width="6" height="5" rx="1.5"/><rect x="19" y="84" width="6" height="5" rx="1.5"/><rect x="31" y="84" width="6" height="5" rx="1.5"/><rect x="43" y="84" width="6" height="5" rx="1.5"/></g>
+      </defs>
+      <radialGradient id="hglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".32"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
+      <circle cx="116" cy="92" r="92" fill="url(#hglow)"/>
+      <ellipse cx="104" cy="182" rx="62" ry="9" fill="url(#hsh)"/>
+      <g class="float"><g transform="translate(14 22) scale(.84)">
+        <g transform="rotate(26 112 196)"><g transform="translate(84 34)"><rect width="56" height="94" rx="9" fill="url(#hb)"/><use href="#holes"/><rect x="8" y="18" width="40" height="44" rx="4" fill="#fff" fill-opacity=".22"/><circle cx="20" cy="32" r="6" fill="#fff" fill-opacity=".6"/><path d="M8 62l14-16 10 10 7-7 9 13z" fill="#0b1a6e" fill-opacity=".55"/><text x="28" y="79" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="13" fill="#fff">2019</text></g></g>
+        <g transform="rotate(11 112 196)"><g transform="translate(84 30)"><rect width="56" height="94" rx="9" fill="url(#hp)"/><use href="#holes"/><rect x="8" y="18" width="40" height="44" rx="4" fill="#fff" fill-opacity=".22"/><circle cx="32" cy="36" r="9" fill="#fff" fill-opacity=".5"/><text x="28" y="79" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="13" fill="#fff">1994</text></g></g>
+        <g transform="rotate(-4 112 196)"><g transform="translate(84 30)"><rect width="56" height="94" rx="9" fill="url(#hy)"/><use href="#holes"/><rect x="8" y="18" width="40" height="44" rx="4" fill="#fff" fill-opacity=".25"/><path d="M8 62l18-22 22 22z" fill="#a34d00" fill-opacity=".45"/><text x="28" y="79" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="13" fill="#5a2a00">1972</text></g></g>
+        <g transform="rotate(-24 112 196)"><g transform="translate(80 24)"><rect width="64" height="102" rx="10" fill="#0d0d0d" stroke="#c8ff2e" stroke-width="3.5"/><g transform="translate(4 2)"><use href="#holes" fill="#c8ff2e" fill-opacity=".55"/></g><text x="32" y="72" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="54" fill="#c8ff2e">?</text></g></g>
+      </g></g>
+      <path class="twk" d="M170 46l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8ff2e"/>
+      <path class="twk d2" d="M40 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>
+      <path class="twk d3" d="M178 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/>
+    </svg>
+    <span class="k"><i></i><span id="dk">Défi du jour</span></span>
+    <h2>La frise <span>du jour</span></h2>
+    <p class="s" id="ds">Dix films, trois vies. La même frise pour tout le monde.</p>
+    <div class="res" id="dres" hidden></div>
+    </div>
+    <div class="stub">
+      <span class="cta" id="dcta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg><span id="dct">Jouer</span></span>
+      <p class="timer" id="dtm">Nouvelle frise dans <b id="cd">--</b></p>
+    </div>
+  </button>
+
+  <div class="h"><b>Les jeux</b></div>
+  <button class="tile t1" type="button" data-go="frise.html">
+    <svg class="art" viewBox="0 6 360 152" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3550ff"/><stop offset="1" stop-color="#141a4a"/></linearGradient>
+        <linearGradient id="fp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#e8571f"/></linearGradient>
+        <linearGradient id="fp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7af0e3"/><stop offset="1" stop-color="#139c90"/></linearGradient>
+        <linearGradient id="fp3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a6ff"/><stop offset="1" stop-color="#7d2ee6"/></linearGradient>
+        <linearGradient id="fp4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa6"/><stop offset="1" stop-color="#e8202e"/></linearGradient>
+        <radialGradient id="fgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".45"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="360" height="168" fill="url(#fbg)"/>
+      <g fill="#fff" fill-opacity=".05"><polygon points="180,-10 120,168 150,168"/><polygon points="180,-10 205,168 240,168"/><polygon points="180,-10 50,168 80,168"/><polygon points="180,-10 290,168 330,168"/></g>
+      <ellipse cx="180" cy="120" rx="80" ry="50" fill="url(#fgl)"/>
+      <rect x="-10" y="118" width="380" height="42" fill="#0a0c26"/>
+      <g fill="#2c3480"><rect x="4" y="122" width="9" height="6" rx="2"/><rect x="24" y="122" width="9" height="6" rx="2"/><rect x="44" y="122" width="9" height="6" rx="2"/><rect x="64" y="122" width="9" height="6" rx="2"/><rect x="84" y="122" width="9" height="6" rx="2"/><rect x="104" y="122" width="9" height="6" rx="2"/><rect x="124" y="122" width="9" height="6" rx="2"/><rect x="144" y="122" width="9" height="6" rx="2"/><rect x="164" y="122" width="9" height="6" rx="2"/><rect x="184" y="122" width="9" height="6" rx="2"/><rect x="204" y="122" width="9" height="6" rx="2"/><rect x="224" y="122" width="9" height="6" rx="2"/><rect x="244" y="122" width="9" height="6" rx="2"/><rect x="264" y="122" width="9" height="6" rx="2"/><rect x="284" y="122" width="9" height="6" rx="2"/><rect x="304" y="122" width="9" height="6" rx="2"/><rect x="324" y="122" width="9" height="6" rx="2"/><rect x="344" y="122" width="9" height="6" rx="2"/></g>
+      <g fill="#2c3480"><rect x="4" y="150" width="9" height="6" rx="2"/><rect x="24" y="150" width="9" height="6" rx="2"/><rect x="44" y="150" width="9" height="6" rx="2"/><rect x="64" y="150" width="9" height="6" rx="2"/><rect x="84" y="150" width="9" height="6" rx="2"/><rect x="104" y="150" width="9" height="6" rx="2"/><rect x="124" y="150" width="9" height="6" rx="2"/><rect x="144" y="150" width="9" height="6" rx="2"/><rect x="164" y="150" width="9" height="6" rx="2"/><rect x="184" y="150" width="9" height="6" rx="2"/><rect x="204" y="150" width="9" height="6" rx="2"/><rect x="224" y="150" width="9" height="6" rx="2"/><rect x="244" y="150" width="9" height="6" rx="2"/><rect x="264" y="150" width="9" height="6" rx="2"/><rect x="284" y="150" width="9" height="6" rx="2"/><rect x="304" y="150" width="9" height="6" rx="2"/><rect x="324" y="150" width="9" height="6" rx="2"/><rect x="344" y="150" width="9" height="6" rx="2"/></g>
+      <g font-family="Anton,Impact,sans-serif" font-size="15" text-anchor="middle" fill="#fff">
+        <g transform="translate(42 108) rotate(-4)"><rect x="-25" y="-66" width="50" height="72" rx="7" fill="url(#fp1)"/><circle cx="8" cy="-48" r="9" fill="#fff" fill-opacity=".55"/><path d="M-19-20l14-18 10 10 6-6 14 14z" fill="#7a2400" fill-opacity=".5"/><rect x="-19" y="-16" width="38" height="17" rx="3" fill="#000" fill-opacity=".3"/><text y="-2">1962</text></g>
+        <g transform="translate(106 110) rotate(3)"><rect x="-25" y="-66" width="50" height="72" rx="7" fill="url(#fp2)"/><rect x="-14" y="-56" width="28" height="28" rx="14" fill="#fff" fill-opacity=".35"/><rect x="-19" y="-16" width="38" height="17" rx="3" fill="#000" fill-opacity=".3"/><text y="-2">1984</text></g>
+        <g transform="translate(254 110) rotate(-3)"><rect x="-25" y="-66" width="50" height="72" rx="7" fill="url(#fp3)"/><path d="M-12-30l12-26 12 26z" fill="#fff" fill-opacity=".4"/><rect x="-19" y="-16" width="38" height="17" rx="3" fill="#000" fill-opacity=".3"/><text y="-2">2003</text></g>
+        <g transform="translate(318 108) rotate(5)"><rect x="-25" y="-66" width="50" height="72" rx="7" fill="url(#fp4)"/><circle cx="-6" cy="-42" r="12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/><rect x="-19" y="-16" width="38" height="17" rx="3" fill="#000" fill-opacity=".3"/><text y="-2">2019</text></g>
+      </g>
+      <rect x="152" y="44" width="56" height="74" rx="8" fill="#c8ff2e" fill-opacity=".08" stroke="#c8ff2e" stroke-width="2" stroke-dasharray="6 5"/>
+      <g stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-opacity=".7"><path d="M166 10v8M180 4v10M194 10v8"/></g>
+      <g class="float"><g transform="translate(180 54) rotate(-9)"><rect x="-27" y="-37" width="54" height="76" rx="8" fill="#c8ff2e"/><rect x="-27" y="-37" width="54" height="76" rx="8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><text y="20" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="50" fill="#0a0a0a">?</text></g></g>
+      <path class="twk" d="M330 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
+      <path class="twk d2" d="M30 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c8ff2e"/>
+    </svg>
+    <div class="bd"><div class="tx"><h3>La frise</h3><p>Remets les films dans l’ordre du temps.</p>
+      <div class="tags"><span>Solo</span><span>2 à 8</span><span>En ligne</span><span class="rk" id="r1" hidden></span></div></div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
+  </button>
+
+  <button class="tile t2" type="button" data-go="quiz.html">
+    <svg class="art" viewBox="0 16 360 152" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="qbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#3d0c22"/></linearGradient>
+        <linearGradient id="qsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="qsh"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <pattern id="zz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#111"/><rect width="8" height="16" fill="#fff"/></pattern>
+      </defs>
+      <rect width="360" height="168" fill="url(#qbg)"/>
+      <polygon points="138,-10 172,-10 250,168 70,168" fill="url(#qsp)"/>
+      <ellipse cx="160" cy="156" rx="78" ry="10" fill="url(#qsh)"/>
+      <ellipse cx="292" cy="156" rx="48" ry="8" fill="url(#qsh)"/>
+      <g stroke="#1a0610" stroke-linecap="round">
+        <path d="M124 112L196 156M196 112L124 156" stroke-width="7"/>
+        <path d="M122 34v80M198 34v80" stroke-width="7"/>
+      </g>
+      <rect x="114" y="104" width="92" height="12" rx="4" fill="#1a0610"/>
+      <rect x="104" y="84" width="34" height="8" rx="4" fill="#1a0610"/><rect x="182" y="84" width="34" height="8" rx="4" fill="#1a0610"/>
+      <rect x="116" y="36" width="88" height="40" rx="5" fill="#c8ff2e"/>
+      <rect x="116" y="36" width="88" height="8" rx="3" fill="#a6d61f"/>
+      <text x="160" y="72" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="30" fill="#0a0a0a">?</text>
+      <g transform="translate(252 98)">
+        <rect x="0" y="0" width="80" height="56" rx="7" fill="#141414"/>
+        <rect x="0" y="-14" width="80" height="14" rx="3" fill="url(#zz)"/>
+        <g transform="rotate(-20)"><rect x="0" y="-30" width="80" height="14" rx="3" fill="url(#zz)"/></g>
+        <circle cx="4" cy="-8" r="4" fill="#555"/>
+        <g stroke="#fff" stroke-opacity=".5" stroke-width="1.5"><path d="M8 20h64M40 8v40M8 34h64"/></g>
+        <text x="12" y="17" font-family="Archivo,sans-serif" font-weight="700" font-size="7" fill="#fff" fill-opacity=".75">SCÈNE</text>
+        <text x="46" y="17" font-family="Archivo,sans-serif" font-weight="700" font-size="7" fill="#fff" fill-opacity=".75">PRISE</text>
+        <text x="20" y="31" font-family="Anton,Impact,sans-serif" font-size="11" fill="#c8ff2e">12</text>
+        <text x="55" y="31" font-family="Anton,Impact,sans-serif" font-size="11" fill="#c8ff2e">3</text>
+      </g>
+      <g transform="translate(46 118) rotate(-16)"><path d="M0 0l42-16v40L0 8z" fill="#ffd23f"/><rect x="-10" y="-3" width="12" height="14" rx="3" fill="#ffd23f"/><ellipse cx="42" cy="4" rx="5" ry="20" fill="#e0a400"/><path d="M14 8l2 16h8l-2-14z" fill="#1a0610"/></g>
+      <path class="twk" d="M318 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
+      <path class="twk d2" d="M60 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/>
+      <path class="twk d3" d="M238 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c8ff2e"/>
+    </svg>
+    <div class="bd"><div class="tx"><h3>Qui a filmé ça&nbsp;?</h3><p>Une filmographie, un style : trouve le cinéaste.</p>
+      <div class="tags"><span>3 niveaux</span><span>2 jeux</span><span class="rk" id="r2" hidden></span></div></div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
+  </button>
+  <div class="h"><b>Jeux express</b><span>Une partie en quelques minutes</span></div>
+  <div class="xg">
+  <button class="xt x1" type="button" data-go="intrus.html">
+    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><ellipse cx="43" cy="76" rx="34" ry="4" fill="#000" fill-opacity=".35"/>
+      <g><rect x="6" y="28" width="24" height="44" rx="5" fill="#fff" fill-opacity=".16"/><circle cx="18" cy="42" r="6" fill="#fff" fill-opacity=".3"/><rect x="11" y="56" width="14" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><rect x="11" y="62" width="9" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></g>
+      <g><rect x="33" y="28" width="24" height="44" rx="5" fill="#fff" fill-opacity=".16"/><path d="M39 49l6-10 6 10z" fill="#fff" fill-opacity=".3"/><rect x="38" y="56" width="14" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><rect x="38" y="62" width="9" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></g>
+      <g transform="rotate(14 70 40)"><rect x="58" y="12" width="24" height="44" rx="5" fill="#ff4d5e"/><rect x="58" y="12" width="24" height="44" rx="5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="70" y="44" font-family="Anton,Impact,sans-serif" text-anchor="middle" font-size="26" fill="#fff">!</text></g></svg>
+    <div class="tx"><h3>L’intrus</h3><p>Trois films d’un cinéaste, un qui n’a rien à faire là.</p><div class="tags"><span>10 manches</span><span class="rk" id="r3" hidden></span></div></div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+  </button>
+  <button class="xt x2" type="button" data-go="auteur.html">
+    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" text-anchor="middle">
+      <path d="M4 74h78" stroke="#7af0e3" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+      <rect x="6" y="44" width="22" height="30" rx="5" fill="#7af0e3" fill-opacity=".35"/><text x="17" y="66" font-size="16" fill="#e6fffb">1</text>
+      <rect x="32" y="32" width="22" height="42" rx="5" fill="#7af0e3" fill-opacity=".65"/><text x="43" y="60" font-size="16" fill="#06332e">2</text>
+      <rect x="58" y="18" width="22" height="56" rx="5" fill="#7af0e3"/><text x="69" y="52" font-size="16" fill="#06332e">3</text>
+      <path d="M12 34C22 14 46 6 66 10" fill="none" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M62 5l7 5-7 5" fill="none" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+    <div class="tx"><h3>La frise d’un auteur</h3><p>Remets la carrière d’un cinéaste dans l’ordre.</p><div class="tags"><span>5 cinéastes</span><span class="rk" id="r4" hidden></span></div></div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+  </button>
+  <button class="xt x3" type="button" data-go="duel.html">
+    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-12 26 44)"><rect x="8" y="16" width="36" height="52" rx="7" fill="#c9a6ff"/><rect x="14" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".4"/></g>
+      <g transform="rotate(12 60 44)"><rect x="42" y="16" width="36" height="52" rx="7" fill="#ffd23f"/><rect x="48" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".45"/></g>
+      <circle cx="43" cy="48" r="15" fill="#0a0a0a" stroke="#c8ff2e" stroke-width="3"/><text x="43" y="54" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#c8ff2e">VS</text></svg>
+    <div class="tx"><h3>Duel</h3><p>Lequel est sorti en premier&nbsp;? 60 secondes.</p><div class="tags"><span>Contre la montre</span><span class="rk" id="r5" hidden></span></div></div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+  </button>
+  <button class="xt x4" type="button" data-go="plusmoins.html">
+    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" text-anchor="middle">
+      <path d="M8 14h48a0 0 0 0 1 0 0v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#ffd23f"/><text x="31" y="33" font-size="14" fill="#2a1c00">17 M</text>
+      <path d="M8 48h48v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#ffd23f" fill-opacity=".12" stroke="#ffd23f" stroke-width="2" stroke-dasharray="4 3"/><text x="31" y="67" font-size="14" fill="#ffd23f">? M</text>
+      <rect x="64" y="20" width="16" height="46" rx="8" fill="#140d00" stroke="#ffd23f" stroke-opacity=".6" stroke-width="1.5"/>
+      <path d="M67 36l5-7 5 7z" fill="#c8ff2e"/><path d="M67 50l5 7 5-7z" fill="#7d93ff"/></g></svg>
+    <div class="tx"><h3>Plus ou moins</h3><p>Lequel a fait le plus d’entrées en France&nbsp;?</p><div class="tags"><span>Box-office</span><span class="rk" id="r6" hidden></span></div></div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+  </button>
+  <button class="xt x5" type="button" data-go="sixdegres.html">
+    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><path d="M22 24C30 46 56 40 64 62" fill="none" stroke="#8fa2ff" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+      <circle cx="22" cy="22" r="17" fill="#c8ff2e"/><circle cx="22" cy="17" r="6" fill="#3d4d00"/><path d="M11 34a11 9 0 0 1 22 0z" fill="#3d4d00"/>
+      <circle cx="64" cy="64" r="17" fill="#2b4bff"/><circle cx="64" cy="59" r="6" fill="#cfd8ff"/><path d="M53 76a11 9 0 0 1 22 0z" fill="#cfd8ff"/>
+      <g transform="rotate(-10 43 43)"><rect x="29" y="33" width="28" height="20" rx="4" fill="#ffd23f"/><g fill="#6b4a00"><rect x="32" y="36" width="3" height="3" rx="1"/><rect x="32" y="47" width="3" height="3" rx="1"/><rect x="51" y="36" width="3" height="3" rx="1"/><rect x="51" y="47" width="3" height="3" rx="1"/></g><path d="M41 38.5v9l7-4.5z" fill="#6b4a00"/></g></svg>
+    <div class="tx"><h3>Six degrés</h3><p>Relie deux acteurs de film en film.</p><div class="tags"><span>Castings</span><span class="rk" id="r7" hidden></span></div></div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+  </button>
+  <button class="xt x6" type="button" data-go="passeport.html">
+    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><rect x="18" y="8" width="50" height="70" rx="7" fill="#7a1f27"/><rect x="18" y="8" width="50" height="70" rx="7" fill="none" stroke="#ff9a9a" stroke-opacity=".5" stroke-width="1.5"/><circle cx="43" cy="36" r="13" fill="none" stroke="#ffd23f" stroke-width="2.5"/><path d="M30 36h26M43 23c-6 7-6 19 0 26M43 23c6 7 6 19 0 26" fill="none" stroke="#ffd23f" stroke-width="2"/><rect x="28" y="58" width="30" height="4" rx="2" fill="#ffd23f"/><g transform="rotate(-14 62 62)"><rect x="48" y="52" width="30" height="18" rx="4" fill="none" stroke="#c8ff2e" stroke-width="2.5"/><text x="63" y="65" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="10" fill="#c8ff2e">OK</text></g></svg>
+    <div class="tx"><h3>Passeport</h3><p>De quel pays vient ce cinéaste&nbsp;?</p><div class="tags"><span>Carte du monde</span><span class="rk" id="r8" hidden></span></div></div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+  </button>
+  </div>
+  <div class="h"><b>Défi du mois</b><span id="mm"></span></div>
+  <button class="tile t3" type="button" data-go="frise.html#mois">
+    <svg class="art" viewBox="0 0 128 150" aria-hidden="true">
+      <radialGradient id="msh"><stop offset="0" stop-color="#5a2a00" stop-opacity=".45"/><stop offset="1" stop-color="#5a2a00" stop-opacity="0"/></radialGradient>
+      <ellipse cx="66" cy="132" rx="44" ry="8" fill="url(#msh)"/>
+      <g transform="translate(64 76) rotate(-7) translate(-42 -48)">
+        <rect width="84" height="96" rx="12" fill="#fff"/>
+        <path d="M0 12a12 12 0 0 1 12-12h60a12 12 0 0 1 12 12v18H0z" fill="#e8202e"/>
+        <rect x="20" y="-7" width="8" height="16" rx="4" fill="#1b1100"/><rect x="56" y="-7" width="8" height="16" rx="4" fill="#1b1100"/>
+        <text id="mab" x="42" y="24" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="17" fill="#fff">DÉC</text>
+        <g id="mico" transform="translate(42 63)" stroke="#2b4bff" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M0-22V22M-19-11L19 11M-19 11L19-11"/>
+          <path d="M-6-16L0-10 6-16M-6 16L0 10 6 16M-17-1l7-4-1-7M17 1l-7 4 1 7M-17 1l7 4-1 7M17-1l-7-4 1-7" stroke-width="3"/>
+        </g>
+      </g>
+      <g fill="#fff"><path class="twk" d="M14 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="twk d2" d="M112 30l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path class="twk d3" d="M108 112l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+    </svg>
+    <div class="bd"><div class="tx"><h3 id="mt">Le défi du mois</h3><p id="ms"></p>
+      <div class="tags"><span id="mn"></span><span id="mh"></span></div></div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
+  </button>
+</section>
+
+<section class="view" id="v-stats">
+  <h2 class="title">Tes <span>stats</span></h2>
+  <div class="pass2" id="spass">
+    <div class="p2t"><small>Carte de membre · Moteur !</small><b id="sname">Joueur</b><span id="stitle">Spectateur</span></div>
+    <div class="p2r"><div class="ring big2" aria-hidden="true"><svg viewBox="0 0 54 54"><circle class="tr" cx="27" cy="27" r="23"/><circle class="pr" id="rg2" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="lv2">1</b></div>
+      <div class="p2b"><div class="p2l"><span id="sxpn"></span><span id="snext"></span></div><div class="bar"><i id="xpb" style="width:0"></i></div></div></div>
+    <div class="p2s"><div><b id="sxp">0</b><span>XP au total</span></div><div><b id="sgm">0</b><span>Parties</span></div><div><b id="srun">0</b><span>Jours d’affilée</span></div></div>
+  </div>
+  <div class="h"><b>Ta semaine</b><span id="swk"></span></div>
+  <div class="card wk"><div class="wkb" id="wkb"></div></div>
+  <div class="h"><b>Ta vitrine</b><span id="sbdg"></span></div>
+  <div class="bdg" id="bdg"></div>
+  <div class="h"><b>Tes jeux</b><span>Touche pour jouer</span></div>
+  <div class="gms" id="gms"></div>
+  <div class="h"><b>La frise du jour</b></div>
+  <div class="card fj"><div class="big"><div><b id="s1">0</b><span>Jouées</span></div><div><b id="s2">0</b><span>% gagnées</span></div><div><b id="s3">0</b><span>Série</span></div><div><b id="s4">0</b><span>Record</span></div></div>
+  <div class="dist" id="dist"></div></div>
+  <details class="allr"><summary>Tous tes records</summary><div class="card recs" id="recs"></div></details>
+</section>
+
+<section class="view" id="v-set">
+  <h2 class="title">Ré<span>glages</span></h2>
+  <div class="h"><b>Jeu</b></div>
+  <div class="card">
+    <div class="row"><div>Son<small>Bruitages pendant les parties</small></div><button class="sw" role="switch" id="snd" aria-checked="true" aria-label="Son"></button></div>
+    <div class="row"><div>Vibrations<small>Retour haptique à chaque coup</small></div><button class="sw" role="switch" id="vib" aria-checked="true" aria-label="Vibrations"></button></div>
+    <div class="row"><div>Rappel quotidien<small id="ntfs">Quand la nouvelle frise arrive</small></div><button class="sw" role="switch" id="ntf" aria-checked="true" aria-label="Rappel quotidien"></button></div>
+    <div class="ntfh" id="ntfh"><span>Heure</span><div class="ntfc" id="ntfc" role="radiogroup" aria-label="Heure du rappel"><button type="button" data-h="9">9 h</button><button type="button" data-h="12">12 h</button><button type="button" data-h="18">18 h</button><button type="button" data-h="20">20 h</button></div></div>
+    <div class="row name"><div>Ton prénom<small>Pour les parties à plusieurs</small></div><input id="pn" maxlength="16" placeholder="Joueur" autocomplete="nickname"></div>
+  </div>
+  <div class="h"><b>Ta progression</b></div>
+  <div class="card sv">
+    <div class="svh"><span class="svi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/></svg></span>
+      <div><b>Sauvegarde automatique</b><small id="svst">Ton niveau, tes records et tes séries sont gardés sur ton téléphone.</small></div></div>
+    <div class="svb"><button type="button" id="svx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Exporter</button>
+      <button type="button" id="svi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Importer</button></div>
+    <p class="svn">Exporte ta progression dans un fichier (Drive, mail, message) pour la retrouver sur un autre téléphone.</p>
+    <input type="file" id="svf" hidden>
+  </div>
+  <div class="h"><b>À propos</b></div>
+  <button class="crb" type="button" id="crgo"><span class="cri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg></span><span class="crt"><b>Sources et crédits</b><small>D’où viennent les chiffres, les castings et la carte</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="crb" type="button" id="cfgo"><span class="cri" aria-hidden="true" style="background:rgba(122,240,227,.12);color:#7af0e3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="crt"><b>Confidentialité</b><small>Ce que l’appli garde, et ce qu’elle ne collecte pas</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="crb" type="button" id="onbre"><span class="cri" aria-hidden="true" style="background:rgba(200,255,46,.12);color:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="crt"><b>Revoir la présentation</b><small>Les trois écrans du premier lancement</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="danger" type="button" id="wipe">Effacer ma progression</button>
+  <p class="ver">Version 1.35 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
+</section>
+<div class="crp" id="cfp" role="dialog" aria-modal="true" aria-labelledby="cfh" hidden>
+  <div class="crtop"><button type="button" class="crx" id="cfx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <h2 class="title" id="cfh">Confi<span>dentialité</span></h2>
+  <p class="crl">En bref : <b>pas de compte, pas de publicité, pas de mesure d’audience, aucun traceur.</b> Tes parties restent sur ton téléphone. Seul le mode En ligne de La frise passe par internet. Mise à jour : 20 décembre 2026.</p>
+  <div class="h"><b>Qui est responsable</b></div>
+  <div class="card crs"><div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Corentin Steeman, cadreum</b><p>Moteur ! est une appli gratuite et personnelle de cadreum.fr, éditée en Belgique. Contact : corentinsteeman@gmail.com.</p></div></div></div>
+  <div class="h"><b>Sur ton téléphone</b></div>
+  <div class="card crs">
+    <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Ta progression</b><p id="cfprog">Niveau, XP, records, séries, réglages et prénom sont enregistrés sur ton téléphone uniquement. Une copie de secours est gardée dans le stockage d’Android, que la sauvegarde Google de ton téléphone peut inclure si tu l’as activée.</p></div></div>
+    <div class="cr" id="cfnot"><span class="crd" style="--c:#8fa2ff"></span><div><b>Rappel quotidien</b><p>Les notifications sont programmées sur ton téléphone. Aucune donnée n’est envoyée pour cela. Tu peux les couper dans Réglages.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ff7ab8"></span><div><b>Images partagées</b><p>Elles sont créées sur ton téléphone. C’est toi qui choisis l’appli où les envoyer.</p></div></div>
+  </div>
+  <div class="h"><b>Le mode En ligne de La frise</b></div>
+  <div class="card crs">
+    <div class="cr"><span class="crd" style="--c:#7af0e3"></span><div><b>Ce qui est envoyé</b><p>Le prénom ou pseudo que tu choisis, un identifiant anonyme créé au hasard (sans e-mail ni compte) et l’état de la partie. Les autres joueurs de la salle voient ton prénom. Mets un prénom ou un pseudo, jamais ton nom complet.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Où et combien de temps</b><p>Sur Firebase, un service de Google qui agit comme sous-traitant. La base de données des parties est hébergée en Europe ; Google peut traiter certaines données techniques, comme l’adresse IP de connexion, hors d’Europe, avec les garanties prévues par le RGPD. La salle est effacée quand l’hôte la ferme, et les salles abandonnées sont effacées au moins une fois par mois.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ff9a9a"></span><div><b>Pourquoi</b><p>Uniquement pour faire fonctionner la partie que tu lances ou que tu rejoins. Rien n’est revendu ni utilisé pour de la publicité. Moins de 13 ans : joue en ligne avec l’accord d’un parent.</p></div></div>
+  </div>
+  <div class="h"><b>Tes droits</b></div>
+  <div class="card crs"><div class="cr"><span class="crd" style="--c:#ffffff"></span><div><b>Accès, effacement, réclamation</b><p>« Effacer ma progression », dans Réglages, supprime tout ce que l’appli garde sur ton téléphone. Pour toute question sur tes données, écris à corentinsteeman@gmail.com. Tu peux aussi t’adresser à l’Autorité de protection des données (autoriteprotectiondonnees.be).</p></div></div></div>
+</div>
+<div class="crp" id="crp" role="dialog" aria-modal="true" aria-labelledby="crh" hidden>
+  <div class="crtop"><button type="button" class="crx" id="crx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <h2 class="title" id="crh">Sources <span>et crédits</span></h2>
+  <p class="crl">Moteur ! est l’appli de jeux de <b>cadreum</b>, revue belge de critique de cinéma. Chaque chiffre a une source, la voici.</p>
+  <div class="h"><b>Les données des jeux</b></div>
+  <div class="card crs">
+    <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Entrées en salles</b><small>Plus ou moins</small><p>Centre national du cinéma et de l’image animée (CNC), données ouvertes « Films ayant réalisé plus d’un million d’entrées », Licence Ouverte (data.gouv.fr), mise à jour du 11 mai 2026. Films sortis de janvier à septembre, de 2003 à 2024.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#8fa2ff"></span><div><b>Castings</b><small>Six degrés</small><p>Wikidata, la base de données libre de la fondation Wikimedia (données placées dans le domaine public, licence CC0).</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ff9a9a"></span><div><b>Nationalités des cinéastes</b><small>Passeport</small><p>Wikidata, vérifié à la main. Les doubles nationalités sont acceptées et expliquées dans le jeu.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Réalisateurs et années</b><small>La frise, Duel, Qui a filmé ça ?, L’intrus, La frise d’un auteur</small><p>Choix des films par cadreum. Années et réalisateurs vérifiés sur Wikidata : année de première sortie, année de la cérémonie pour les Oscars, du festival pour les Palmes d’or, date de sortie en France pour le paquet 2026 (AlloCiné).</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#7af0e3"></span><div><b>Carte du monde</b><small>Passeport</small><p>Natural Earth (domaine public), mise en forme par world-atlas (Mike Bostock, licence ISC).</p></div></div>
+  </div>
+  <div class="h"><b>Dessins, polices et outils</b></div>
+  <div class="card crs">
+    <div class="cr"><span class="crd" style="--c:#ff7ab8"></span><div><b>Illustrations</b><p>Toutes dessinées pour l’appli. Aucune affiche ni photo de film n’est utilisée.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Polices</b><p>Anton, Archivo et Newsreader, sous licence SIL Open Font License 1.1.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ffffff"></span><div><b>Outils</b><p>Capacitor (licence MIT) pour l’appli Android, Firebase de Google (licence Apache 2.0) pour les parties en ligne.</p></div></div>
+  </div>
+  <details class="crlic" id="crlic"><summary>Lire les licences complètes</summary><pre id="crtxt">Chargement…</pre></details>
+  <p class="crn">Les titres de films sont cités à titre d’information. Moteur ! n’est lié ni aux studios, ni au CNC, ni à Wikidata. Une erreur dans un jeu ? Écris-nous via <a href="https://cadreum.fr/">cadreum.fr</a>.</p>
+</div>
+
+
+</div>
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-v="v-play"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/></svg></span>Jouer</button>
+  <button type="button" role="tab" aria-selected="false" data-v="v-stats"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>Stats</button>
+  <button type="button" role="tab" aria-selected="false" data-v="v-set"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>Réglages</button>
+</nav>
+</div>
+
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-label="Bienvenue dans Moteur !" hidden>
+  <div class="onb-top"><div class="onb-dots" id="onbd"><i class="on"></i><i></i><i></i></div><button type="button" class="onb-skip" id="onbs">Passer</button></div>
+  <div class="onb-view" id="onbv"><div class="onb-track" id="onbt">
+    <section class="onb-s" aria-label="1 sur 3">
+      <div class="onb-art"><svg viewBox="0 0 320 240" aria-hidden="true">
+        <defs><radialGradient id="og1"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".35"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="160" cy="120" r="120" fill="url(#og1)"/>
+        <g class="ob-f1"><g transform="translate(96 132) rotate(-14)"><rect x="-34" y="-50" width="68" height="96" rx="10" fill="#ff8a3d"/><circle cx="10" cy="-26" r="11" fill="#fff" fill-opacity=".5"/><path d="M-24 6l18-22 12 12 8-8 18 18z" fill="#7a2400" fill-opacity=".45"/><rect x="-26" y="14" width="52" height="22" rx="5" fill="#000" fill-opacity=".3"/><text y="32" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="19" fill="#fff">1962</text></g></g>
+        <g class="ob-f2"><g transform="translate(224 132) rotate(14)"><rect x="-34" y="-50" width="68" height="96" rx="10" fill="#5b7bff"/><path d="M-16-6l16-32 16 32z" fill="#fff" fill-opacity=".4"/><rect x="-26" y="14" width="52" height="22" rx="5" fill="#000" fill-opacity=".3"/><text y="32" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="19" fill="#fff">2003</text></g></g>
+        <g class="ob-f3"><g transform="translate(160 118) rotate(-4)"><rect x="-40" y="-58" width="80" height="112" rx="12" fill="#c8ff2e"/><rect x="-40" y="-58" width="80" height="112" rx="12" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><text y="26" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="72" fill="#0a0a0a">?</text></g></g>
+        <g class="ob-c ob-c1"><circle cx="50" cy="50" r="22" fill="#c9a6ff"/><text x="50" y="57" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="17" fill="#1d0b3d">VS</text></g>
+        <g class="ob-c ob-c2"><rect x="232" y="30" width="62" height="32" rx="16" fill="#ffd23f"/><text x="263" y="53" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="17" fill="#2a1c00">17 M</text></g>
+        <g class="ob-c ob-c3"><circle cx="274" cy="204" r="20" fill="#ff8ab3"/><text x="274" y="212" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" fill="#3d0c22">?</text></g>
+        <g class="ob-c ob-c4"><rect x="20" y="186" width="64" height="30" rx="15" fill="#7af0e3"/><text x="52" y="207" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#06332e">1 · 2 · 3</text></g>
+      </svg></div>
+      <div class="onb-tx"><span class="onb-k">Bienvenue</span><h2>Le cinéma, <em>en jeux</em></h2><p>Huit jeux courts pour tester ta culture ciné. Et chaque jour, une nouvelle frise à remettre dans l’ordre.</p></div>
+    </section>
+    <section class="onb-s" aria-label="2 sur 3">
+      <div class="onb-art"><svg viewBox="0 0 320 240" aria-hidden="true">
+        <defs><radialGradient id="og2"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".28"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="160" cy="124" r="118" fill="url(#og2)"/>
+        <g fill="none" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" stroke-opacity=".7"><path d="M62 52C92 70 108 86 120 100" stroke="#ff8ab3"/><path d="M262 58C232 74 214 88 202 100" stroke="#ffd23f"/><path d="M60 196C88 186 104 176 118 160" stroke="#8fa2ff"/></g>
+        <circle cx="160" cy="124" r="56" fill="#121214"/><circle cx="160" cy="124" r="50" fill="none" stroke="#26262a" stroke-width="10"/>
+        <circle class="ob-ring" cx="160" cy="124" r="50" fill="none" stroke="#c8ff2e" stroke-width="10" stroke-linecap="round" transform="rotate(-90 160 124)" stroke-dasharray="314" stroke-dashoffset="314"/>
+        <text x="160" y="110" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="10" letter-spacing="2" fill="#8d8d92">NIVEAU</text>
+        <text class="ob-lv" x="160" y="150" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="44" fill="#fff">3</text>
+        <g class="ob-x ob-x1"><rect x="18" y="30" width="78" height="30" rx="15" fill="#ff8ab3"/><text x="57" y="51" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="16" fill="#3d0c22">+25 XP</text></g>
+        <g class="ob-x ob-x2"><rect x="226" y="36" width="78" height="30" rx="15" fill="#ffd23f"/><text x="265" y="57" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="16" fill="#2a1c00">+40 XP</text></g>
+        <g class="ob-x ob-x3"><rect x="14" y="186" width="78" height="30" rx="15" fill="#8fa2ff"/><text x="53" y="207" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="16" fill="#0e1a4a">+15 XP</text></g>
+        <g class="ob-t"><rect x="196" y="190" width="112" height="28" rx="14" fill="#1c1c20" stroke="#c8ff2e" stroke-opacity=".5"/><text x="252" y="209" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="11.5" fill="#c8ff2e">Habitué des salles</text></g>
+      </svg></div>
+      <div class="onb-tx"><span class="onb-k">Ta progression</span><h2>Tout te fait <em>monter</em></h2><p>Chaque partie rapporte de l’XP, quel que soit le jeu. Tout s’additionne dans un seul niveau, avec un nouveau titre à la clé.</p></div>
+    </section>
+    <section class="onb-s" aria-label="3 sur 3">
+      <div class="onb-art onb-art3"><div class="onb-card"><div class="onb-ch"><span>Moteur !</span><span>Carte de membre</span></div><b id="onbn">Ton prénom</b><div class="onb-cf"><span>Niveau 1</span><span>Spectateur</span></div></div></div>
+      <div class="onb-tx"><span class="onb-k">Dernière étape</span><h2>Comment tu <em>t’appelles</em>&nbsp;?</h2>
+        <label class="onb-in"><input id="onbi" maxlength="16" placeholder="Ton prénom" autocomplete="given-name" enterkeyhint="done" aria-label="Ton prénom"></label>
+        <p class="onb-sm">Il s’affiche sur ta carte et dans les parties entre amis. Tu peux le changer dans Réglages.</p></div>
+    </section>
+  </div></div>
+  <div class="onb-bot"><button type="button" class="onb-go" id="onbg"><span id="onbgt">Suivant</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div>
+<div class="lvup" id="lvup"><div><small>Niveau supérieur</small><b id="lvb">2</b><p>Continue comme ça.</p></div></div>
+<script>
+var MOIS={1:['hiver','Films d’hiver','La neige, le froid et la glace, de Chaplin à Tarantino',0],2:['oscars','Spécial Oscars','Les Oscars, sans droit à l’erreur',1],3:['d2000','Mars 2000','Depuis 2000, sans droit à l’erreur',1],4:['anim','Avril animé','L’animation, sans droit à l’erreur',1],5:['palmes','Mois de Cannes','Les Palmes d’or, sans droit à l’erreur',1],6:['cinephile','Défi cinéphile','Les grands auteurs, sans droit à l’erreur',1],7:['classiques','Été blockbuster','Les classiques, sans droit à l’erreur',1],8:['horreur','Août d’épouvante','L’horreur, sans droit à l’erreur',1],9:['a2026','La rentrée 2026','Les sorties 2026 au jour près, sans droit à l’erreur',1],10:['horreur','Halloween','L’horreur, sans droit à l’erreur',1],11:['d2010','Novembre 2010','Depuis 2010, sans droit à l’erreur',1],12:['noel','Noël au cinéma','Cent films de Noël, de Lubitsch à Red One',0]};var DN={a2026:'Les sorties 2026',classiques:'Les classiques',horreur:'L’horreur',comedies:'Comédies françaises',cinephile:'Cinéphile',d2000:'Depuis 2000',d2010:'Depuis 2010',palmes:'Palmes d’or',oscars:'Les Oscars',anim:'Animation',noel:'Noël au cinéma',hiver:'Films d’hiver'};var SIZE={"classiques": 400, "horreur": 200, "comedies": 200, "cinephile": 400, "d2000": 200, "d2010": 200, "a2026": 200, "palmes": 91, "oscars": 98, "anim": 200, "noel": 100, "hiver": 32};
+</script>
+<script src="app.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},ls=PC.ls;
+function J(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
+function dayN(){var t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),b=new Date(2026,11,17);return Math.round((a-b)/864e5)+1}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+/* profil */
+var xp=+ls('pc-xp')||0,L=PC.lvl(xp),b0=PC.base(L),b1=PC.need(L),frac=(xp-b0)/(b1-b0);
+$('nm').textContent=ls('cadreum-frise-nom')||'Joueur';
+[1,2].forEach(function(i){$('lv'+i).textContent=L;setTimeout(function(){$('rg'+i).style.strokeDashoffset=String(144.5*(1-frac))},150)});
+$('sname').textContent=ls('cadreum-frise-nom')||'Joueur';$('stitle').textContent=PC.title(L);
+$('xp1').textContent='Niveau '+L+' · '+PC.title(L);
+(function(){var nx=PC.nextTitle(L);$('sxpn').textContent=fmt(xp-b0)+' / '+fmt(b1-b0)+' XP';$('snext').textContent='→ niveau '+(L+1);$('sxp').textContent=fmt(xp);$('sgm').textContent=fmt(+ls('pc-games')||0)})();
+setTimeout(function(){$('xpb').style.width=Math.round(frac*100)+'%'},200);
+var seen=+ls('pc-lvseen')||1;if(L>seen){$('lvb').textContent=L;setTimeout(function(){$('lvup').classList.add('on');PC.tap('HEAVY')},500);$('lvup').onclick=function(){this.classList.remove('on')};}
+ls('pc-lvseen',String(L));
+/* série */
+var st=J('cadreum-frise-serie'),N=dayN(),streak=st&&st.last>=N-1?st.s:0;var RUN=PC.run();$('st').textContent=RUN.s;if(RUN.s>0)$('streak').classList.add('hot');
+/* défis du jour */
+(function(){var Q=PC.today(),left=Q.filter(function(q){return!q.done}).length,ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ $('ql').innerHTML=Q.map(function(q){return '<div class="qr'+(q.done?' done':'')+'"><span class="qc">'+(q.done?ck:'')+'</span><div class="qt"><b>'+q.t+'</b>'+(q.n>1&&!q.done?'<div class="qb"><i style="width:'+Math.round(q.p/q.n*100)+'%"></i></div>':'')+'</div><em>'+(q.n>1&&!q.done?q.p+'/'+q.n+' · ':'')+'+'+q.xp+'</em></div>'}).join('');
+ $('qx').textContent=left?'+'+(left*40+60)+' XP à gagner':'Tout est fait';
+ })();
+/* frise du jour */
+var H=J('cadreum-frise-hist')||{},o=J('cadreum-frise-jour');if(o&&o.n&&!H[o.n])H[o.n]=o;
+var today=H[N];
+if(today){$('dct').textContent='Voir mon résultat';$('dcta').classList.add('done');
+  $('ds').textContent=today.won?(today.lives===3?'Sans faute. Rien à redire.':'Réussie, avec '+(3-today.lives)+(3-today.lives>1?' erreurs':' erreur')+'.'):'Ratée de peu. Revanche demain.';
+  var r='';for(var k=0;k<3;k++)r+='<i class="'+(k<today.lives?'g':'r')+'"></i>';$('dres').innerHTML=r;$('dres').hidden=false}
+function cd(){var t=new Date(),m=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)-t,h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4),s=Math.floor(m%6e4/1e3);
+  $('cd').textContent=h+' h '+String(mi).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s'}
+cd();setInterval(cd,1000);
+$('day').onclick=function(){PC.go('frise.html#jour')};
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){PC.go(b.getAttribute('data-go'))}});
+/* défi du mois */
+var MN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],mo=new Date().getMonth()+1,e=MOIS[mo];
+$('mab').textContent=MN[mo-1].slice(0,mo===6||mo===7?4:3).replace('é','É').toUpperCase();
+if(mo!==12&&mo!==1)$('mico').innerHTML='<path d="M0-20l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd23f" stroke="#c26b00" stroke-width="2.5" stroke-linejoin="round"/>';
+if(e){$('mt').textContent=e[1];$('ms').textContent=e[2];$('mm').textContent=MN[mo-1];$('mn').textContent=(SIZE[e[0]]||'')+' films';$('mh').textContent=e[3]?'Une seule vie':'Trois vies'}
+/* records */
+var recs=[];for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i),m;
+  if((m=/^cadreum-frise-rec(.*)-pts$/.exec(key))){var rest=m[1],lvs='';if(/-(nov|cin)$/.test(rest)){lvs=/-nov$/.test(rest)?' · Novice':' · Cinéphile';rest=rest.slice(0,-4)}var dk=rest.replace(/^-/,'')||'classiques',nm=/^m(\d{4})(\d\d)$/.exec(dk);recs.push([nm?'Défi '+MN[+nm[2]-1]+' '+nm[1]:'La frise · '+(DN[dk]||dk)+lvs,+ls(key)||0,'pts'])}
+  if((m=/^pc-pp-(\d)$/.exec(key))){recs.push(['Passeport · '+({1:'Intermédiaire',2:'Intermédiaire',3:'Novice',4:'Novice',5:'Cinéphile',6:'Cinéphile'}[m[1]])+' · '+(m[1]%2?'4 drapeaux':'Carte'),(J(key)||{}).sc||0,m[1]%2?'/10':'points'])}
+  if((m=/^pc-6d-(\d)$/.exec(key))){recs.push(['Six degrés · '+({2:'Novice',3:'Intermédiaire',4:'Cinéphile'}[m[1]]),(J(key)||{}).sc||0,'duos d’affilée'])}
+  if((m=/^pc-pm-(\d)$/.exec(key))){recs.push(['Plus ou moins · '+({1:'Intermédiaire',2:'Intermédiaire · français',3:'Novice',4:'Novice · français',5:'Cinéphile',6:'Cinéphile · français'}[m[1]]),(J(key)||{}).sc||0,'d’affilée'])}
+  if((m=/^pc-(intrus|auteur|duel)-(\d)$/.exec(key))){var v2=J(key)||{},LN={intrus:{1:'Novice',2:'Intermédiaire',3:'Cinéphile'},auteur:{4:'Novice',5:'Intermédiaire',6:'Cinéphile'},duel:{0:'Novice',1:'Intermédiaire',2:'Cinéphile'}};
+    recs.push([({intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel'})[m[1]]+' · '+(LN[m[1]][m[2]]||m[2]),m[1]==='intrus'?(v2.g||0):(v2.sc||0),m[1]==='intrus'?'/ 10':'pts'])}
+  if((m=/^qaf3-(filmo|robot)-(\d)$/.exec(key))){var v=J(key)||{};recs.push([(m[1]==='filmo'?'La filmographie':'Le portrait-robot')+' · '+({1:'Novice',2:'Intermédiaire',3:'Cinéphile'}[m[2]]),v.g||0,'/ 10'])}}
+recs.sort(function(a,b){return a[0]<b[0]?-1:1});
+window.__RECS=recs;$('recs').innerHTML=recs.length?recs.map(function(r){return '<div><span>'+r[0]+'</span><b>'+fmt(r[1])+' <small style="font:600 12px Archivo;color:#8d8d92">'+r[2]+'</small></b></div>'}).join(''):'<p class="empty">Joue une partie pour inscrire ton premier record.</p>';
+var bf=0,bq=0;recs.forEach(function(r){if(/^(La frise ·|Défi )/.test(r[0]))bf=Math.max(bf,r[1]);else if(/^(La filmographie|Le portrait-robot) ·/.test(r[0]))bq=Math.max(bq,r[1])});
+if(bf){$('r1').textContent='Record '+fmt(bf);$('r1').hidden=false}
+var bx=function(keys,f){var best=null;keys.forEach(function(k){var v=J(k);if(v&&(best===null||v.sc>best.sc))best=v});return best?f(best):''};
+[['r3',bx(['pc-intrus-1','pc-intrus-2','pc-intrus-3'],function(b){return 'Record '+b.g+'/10'})],['r4',bx(['pc-auteur-4','pc-auteur-5','pc-auteur-6'],function(b){return 'Record '+b.sc+' pts'})],['r5',bx(['pc-duel-0','pc-duel-1','pc-duel-2'],function(b){return 'Record '+b.sc})],['r6',bx(['pc-pm-1','pc-pm-2','pc-pm-3','pc-pm-4','pc-pm-5','pc-pm-6'],function(b){return 'Record '+b.sc})],['r7',bx(['pc-6d-2','pc-6d-3','pc-6d-4'],function(b){return 'Série '+b.sc})],['r8',(function(){var a=Math.max.apply(null,[1,3,5].map(function(k){return(J('pc-pp-'+k)||{}).sc||0})),b=Math.max.apply(null,[2,4,6].map(function(k){return(J('pc-pp-'+k)||{}).sc||0}));return b?'Record '+b+' pts':a?'Record '+a+'/10':''})()]].forEach(function(x){if(x[1]){$(x[0]).textContent=x[1];$(x[0]).hidden=false}});if(bq){$('r2').textContent='Record '+bq+'/10';$('r2').hidden=false}
+/* stats du jour */
+var Ls=Object.keys(H).map(function(k){return H[k]}).filter(function(r){return r&&!r.arch}),n=Ls.length,w=Ls.filter(function(r){return r.won}).length,dd=[0,0,0,0];
+Ls.forEach(function(r){dd[r.won?Math.min(2,3-r.lives):3]++});
+$('s1').textContent=n;$('s2').textContent=n?Math.round(w/n*100):0;$('s3').textContent=streak;$('s4').textContent=(st&&st.best)||0;
+var mx=Math.max(1,Math.max.apply(null,dd)),lab=['Sans faute','1 erreur','2 erreurs','Perdue'],me=today?(today.won?Math.min(2,3-today.lives):3):-1;
+$('dist').innerHTML=dd.map(function(v,i){return '<div><span>'+lab[i]+'</span><i class="'+(i===me?'hi':'')+'" style="width:'+Math.max(10,Math.round(v/mx*100))+'%">'+v+'</i></div>'}).join('');
+/* stats : semaine, vitrine, jeux */
+(function(){var RUN=PC.run(),HI=PC.hist(),G=PC.byGame(),GP=PC.plays();$('srun').textContent=RUN.s;
+ var DJ=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],days=[],mx=1,wt=0,wn=0;
+ for(var k=6;k>=0;k--){var dd=PC.day(k),h=HI[dd]||{x:0,n:0},dt=new Date(Date.now()-k*864e5);days.push({d:DJ[dt.getDay()],x:h.x,n:h.n,td:k===0});mx=Math.max(mx,h.x);wt+=h.x;wn+=h.n}
+ $('wkb').innerHTML=days.map(function(o,i){return '<div class="'+(o.td?'td':'')+'"><em>'+(o.x?o.x:'')+'</em><i class="'+(o.x?'on':'')+'" style="height:'+(o.x?Math.max(8,Math.round(o.x/mx*110)):4)+'px;animation-delay:'+(i*60)+'ms"></i><span>'+o.d+'</span></div>'}).join('');
+ $('swk').textContent=wt?fmt(wt)+' XP · '+wn+' partie'+(wn>1?'s':''):'Rien cette semaine';
+ function rv(k,f){var v=J(k);return v?(f?f(v):v.sc||0):0}
+ function mxk(ks,f){return Math.max.apply(null,ks.map(function(k){return rv(k,f)}).concat([0]))}
+ var fr=0;for(var i=0;i<localStorage.length;i++){var kk=localStorage.key(i);if(/^cadreum-frise-rec(?:-\w+)?-pts$/.test(kk))fr=Math.max(fr,+ls(kk)||0)}
+ var qz=mxk(['qaf3-filmo-1','qaf3-filmo-2','qaf3-filmo-3','qaf3-robot-1','qaf3-robot-2','qaf3-robot-3'],function(v){return v.g||0});
+ var tried=Object.keys(G).length,dd0=(document.getElementById('dist')&&0);
+ var Hs=J('cadreum-frise-hist')||{},perfect=Object.keys(Hs).some(function(k){var r=Hs[k];return r&&r.won&&r.lives===3});
+ var BD=[
+  ['1','Première séance','Termine ta première partie',(+ls('pc-games')||0)>=1,'#c8ff2e'],
+  ['25','Abonné','25 parties jouées',(+ls('pc-games')||0)>=25,'#c8ff2e'],
+  ['100','Pilier de la salle','100 parties jouées',(+ls('pc-games')||0)>=100,'#c8ff2e'],
+  ['8','Grand écart','Joue aux 8 jeux',tried>=8,'#8fa2ff'],
+  ['3j','Fidèle','3 jours de jeu d’affilée',(RUN.best||0)>=3,'#ff8a1f'],
+  ['7j','Assidu','7 jours de jeu d’affilée',(RUN.best||0)>=7,'#ff8a1f'],
+  ['✓','Journée complète','Réussis les 3 défis du jour',(+ls('pc-allq')||0)>=1,'#ffd23f'],
+  ['P','Palme d’or','Frise du jour sans faute',perfect,'#ffd23f'],
+  ['10','Œil de lynx','10/10 à Qui a filmé ça ?',qz>=10,'#ff7ab8'],
+  ['6°','Six degrés','Relie un duo au niveau Cinéphile',rv('pc-6d-4')>=1,'#8fa2ff'],
+  ['15','Boussole du box-office','15 d’affilée à Plus ou moins',mxk(['pc-pm-1','pc-pm-2','pc-pm-3','pc-pm-4','pc-pm-5','pc-pm-6'])>=15,'#ffd23f'],
+  ['✈','Douanier','9/10 à Passeport',mxk(['pc-pp-1','pc-pp-3','pc-pp-5'])>=9||mxk(['pc-pp-2','pc-pp-4','pc-pp-6'])>=8000,'#ff9a9a']];
+ var nb=BD.filter(function(b){return b[3]}).length;$('sbdg').textContent=nb+' / '+BD.length;
+ $('bdg').innerHTML=BD.map(function(b){return '<div class="bd '+(b[3]?'on':'off')+'"><span class="bi" style="background:'+b[4]+'">'+b[0]+'</span><b>'+b[1]+'</b><small>'+b[2]+'</small></div>'}).join('');
+ var GM=[['frise','La frise','F','frise.html','#2f5a00','#0f1d00',fr?[fmt(fr),'pts']:null],
+  ['quiz','Qui a filmé ça ?','?','quiz.html','#5a1440','#22071a',qz?[qz,'/10']:null],
+  ['intrus','L’intrus','≠','intrus.html','#5a1414','#2a0b0b',(function(){var v=mxk(['pc-intrus-1','pc-intrus-2','pc-intrus-3'],function(v){return v.g||0});return v?[v,'/10']:null})()],
+  ['auteur','La frise d’un auteur','A','auteur.html','#0b4a44','#082522',(function(){var v=mxk(['pc-auteur-4','pc-auteur-5','pc-auteur-6']);return v?[fmt(v),'pts']:null})()],
+  ['duel','Duel','VS','duel.html','#3a1a6e','#170b30',(function(){var v=mxk(['pc-duel-0','pc-duel-1','pc-duel-2']);return v?[v,'pts']:null})()],
+  ['plusmoins','Plus ou moins','±','plusmoins.html','#6b4a00','#2a1c00',(function(){var v=mxk(['pc-pm-1','pc-pm-2','pc-pm-3','pc-pm-4','pc-pm-5','pc-pm-6']);return v?[v,'d’affilée']:null})()],
+  ['sixdegres','Six degrés','6','sixdegres.html','#0e2a6e','#060f2c',(function(){var v=mxk(['pc-6d-2','pc-6d-3','pc-6d-4']);return v?[v,'duos de suite']:null})()],
+  ['passeport','Passeport','P','passeport.html','#5c1a1f','#250a0c',(function(){var a=mxk(['pc-pp-1','pc-pp-3','pc-pp-5']),b=mxk(['pc-pp-2','pc-pp-4','pc-pp-6']);return b?[fmt(b),'pts']:a?[a,'/10']:null})()]];
+ $('gms').innerHTML=GM.map(function(g){var xp=G[g[0]]||0,np=GP[g[0]]||0;return '<button type="button" class="gm'+(g[6]?'':' nv')+'" data-go="'+g[3]+'" style="background:linear-gradient(150deg,'+g[4]+','+g[5]+')"><i>'+g[2]+'</i><b>'+g[1]+'</b><span class="mt">'+(xp?fmt(xp)+' XP':'0 XP')+(np?' · '+np+' partie'+(np>1?'s':''):'')+'</span><span class="rc">'+(g[6]?g[6][0]+'<small>'+g[6][1]+'</small>':'Pas encore de record')+'</span></button>'}).join('');
+ [].forEach.call(document.querySelectorAll('#gms [data-go]'),function(b){b.onclick=function(){PC.go(b.getAttribute('data-go'))}});
+})();
+/* onglets */
+var order=['v-play','v-stats','v-set'];
+[].forEach.call(document.querySelectorAll('.tabs button'),function(t){t.onclick=function(){var v=t.getAttribute('data-v'),ni=order.indexOf(v);
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',String(x===t))});
+  order.forEach(function(id,i){var el=$(id);el.classList.toggle('on',id===v);el.classList.toggle('left',i<ni)})}});
+PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return false}if(!$('cfp').hidden){$('cfp').hidden=true;return true}if(!$('crp').hidden){$('crp').hidden=true;return true}if($('lvup').classList.contains('on')){$('lvup').classList.remove('on');return true}
+  if(!$('v-play').classList.contains('on')){document.querySelector('.tabs button').click();return true}return false};
+/* réglages */
+function sw(id,key,def){var b=$(id),get=function(){var v=ls(key);return v===null?def:v!=='0'};b.setAttribute('aria-checked',String(get()));
+  b.onclick=function(){var v=!get();ls(key,v?'1':'0');b.setAttribute('aria-checked',String(v));if(v)PC.tap('MEDIUM')}}
+sw('snd','cadreum-frise-son',true);sw('vib','pc-vib',true);
+$('pn').value=ls('cadreum-frise-nom')||'';$('pn').addEventListener('input',function(){var v=this.value.trim();ls('cadreum-frise-nom',v||null);$('nm').textContent=v||'Joueur'});
+$('wipe').onclick=function(){PC.ask('Tout effacer ?','Ton niveau, tes séries et tes records seront supprimés. C’est définitif.','Effacer','Annuler',function(){
+  var del=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(cadreum-frise-|qaf3-|pc-)/.test(k)&&k!=='cadreum-frise-son'&&k!=='pc-vib')del.push(k)}
+  del.forEach(function(k){localStorage.removeItem(k)});if(PC.saveNow)PC.saveNow();setTimeout(function(){location.reload()},150)})};
+
+$('crgo').onclick=function(){$('crp').hidden=false;$('crp').scrollTop=0};
+$('crx').onclick=function(){$('crp').hidden=true};
+$('crlic').addEventListener('toggle',function(){if(!this.open||this.dataset.ok)return;var me=this;
+  fetch('licences.txt').then(function(r){return r.text()}).then(function(t){$('crtxt').textContent=t;me.dataset.ok=1}).catch(function(){$('crtxt').textContent='Le fichier des licences est inclus dans l’appli (licences.txt).'})});
+
+/* ---------- premier lancement : trois écrans d'accueil ---------- */
+(function(){var O=$('onb');if(!O)return;
+ var played=+ls('pc-xp')||+ls('pc-games')||ls('cadreum-frise-nom');
+ var seen=ls('pc-onb')||played;if(seen)ls('pc-onb','1');
+ var T=$('onbt'),S=O.querySelectorAll('.onb-s'),D=$('onbd').children,G=$('onbgt'),I=$('onbi'),N=$('onbn'),idx=0,W=0;
+ function go(n){idx=Math.max(0,Math.min(2,n));T.style.transform='translateX('+(-idx*100/3)+'%)';
+  for(var k=0;k<3;k++){D[k].classList.toggle('on',k===idx);S[k].classList.toggle('on',k===idx)}
+  G.textContent=idx<2?'Suivant':'C’est parti';$('onbs').classList.toggle('off',idx===2);if(idx<2&&document.activeElement===I)I.blur()}
+ function nm(){var v=I.value.trim();N.textContent=v||'Ton prénom';N.classList.toggle('ph',!v)}
+ function done(){var v=I.value.trim();if(v){ls('cadreum-frise-nom',v);$('nm').textContent=v;$('pn').value=v}
+  ls('pc-onb','1');I.blur();O.classList.add('out');setTimeout(function(){O.hidden=true;if(PC.notif&&!ls('pc-notif-asked'))setTimeout(function(){PC.notif.ask().then(function(){return PC.notif.plan()}).then(function(){if(PC.notifUI)PC.notifUI()})},500)},360)}
+ I.addEventListener('input',nm);I.addEventListener('focus',function(){O.classList.add('kb')});I.addEventListener('blur',function(){O.classList.remove('kb')});I.addEventListener('keydown',function(e){if(e.key==='Enter')done()});
+ $('onbg').onclick=function(){if(idx<2)go(idx+1);else done()};
+ $('onbs').onclick=done;
+ for(var k=0;k<3;k++)(function(k){D[k].onclick=function(){go(k)}})(k);
+ /* glisser du doigt */
+ var V=$('onbv'),x0=null,y0=0,dx=0,lock=0;
+ V.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;lock=0;W=V.clientWidth;T.style.transition='none'},{passive:true});
+ V.addEventListener('touchmove',function(e){if(x0===null)return;var mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;
+  if(!lock)lock=Math.abs(mx)>Math.abs(my)+4?1:(Math.abs(my)>8?2:0);if(lock!==1)return;
+  dx=mx;if((idx===0&&dx>0)||(idx===2&&dx<0))dx/=3;T.style.transform='translateX(calc('+(-idx*100/3)+'% + '+dx+'px))'},{passive:true});
+ V.addEventListener('touchend',function(){if(x0===null)return;T.style.transition='';x0=null;
+  if(lock===1&&Math.abs(dx)>W*.18)go(idx+(dx<0?1:-1));else go(idx)});
+ PC.onb=function(){if(O.hidden)return false;if(idx>0){go(idx-1);return true}return false};
+ function show(){I.value=ls('cadreum-frise-nom')||'';nm();O.classList.remove('out');O.hidden=false;go(0)}
+ $('onbre').onclick=show;
+ if(seen)return;
+ if(PC.native&&!ls('plein-cadre-ok'))setTimeout(function(){if(!ls('pc-onb')&&!(+ls('pc-xp')))show()},700);else show();
+})();
+
+/* rappel quotidien */
+(function(){if(!PC.notif)return;var N=PC.notif,b=$('ntf'),hb=$('ntfh'),cs=$('ntfc').children;
+ function msg(st){var s=$('ntfs');s.classList.toggle('ntfs-w',st==='denied');
+  s.textContent=st==='denied'?'Autorise les notifications de Moteur ! dans les réglages d’Android.':(N.on()?'Chaque jour à '+N.hour()+' h, si tu n’as pas encore joué.':'Désactivé')}
+ function ui(){var on=N.on();b.setAttribute('aria-checked',String(on));hb.hidden=!on;
+  [].forEach.call(cs,function(c){c.setAttribute('role','radio');c.setAttribute('aria-checked',String(+c.getAttribute('data-h')===N.hour()))});N.perm().then(function(st){msg(on?st:'off')})}
+ b.onclick=function(){var on=!N.on();ls('pc-notif',on?'1':'0');ui();
+  (on?N.ask():Promise.resolve()).then(function(){return N.plan()}).then(function(r){msg(r==='off'?'off':r==='ok'||r==='web'?'granted':r);ui()})};
+ [].forEach.call(cs,function(c){c.onclick=function(){ls('pc-notif-h',c.getAttribute('data-h'));ui();N.plan()}});
+ ui();
+ /* une seule demande d'autorisation, une fois la présentation passée */
+ if(ls('pc-onb')&&!ls('pc-notif-asked')&&N.on())setTimeout(function(){N.ask().then(function(){N.plan().then(ui)})},1500);
+ else N.plan();
+ PC.notifUI=ui;
+})();
+
+$('cfgo').onclick=function(){$('cfp').hidden=false;$('cfp').scrollTop=0};
+$('cfx').onclick=function(){$('cfp').hidden=true};
+if(location.hash==='#confidentialite')setTimeout(function(){$('cfgo').click()},300);
+
+/* version jouée dans le navigateur (cadreum.fr/jeux/app) */
+(function(){if(PC.native)return;
+ var row=$('ntf')&&$('ntf').closest('.row');if(row)row.hidden=true;if($('ntfh'))$('ntfh').hidden=true;
+ if($('cfprog'))$('cfprog').textContent='Niveau, XP, records, séries, réglages et prénom sont enregistrés dans ce navigateur uniquement (stockage local), sans cookie ni compte. Vider les données du site dans ton navigateur les efface.';if($('cfnot'))$('cfnot').hidden=true;
+ var sv=$('svst');if(sv)sv.textContent='Ton niveau, tes records et tes séries sont gardés dans ce navigateur. Exporte-les pour ne rien perdre.';
+ if(location.pathname.indexOf('/jeux/app/')<0)return;
+ var b=document.createElement('a');b.className='webapp';b.href='../';
+ b.innerHTML='<img src="../icon-192.png?v=moteur1" alt=""><span><b>Moteur&nbsp;! existe en appli</b><small>Pour Android, gratuite, avec le rappel de la frise du jour</small></span><i>Télécharger</i>';
+ var v=$('v-play');if(v)v.insertBefore(b,v.querySelector('.top')?v.querySelector('.top').nextSibling:v.firstChild)})();
+function svmsg(t){$('svst').textContent=t}
+$('svx').onclick=function(){if(!(+ls('pc-xp')||+ls('pc-games')||ls('cadreum-frise-rec-pts'))){svmsg('Rien à exporter pour l’instant : joue une première partie.');return}
+  PC.exportSave().then(function(){svmsg('Fichier prêt. Garde-le précieusement, il contient toute ta progression.')},function(){svmsg('L’export n’a pas fonctionné. Réessaie.')})};
+$('svi').onclick=function(){$('svf').value='';$('svf').click()};
+$('svf').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){var o;try{o=PC.readSave(String(r.result))}catch(e){svmsg('Ce fichier n’est pas une sauvegarde de Moteur !');return}
+    var x=+o.data['pc-xp']||0,L=PC.lvl(x),dt=o.date?new Date(o.date):null,ds=dt&&!isNaN(dt)?' du '+dt.toLocaleDateString('fr-BE',{day:'numeric',month:'long',year:'numeric'}):'';
+    PC.ask('Restaurer cette sauvegarde ?','Niveau '+L+' · '+x+' XP'+ds+'. Ta progression actuelle sera remplacée.','Restaurer','Annuler',function(){
+      PC.applySave(o);setTimeout(function(){location.reload()},150)})};
+  r.onerror=function(){svmsg('Impossible de lire ce fichier.')};r.readAsText(f)};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>window.PCH=location.hash</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="jeu.css">
+<link rel="stylesheet" href="app.css">
+<title>L’intrus</title>
+<style>
+.dirp{position:relative;padding:14px 16px 12px;border-radius:20px;background:linear-gradient(180deg,#18181b,#111113);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden;animation:lin .35s both}
+.dirp:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(135deg,#fff 0 8px,#111 8px 16px);opacity:.85}
+.dirp p{font:700 11px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d92;margin-top:6px}
+.dirp .q{font-size:30px;margin:4px 0 2px;color:var(--lime)}
+.dirp .ask{font:italic 400 16px 'Newsreader',Georgia,serif;color:#cfcfd4;text-transform:none;letter-spacing:0;margin-top:2px}
+.grid4{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin-top:12px}
+.grid4 .fc{min-height:0;padding:16px 14px 14px}
+.grid4 .fc b{font-size:clamp(17px,5.2vw,24px)}
+.grid4 .fc small{font-size:13px}
+</style>
+<link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
+</head>
+<body data-pc="intrus" class="hashero">
+<main class="wrap">
+<div id="gmenu">
+  <div class="ghero" style="--ac:#ff8a8a;--b1:#5a1414;--b2:#1a0707;--gl:rgba(255,138,138,.3)"><div class="gh-top"><span class="gh-k"><i></i>Jeu express</span><h2>L’<span>intrus</span></h2><p>Trois films du même cinéaste, un quatrième qui n’a rien à faire là.</p><svg class="gh-art" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" text-anchor="middle">
+      <rect x="6" y="6" width="34" height="34" rx="7" fill="#fff" fill-opacity=".14"/><rect x="46" y="6" width="34" height="34" rx="7" fill="#fff" fill-opacity=".14"/><rect x="6" y="46" width="34" height="34" rx="7" fill="#fff" fill-opacity=".14"/>
+      <g transform="rotate(10 63 63)"><rect x="46" y="46" width="34" height="34" rx="7" fill="#ff4d5e"/><text x="63" y="72" font-size="26" fill="#0a0a0a">!</text></g>
+      <g fill="#fff" fill-opacity=".55"><rect x="12" y="28" width="20" height="4" rx="2"/><rect x="52" y="28" width="20" height="4" rx="2"/><rect x="12" y="68" width="20" height="4" rx="2"/></g></g></svg></div><div class="gh-stub"><div><b>10</b><span>manches</span></div><div><b>×2</b><span>dès 3 bonnes réponses</span></div><div><b>+10</b><span>si tu réponds vite</span></div></div></div>
+  <p class="lab">Le niveau</p>
+  <div class="choice" id="glvls">
+    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Un intrus d’une autre époque</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Un intrus de la même époque</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Un cousin, sans les années</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+  </div>
+</div>
+<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+
+<div id="gplay" hidden>
+  <div class="seg" id="seg"></div>
+  <div class="hud"><span class="pl">Manche <b id="gr">1</b>/10</span><span class="cmb" id="gcombo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.6-1.6 5.2-1.6 7.7 0 1.3.9 2.3 2 2.3 1.6 0 2.4-1.5 2.1-3.6 2.6 1.8 4.5 4.6 4.5 8 0 4-3.3 6.6-7 6.6s-7-2.6-7-6.6c0-5 4.9-7.1 7-14.4z"/></svg>×2</span><span class="sc">Score <b id="gsc">0</b></span></div>
+  <div class="dirp" id="dirp"><p>Trois films de</p><h2 class="q" id="gt"></h2><p class="ask">Lequel n’est pas de lui&nbsp;?</p></div>
+  <div class="grid4" id="go"></div>
+  <div class="tbar"><i id="tb"></i></div>
+  <p class="reveal" id="gfb"></p>
+  <div class="auto" id="auto"><i id="autob"></i></div>
+  <button type="button" class="skip" id="skip">Toucher pour continuer</button>
+</div>
+<div id="gend" hidden>
+  <div class="res"><svg class="trophy" viewBox="0 0 150 130" aria-hidden="true" id="trophy"></svg><p id="gmode"></p><h2 id="grank"></h2><b id="gfin"></b><div id="ggrid"></div>
+  <div class="sts"><div><b id="st0"></b><span id="sl0"></span></div><div><b id="st1"></b><span id="sl1"></span></div><div><b id="st2"></b><span id="sl2"></span></div></div><small id="gbest"></small></div>
+  <div class="lk"><button type="button" id="gagain">Rejouer</button><button type="button" id="gmenu2">Changer de niveau</button><button type="button" id="gshare">Partager</button></div>
+</div>
+</main>
+<div class="verdict" id="gverdict"></div>
+<script src="data-qaf.js"></script>
+<script src="app.js"></script>
+<script src="partage.js"></script>
+<script src="jeu.js"></script>
+<script>
+(function(){
+var $=J.$,G=window.QAF.g,N=10,LV=2,LVN=J.LVN;
+/* les cousins : des cinéastes qu'on confond volontiers */
+var AFF={
+ 'alfred-hitchcock':['brian-de-palma','orson-welles','billy-wilder'],'brian-de-palma':['alfred-hitchcock','martin-scorsese','john-carpenter'],
+ 'jean-luc-godard':['francois-truffaut','agnes-varda','jacques-demy'],'francois-truffaut':['jean-luc-godard','jacques-demy','jean-pierre-melville'],
+ 'agnes-varda':['jacques-demy','chantal-akerman','jean-luc-godard'],'jacques-demy':['agnes-varda','francois-truffaut','jacques-tati'],
+ 'martin-scorsese':['francis-ford-coppola','brian-de-palma','paul-thomas-anderson'],'francis-ford-coppola':['martin-scorsese','sofia-coppola','brian-de-palma'],
+ 'stanley-kubrick':['christopher-nolan','orson-welles','david-fincher'],'christopher-nolan':['denis-villeneuve','david-fincher','stanley-kubrick'],
+ 'denis-villeneuve':['christopher-nolan','ridley-scott','david-fincher'],'david-fincher':['christopher-nolan','david-lynch','brian-de-palma'],
+ 'steven-spielberg':['robert-zemeckis','james-cameron','peter-jackson'],'robert-zemeckis':['steven-spielberg','tim-burton','sam-raimi'],
+ 'james-cameron':['ridley-scott','steven-spielberg','paul-verhoeven'],'ridley-scott':['james-cameron','denis-villeneuve','paul-verhoeven'],
+ 'john-carpenter':['david-cronenberg','sam-raimi','brian-de-palma'],'david-cronenberg':['david-lynch','john-carpenter','paul-verhoeven'],
+ 'david-lynch':['david-cronenberg','jim-jarmusch','gregg-araki'],'jim-jarmusch':['gus-van-sant','david-lynch','wim-wenders'],
+ 'gus-van-sant':['jim-jarmusch','gregg-araki','sofia-coppola'],'wim-wenders':['jim-jarmusch','tarkovski','terrence-malick'],
+ 'tarkovski':['bela-tarr','ingmar-bergman','terrence-malick'],'bela-tarr':['tarkovski','ingmar-bergman','michael-haneke'],
+ 'ingmar-bergman':['federico-fellini','tarkovski','woody-allen'],'federico-fellini':['ingmar-bergman','pedro-almodovar','sergio-leone'],
+ 'woody-allen':['billy-wilder','ingmar-bergman','wes-anderson'],'billy-wilder':['woody-allen','alfred-hitchcock','charlie-chaplin'],
+ 'charlie-chaplin':['jacques-tati','billy-wilder','orson-welles'],'jacques-tati':['charlie-chaplin','wes-anderson','jacques-demy'],
+ 'orson-welles':['alfred-hitchcock','stanley-kubrick','billy-wilder'],'sergio-leone':['clint-eastwood','quentin-tarantino','federico-fellini'],
+ 'clint-eastwood':['sergio-leone','steven-spielberg','martin-scorsese'],'quentin-tarantino':['joel-et-ethan-coen','sergio-leone','paul-thomas-anderson'],
+ 'joel-et-ethan-coen':['quentin-tarantino','wes-anderson','jim-jarmusch'],'wes-anderson':['sofia-coppola','joel-et-ethan-coen','jacques-tati'],
+ 'sofia-coppola':['wes-anderson','gus-van-sant','francis-ford-coppola'],'paul-thomas-anderson':['martin-scorsese','joel-et-ethan-coen','quentin-tarantino'],
+ 'michael-haneke':['lars-von-trier','bela-tarr','yorgos-lanthimos'],'lars-von-trier':['michael-haneke','yorgos-lanthimos','ruben-ostlund'],
+ 'yorgos-lanthimos':['ruben-ostlund','lars-von-trier','ari-aster'],'ruben-ostlund':['yorgos-lanthimos','michael-haneke','lars-von-trier'],
+ 'ari-aster':['yorgos-lanthimos','ti-west','david-lynch'],'ti-west':['ari-aster','john-carpenter','sam-raimi'],'sam-raimi':['john-carpenter','peter-jackson','tim-burton'],
+ 'tim-burton':['guillermo-del-toro','jean-pierre-jeunet','sam-raimi'],'guillermo-del-toro':['tim-burton','alfonso-cuaron','peter-jackson'],
+ 'jean-pierre-jeunet':['tim-burton','luc-besson','quentin-dupieux'],'luc-besson':['jean-pierre-jeunet','james-cameron','jacques-audiard'],
+ 'alfonso-cuaron':['alejandro-gonzalez-inarritu','guillermo-del-toro','terrence-malick'],'alejandro-gonzalez-inarritu':['alfonso-cuaron','terrence-malick','paul-thomas-anderson'],
+ 'terrence-malick':['tarkovski','alejandro-gonzalez-inarritu','wim-wenders'],'bong-joon-ho':['park-chan-wook','na-hong-jin','hirokazu-kore-eda'],
+ 'park-chan-wook':['bong-joon-ho','na-hong-jin','wong-kar-wai'],'na-hong-jin':['bong-joon-ho','park-chan-wook'],'wong-kar-wai':['park-chan-wook','hirokazu-kore-eda','sofia-coppola'],
+ 'hirokazu-kore-eda':['isao-takahata','wong-kar-wai','asghar-farhadi'],'hayao-miyazaki':['isao-takahata','satoshi-kon'],'isao-takahata':['hayao-miyazaki','satoshi-kon','hirokazu-kore-eda'],
+ 'satoshi-kon':['hayao-miyazaki','isao-takahata','david-lynch'],'akira-kurosawa':['sergio-leone','ingmar-bergman','francis-ford-coppola'],
+ 'jean-pierre-et-luc-dardenne':['ken-loach','lukas-dhont','cristian-mungiu'],'ken-loach':['jean-pierre-et-luc-dardenne','jacques-audiard'],
+ 'jacques-audiard':['jean-pierre-melville','jean-pierre-et-luc-dardenne','luc-besson'],'jean-pierre-melville':['jacques-audiard','francois-truffaut','jean-luc-godard'],
+ 'chantal-akerman':['agnes-varda','bela-tarr','celine-sciamma'],'celine-sciamma':['xavier-dolan','chantal-akerman','agnes-varda'],
+ 'xavier-dolan':['celine-sciamma','pedro-almodovar','gregg-araki'],'pedro-almodovar':['xavier-dolan','federico-fellini','lars-von-trier'],
+ 'paul-verhoeven':['david-cronenberg','ridley-scott','james-cameron'],'peter-jackson':['sam-raimi','guillermo-del-toro','steven-spielberg'],
+ 'spike-lee':['martin-scorsese','quentin-tarantino','clint-eastwood'],'damien-chazelle':['paul-thomas-anderson','christopher-nolan','wes-anderson'],
+ 'asghar-farhadi':['cristian-mungiu','hirokazu-kore-eda','michael-haneke'],'cristian-mungiu':['asghar-farhadi','jean-pierre-et-luc-dardenne','michael-haneke']};
+function yrs(k){return G[k][1].map(function(f){return +f[0]})}
+var K=Object.keys(G).filter(function(k){return G[k][1].length>=4});
+function name(k){return G[k][0]}
+function build(){var A=J.pick(K),fa=J.sh(G[A][1].slice()).slice(0,3),y=yrs(A),lo=Math.min.apply(null,y),hi=Math.max.apply(null,y),B=null,fb=null;
+ var titles={};G[A][1].forEach(function(f){titles[f[1].toLowerCase()]=1});
+ function cands(list,test){var o=[];list.forEach(function(b){if(b===A||!G[b])return;G[b][1].forEach(function(f){if(!titles[f[1].toLowerCase()]&&test(+f[0]))o.push([b,f])})});return o}
+ var others=K.filter(function(k){return k!==A}),c=[];
+ if(LV===3)c=cands(AFF[A]||[],function(v){return v>=lo-6&&v<=hi+6});
+ if(!c.length&&LV>=2)c=cands(others,function(v){return v>=lo-2&&v<=hi+2});
+ if(!c.length&&LV===1)c=cands(others,function(v){return v<lo-12||v>hi+12});
+ if(!c.length)c=cands(others,function(){return true});
+ var p=J.pick(c);B=p[0];fb=p[1];
+ var opts=J.sh(fa.map(function(f){return{f:f,k:A}}).concat([{f:fb,k:B,x:1}]));
+ return{A:A,B:B,opts:opts}}
+var rd,sc,good,st,bestSt,grid,R,answered,t0,tick,times;
+function seg(){var h='';for(var i=0;i<N;i++)h+='<i class="'+(i<grid.length?grid[i]:i===rd?'cur':'')+'"></i>';$('seg').innerHTML=h}
+function recs(){[1,2,3].forEach(function(l){var b=J.get('pc-intrus-'+l);$('rb'+l).textContent=b?'Record '+b.g+'/10':''})}
+J.levels('glvls',function(l){LV=l});recs();
+function start(){rd=0;sc=0;good=0;st=0;bestSt=0;grid=[];times=[];$('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gsc').textContent='0';$('gcombo').classList.remove('on');window.scrollTo(0,0);show()}
+function show(){R=build();answered=false;seg();$('gr').textContent=rd+1;$('gfb').innerHTML='';
+ var dp=$('dirp');dp.style.animation='none';void dp.offsetWidth;dp.style.animation='';
+ $('gt').textContent=name(R.A);J.fit($('gt'),30,16);
+ var o=$('go');o.innerHTML='';
+ R.opts.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='fc';b.style.animationDelay=(80+i*70)+'ms';
+  b.innerHTML='<small>'+(LV===3?'&nbsp;':x.f[0])+'</small><b>'+J.esc(x.f[1])+'</b>';b.onclick=function(){pick(x,b)};o.appendChild(b)});
+ t0=performance.now();clearInterval(tick);tick=setInterval(function(){var f=Math.max(0,1-(performance.now()-t0)/12000);$('tb').style.transform='scaleX('+f+')';if(!f)clearInterval(tick)},80)}
+function pick(x,b){if(answered)return;answered=true;clearInterval(tick);var dt=(performance.now()-t0)/1000;times.push(dt);var ok=!!x.x;
+ [].forEach.call($('go').children,function(el,i){var y=R.opts[i];el.disabled=true;if(LV===3)el.querySelector('small').textContent=y.f[0];
+  if(y.x){el.classList.add('ok');el.insertAdjacentHTML('beforeend','<span class="tag">'+J.esc(name(R.B))+'</span>')}else if(el!==b)el.classList.add('dim')});
+ if(ok){good++;st++;bestSt=Math.max(bestSt,st);var pts=10*LV*(st>=3?2:1)+Math.max(0,Math.ceil((1-dt/12)*10));sc+=pts;grid.push('g');J.stamp(J.pick(J.GOOD),'+'+pts+' pts',true);J.good(st);if(st===5)J.confetti(40)}
+ else{st=0;grid.push('b');b.classList.add('ko');J.stamp(J.pick(J.BAD),'',false);J.bad()}
+ $('gfb').innerHTML=ok?'L’intrus était bien de <b>'+J.esc(name(R.B))+'</b>.':'L’intrus était <b>'+J.esc(R.opts.filter(function(y){return y.x})[0].f[1])+'</b>, de '+J.esc(name(R.B))+'.';
+ J.count($('gsc'),sc);seg();$('gcombo').classList.toggle('on',st>=3);rd++;
+ J.auto(ok?1600:2800,function(){if(rd>=N)end();else show()})}
+$('skip').onclick=J.next;$('gplay').addEventListener('click',function(e){if(answered&&!e.target.closest('#go'))J.next()});
+function end(){clearInterval(tick);var r=good/N,R2=J.rank(r);
+ J.end({ratio:r,mode:'L’intrus · '+LVN[LV],rank:R2,big:good+'/'+N,grid:grid,key:'pc-intrus-'+LV,score:sc,save:{g:good},xp:J.lx(10+good*6,LV),
+  stats:[[sc,'Points'],[bestSt,'Meilleure série'],[(times.reduce(function(a,b){return a+b},0)/Math.max(1,times.length)).toFixed(1).replace('.',',')+' s','Temps moyen']],
+  recTxt:function(b){return (b.g||0)+'/10 · '+b.sc+' pts'},share:'L’intrus · '+LVN[LV]+' · '+good+'/'+N+' · '+R2});recs()}
+$('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
+$('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
+})();
+</script>
+</body>
+</html>

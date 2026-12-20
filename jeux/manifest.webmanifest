@@ -1,59 +1,23 @@
 {
- "name": "Plein cadre · les jeux de cadreum",
- "short_name": "Plein cadre",
+ "name": "Moteur ! · les jeux de cinéma de cadreum",
+ "short_name": "Moteur !",
  "id": "/jeux/",
- "description": "Plein cadre, les jeux de cinéma de cadreum : La frise et Qui a filmé ça ?",
+ "description": "Moteur !, l’appli de jeux de cinéma de cadreum : La frise, Qui a filmé ça ?, Six degrés, Passeport et quatre autres jeux.",
  "lang": "fr",
- "start_url": "./index.html",
+ "start_url": "./app/index.html",
  "scope": "./",
  "display": "standalone",
- "orientation": "any",
- "background_color": "#0a0a0a",
- "theme_color": "#0a0a0a",
- "categories": [
-  "games",
-  "entertainment"
- ],
+ "orientation": "portrait",
+ "background_color": "#15191d",
+ "theme_color": "#15191d",
+ "categories": ["games", "entertainment"],
  "icons": [
-  {
-   "src": "icon-192.png?v=202612190820",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon-512.png?v=202612190820",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon-maskable-512.png?v=202612190820",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
+  {"src": "icon-192.png?v=moteur1", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icon-512.png?v=moteur1", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icon-maskable-512.png?v=moteur1", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
  ],
  "shortcuts": [
-  {
-   "name": "La frise du jour",
-   "url": "./frise.html#jour",
-   "icons": [
-    {
-     "src": "icon-192.png?v=202612190820",
-     "sizes": "192x192"
-    }
-   ]
-  },
-  {
-   "name": "La frise",
-   "url": "./frise.html",
-   "icons": [
-    {
-     "src": "icon-192.png?v=202612190820",
-     "sizes": "192x192"
-    }
-   ]
-  }
+  {"name": "La frise du jour", "url": "./app/frise.html#jour", "icons": [{"src": "icon-192.png?v=moteur1", "sizes": "192x192"}]},
+  {"name": "Tous les jeux", "url": "./app/index.html", "icons": [{"src": "icon-192.png?v=moteur1", "sizes": "192x192"}]}
  ]
 }
