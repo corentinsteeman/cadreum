@@ -358,6 +358,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .bsite{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 14px 8px 10px;width:max-content;max-width:100%;border-radius:999px;text-decoration:none;color:#d6d6da;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);font:700 14px 'Archivo',sans-serif}
 .bsite svg{width:18px;height:18px}.bsite b{font:400 16px/1 'Anton',sans-serif;letter-spacing:.02em;color:#fff;margin-left:4px}.bsite b i{font-style:normal;color:#2b4bff}
 </style>
+<link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
 <body data-pc="hub">
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
@@ -586,6 +587,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
     <div class="row name"><div>Ton prénom<small>Pour les parties à plusieurs</small></div><input id="pn" maxlength="16" placeholder="Joueur" autocomplete="nickname"></div>
   </div>
   <div class="h"><b>Ta progression</b></div>
+  <div id="acct" style="margin-bottom:12px"></div>
   <div class="card sv">
     <div class="svh"><span class="svi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/></svg></span>
       <div><b>Sauvegarde automatique</b><small id="svst">Ton niveau, tes records et tes séries sont gardés sur ton téléphone.</small></div></div>
@@ -604,7 +606,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 <div class="crp" id="cfp" role="dialog" aria-modal="true" aria-labelledby="cfh" hidden>
   <div class="crtop"><button type="button" class="crx" id="cfx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
   <h2 class="title" id="cfh">Confi<span>dentialité</span></h2>
-  <p class="crl">En bref : <b>pas de compte, pas de publicité, pas de mesure d’audience, aucun traceur.</b> Tes parties restent sur ton téléphone. Seul le mode En ligne de La frise passe par internet. Mise à jour : 20 décembre 2026.</p>
+  <p class="crl">En bref : <b>compte facultatif, pas de publicité, pas de mesure d’audience, aucun traceur.</b> Sans compte, tes parties restent sur ton téléphone. Seuls le compte Google, si tu le choisis, et le mode En ligne de La frise passent par internet. Mise à jour : 20 décembre 2026.</p>
   <div class="h"><b>Qui est responsable</b></div>
   <div class="card crs"><div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Corentin Steeman, cadreum</b><p>Moteur ! est une appli gratuite et personnelle de cadreum.fr, éditée en Belgique. Contact : corentinsteeman@gmail.com.</p></div></div></div>
   <div class="h"><b>Sur ton téléphone</b></div>
@@ -613,6 +615,11 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
     <div class="cr" id="cfnot"><span class="crd" style="--c:#8fa2ff"></span><div><b>Rappel quotidien</b><p>Les notifications sont programmées sur ton téléphone. Aucune donnée n’est envoyée pour cela. Tu peux les couper dans Réglages.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ff7ab8"></span><div><b>Images partagées</b><p>Elles sont créées sur ton téléphone. C’est toi qui choisis l’appli où les envoyer.</p></div></div>
   </div>
+  <div class="h"><b>Ton compte (facultatif)</b></div>
+  <div class="card crs">
+    <div class="cr"><span class="crd" style="--c:#4fa3ff"></span><div><b>Ce qui est gardé</b><p>Si tu choisis « Continuer avec Google », on reçoit ton nom, ton adresse e-mail et un identifiant de compte, et une copie de ta progression (niveau, XP, records, séries) est gardée en ligne pour la retrouver sur tes autres appareils. Tu peux jouer sans compte.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Où, pourquoi et combien de temps</b><p>Sur Firebase (Google, sous-traitant), base hébergée en Europe. Uniquement pour sauvegarder ta progression, jamais pour de la publicité. Tout est gardé tant que ton compte existe : « Supprimer mon compte », dans Réglages, efface définitivement le compte et la sauvegarde en ligne. Moins de 13 ans : demande l’accord d’un parent.</p></div></div>
+  </div>
   <div class="h"><b>Le mode En ligne de La frise</b></div>
   <div class="card crs">
     <div class="cr"><span class="crd" style="--c:#7af0e3"></span><div><b>Ce qui est envoyé</b><p>Le prénom ou pseudo que tu choisis, un identifiant anonyme créé au hasard (sans e-mail ni compte) et l’état de la partie. Les autres joueurs de la salle voient ton prénom. Mets un prénom ou un pseudo, jamais ton nom complet.</p></div></div>
@@ -620,7 +627,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
     <div class="cr"><span class="crd" style="--c:#ff9a9a"></span><div><b>Pourquoi</b><p>Uniquement pour faire fonctionner la partie que tu lances ou que tu rejoins. Rien n’est revendu ni utilisé pour de la publicité. Moins de 13 ans : joue en ligne avec l’accord d’un parent.</p></div></div>
   </div>
   <div class="h"><b>Tes droits</b></div>
-  <div class="card crs"><div class="cr"><span class="crd" style="--c:#ffffff"></span><div><b>Accès, effacement, réclamation</b><p>« Effacer ma progression », dans Réglages, supprime tout ce que l’appli garde sur ton téléphone. Pour toute question sur tes données, écris à corentinsteeman@gmail.com. Tu peux aussi t’adresser à l’Autorité de protection des données (autoriteprotectiondonnees.be).</p></div></div></div>
+  <div class="card crs"><div class="cr"><span class="crd" style="--c:#ffffff"></span><div><b>Accès, effacement, réclamation</b><p>« Effacer ma progression », dans Réglages, supprime tout ce que l’appli garde sur ton téléphone, et « Supprimer mon compte » efface ton compte et ta sauvegarde en ligne. Tu peux aussi le demander depuis cadreum.fr/jeux/supprimer-compte.html. Pour toute question sur tes données, écris à corentinsteeman@gmail.com. Tu peux aussi t’adresser à l’Autorité de protection des données (autoriteprotectiondonnees.be).</p></div></div></div>
 </div>
 <div class="crp" id="crp" role="dialog" aria-modal="true" aria-labelledby="crh" hidden>
   <div class="crtop"><button type="button" class="crx" id="crx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
@@ -699,7 +706,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 <script>
 var MOIS={1:['hiver','Films d’hiver','La neige, le froid et la glace, de Chaplin à Tarantino',0],2:['oscars','Spécial Oscars','Les Oscars, sans droit à l’erreur',1],3:['d2000','Mars 2000','Depuis 2000, sans droit à l’erreur',1],4:['anim','Avril animé','L’animation, sans droit à l’erreur',1],5:['palmes','Mois de Cannes','Les Palmes d’or, sans droit à l’erreur',1],6:['cinephile','Défi cinéphile','Les grands auteurs, sans droit à l’erreur',1],7:['classiques','Été blockbuster','Les classiques, sans droit à l’erreur',1],8:['horreur','Août d’épouvante','L’horreur, sans droit à l’erreur',1],9:['a2026','La rentrée 2026','Les sorties 2026 au jour près, sans droit à l’erreur',1],10:['horreur','Halloween','L’horreur, sans droit à l’erreur',1],11:['d2010','Novembre 2010','Depuis 2010, sans droit à l’erreur',1],12:['noel','Noël au cinéma','Cent films de Noël, de Lubitsch à Red One',0]};var DN={a2026:'Les sorties 2026',classiques:'Les classiques',horreur:'L’horreur',comedies:'Comédies françaises',cinephile:'Cinéphile',d2000:'Depuis 2000',d2010:'Depuis 2010',palmes:'Palmes d’or',oscars:'Les Oscars',anim:'Animation',noel:'Noël au cinéma',hiver:'Films d’hiver'};var SIZE={"classiques": 400, "horreur": 200, "comedies": 200, "cinephile": 400, "d2000": 200, "d2010": 200, "a2026": 200, "palmes": 91, "oscars": 98, "anim": 200, "noel": 100, "hiver": 32};
 </script>
-<script src="app.js"></script>
+<script src="app.js"></script><script src="compte.js" defer></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},ls=PC.ls;
