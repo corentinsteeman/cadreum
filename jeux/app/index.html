@@ -355,10 +355,6 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .onb-s{padding-left:max(24px,calc((100vw - 520px)/2));padding-right:max(24px,calc((100vw - 520px)/2))}
 .onb-bot,.onb-top{padding-left:max(24px,calc((100% - 520px)/2));padding-right:max(24px,calc((100% - 520px)/2))}
 }
-.webapp{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#2d3740,#15191d);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1)}
-.webapp img{flex:none;width:44px;height:44px;border-radius:12px}
-.webapp span{flex:1;min-width:0}.webapp b{display:block;font-size:15px}.webapp small{display:block;font-size:12.5px;color:#a9a9af;margin-top:2px}
-.webapp i{flex:none;font-style:normal;font:700 13px 'Archivo',sans-serif;padding:9px 12px;border-radius:12px;background:var(--lime);color:#0a0a0a}
 </style>
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
@@ -877,10 +873,7 @@ if(location.hash==='#confidentialite')setTimeout(function(){$('cfgo').click()},3
  var row=$('ntf')&&$('ntf').closest('.row');if(row)row.hidden=true;if($('ntfh'))$('ntfh').hidden=true;
  if($('cfprog'))$('cfprog').textContent='Niveau, XP, records, séries, réglages et prénom sont enregistrés dans ce navigateur uniquement (stockage local), sans cookie ni compte. Vider les données du site dans ton navigateur les efface.';if($('cfnot'))$('cfnot').hidden=true;
  var sv=$('svst');if(sv)sv.textContent='Ton niveau, tes records et tes séries sont gardés dans ce navigateur. Exporte-les pour ne rien perdre.';
- if(location.pathname.indexOf('/jeux/app/')<0)return;
- var b=document.createElement('a');b.className='webapp';b.href='../';
- b.innerHTML='<img src="../icon-192.png?v=moteur1" alt=""><span><b>Moteur&nbsp;! existe en appli</b><small>Pour Android, gratuite, avec le rappel de la frise du jour</small></span><i>Télécharger</i>';
- var v=$('v-play');if(v)v.insertBefore(b,v.querySelector('.top')?v.querySelector('.top').nextSibling:v.firstChild)})();
+})();
 function svmsg(t){$('svst').textContent=t}
 $('svx').onclick=function(){if(!(+ls('pc-xp')||+ls('pc-games')||ls('cadreum-frise-rec-pts'))){svmsg('Rien à exporter pour l’instant : joue une première partie.');return}
   PC.exportSave().then(function(){svmsg('Fichier prêt. Garde-le précieusement, il contient toute ta progression.')},function(){svmsg('L’export n’a pas fonctionné. Réessaie.')})};
