@@ -355,8 +355,9 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .onb-s{padding-left:max(24px,calc((100vw - 520px)/2));padding-right:max(24px,calc((100vw - 520px)/2))}
 .onb-bot,.onb-top{padding-left:max(24px,calc((100% - 520px)/2));padding-right:max(24px,calc((100% - 520px)/2))}
 }
+.bsite{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 14px 8px 10px;width:max-content;max-width:100%;border-radius:999px;text-decoration:none;color:#d6d6da;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);font:700 14px 'Archivo',sans-serif}
+.bsite svg{width:18px;height:18px}.bsite b{font:400 16px/1 'Anton',sans-serif;letter-spacing:.02em;color:#fff;margin-left:4px}.bsite b i{font-style:normal;color:#2b4bff}
 </style>
-<link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
 <body data-pc="hub">
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
@@ -873,6 +874,9 @@ if(location.hash==='#confidentialite')setTimeout(function(){$('cfgo').click()},3
  var row=$('ntf')&&$('ntf').closest('.row');if(row)row.hidden=true;if($('ntfh'))$('ntfh').hidden=true;
  if($('cfprog'))$('cfprog').textContent='Niveau, XP, records, séries, réglages et prénom sont enregistrés dans ce navigateur uniquement (stockage local), sans cookie ni compte. Vider les données du site dans ton navigateur les efface.';if($('cfnot'))$('cfnot').hidden=true;
  var sv=$('svst');if(sv)sv.textContent='Ton niveau, tes records et tes séries sont gardés dans ce navigateur. Exporte-les pour ne rien perdre.';
+ if(location.pathname.indexOf('/jeux/app/')>=0){var b=document.createElement('a');b.className='bsite';b.href='../';
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Retour au site</span><b>CADRE<i>UM</i></b>';
+  var v=$('v-play');v.insertBefore(b,v.firstChild)}
 })();
 function svmsg(t){$('svst').textContent=t}
 $('svx').onclick=function(){if(!(+ls('pc-xp')||+ls('pc-games')||ls('cadreum-frise-rec-pts'))){svmsg('Rien à exporter pour l’instant : joue une première partie.');return}
