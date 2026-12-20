@@ -679,4 +679,7 @@
   <url><loc>https://cadreum.fr/es/dossiers/top-50-2026.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/es/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/jeux/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://cadreum.fr/critiques/i-play-rocky.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://cadreum.fr/critiques/img/i-play-rocky.webp</image:loc></image:image></url>
+  <url><loc>https://cadreum.fr/en/critiques/i-play-rocky.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cadreum.fr/es/critiques/i-play-rocky.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
