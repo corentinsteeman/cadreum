@@ -12,7 +12,11 @@ PC.seed=function(n){var a=n>>>0;PC.seedVal=a;_SR=function(){a|=0;a=a+0x6D2B79F5|
 PC.menuCfg=function(){var M=d.getElementById('gmenu')||d.getElementById('fmenu'),out=[];if(!M)return out;
  [].forEach.call(M.querySelectorAll('button[aria-pressed="true"]'),function(b){var at=[].filter.call(b.attributes,function(x){return /^data-/.test(x.name)})[0],p=b.parentElement&&b.parentElement.closest('[id]');
   if(b.id)out.push({id:b.id});else if(at&&p)out.push({p:p.id,a:at.name,v:at.value})});return out};
-PC.applyCfg=function(cfg){(cfg||[]).forEach(function(c){var b=c.id?d.getElementById(c.id):d.querySelector('#'+c.p+' button['+c.a+'="'+String(c.v).replace(/"/g,'')+'"]');if(b&&b.getAttribute('aria-pressed')!=='true'&&!b.hidden)b.click()})};
+PC.applyCfg=function(cfg){var M=d.getElementById('gmenu')||d.getElementById('fmenu');if(!M||!Array.isArray(cfg))return;
+ cfg.slice(0,12).forEach(function(c){if(!c||typeof c!=='object')return;var b=null,W=/^[A-Za-z][\w-]{0,40}$/;
+  if(c.id){if(W.test(c.id))b=d.getElementById(c.id)}
+  else if(W.test(c.p||'')&&/^data-[a-z][\w-]{0,20}$/.test(c.a||'')){var P=d.getElementById(c.p),v=String(c.v).slice(0,40);if(P)b=[].filter.call(P.querySelectorAll('button['+c.a+']'),function(x){return x.getAttribute(c.a)===v})[0]||null}
+  if(b&&b.tagName==='BUTTON'&&M.contains(b)&&b.hasAttribute('aria-pressed')&&b.getAttribute('aria-pressed')!=='true'&&!b.hidden)b.click()})};
 d.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#gstart,#gagain,#fstart,#fagain');if(!b)return;
  var D=window.PC_DEFI;window.PC_RES=null;
  if(D&&!D.done){PC.applyCfg(D.cfg);PC.seed(D.seed);PC.lastCfg=D.cfg;D.playing=true}
