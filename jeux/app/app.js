@@ -166,6 +166,10 @@ PC.vis=vis;
 
 /* ---------- barre du haut des écrans de jeu ---------- */
 var ENTRY=window.PCH||'';
+/* sur le site (cadreum.fr/jeux/app) : le retour ramène là d'où l'on vient, la page Moteur ! ou l'accueil des jeux */
+var HOME='index.html';
+if(!NATIVE&&PAGE!=='hub'&&location.pathname.indexOf('/jeux/app/')>=0){var rf='',hk='pc-home-'+PAGE;try{rf=new URL(d.referrer).pathname}catch(e){}
+  try{if(rf&&rf!==location.pathname)sessionStorage.setItem(hk,/\/jeux\/app\/(index\.html)?$/.test(rf)?'index.html':'../index.html');HOME=sessionStorage.getItem(hk)||'../index.html'}catch(e){HOME='../index.html'}}
 window.PC_PASS=Math.min(screen.width,screen.height)<700;
 if(PAGE!=='hub'){
   var bar=d.createElement('div');bar.className='pcbar';
@@ -185,7 +189,7 @@ if(PAGE!=='hub'){
   new MutationObserver(watch).observe(B,{attributes:true,subtree:true,attributeFilter:['hidden','class']});
   watch();
 }
-function leave(){if(ENTRY)go('index.html',true);else go(PAGE+'.html',true)}
+function leave(){if(ENTRY)go(HOME,true);else go(PAGE+'.html',true)}
 function overlay(){
   if(PC._dlg){var c=PC._dlg;PC._dlg=null;c();return true}
   var o=['fmod','fshot'];for(var i=0;i<o.length;i++)if(vis(o[i])){$(o[i]).hidden=true;return true}
@@ -199,13 +203,13 @@ function back(){
   if(PAGE==='frise'){
     if(vis('fon')){var q=$('fonq');if(q)q.click();return}
     if(vis('fplay')||d.querySelector('#fturn.on')){ask('Abandonner la partie ?','Ta progression dans cette partie sera perdue.','Abandonner','Continuer',leave);return}
-    if(vis('fend')){if(ENTRY)go('index.html',true);else $('fmenu2').click();return}
+    if(vis('fend')){if(ENTRY)go(HOME,true);else $('fmenu2').click();return}
   }
   if(PAGE!=='frise'&&PAGE!=='hub'){
     if(vis('gplay')){ask('Abandonner la partie ?','Ton score ne sera pas enregistré.','Abandonner','Continuer',function(){go(PAGE+'.html',true)});return}
     if(vis('gend')){$('gmenu2').click();return}
   }
-  go('index.html',true)}
+  go(HOME,true)}
 PC.back=back;
 /* ---------- menus des jeux : remis en forme ---------- */
 function icons(sel,ic,sub){[].forEach.call(d.querySelectorAll(sel),function(b){var m=b.getAttribute('data-m');if(!ic[m])return;
