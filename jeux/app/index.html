@@ -158,7 +158,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .ver{text-align:center;color:#5f5f63;font-size:12px;margin-top:18px}
 .ver a{color:#8d8d92}
 /* barre d’onglets */
-.tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 12px calc(8px + var(--sab));background:rgba(12,12,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line)}
+.tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 12px calc(8px + var(--sab));background:rgba(12,12,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line)}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#77777c}
 .tabs button span.ic{display:grid;place-items:center;width:56px;height:32px;border-radius:99px;transition:background .2s}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -576,6 +576,11 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
   <details class="allr"><summary>Tous tes records</summary><div class="card recs" id="recs"></div></details>
 </section>
 
+<section class="view" id="v-amis">
+  <h2 class="title">Tes <span>amis</span></h2>
+  <div id="amis"></div>
+</section>
+
 <section class="view" id="v-set">
   <h2 class="title">Ré<span>glages</span></h2>
   <div class="h"><b>Jeu</b></div>
@@ -601,7 +606,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
   <button class="crb" type="button" id="cfgo"><span class="cri" aria-hidden="true" style="background:rgba(122,240,227,.12);color:#7af0e3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="crt"><b>Confidentialité</b><small>Ce que l’appli garde, et ce qu’elle ne collecte pas</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="crb" type="button" id="onbre"><span class="cri" aria-hidden="true" style="background:rgba(200,255,46,.12);color:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="crt"><b>Revoir la présentation</b><small>Les trois écrans du premier lancement</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="danger" type="button" id="wipe">Effacer ma progression</button>
-  <p class="ver">Version 1.35 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
+  <p class="ver">Version 1.37 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
 </section>
 <div class="crp" id="cfp" role="dialog" aria-modal="true" aria-labelledby="cfh" hidden>
   <div class="crtop"><button type="button" class="crx" id="cfx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
@@ -618,7 +623,8 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
   <div class="h"><b>Ton compte (facultatif)</b></div>
   <div class="card crs">
     <div class="cr"><span class="crd" style="--c:#4fa3ff"></span><div><b>Ce qui est gardé</b><p>Si tu choisis « Continuer avec Google », on reçoit ton nom, ton adresse e-mail et un identifiant de compte, et une copie de ta progression (niveau, XP, records, séries) est gardée en ligne pour la retrouver sur tes autres appareils. Tu peux jouer sans compte.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Où, pourquoi et combien de temps</b><p>Sur Firebase (Google, sous-traitant), base hébergée en Europe. Uniquement pour sauvegarder ta progression, jamais pour de la publicité. Tout est gardé tant que ton compte existe : « Supprimer mon compte », dans Réglages, efface définitivement le compte et la sauvegarde en ligne. Moins de 13 ans : demande l’accord d’un parent.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Tes amis</b><p>Avec un compte, tu reçois un code ami. Tes amis voient ton prénom, ton niveau, tes XP, ta série, ton nombre de parties et ton résultat à la frise du jour, et rien d’autre (ni ton e-mail ni ton nom complet). Seules les personnes que tu as ajoutées ou acceptées y ont accès ; la personne dont tu entres le code voit ton prénom dans sa demande. Tu peux retirer un ami à tout moment.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Où, pourquoi et combien de temps</b><p>Sur Firebase (Google, sous-traitant), base hébergée en Europe. Uniquement pour sauvegarder ta progression et la montrer à tes amis, jamais pour de la publicité. Tout est gardé tant que ton compte existe : « Supprimer mon compte », dans Réglages, efface définitivement le compte, la sauvegarde en ligne et ta liste d’amis. Moins de 13 ans : demande l’accord d’un parent.</p></div></div>
   </div>
   <div class="h"><b>Le mode En ligne de La frise</b></div>
   <div class="card crs">
@@ -656,6 +662,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 <nav class="tabs" role="tablist">
   <button type="button" role="tab" aria-selected="true" data-v="v-play"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/></svg></span>Jouer</button>
   <button type="button" role="tab" aria-selected="false" data-v="v-stats"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>Stats</button>
+  <button type="button" role="tab" aria-selected="false" data-v="v-amis"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.8 6.5-5.8s5.9 2.2 6.5 5.8"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.7.8 2.8 2.7 3 5.4"/></svg></span>Amis</button>
   <button type="button" role="tab" aria-selected="false" data-v="v-set"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>Réglages</button>
 </nav>
 </div>
@@ -806,7 +813,7 @@ $('dist').innerHTML=dd.map(function(v,i){return '<div><span>'+lab[i]+'</span><i 
  [].forEach.call(document.querySelectorAll('#gms [data-go]'),function(b){b.onclick=function(){PC.go(b.getAttribute('data-go'))}});
 })();
 /* onglets */
-var order=['v-play','v-stats','v-set'];
+var order=['v-play','v-stats','v-amis','v-set'];
 [].forEach.call(document.querySelectorAll('.tabs button'),function(t){t.onclick=function(){var v=t.getAttribute('data-v'),ni=order.indexOf(v);
   [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',String(x===t))});
   order.forEach(function(id,i){var el=$(id);el.classList.toggle('on',id===v);el.classList.toggle('left',i<ni)})}});
