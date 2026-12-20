@@ -465,13 +465,13 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
   </div>
 </footer>
 
-<script id="cfilters-js">(function(){var cards=[].slice.call(document.querySelectorAll('.cgrid .ccard')),l='',q='',cnt=document.getElementById('ccount'),emp=document.getElementById('cempty');
+<script id="cfilters-js">(function(){var cards=[].slice.call(document.querySelectorAll('.cgrid .ccard')),l='',q='',cnt=document.getElementById('ccount'),emp=document.getElementById('cempty');if(!cnt||!document.getElementById('cq'))return;
 function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 cards.forEach(function(c){c._t=N(c.textContent)});
 function run(){var n=0,w=N(q).split(/\s+/).filter(Boolean);cards.forEach(function(c){var ok=(!l||c.dataset.l===l)&&w.every(function(t){return c._t.indexOf(t)>-1});c.classList.toggle('off',!ok);if(ok)n++});cnt.textContent=n+' cinéaste'+(n>1?'s':'');emp.style.display=n?'none':'block'}
 document.querySelectorAll('.az button').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;l=b.dataset.l;document.querySelectorAll('.az button').forEach(function(x){x.classList.toggle('on',x===b)});run()})});
-document.getElementById('cq').addEventListener('input',function(e){q=e.target.value;run()});
-document.getElementById('crand').addEventListener('click',function(){var v=cards.filter(function(c){return !c.classList.contains('off')});if(!v.length)v=cards;location.href=v[Math.floor(Math.random()*v.length)].getAttribute('href')});
+document.getElementById('cq')&&document.getElementById('cq').addEventListener('input',function(e){q=e.target.value;run()});
+document.getElementById('crand')&&document.getElementById('crand').addEventListener('click',function(){var v=cards.filter(function(c){return !c.classList.contains('off')});if(!v.length)v=cards;location.href=v[Math.floor(Math.random()*v.length)].getAttribute('href')});
 run()})();</script>
 <script>
   /* Ajuste la taille des grands titres pour qu'ils ne dépassent jamais du cadre */
