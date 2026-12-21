@@ -1,5 +1,7 @@
 // Liste de toutes les critiques du site. Pour en ajouter une : une ligne de plus.
 const CRITIQUES = [
+    { titre: "Gagne ton ciel", cineaste: "Mathieu Denis", sortie: "2025-09-09", accroche: "Les fautes d’un seul homme", page: "critiques/gagne-ton-ciel.html", note: 3, pub: "2026-12-21", likes: 3 },
+    { titre: "Le Chat chapeauté", cineaste: "Erica Rivinoja et Alessandro Carloni", sortie: "2026-12-09", accroche: "Un chat qui rend des comptes", page: "critiques/le-chat-chapeaute.html", note: 1, pub: "2026-12-21", likes: 0 },
     { titre: "I Play Rocky", cineaste: "Peter Farrelly", sortie: "2026-12-23", accroche: "Le tour d’honneur", page: "critiques/i-play-rocky.html", note: 2.5, pub: "2026-12-20", likes: 3 },
     { titre: "Dune : Troisième partie", cineaste: "Denis Villeneuve", sortie: "2026-12-16", accroche: "Le procès du messie", page: "critiques/dune-troisieme-partie.html", note: 4, pub: "2026-12-19", likes: 10 },
     { titre: "Avengers: Doomsday", cineaste: "Anthony et Joe Russo", sortie: "2026-12-16", accroche: "Trente-six héros pour rien", page: "critiques/avengers-doomsday.html", note: 0.5, pub: "2026-12-18", likes: 6 },
