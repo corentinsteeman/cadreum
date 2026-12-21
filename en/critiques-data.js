@@ -1,6 +1,6 @@
 // Liste de toutes les critiques du site. Pour en ajouter une : une ligne de plus.
 const CRITIQUES = [
-    { titre: "The Cost of Heaven", cineaste: "Mathieu Denis", sortie: "2025-09-09", accroche: "One man's mistakes", page: "critiques/gagne-ton-ciel.html", note: 3, pub: "2026-12-21", likes: 3 },
+    { titre: "The Cost of Heaven", cineaste: "Mathieu Denis", sortie: "2027-01-06", accroche: "One man's mistakes", page: "critiques/gagne-ton-ciel.html", note: 3, pub: "2026-12-21", likes: 3 },
     { titre: "The Cat in the Hat", cineaste: "Erica Rivinoja and Alessandro Carloni", sortie: "2026-12-09", accroche: "A cat who answers to his bosses", page: "critiques/le-chat-chapeaute.html", note: 1, pub: "2026-12-21", likes: 0 },
     { titre: "I Play Rocky", cineaste: "Peter Farrelly", sortie: "2026-12-23", accroche: "The victory lap", page: "critiques/i-play-rocky.html", note: 2.5, pub: "2026-12-20", likes: 3 },
     { titre: "Dune: Part Three", cineaste: "Denis Villeneuve", sortie: "2026-12-16", accroche: "The trial of the messiah", page: "critiques/dune-troisieme-partie.html", note: 4, pub: "2026-12-19", likes: 10 },
