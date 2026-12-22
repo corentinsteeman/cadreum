@@ -1,7 +1,7 @@
 {
-  "code": 47,
-  "version": "1.46",
+  "code": 48,
+  "version": "1.47",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "7,1 Mo",
-  "notes": "Nouveau : une photo de profil dessinée, un classement de la semaine entre amis, un joker par semaine pour ta série, l’appli en anglais et en espagnol (titres de films compris), et un bouton pour signaler une erreur."
+  "notes": "Corrections en anglais et en espagnol : prénoms, boutons et filmographies du quiz."
 }

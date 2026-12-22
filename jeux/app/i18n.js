@@ -14,7 +14,7 @@ var L=pick();W.PC_LANG=L;d.documentElement.lang=L;
 W.PC_setLang=function(l){ls('pc-lang',l);location.reload()};
 if(L==='fr'){W.PC_T=function(s){return s};return}
 var SRC=(d.currentScript&&d.currentScript.src)||'';var BASE=SRC.replace(/[^\/]*$/,'');
-d.write('<script src="'+BASE+'i18n-'+L+'.js?v=2"><\/script><script src="'+BASE+'i18n-'+L+'-titres.js?v=2"><\/script>');
+d.write('<script src="'+BASE+'i18n-'+L+'.js?v=3"><\/script><script src="'+BASE+'i18n-'+L+'-titres.js?v=3"><\/script>');
 var NOTR=new Set(),D=null,P=null,TT=null,H=null,CACHE=new Map(),SPACE=/[\s\u00a0\u202f]+/g;
 function norm(s){return s.replace(SPACE,' ').trim()}
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
@@ -25,10 +25,10 @@ function ready(){if(D){if(W.PC_TITRES&&TT!==W.PC_TITRES){TT=W.PC_TITRES;CACHE.cl
  TT=W.PC_TITRES||{};return true}
 function core(n){if(D[n]!=null)return D[n];
  if(/^\d/.test(n)||n.length>1){for(var i=0;i<P.length;i++){var m=P[i][0].exec(n);if(m)return P[i][1].replace(/\{(\d+)#?\}/g,function(_,j){var v=m[+j]||'';var t=v&&tr0(v);return t!=null?t:v})}}
- if(/[.!?…] \S/.test(n)){var bits=n.split(/(?<=[.!?…]) (?=\S)/);if(bits.length>1){var ch=false,o=bits.map(function(b){var r=D[b]!=null?D[b]:null;if(r==null){for(var i=0;i<P.length;i++){var m=P[i][0].exec(b);if(m){r=P[i][1].replace(/\{(\d+)#?\}/g,function(_,j){var v=m[+j]||'';var t=v&&tr0(v);return t!=null?t:v});break}}}if(r==null&&TT[b])r=TT[b];if(r!=null){ch=true;return r}return b});if(ch)return o.join(' ')}}
+ if(/[.!?…] \S/.test(n)){var bits=n.split(/(?<=[.!?…]) (?=\S)/);if(bits.length>1){var ch=false,o=bits.map(function(b){var r=D[b]!=null?D[b]:null;if(r==null){for(var i=0;i<P.length;i++){var m=P[i][0].exec(b);if(m){r=P[i][1].replace(/\{(\d+)#?\}/g,function(_,j){var v=m[+j]||'';var t=v&&tr0(v);return t!=null?t:v});break}}}if(r!=null){ch=true;return r}return b});if(ch)return o.join(' ')}}
  return null}
-function tr0(s){var n=norm(s);if(!n)return null;if(CACHE.has(n))return CACHE.get(n);if(NOTR.has(n)){var z=TT[n]||null;CACHE.set(n,z);return z}var r=core(n);
- if(r==null&&TT[n])r=TT[n];CACHE.set(n,r);return r}
+function tr0(s){var n=norm(s);if(!n)return null;if(CACHE.has(n))return CACHE.get(n);/* jamais de titre de film ici : les titres sont traduits dans les donnees, et un prenom (Jessie, Lorenzo) peut etre un titre */
+ if(D[n]==null&&NOTR.has(n)){CACHE.set(n,null);return null}var r=core(n);CACHE.set(n,r);return r}
 function T(s){if(s==null||!ready())return s;s=String(s);var r=tr0(s);if(r==null)return s;
  var a=/^[\s\u00a0\u202f]*/.exec(s)[0],b=/[\s\u00a0\u202f]*$/.exec(s)[0];return (a?' ':'')+r+(b?' ':'')}
 W.PC_T=T;
@@ -73,5 +73,5 @@ var FIX={
    return v.split('\n').map(function(l){var p=l.split('|');if(p.length<2)return l;var n=null;try{n=DN&&DN.of(p[0])}catch(e){}if(n&&n!==p[0])p[1]=n;else p[1]=T(p[1]);return p.join('|')}).join('\n')}
 };
 Object.keys(FIX).forEach(function(name){var val;try{Object.defineProperty(W,name,{configurable:true,enumerable:true,get:function(){return val},set:function(v){try{val=FIX[name](v)}catch(e){val=v}}})}catch(e){}});
-W.PC_titre=ti;
+W.PC_titre=ti;W.PC_fixQAF=FIX.QAF;
 })();

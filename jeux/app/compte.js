@@ -403,7 +403,7 @@ function finishLink(box){var D=W.PC_DEFI,R=W.PC_RES;if(!D||!R)return;D.done=true
  var a=el.querySelector('.acinst');if(a)a.onclick=function(){track('defi-lien/installer')};try{el.scrollIntoView({block:'nearest'})}catch(e){}}
 
 /* ---- mise à jour : la version publiée sur cadreum.fr/jeux/version.json ---- */
-function verCheck(){if(!NATIVE||!d.getElementById('v-play'))return;var A=C.Plugins&&C.Plugins.App;
+function verCheck(){if(!NATIVE||W.PC_CANAL==='play'||!d.getElementById('v-play'))return;var A=C.Plugins&&C.Plugins.App;
  if(d.querySelector('.upd'))return;var last=+(ls('pc-upd-t')||0);if(Date.now()-last<6e5&&!ls('pc-upd-v'))return;ls('pc-upd-t',String(Date.now()));
  Promise.all([A&&A.getInfo?A.getInfo().catch(function(){return{}}):Promise.resolve({}),fetch('https://cadreum.fr/jeux/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})]).then(function(r){
   var cur=+(r[0]&&r[0].build)||0,V=r[1]||{};if(!cur||!(+V.code>cur)){ls('pc-upd-v',null);return}ls('pc-upd-v',String(V.code));
