@@ -690,4 +690,7 @@
   <url><loc>https://cadreum.fr/es/critiques/le-chat-chapeaute.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/en/jeux/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/es/jeux/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cadreum.fr/critiques/ray-gunn.html</loc><lastmod>2026-12-22</lastmod><image:image><image:loc>https://cadreum.fr/critiques/img/ray-gunn.webp</image:loc></image:image></url>
+  <url><loc>https://cadreum.fr/en/critiques/ray-gunn.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cadreum.fr/es/critiques/ray-gunn.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
