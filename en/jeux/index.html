@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moteur ! · cadreum’s film games</title>
+<meta name="description" content="Moteur !, cadreum’s film games app: The Timeline, Who directed it?, Six Degrees, Passport and four more games. Free, no account, no ads. On Android or in your browser.">
+<link rel="canonical" href="https://cadreum.fr/en/jeux/"><link rel="alternate" hreflang="fr" href="https://cadreum.fr/jeux/"><link rel="alternate" hreflang="en" href="https://cadreum.fr/en/jeux/"><link rel="alternate" hreflang="es" href="https://cadreum.fr/es/jeux/"><link rel="alternate" hreflang="x-default" href="https://cadreum.fr/jeux/">
+<meta name="theme-color" content="#15191d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../jeux/apple-touch-icon.png?v=moteur1">
+<link rel="manifest" href="../../jeux/manifest.webmanifest?v=moteur1">
+<meta property="og:site_name" content="cadreum">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moteur ! · cadreum’s film games">
+<meta property="og:description" content="Eight games to test your film knowledge, a new timeline every day. Free, no account, no ads.">
+<meta property="og:url" content="https://cadreum.fr/en/jeux/">
+<meta property="og:image" content="https://cadreum.fr/jeux/og-moteur.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(../../fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:400;src:url(../../fonts/archivo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:500;src:url(../../fonts/archivo-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:700;src:url(../../fonts/archivo-latin-700-normal.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--lime:#c8ff2e;color-scheme:dark}
+html{background:#0b0c0e;color:#fff;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.5 Archivo,system-ui,sans-serif;background:radial-gradient(90% 60% at 50% -10%,#2d3740 0%,#15191d 45%,#0b0c0e 100%) no-repeat;min-height:100vh;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}@media(max-width:600px){.top{flex-wrap:wrap;row-gap:12px}.top .lang{order:2;margin-left:auto!important}.top nav{order:3;width:100%;display:flex;justify-content:space-between}.top nav a{margin-left:0!important}}
+.logo{font:400 26px/1 Anton,Impact,sans-serif;text-decoration:none;letter-spacing:.01em}.logo span{color:#2b4bff}
+.top nav a{font-weight:700;font-size:14px;color:#b3b3b8;text-decoration:none;margin-left:18px}.top nav a:hover{color:#fff}.top nav a[aria-current]{color:#c8ff2e}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,6vw,64px) 0 clamp(28px,5vw,56px)}
+.hero img{width:clamp(120px,22vw,220px);height:auto;border-radius:22.5%;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.k{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:99px;background:var(--lime);color:#0a0a0a;font:700 11.5px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.k:before{content:"";width:6px;height:6px;border-radius:50%;background:#0a0a0a;animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.25}}
+h1{font:400 clamp(64px,12vw,128px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:14px 0 10px;letter-spacing:.005em}
+h1 span{color:var(--lime)}
+.lead{font-size:clamp(17px,2.2vw,20px);color:#c9c9ce;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.b{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 24px;border-radius:18px;font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none;transition:transform .15s}
+.b:active{transform:scale(.97)}.b svg{width:22px;height:22px}
+.b1{background:var(--lime);color:#0a0a0a;box-shadow:0 14px 34px -12px rgba(200,255,46,.55)}
+.b2{background:rgba(255,255,255,.07);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.fine{margin-top:12px;font-size:13px;color:#8d8d92}
+.day{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 24px;border-radius:24px;background:linear-gradient(120deg,#25350a,#11160a);box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.25)}
+.day b{display:block;font:400 32px/1 Anton,Impact,sans-serif;text-transform:uppercase}.day b span{color:var(--lime)}
+.day p{color:#b9c0a8;font-size:15px;margin-top:6px}
+.h{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin:clamp(40px,6vw,64px) 0 16px}
+.h h2{font:700 13px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d92}.h span{font-size:14px;color:#6c6c70}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 12px;border-radius:22px;text-decoration:none;background:linear-gradient(120deg,var(--bg),#121214 92%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);transition:transform .18s,box-shadow .18s}
+.g:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.gi{flex:none;width:76px;height:76px}
+.gt{flex:1;min-width:0}
+.gk{font:700 10.5px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.g h3{font:400 25px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:3px 0 4px}
+.g p{font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.72)}
+.gp{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#0a0a0a}.gp svg{width:18px;height:18px;margin-left:2px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.st{padding:20px;border-radius:22px;background:#141416;box-shadow:inset 0 0 0 1.5px #232326}
+.st i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lime);color:#0a0a0a;font:400 18px/1 Anton,Impact,sans-serif;font-style:normal;margin-bottom:12px}
+.st b{display:block;font-size:16px}.st p{font-size:14px;color:#a9a9af;margin-top:6px}
+footer{margin-top:clamp(48px,7vw,80px);padding:28px 0 40px;border-top:1px solid #1f1f22;font-size:14px;color:#7d7d84;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer a{color:#b3b3b8}
+@media (max-width:640px){.hero{grid-template-columns:1fr;text-align:center;justify-items:center}.lead{margin:0 auto}.cta{justify-content:center}.b{flex:1 1 100%;justify-content:center}.grid{grid-template-columns:1fr}.h span{flex-basis:100%}.top nav a{margin-left:12px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+button.b{border:0;cursor:pointer}
+.ios{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ios[hidden]{display:none}
+.ios .sh{width:min(480px,100%);margin:0 auto;padding:24px 22px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#17191c;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.08);animation:up .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (min-width:641px){.ios{place-items:center}.ios .sh{border-radius:28px}}
+.ios h3{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase}.ios h3 span{color:var(--lime)}
+.ios .sub{color:#a9a9af;font-size:14.5px;margin:8px 0 16px}
+.ios ol{list-style:none;padding:0;display:grid;gap:10px}
+.ios li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:#202227;font-size:15.5px;color:#e4e4e8}
+.ios li i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--lime);color:#0a0a0a;font:400 17px/1 Anton,Impact,sans-serif;font-style:normal}
+.ios li svg{width:20px;height:20px;vertical-align:-4px;color:#4fa3ff}
+.ios .warn{display:none;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#3a2a06;color:#ffd23f;font-size:14px}
+.ios.nosafari .warn{display:block}
+.ios .ok{margin-top:16px;width:100%;height:52px;border:0;border-radius:16px;background:var(--lime);color:#0a0a0a;font:400 20px Anton,Impact,sans-serif;text-transform:uppercase;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top"><a class="logo" href="../index.html">CADRE<span>UM</span></a><nav><a href="../critiques.html">Reviews</a><a href="../cineastes.html">Filmmakers</a><a href="../dossiers.html">Features</a><a href="index.html" aria-current="page">Game</a></nav><span class="lang notranslate" translate="no" aria-label="Langue / Language / Idioma" style="display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;font:700 12px Archivo,sans-serif;letter-spacing:.06em;margin-left:16px;flex-shrink:0"><a hreflang="fr" lang="fr" href="../../jeux/index.html" style="color:#fff;background:transparent;text-decoration:none;padding:6px 10px;line-height:1">FR</a><a class=on hreflang="en" lang="en" href="../../en/jeux/index.html" style="color:#0a0a0a;background:#fff;text-decoration:none;padding:6px 10px;line-height:1">EN</a><a hreflang="es" lang="es" href="../../es/jeux/index.html" style="color:#fff;background:transparent;text-decoration:none;padding:6px 10px;line-height:1">ES</a></span></header>
+<section class="hero">
+ <img src="../../jeux/icon-maskable-512.png?v=moteur1" width="512" height="512" alt="Icône de l’appli Moteur !">
+ <div>
+  <span class="k">The cadreum games app</span>
+  <h1>Moteur<span>&nbsp;!</span></h1>
+  <p class="lead">Eight games to test your film knowledge, a new timeline every day and a single progression across all the games.</p>
+  <div class="cta">
+   <a class="b b1" href="../../jeux/moteur.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Download for Android</a>
+   <button type="button" class="b b2" id="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Install on iPhone</button>
+  </div>
+  <p class="fine">Free · no ads · optional account · Android 7 and up (7.1&nbsp;MB APK) · iPhone and iPad via Safari</p>
+ </div>
+</section>
+<a class="day" href="../../jeux/app/frise.html?lang=en#jour" style="text-decoration:none"><div><b>The Timeline <span>of the day</span></b><p>Ten films, three lives. The same timeline for everyone, a new one every morning.</p></div><span class="b b1" style="height:52px;font-size:20px">Play</span></a>
+<div class="h" id="jeux"><h2>The eight games</h2><span>Playable here, on computer or phone</span></div>
+<div class="grid">
+<a class="g" href="../../jeux/app/frise.html?lang=en" style="--ac:#c8ff2e;--bg:#2a3d06"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-16 43 70)"><rect x="16" y="16" width="32" height="48" rx="6" fill="#ffd76a"/></g><g transform="rotate(14 43 70)"><rect x="38" y="16" width="32" height="48" rx="6" fill="#8fb8ff"/></g><rect x="27" y="10" width="32" height="50" rx="6" fill="#c8ff2e"/><rect x="30" y="13" width="26" height="44" rx="4" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-dasharray="4 3"/><text x="43" y="44" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="23" fill="#0a0a0a">?</text><g fill="#c8ff2e" fill-opacity=".35"><rect x="8" y="72" width="8" height="4" rx="2"/><rect x="22" y="72" width="8" height="4" rx="2"/><rect x="36" y="72" width="8" height="4" rx="2"/><rect x="50" y="72" width="8" height="4" rx="2"/><rect x="64" y="72" width="8" height="4" rx="2"/></g></svg><div class="gt"><span class="gk">The star game</span><h3>The Timeline</h3><p>Put the films in chronological order. Solo, with friends or online.</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
+<a class="g" href="../../jeux/app/quiz.html?lang=en" style="--ac:#ff7ab8;--bg:#5a1440"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-8 43 43)"><rect x="12" y="30" width="62" height="44" rx="6" fill="#ff7ab8"/><path d="M12 22h62v10H12z" fill="#fff"/><g fill="#3d0c22"><path d="M20 22l8 10h8l-8-10zM38 22l8 10h8l-8-10zM56 22l8 10h8l-8-10z"/></g><text x="43" y="64" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="30" fill="#3d0c22">?</text></g></svg><div class="gt"><span class="gk">2 games</span><h3>Who directed it?</h3><p>A filmography, a style: find the director.</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
+<a class="g" href="../../jeux/app/intrus.html?lang=en" style="--ac:#ff8a8a;--bg:#5a1414"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><ellipse cx="43" cy="76" rx="34" ry="4" fill="#000" fill-opacity=".35"/>
+      <g><rect x="6" y="28" width="24" height="44" rx="5" fill="#fff" fill-opacity=".16"/><circle cx="18" cy="42" r="6" fill="#fff" fill-opacity=".3"/><rect x="11" y="56" width="14" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><rect x="11" y="62" width="9" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></g>
+      <g><rect x="33" y="28" width="24" height="44" rx="5" fill="#fff" fill-opacity=".16"/><path d="M39 49l6-10 6 10z" fill="#fff" fill-opacity=".3"/><rect x="38" y="56" width="14" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><rect x="38" y="62" width="9" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></g>
+      <g transform="rotate(14 70 40)"><rect x="58" y="12" width="24" height="44" rx="5" fill="#ff4d5e"/><rect x="58" y="12" width="24" height="44" rx="5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="70" y="44" font-family="Anton,Impact,sans-serif" text-anchor="middle" font-size="26" fill="#fff">!</text></g></svg><div class="gt"><span class="gk">10 rounds</span><h3>The Odd One Out</h3><p>Three films by one director, one that doesn’t belong.</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
+<a class="g" href="../../jeux/app/auteur.html?lang=en" style="--ac:#7af0e3;--bg:#0b4a44"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" text-anchor="middle">
+      <path d="M4 74h78" stroke="#7af0e3" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+      <rect x="6" y="44" width="22" height="30" rx="5" fill="#7af0e3" fill-opacity=".35"/><text x="17" y="66" font-size="16" fill="#e6fffb">1</text>
+      <rect x="32" y="32" width="22" height="42" rx="5" fill="#7af0e3" fill-opacity=".65"/><text x="43" y="60" font-size="16" fill="#06332e">2</text>
+      <rect x="58" y="18" width="22" height="56" rx="5" fill="#7af0e3"/><text x="69" y="52" font-size="16" fill="#06332e">3</text>
+      <path d="M12 34C22 14 46 6 66 10" fill="none" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M62 5l7 5-7 5" fill="none" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="gt"><span class="gk">5 directors</span><h3>An auteur’s timeline</h3><p>Put a director’s career back in order.</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
+<a class="g" href="../../jeux/app/duel.html?lang=en" style="--ac:#c9a6ff;--bg:#3a1a6e"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-12 26 44)"><rect x="8" y="16" width="36" height="52" rx="7" fill="#c9a6ff"/><rect x="14" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".4"/></g>
+      <g transform="rotate(12 60 44)"><rect x="42" y="16" width="36" height="52" rx="7" fill="#ffd23f"/><rect x="48" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".45"/></g>
+      <circle cx="43" cy="48" r="15" fill="#0a0a0a" stroke="#c8ff2e" stroke-width="3"/><text x="43" y="54" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#c8ff2e">VS</text></svg><div class="gt"><span class="gk">Against the clock</span><h3>Duel</h3><p>Which came out first? 60 seconds.</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
+<a class="g" href="../../jeux/app/plusmoins.html?lang=en" style="--ac:#ffd23f;--bg:#6b4a00"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" text-anchor="middle">
+      <path d="M8 14h48a0 0 0 0 1 0 0v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#ffd23f"/><text x="31" y="33" font-size="14" fill="#2a1c00">17 M</text>
+      <path d="M8 48h48v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#ffd23f" fill-opacity=".12" stroke="#ffd23f" stroke-width="2" stroke-dasharray="4 3"/><text x="31" y="67" font-size="14" fill="#ffd23f">? M</text>
+      <rect x="64" y="20" width="16" height="46" rx="8" fill="#140d00" stroke="#ffd23f" stroke-opacity=".6" stroke-width="1.5"/>
+      <path d="M67 36l5-7 5 7z" fill="#c8ff2e"/><path d="M67 50l5 7 5-7z" fill="#7d93ff"/></g></svg><div class="gt"><span class="gk">Box office</span><h3>Higher or Lower</h3><p>Which sold more tickets in France?</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
+<a class="g" href="../../jeux/app/sixdegres.html?lang=en" style="--ac:#8fa2ff;--bg:#0e2a6e"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><path d="M22 24C30 46 56 40 64 62" fill="none" stroke="#8fa2ff" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+      <circle cx="22" cy="22" r="17" fill="#c8ff2e"/><circle cx="22" cy="17" r="6" fill="#3d4d00"/><path d="M11 34a11 9 0 0 1 22 0z" fill="#3d4d00"/>
+      <circle cx="64" cy="64" r="17" fill="#2b4bff"/><circle cx="64" cy="59" r="6" fill="#cfd8ff"/><path d="M53 76a11 9 0 0 1 22 0z" fill="#cfd8ff"/>
+      <g transform="rotate(-10 43 43)"><rect x="29" y="33" width="28" height="20" rx="4" fill="#ffd23f"/><g fill="#6b4a00"><rect x="32" y="36" width="3" height="3" rx="1"/><rect x="32" y="47" width="3" height="3" rx="1"/><rect x="51" y="36" width="3" height="3" rx="1"/><rect x="51" y="47" width="3" height="3" rx="1"/></g><path d="M41 38.5v9l7-4.5z" fill="#6b4a00"/></g></svg><div class="gt"><span class="gk">Casts</span><h3>Six Degrees</h3><p>Link two actors, film by film.</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
+<a class="g" href="../../jeux/app/passeport.html?lang=en" style="--ac:#ff9a9a;--bg:#5c1a1f"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><rect x="18" y="8" width="50" height="70" rx="7" fill="#7a1f27"/><rect x="18" y="8" width="50" height="70" rx="7" fill="none" stroke="#ff9a9a" stroke-opacity=".5" stroke-width="1.5"/><circle cx="43" cy="36" r="13" fill="none" stroke="#ffd23f" stroke-width="2.5"/><path d="M30 36h26M43 23c-6 7-6 19 0 26M43 23c6 7 6 19 0 26" fill="none" stroke="#ffd23f" stroke-width="2"/><rect x="28" y="58" width="30" height="4" rx="2" fill="#ffd23f"/><g transform="rotate(-14 62 62)"><rect x="48" y="52" width="30" height="18" rx="4" fill="none" stroke="#c8ff2e" stroke-width="2.5"/><text x="63" y="65" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="10" fill="#c8ff2e">OK</text></g></svg><div class="gt"><span class="gk">World map</span><h3>Passport</h3><p>Which country is this director from?</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
+</div>
+<p class="fine" style="margin-top:14px"><a href="../../jeux/app/index.html?lang=en" style="color:#c8ff2e;font-weight:700;text-decoration:none">Your daily challenges, level and stats →</a></p>
+<p class="fine" style="margin-top:8px">A wrong date or a typo in a question? <a href="#" data-signal style="color:#fff;text-underline-offset:3px">Report a mistake</a></p>
+<div class="h" id="compte"><h2>Your account</h2><span>Optional and free</span></div>
+<p class="fine" style="margin:0 0 14px;max-width:640px">Play without an account if you like. With a Google account, your level, records and streaks are kept online: you’ll find them on this computer, on your phone and in the app.</p>
+<div id="acct" style="max-width:520px"></div>
+<div class="h"><h2>Install Moteur&nbsp;! on Android</h2><span>Until it’s on Google Play</span></div>
+<div class="how">
+ <div class="st"><i>1</i><b>Download the file</b><p>Tap “Download for Android” on your phone. The file is called moteur.apk.</p></div>
+ <div class="st"><i>2</i><b>Open it</b><p>Android asks you to allow installation from your browser: accept for this file.</p></div>
+ <div class="st"><i>3</i><b>Play</b><p>The Moteur&nbsp;! icon appears on your home screen. Updates install over it, without losing your progress.</p></div>
+</div>
+<footer><span>Moteur&nbsp;! is an app by <a href="/en/">cadreum</a>, a Belgian film criticism review · <a href="https://www.instagram.com/cs.cadreum/">@cs.cadreum</a></span><span><a href="../../jeux/confidentialite.html">Privacy</a> · <a href="#" data-signal>Report a mistake</a> · <a href="mailto:corentinsteeman@gmail.com">Contact</a></span></footer>
+</div>
+<div class="ios" id="iosm" hidden role="dialog" aria-modal="true" aria-labelledby="iosh"><div class="sh">
+<h3 id="iosh">Moteur&nbsp;! <span>on iPhone</span></h3>
+<p class="sub">No need for the App Store: the app goes on your home screen in three taps, from this page.</p>
+<p class="warn">First open this page in Safari: adding to the home screen only works there.</p>
+<ol>
+<li><i>1</i><span>Tap <b>Share</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> at the bottom of Safari.</span></li>
+<li><i>2</i><span>Choose <b>Add to Home Screen</b> (scroll if needed).</span></li>
+<li><i>3</i><span>Tap <b>Add</b>. The Moteur&nbsp;! icon appears with your other apps.</span></li>
+</ol>
+<button type="button" class="ok" id="iosok">Got it</button>
+</div></div>
+<script>(function(){var m=document.getElementById('iosm');
+function open(){var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ m.classList.toggle('nosafari',ios&&/CriOS|FxiOS|EdgiOS|OPiOS|Instagram|FBAN|FBAV|GSA/.test(ua));m.hidden=false;document.getElementById('iosok').focus()}
+function close(){m.hidden=true}
+document.getElementById('ios').addEventListener('click',open);document.getElementById('iosok').addEventListener('click',close);
+m.addEventListener('click',function(e){if(e.target===m)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+if(location.hash==='#iphone')open()})();</script>
+<script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){})}</script>
+<script>window.PC_FORCE_LANG="en"</script><script src="../../jeux/app/i18n.js"></script><script src="../../jeux/app/compte.js" defer></script><script src="../../jeux/app/signal.js" defer></script>
+</body>
+</html>

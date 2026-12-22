@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script src="i18n.js"></script>
+<script src="avatars.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -44,7 +46,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .who span{font-size:13px;color:#9b9b9f;font-weight:500}
 .chip{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:16px}
 .chip svg{width:22px;height:22px}
-.chip.hot{box-shadow:inset 0 0 0 1.5px #5a3410;background:#1d130a}
+.chip.hot{box-shadow:inset 0 0 0 1.5px #5a3410;background:#1d130a}.chip .jkb{display:grid;place-items:center;width:22px;height:22px;margin-left:2px}.chip .jkb svg{width:18px;height:18px;fill:var(--lime);stroke:none}.chip .jkb .st{fill:#0a0a0a}.chip .jkb.off svg{fill:#3a3a40}.chip .jkb.off .st{fill:#1a1a1d}
 /* titres */
 .h{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 12px}
 .h b{font:700 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d92}
@@ -208,6 +210,19 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .pass2{position:relative;margin-top:14px;border-radius:26px;padding:18px 18px 16px;background:radial-gradient(120% 120% at 100% 0%,rgba(200,255,46,.22),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(43,75,255,.28),transparent 60%),#141416;box-shadow:inset 0 0 0 1.5px #2a2a2e;overflow:hidden}
 .pass2:before,.pass2:after{content:"";position:absolute;top:96px;width:22px;height:22px;border-radius:50%;background:#0a0a0a}
 .pass2:before{left:-11px}.pass2:after{right:-11px}
+.avb{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;padding:0;background:#2b2e35;color:#fff;font:400 20px 'Anton',sans-serif;box-shadow:0 0 0 2px rgba(200,255,46,.55);overflow:hidden}
+.avb.avbig{float:right;width:64px;height:64px;font-size:28px;margin:0 0 6px 10px}
+.avb svg,.pass2 .avb svg{width:100%!important;height:100%!important;position:static!important;transform:none!important}
+.avp{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+.avp>div{width:100%;max-width:520px;max-height:86vh;overflow:auto;background:#141619;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 rgba(255,255,255,.08)}
+.avp h3{margin:0 0 4px;font:400 26px/1.1 'Anton',sans-serif;text-transform:uppercase;color:#fff}.avp h3 span{color:var(--lime)}
+.avp p{margin:0 0 14px;color:#a9a9af;font-size:14px}
+.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+.avg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;background:none;color:#d6d6da;font:600 11.5px/1.2 'Archivo',sans-serif;text-align:center}
+.avg button span{display:block;width:62px;height:62px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px transparent;transition:box-shadow .15s}
+.avg button[aria-pressed="true"] span{box-shadow:0 0 0 3px var(--lime)}
+.avg button[aria-pressed="true"]{color:var(--lime)}
+.avp .avx{display:flex;gap:10px;margin-top:16px}.avp .avx button{flex:1;padding:14px;border-radius:999px;font:700 15px 'Archivo',sans-serif;background:rgba(255,255,255,.08);color:#e4e4e8}.avp .avx .ok{background:var(--lime);color:#0a0a0a}
 .p2t small{display:block;font:700 10.5px 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9b9b9f}
 .p2t b{display:block;font:400 34px/1 'Anton',sans-serif;text-transform:uppercase;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p2t span{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:var(--lime);color:#0a0a0a;font:700 12.5px 'Archivo',sans-serif}
@@ -559,7 +574,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 <section class="view" id="v-stats">
   <h2 class="title">Tes <span>stats</span></h2>
   <div class="pass2" id="spass">
-    <div class="p2t"><small>Carte de membre · Moteur !</small><b id="sname">Joueur</b><span id="stitle">Spectateur</span></div>
+    <button type="button" class="avb avbig" id="avc" aria-label="Choisir ta photo de profil"></button><div class="p2t"><small>Carte de membre · Moteur !</small><b id="sname">Joueur</b><span id="stitle">Spectateur</span></div>
     <div class="p2r"><div class="ring big2" aria-hidden="true"><svg viewBox="0 0 54 54"><circle class="tr" cx="27" cy="27" r="23"/><circle class="pr" id="rg2" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="lv2">1</b></div>
       <div class="p2b"><div class="p2l"><span id="sxpn"></span><span id="snext"></span></div><div class="bar"><i id="xpb" style="width:0"></i></div></div></div>
     <div class="p2s"><div><b id="sxp">0</b><span>XP au total</span></div><div><b id="sgm">0</b><span>Parties</span></div><div><b id="srun">0</b><span>Jours d’affilée</span></div></div>
@@ -589,6 +604,8 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
     <div class="row"><div>Vibrations<small>Retour haptique à chaque coup</small></div><button class="sw" role="switch" id="vib" aria-checked="true" aria-label="Vibrations"></button></div>
     <div class="row"><div>Rappel quotidien<small id="ntfs">Quand la nouvelle frise arrive</small></div><button class="sw" role="switch" id="ntf" aria-checked="true" aria-label="Rappel quotidien"></button></div>
     <div class="ntfh" id="ntfh"><span>Heure</span><div class="ntfc" id="ntfc" role="radiogroup" aria-label="Heure du rappel"><button type="button" data-h="9">9 h</button><button type="button" data-h="12">12 h</button><button type="button" data-h="18">18 h</button><button type="button" data-h="20">20 h</button></div></div>
+    <div class="row"><div>Langue<small>Language · Idioma</small></div><div class="ntfc" id="lang" role="radiogroup" aria-label="Langue" data-notr><button type="button" role="radio" data-l="fr">FR</button><button type="button" role="radio" data-l="en">EN</button><button type="button" role="radio" data-l="es">ES</button></div></div>
+    <div class="row"><div>Photo de profil<small>Un dessin pour tes amis</small></div><button type="button" class="avb" id="avb" aria-label="Choisir ta photo de profil"></button></div>
     <div class="row name"><div>Ton prénom<small>Pour les parties à plusieurs</small></div><input id="pn" maxlength="16" placeholder="Joueur" autocomplete="nickname"></div>
   </div>
   <div class="h"><b>Ta progression</b></div>
@@ -604,9 +621,10 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
   <div class="h"><b>À propos</b></div>
   <button class="crb" type="button" id="crgo"><span class="cri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg></span><span class="crt"><b>Sources et crédits</b><small>D’où viennent les chiffres, les castings et la carte</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="crb" type="button" id="cfgo"><span class="cri" aria-hidden="true" style="background:rgba(122,240,227,.12);color:#7af0e3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="crt"><b>Confidentialité</b><small>Ce que l’appli garde, et ce qu’elle ne collecte pas</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="crb" type="button" id="sigo" data-signal><span class="cri" aria-hidden="true" style="background:rgba(255,77,94,.12);color:#ff8a8a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="crt"><b>Signaler une erreur</b><small>Une date fausse, une coquille, un bug</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="crb" type="button" id="onbre"><span class="cri" aria-hidden="true" style="background:rgba(200,255,46,.12);color:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="crt"><b>Revoir la présentation</b><small>Les trois écrans du premier lancement</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="danger" type="button" id="wipe">Effacer ma progression</button>
-  <p class="ver">Version 1.44 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
+  <p class="ver">Version 1.46 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
 </section>
 <div class="crp" id="cfp" role="dialog" aria-modal="true" aria-labelledby="cfh" hidden>
   <div class="crtop"><button type="button" class="crx" id="cfx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
@@ -627,6 +645,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
     <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Les défis</b><p>Quand tu défies un ami, ton prénom, le jeu, ses réglages et ton score lui sont envoyés ; quand tu relèves un défi, ton score est montré à celui qui t’a défié. Quand tu invites un ami à La frise, il reçoit ton prénom et le code de la salle ; l’invitation s’efface quand il la rejoint, sinon elle n’est plus montrée après 30 minutes.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ff9f43"></span><div><b>Les statistiques</b><p>Pour savoir quels jeux plaisent, l’appli compte, avec GoatCounter, l’ouverture de l’appli, les parties lancées et terminées et les défis envoyés. Rien d’autre : pas de cookie, pas d’identifiant, pas de nom ni de score, rien qui permette de te reconnaître ou de te suivre ailleurs. Ces chiffres ne servent qu’à améliorer les jeux.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ffb3d1"></span><div><b>Les défis par lien</b><p>Le lien « Bats mon score » contient la partie, ton score et le prénom que tu choisis. Il n’est stocké nulle part : seules les personnes à qui tu l’envoies le voient.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ff8a8a"></span><div><b>Les signalements</b><p>Quand tu signales une erreur, l’appli envoie ce que tu as choisi et écrit, le texte de la question concernée, le jeu, la version de l’appli et ton prénom si tu es connecté. Un identifiant anonyme évite les abus. Le signalement est gardé dans Firebase (en Europe) le temps de corriger l’erreur, puis effacé. Seul cadreum peut le lire.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#7ad7ff"></span><div><b>Les notifications</b><p>Si tu les autorises, l’appli enregistre l’adresse de notification de ton téléphone (un identifiant technique de Google, sans ton nom). Elle sert seulement à te prévenir quand un ami te défie, relève ton défi, t’invite à La frise ou te demande en ami. Un petit serveur de cadreum (Google Apps Script) vérifie que l’envoi vient bien d’un de tes amis avant de te prévenir. Tu peux les couper dans les réglages Android ; l’adresse est effacée quand tu te déconnectes ou supprimes ton compte.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Où, pourquoi et combien de temps</b><p>Sur Firebase (Google, sous-traitant), base hébergée en Europe. Uniquement pour sauvegarder ta progression et la montrer à tes amis, jamais pour de la publicité. Tout est gardé tant que ton compte existe : « Supprimer mon compte », dans Réglages, efface définitivement le compte, la sauvegarde en ligne, ta liste d’amis et tes défis. Moins de 13 ans : demande l’accord d’un parent.</p></div></div>
   </div>
@@ -717,7 +736,8 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 <script>
 var MOIS={1:['hiver','Films d’hiver','La neige, le froid et la glace, de Chaplin à Tarantino',0],2:['oscars','Spécial Oscars','Les Oscars, sans droit à l’erreur',1],3:['d2000','Mars 2000','Depuis 2000, sans droit à l’erreur',1],4:['anim','Avril animé','L’animation, sans droit à l’erreur',1],5:['palmes','Mois de Cannes','Les Palmes d’or, sans droit à l’erreur',1],6:['cinephile','Défi cinéphile','Les grands auteurs, sans droit à l’erreur',1],7:['classiques','Été blockbuster','Les classiques, sans droit à l’erreur',1],8:['horreur','Août d’épouvante','L’horreur, sans droit à l’erreur',1],9:['a2026','La rentrée 2026','Les sorties 2026 au jour près, sans droit à l’erreur',1],10:['horreur','Halloween','L’horreur, sans droit à l’erreur',1],11:['d2010','Novembre 2010','Depuis 2010, sans droit à l’erreur',1],12:['noel','Noël au cinéma','Cent films de Noël, de Lubitsch à Red One',0]};var DN={a2026:'Les sorties 2026',classiques:'Les classiques',horreur:'L’horreur',comedies:'Comédies françaises',cinephile:'Cinéphile',d2000:'Depuis 2000',d2010:'Depuis 2010',palmes:'Palmes d’or',oscars:'Les Oscars',anim:'Animation',noel:'Noël au cinéma',hiver:'Films d’hiver'};var SIZE={"classiques": 400, "horreur": 200, "comedies": 200, "cinephile": 400, "d2000": 200, "d2010": 200, "a2026": 200, "palmes": 91, "oscars": 98, "anim": 200, "noel": 100, "hiver": 32};
 </script>
-<script src="app.js"></script><script src="compte.js" defer></script>
+<script>(function(){var g=document.getElementById('lang');if(!g)return;var cur=window.PC_LANG||'fr';[].forEach.call(g.querySelectorAll('button'),function(b){b.setAttribute('aria-checked',b.dataset.l===cur?'true':'false');b.onclick=function(){if(b.dataset.l!==cur)window.PC_setLang(b.dataset.l)}})})();</script>
+<script src="app.js"></script><script src="compte.js" defer></script><script src="signal.js" defer></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},ls=PC.ls;
@@ -736,6 +756,11 @@ var seen=+ls('pc-lvseen')||1;if(L>seen){$('lvb').textContent=L;setTimeout(functi
 ls('pc-lvseen',String(L));
 /* série */
 var st=J('cadreum-frise-serie'),N=dayN(),streak=st&&st.last>=N-1?st.s:0;var RUN=PC.run();$('st').textContent=RUN.s;if(RUN.s>0)$('streak').classList.add('hot');
+ (function(){var JK=PC.joker(),c=$('streak');if(!c||!PC.joker)return;var o=c.querySelector('.jkb');if(!o){o=document.createElement('i');o.className='jkb';o.setAttribute('aria-hidden','true');o.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8.2l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4z" class="st"/></svg>';c.appendChild(o)}
+  o.classList.toggle('off',!JK.free);c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label',RUN.s+' jours de jeu d’affilée. '+(JK.free?'Joker de la semaine disponible.':'Joker de la semaine utilisé.'));
+  var msg=function(){var t=JK.free?'Ton joker de la semaine est prêt.':'Ton joker de cette semaine est utilisé.';PC.ask(t,'Si tu rates un jour, le joker protège ta série tout seul. Un par semaine, du lundi au dimanche. '+(JK.free?'Il servira si tu oublies de jouer.':'Le prochain arrive lundi.'),'Compris','Fermer',function(){})};
+  c.onclick=msg;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();msg()}};
+  if(RUN.saved&&ls('pc-joker-seen')!==RUN.saved){ls('pc-joker-seen',RUN.saved);setTimeout(function(){PC.ask('Ta série est en sursis','Tu n’as pas joué hier. Joue aujourd’hui : ton joker de la semaine protégera ta série de '+RUN.s+' jours.','Jouer','Plus tard',function(){var b=document.getElementById('dcta');b=b&&b.closest('a,button');if(b)b.click()})},900)}})();
 /* défis du jour */
 (function(){var Q=PC.today(),left=Q.filter(function(q){return!q.done}).length,ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
  $('ql').innerHTML=Q.map(function(q){return '<div class="qr'+(q.done?' done':'')+'"><span class="qc">'+(q.done?ck:'')+'</span><div class="qt"><b>'+q.t+'</b>'+(q.n>1&&!q.done?'<div class="qb"><i style="width:'+Math.round(q.p/q.n*100)+'%"></i></div>':'')+'</div><em>'+(q.n>1&&!q.done?q.p+'/'+q.n+' · ':'')+'+'+q.xp+'</em></div>'}).join('');
@@ -780,7 +805,7 @@ var mx=Math.max(1,Math.max.apply(null,dd)),lab=['Sans faute','1 erreur','2 erreu
 $('dist').innerHTML=dd.map(function(v,i){return '<div><span>'+lab[i]+'</span><i class="'+(i===me?'hi':'')+'" style="width:'+Math.max(10,Math.round(v/mx*100))+'%">'+v+'</i></div>'}).join('');
 /* stats : semaine, vitrine, jeux */
 (function(){var RUN=PC.run(),HI=PC.hist(),G=PC.byGame(),GP=PC.plays();$('srun').textContent=RUN.s;
- var DJ=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],days=[],mx=1,wt=0,wn=0;
+ var DJ=window.PC_LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:window.PC_LANG==='es'?['Dom','Lun','Mar','Mié','Jue','Vie','Sáb']:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],days=[],mx=1,wt=0,wn=0;
  for(var k=6;k>=0;k--){var dd=PC.day(k),h=HI[dd]||{x:0,n:0},dt=new Date(Date.now()-k*864e5);days.push({d:DJ[dt.getDay()],x:h.x,n:h.n,td:k===0});mx=Math.max(mx,h.x);wt+=h.x;wn+=h.n}
  $('wkb').innerHTML=days.map(function(o,i){return '<div class="'+(o.td?'td':'')+'"><em>'+(o.x?o.x:'')+'</em><i class="'+(o.x?'on':'')+'" style="height:'+(o.x?Math.max(8,Math.round(o.x/mx*110)):4)+'px;animation-delay:'+(i*60)+'ms"></i><span>'+o.d+'</span></div>'}).join('');
  $('swk').textContent=wt?fmt(wt)+' XP · '+wn+' partie'+(wn>1?'s':''):'Rien cette semaine';
@@ -827,6 +852,22 @@ PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return 
 function sw(id,key,def){var b=$(id),get=function(){var v=ls(key);return v===null?def:v!=='0'};b.setAttribute('aria-checked',String(get()));
   b.onclick=function(){var v=!get();ls(key,v?'1':'0');b.setAttribute('aria-checked',String(v));if(v)PC.tap('MEDIUM')}}
 sw('snd','cadreum-frise-son',true);sw('vib','pc-vib',true);
+(function(){var V=window.PC_AV;if(!V)return;
+ function ini(){return ((ls('cadreum-frise-nom')||'J').trim().charAt(0)||'J').toUpperCase()}
+ function paint(){var id=V.mine();['avb','avc'].forEach(function(k){var e=$(k);if(e)e.innerHTML=id?V.svg(id,64):ini()})}
+ function open(){var cur=V.mine(),sel=cur,O=document.createElement('div');O.className='avp';O.setAttribute('role','dialog');O.setAttribute('aria-modal','true');
+  var g='';V.list.forEach(function(a){g+='<button type="button" data-a="'+a.id+'" aria-pressed="'+(a.id===cur)+'"><span>'+V.svg(a.id,62)+'</span>'+a.label+'</button>'});
+  O.innerHTML='<div><h3>Ta photo <span>de profil</span></h3><p>Choisis un dessin : tes amis le verront dans le classement.</p><div class="avg">'+g+'</div><div class="avx"><button type="button" class="no">'+(cur?'Retirer':'Annuler')+'</button><button type="button" class="ok">Valider</button></div></div>';
+  document.body.appendChild(O);
+  function close(){O.remove()}
+  O.addEventListener('click',function(e){if(e.target===O)close()});
+  [].forEach.call(O.querySelectorAll('.avg button'),function(b){b.onclick=function(){sel=b.dataset.a;[].forEach.call(O.querySelectorAll('.avg button'),function(x){x.setAttribute('aria-pressed',String(x===b))})}});
+  O.querySelector('.no').onclick=function(){if(cur){V.set('');paint()}close()};
+  O.querySelector('.ok').onclick=function(){if(sel&&sel!==cur){V.set(sel);paint()}close()}}
+ ['avb','avc'].forEach(function(k){var e=$(k);if(e)e.onclick=open});
+ window.addEventListener('pc-av',paint);paint();
+ $('pn').addEventListener('input',paint);
+})();
 $('pn').value=ls('cadreum-frise-nom')||'';$('pn').addEventListener('input',function(){var v=this.value.trim();ls('cadreum-frise-nom',v||null);$('nm').textContent=v||'Joueur'});
 $('wipe').onclick=function(){PC.ask('Tout effacer ?','Ton niveau, tes séries et tes records seront supprimés. C’est définitif.','Effacer','Annuler',function(){
   var del=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(cadreum-frise-|qaf3-|pc-)/.test(k)&&k!=='cadreum-frise-son'&&k!=='pc-vib')del.push(k)}

@@ -1,7 +1,7 @@
 /* Moteur ! : compte facultatif « Continuer avec Google ».
    On joue toujours sans compte. Connecté, la progression est fusionnée et gardée dans Firebase (users/<uid>). */
 (function(){
-var d=document,W=window;
+var d=document,W=window;var CBASE=((d.currentScript&&d.currentScript.src)||'').replace(/[^\/]*$/,'');
 var FBC={apiKey:"AIzaSyAe121eIcsEOK50fzHnxGLI53sN_kIVzKo",authDomain:"cadreum.firebaseapp.com",databaseURL:"https://cadreum-default-rtdb.europe-west1.firebasedatabase.app",projectId:"cadreum",appId:"1:940514833641:web:0e1cfdd30a5bd79c0eac78"};
 var WEB_CLIENT_ID='940514833641-0hfaf6hnajrom24sctft22momqej096l.apps.googleusercontent.com';
 var C=W.Capacitor,NATIVE=!!(C&&C.isNativePlatform&&C.isNativePlatform());
@@ -15,12 +15,12 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 
 function load(){if(X)return Promise.resolve(X);if(loading)return loading;
  loading=new Promise(function(ok,ko){function go(){X=W.CadreumFB;app=X.initializeApp(FBC,'cadreum-compte');auth=X.getAuth(app);db=X.getDatabase(app);ok(X)}
-  if(W.CadreumFB)return go();var s=d.createElement('script');s.src='fb.js';s.onload=go;s.onerror=function(){loading=null;ko(new Error('reseau'))};d.head.appendChild(s)});
+  if(W.CadreumFB)return go();var s=d.createElement('script');s.src=CBASE+'fb.js';s.onload=go;s.onerror=function(){loading=null;ko(new Error('reseau'))};d.head.appendChild(s)});
  return loading}
 function user(){return load().then(function(){return new Promise(function(ok){var off=X.onAuthStateChanged(auth,function(u){off();ok(u)})})})}
 
 /* ---- ce qui voyage d'un appareil à l'autre ---- */
-var SKIP=/^(pc-bat-|pc-upd|pc-gc|pc-push|pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
+var SKIP=/^(pc-amis-tab|pc-lang|pc-bat-|pc-upd|pc-gc|pc-push|pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
 function mine(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(/^pc-/.test(k)||/^cadreum-frise/.test(k))&&!SKIP.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
 function num(v){return v!=null&&v!==''&&isFinite(v)?+v:null}
 function obj(v){try{var o=JSON.parse(v);return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
@@ -34,6 +34,7 @@ function merge(a,b){if(!b)return a;
 function apply(m,loc){var ch=false;for(var k in m)if(loc[k]!==m[k]){ls(k,m[k]);ch=true}return ch}
 
 var busy=null;
+W.addEventListener('pc-av',function(){if(me()){clearTimeout(tm);tm=setTimeout(function(){sync().catch(function(){})},800)}});
 function sync(){if(busy)return busy;
  busy=user().then(function(u){if(!u){if(me())ls(K,null);return false}
   var r=X.ref(db,'users/'+u.uid);
@@ -88,7 +89,7 @@ function card(el){style();var a=me();el.classList.add('ac');
    signIn().then(function(ch){pushInit(true);if(ch&&W.PC_HUB){location.reload();return}card(el)},function(e){b.disabled=false;m.textContent=oops(e)})};
   return}
  var t=a.sync?'Progression synchronisée.':'Synchronisation…';
- el.innerHTML='<div class="acu"><i>'+esc((a.name||a.email||'?').trim().charAt(0).toUpperCase())+'</i><div><b>'+esc(a.name||'Connecté')+'</b><small>'+esc(a.email)+'</small></div></div>'
+ el.innerHTML='<div class="acu">'+(W.PC_AV&&W.PC_AV.mine()?'<i style="background:none;overflow:hidden">'+W.PC_AV.svg(W.PC_AV.mine(),40)+'</i>':'<i>'+esc((a.name||a.email||'?').trim().charAt(0).toUpperCase())+'</i>')+'<div><b>'+esc(a.name||'Connecté')+'</b><small>'+esc(a.email)+'</small></div></div>'
   +'<small class="acs">Connecté avec Google. '+t+'</small>'+(PN?'<small class="acs acn"></small>':'')
   +'<div class="acb acl"><button type="button" class="aco">Se déconnecter</button><button type="button" class="acd">Supprimer mon compte</button></div><p class="acm" aria-live="polite"></p>';
  var m=el.querySelector('.acm');notifRow(el.querySelector('.acn'));
@@ -120,11 +121,16 @@ function watch(){['gend','fend'].forEach(function(id){var e=d.getElementById(id)
 var AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function dN(){var t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(2026,11,17))/864e5)+1}
 function pname(){var n=(ls('cadreum-frise-nom')||'').trim();if(!n||/^joueur$/i.test(n))n=((me()||{}).name||'').split(' ')[0];return (n||'Joueur').slice(0,24)}
+function ymd(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function mon(back){var t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()-(t.getDay()+6)%7-(back||0));return ymd(t)}
 function profile(){var P=W.PC||{},xp=num(ls('pc-xp'))||0,L=P.lvl?P.lvl(xp):1,run=0,j=null;
  try{run=(P.run?P.run():{}).s||0}catch(e){}try{j=JSON.parse(ls('cadreum-frise-jour')||'null')}catch(e){}
  var o={name:pname(),xp:xp,lvl:L,title:P.title?P.title(L):'',run:run,games:num(ls('pc-games'))||0,t:X.serverTimestamp()};
  if(j&&j.n)o.jour={n:j.n,won:!!j.won,placed:j.placed||0,score:j.score||0};
- var c=(me()||{}).code;if(c)o.code=c;return o}
+ var HI={};try{HI=JSON.parse(ls('pc-hist')||'{}')||{}}catch(e){}var M0=mon(0),M1=mon(7),wx=0,wn=0,px=0;
+ for(var k in HI){var h=HI[k]||{};if(k>=M0){wx+=+h.x||0;wn+=+h.n||0}else if(k>=M1)px+=+h.x||0}
+ o.wk={d:M0,x:wx,n:wn};o.wp={d:M1,x:px};
+ var c=(me()||{}).code;if(c)o.code=c;var av=W.PC_AV&&W.PC_AV.mine();if(av)o.av=av;return o}
 function pushProfile(u){return X.set(X.ref(db,'profiles/'+u.uid),profile())}
 function code(u){var a=me()||{};if(a.code)return Promise.resolve(a.code);
  return X.get(X.ref(db,'profiles/'+u.uid+'/code')).then(function(s){if(s.val())return s.val();
@@ -150,9 +156,9 @@ var css2='.am .amc{display:flex;align-items:center;justify-content:space-between
 +'.am .amf input::placeholder{letter-spacing:0;text-transform:none;font-weight:500;color:#77777c}'
 +'.am .amh{margin:22px 2px 10px;font:700 12px Archivo,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8d8d92}'
 +'.am .amr{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#1b1d21;margin-top:8px}.am .amr span{flex:1;font-size:14.5px;color:#e4e4e8}.am .amr .no{background:rgba(255,255,255,.08);color:#e4e4e8}'
-+'.am .aml{display:grid;gap:8px}.am .amp{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#17191c;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.06)}'
++'.am .amk{display:flex;align-items:center;justify-content:space-between;gap:10px}.am .amt{display:flex;gap:4px;padding:3px;border-radius:999px;background:#17191c;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);text-transform:none;letter-spacing:0}.am .amt button{padding:6px 11px;border-radius:999px;font:700 12.5px Archivo,sans-serif;color:#a9a9af;background:none}.am .amt button[aria-selected="true"]{background:#c8ff2e;color:#0a0a0a}'+'.am .amw{display:block;font-size:12.5px;color:#8d8d92;margin:-2px 0 2px}.am .amlw{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:16px;background:linear-gradient(90deg,rgba(255,210,63,.16),rgba(255,210,63,.04));box-shadow:inset 0 0 0 1.5px rgba(255,210,63,.35);font-size:14px;color:#f2e7c4}.am .amlw b{color:#ffd23f}'+'.am .amp.top1 .rk{color:#ffd23f}.am .amp.top2 .rk{color:#d8dce3}.am .amp.top3 .rk{color:#e3a06a}'+'.am .aml{display:grid;gap:8px}.am .amp{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#17191c;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.06)}'
 +'.am .amp.me{box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.45)}.am .amp .rk{width:18px;font:400 18px Anton,sans-serif;color:#77777c;text-align:center}'
-+'.am .amp i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#2b2e35;color:#fff;font:400 20px Anton,sans-serif;font-style:normal}.am .amp.me i{background:#c8ff2e;color:#0a0a0a}'
++'.am .amp i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#2b2e35;color:#fff;font:400 20px Anton,sans-serif;font-style:normal}.am .aml[hidden]{display:none}.am .amp.me i{background:#c8ff2e;color:#0a0a0a}.am .amp i.pav,.am .amp.me i.pav{background:none;overflow:hidden}.am .amp.me i.pav{box-shadow:0 0 0 2px #c8ff2e}'
 +'.am .amp .ab{flex:1;min-width:0}.am .amp .ab b{display:block;font-size:15.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.am .amp .ab small{display:block;margin:2px 0 0;font-size:12.5px;color:#a9a9af}'
 +'.am .amp .ax{text-align:right}.am .amp .ax b{display:block;font:400 20px/1 Anton,sans-serif;color:#fff}.am .amp .ax small{margin:3px 0 0;font-size:12px}'
 +'.am .amp .fj{display:inline-block;white-space:nowrap;margin-top:4px;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.07);color:#a9a9af}.am .amp .fj.ok{background:rgba(200,255,46,.14);color:#c8ff2e}'
@@ -160,7 +166,7 @@ var css2='.am .amc{display:flex;align-items:center;justify-content:space-between
 +'.am .amp.wait{opacity:.7}.am .ame{padding:18px;border-radius:18px;background:#17191c;color:#a9a9af;font-size:14px;line-height:1.45;text-align:center}';
 
 function share(c){var url='https://cadreum.fr/jeux/app/index.html#ami='+c,t='Ajoute-moi dans Moteur !, le jeu de cinéma de cadreum. Mon code ami : '+c;
- if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share({title:'Moteur !',text:t,url:url}).catch(function(){});
+ if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share((W.PC_shareFix||Object)({title:'Moteur !',text:t,url:url})).catch(function(){});
  if(navigator.share)return navigator.share({title:'Moteur !',text:t,url:url}).catch(function(){});
  if(navigator.clipboard)return navigator.clipboard.writeText(t+'\n'+url)}
 
@@ -183,14 +189,24 @@ function friends(el){style();if(!d.getElementById('am-css')){var s=d.createEleme
   if(D.req.length){h+='<div class="amh">Demandes reçues</div>';D.req.forEach(function(r){h+='<div class="amr" data-u="'+esc(r.uid)+'"><span><b>'+esc(r.name)+'</b> veut t’ajouter</span><button type="button" class="ok">Accepter</button><button type="button" class="no">Refuser</button></div>'})}
   h+=invSection(IV)+SEC.h;
   if(D.list.some(function(x){return x.p}))h+='<div class="amfr"><div><b>La frise <span>à plusieurs</span></b><small>Crée une salle : tes amis reçoivent l’invitation ici, dans leur onglet Amis, et vous jouez en direct.</small></div><button type="button" class="go">Créer une salle</button></div>';
-  h+='<div class="amh">Classement</div><div class="aml">';
-  rows.forEach(function(p,i){var j=p.jour,fj=j&&j.n===T?'<span class="fj ok">Frise du jour : '+(j.won?'10/10':(j.placed||0)+'/10')+'</span>':'<span class="fj">Frise du jour : à jouer</span>';
-   h+='<div class="amp'+(p.me?' me':'')+'" data-u="'+esc(p.uid)+'"><span class="rk">'+(i+1)+'</span><i>'+esc((p.name||'?').charAt(0).toUpperCase())+'</i><div class="ab"><b>'+esc(p.me?'Toi':p.name)+'</b><small>Niv. '+(p.lvl||1)+(p.title?' · '+esc(p.title):'')+(!p.me&&tally(U,DF||[],p.uid)?' · Défis '+tally(U,DF||[],p.uid):'')+'</small><small>'+(p.games||0)+' partie'+((p.games||0)>1?'s':'')+(p.run?' · '+p.run+' j d’affilée':'')+'</small>'+fj+'</div>'
-    +'<div class="ax"><b>'+(p.xp||0).toLocaleString('fr-FR')+'</b><small>XP</small></div>'+(p.me?'':'<button type="button" class="x" aria-label="Retirer">×</button>')+'</div>'});
+  var M0=mon(0),M1=mon(7),wkx=function(p){return p.wk&&p.wk.d===M0?(+p.wk.x||0):0},lwx=function(p){return p.wp&&p.wp.d===M1?(+p.wp.x||0):(p.wk&&p.wk.d===M1?(+p.wk.x||0):0)};
+  var left=Math.max(1,7-((new Date().getDay()+6)%7));
+  var rowH=function(p,i,val,lab){var j=p.jour,fj=j&&j.n===T?'<span class="fj ok">Frise du jour : '+(j.won?'10/10':(j.placed||0)+'/10')+'</span>':'<span class="fj">Frise du jour : à jouer</span>';
+   return '<div class="amp'+(p.me?' me':'')+(i<3&&val>0?' top'+(i+1):'')+'" data-u="'+esc(p.uid)+'"><span class="rk">'+(i+1)+'</span>'+(W.PC_AV&&W.PC_AV.has(p.av)?'<i class="pav">'+W.PC_AV.svg(p.av,42)+'</i>':'<i>'+esc((p.name||'?').charAt(0).toUpperCase())+'</i>')+'<div class="ab"><b>'+esc(p.name||'Toi')+'</b><small>Niv. '+(p.lvl||1)+(p.title?' · '+esc(p.title):'')+(!p.me&&tally(U,DF||[],p.uid)?' · Défis '+tally(U,DF||[],p.uid):'')+'</small><small>'+(p.games||0)+' partie'+((p.games||0)>1?'s':'')+(p.run?' · '+p.run+' j d’affilée':'')+'</small>'+fj+'</div>'
+    +'<div class="ax"><b>'+val.toLocaleString('fr-FR')+'</b><small>'+lab+'</small></div>'+(p.me?'':'<button type="button" class="x" aria-label="Retirer">×</button>')+'</div>'};
+  var wkR=rows.slice().sort(function(a,b){return wkx(b)-wkx(a)||(b.xp||0)-(a.xp||0)}),allR=rows.slice().sort(function(a,b){return (b.xp||0)-(a.xp||0)});
+  var lw=rows.slice().sort(function(a,b){return lwx(b)-lwx(a)})[0],tab=ls('pc-amis-tab')==='all'?'all':'wk';
+  h+='<div class="amh amk"><span>Classement</span><span class="amt" role="tablist"><button type="button" role="tab" data-t="wk" aria-selected="'+(tab==='wk')+'">Cette semaine</button><button type="button" role="tab" data-t="all" aria-selected="'+(tab==='all')+'">Au total</button></span></div>';
+  h+='<div class="aml" data-p="wk"'+(tab==='wk'?'':' hidden')+'><small class="amw">Remis à zéro chaque lundi · encore '+left+' j</small>';
+  if(rows.length>1&&lw&&lwx(lw)>0)h+='<div class="amlw"><b>🏆</b><span>'+esc('La semaine dernière : '+lw.name+', '+lwx(lw).toLocaleString('fr-FR')+' XP')+'</span></div>';
+  wkR.forEach(function(p,i){h+=rowH(p,i,wkx(p),'XP')});
+  h+='</div><div class="aml" data-p="all"'+(tab==='all'?'':' hidden')+'>';
+  allR.forEach(function(p,i){h+=rowH(p,i,p.xp||0,'XP')});
   h+='</div>';
   if(wait.length){h+='<div class="amh">Invitations envoyées</div><div class="aml">';wait.forEach(function(x){h+='<div class="amp wait" data-u="'+esc(x.uid)+'"><i>?</i><div class="ab"><b>Code '+esc(att[x.uid]||'')+'</b><small>En attente de son accord</small></div><button type="button" class="x" aria-label="Annuler">×</button></div>'});h+='</div>'}
   if(rows.length<2&&!wait.length)h+='<div class="ame" style="margin-top:12px">Pas encore d’amis. Partage ton code : dès qu’un ami accepte, vous voyez vos niveaux, vos séries et votre frise du jour.</div>';
   el.innerHTML=h;var m=el.querySelector('.acm'),inp=el.querySelector('#amin');
+  [].forEach.call(el.querySelectorAll('.amt button'),function(bt){bt.onclick=function(){var t=bt.dataset.t;ls('pc-amis-tab',t);[].forEach.call(el.querySelectorAll('.amt button'),function(x){x.setAttribute('aria-selected',String(x.dataset.t===t))});[].forEach.call(el.querySelectorAll('.aml[data-p]'),function(x){x.hidden=x.dataset.p!==t})}});
   el.querySelector('.sh').onclick=function(){share(c)};
   var fg=el.querySelector('.amfr .go');if(fg)fg.onclick=function(){location.href='frise.html#inviter'};
   [].forEach.call(el.querySelectorAll('.dfr button[data-r]'),function(b){b.onclick=function(){b.disabled=true;joinInv(U,{uid:b.getAttribute('data-f'),room:b.getAttribute('data-r')})}});
@@ -220,7 +236,7 @@ function loadDefis(u){return X.get(X.ref(db,'mydefis/'+u.uid)).then(function(s){
 function verdict(D,meUid){var mine=D.from===meUid?D.s1:D.s2,his=D.from===meUid?D.s2:D.s1;if(!mine||!his)return null;return mine.score>his.score?'g':mine.score<his.score?'p':'e'}
 function defiLink(D){return 'https://cadreum.fr/jeux/app/'+D.game+'.html?defi='+D.id}
 function tell(D){var t=D.fromName+' te défie sur Moteur ! ('+(GN[D.game]||D.game)+') : '+pts(D.s1)+' à battre. Relève le défi :';
- var url=defiLink(D);if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share({title:'Moteur !',text:t,url:url}).catch(function(){});
+ var url=defiLink(D);if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share((W.PC_shareFix||Object)({title:'Moteur !',text:t,url:url})).catch(function(){});
  if(navigator.share)return navigator.share({title:'Moteur !',text:t,url:url}).catch(function(){});if(navigator.clipboard)return navigator.clipboard.writeText(t+' '+url)}
 
 var css3='.dsh{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}.dsh>div{width:min(520px,100%);max-height:80vh;overflow:auto;padding:20px 16px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#141518;text-align:left}'
@@ -366,7 +382,7 @@ function shareLink(R,m){if(!R||!W.PC||PC.seedVal==null)return;var n=pname();
  var url=linkUrl(R),t=n+' fait '+pts(R)+' à '+lab({game:page(),mode:R.mode})+' sur Moteur !, le jeu de cinéma de cadreum. Bats mon score : même partie, une seule tentative.';
  track('defi-lien/envoye/'+page());
  var done=function(x){if(m)m.textContent=x};
- if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share({title:'Bats mon score',text:t,url:url}).catch(function(){});
+ if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share((W.PC_shareFix||Object)({title:'Bats mon score',text:t,url:url})).catch(function(){});
  if(navigator.share)return navigator.share({title:'Bats mon score',text:t,url:url}).catch(function(){});
  if(navigator.clipboard)return navigator.clipboard.writeText(t+' '+url).then(function(){done('Lien copié. Colle-le dans WhatsApp, Instagram ou un SMS.')},function(){done(url)});done(url)}
 function linkBoot(){var mt=location.search.match(/[?&]bat=([A-Za-z0-9_-]{8,2000})/);if(!mt)return;var menu=d.getElementById('gmenu')||d.getElementById('fmenu');if(!menu)return;style3();

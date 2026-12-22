@@ -688,4 +688,6 @@
   <url><loc>https://cadreum.fr/critiques/le-chat-chapeaute.html</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://cadreum.fr/critiques/img/le-chat-chapeaute.webp</image:loc></image:image></url>
   <url><loc>https://cadreum.fr/en/critiques/le-chat-chapeaute.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cadreum.fr/es/critiques/le-chat-chapeaute.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cadreum.fr/en/jeux/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cadreum.fr/es/jeux/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>

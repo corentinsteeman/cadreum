@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moteur ! · les jeux de cinéma de cadreum</title>
 <meta name="description" content="Moteur !, l’appli de jeux de cinéma de cadreum : La frise, Qui a filmé ça ?, Six degrés, Passeport et quatre autres jeux. Gratuit, sans compte, sans publicité. Sur Android ou dans le navigateur.">
-<link rel="canonical" href="https://cadreum.fr/jeux/">
+<link rel="canonical" href="https://cadreum.fr/jeux/"><link rel="alternate" hreflang="fr" href="https://cadreum.fr/jeux/"><link rel="alternate" hreflang="en" href="https://cadreum.fr/en/jeux/"><link rel="alternate" hreflang="es" href="https://cadreum.fr/es/jeux/"><link rel="alternate" hreflang="x-default" href="https://cadreum.fr/jeux/">
 <meta name="theme-color" content="#15191d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=moteur1">
@@ -31,7 +31,7 @@ html{background:#0b0c0e;color:#fff;-webkit-text-size-adjust:100%}
 body{font:400 16px/1.5 Archivo,system-ui,sans-serif;background:radial-gradient(90% 60% at 50% -10%,#2d3740 0%,#15191d 45%,#0b0c0e 100%) no-repeat;min-height:100vh;overflow-x:clip}
 a{color:inherit}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}@media(max-width:600px){.top{flex-wrap:wrap;row-gap:12px}.top .lang{order:2;margin-left:auto!important}.top nav{order:3;width:100%;display:flex;justify-content:space-between}.top nav a{margin-left:0!important}}
 .logo{font:400 26px/1 Anton,Impact,sans-serif;text-decoration:none;letter-spacing:.01em}.logo span{color:#2b4bff}
 .top nav a{font-weight:700;font-size:14px;color:#b3b3b8;text-decoration:none;margin-left:18px}.top nav a:hover{color:#fff}.top nav a[aria-current]{color:#c8ff2e}
 .hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,6vw,64px) 0 clamp(28px,5vw,56px)}
@@ -89,7 +89,7 @@ button.b{border:0;cursor:pointer}
 </head>
 <body>
 <div class="w">
-<header class="top"><a class="logo" href="../index.html">CADRE<span>UM</span></a><nav><a href="../critiques.html">Critiques</a><a href="../cineastes.html">Cinéastes</a><a href="../dossiers.html">Dossiers</a><a href="index.html" aria-current="page">Jeu</a></nav></header>
+<header class="top"><a class="logo" href="../index.html">CADRE<span>UM</span></a><nav><a href="../critiques.html">Critiques</a><a href="../cineastes.html">Cinéastes</a><a href="../dossiers.html">Dossiers</a><a href="index.html" aria-current="page">Jeu</a></nav><span class="lang notranslate" translate="no" aria-label="Langue / Language / Idioma" style="display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;font:700 12px Archivo,sans-serif;letter-spacing:.06em;margin-left:16px;flex-shrink:0"><a class=on hreflang="fr" lang="fr" href="index.html" style="color:#0a0a0a;background:#fff;text-decoration:none;padding:6px 10px;line-height:1">FR</a><a hreflang="en" lang="en" href="../en/jeux/index.html" style="color:#fff;background:transparent;text-decoration:none;padding:6px 10px;line-height:1">EN</a><a hreflang="es" lang="es" href="../es/jeux/index.html" style="color:#fff;background:transparent;text-decoration:none;padding:6px 10px;line-height:1">ES</a></span></header>
 <section class="hero">
  <img src="icon-maskable-512.png?v=moteur1" width="512" height="512" alt="Icône de l’appli Moteur !">
  <div>
@@ -100,7 +100,7 @@ button.b{border:0;cursor:pointer}
    <a class="b b1" href="moteur.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Télécharger pour Android</a>
    <button type="button" class="b b2" id="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Installer sur iPhone</button>
   </div>
-  <p class="fine">Gratuit · sans publicité · compte facultatif · Android 7 et plus (APK de 6,7&nbsp;Mo) · iPhone et iPad par Safari</p>
+  <p class="fine">Gratuit · sans publicité · compte facultatif · Android 7 et plus (APK de 7,1&nbsp;Mo) · iPhone et iPad par Safari</p>
  </div>
 </section>
 <a class="day" href="app/frise.html#jour" style="text-decoration:none"><div><b>La frise <span>du jour</span></b><p>Dix films, trois vies. La même frise pour tout le monde, une nouvelle chaque matin.</p></div><span class="b b1" style="height:52px;font-size:20px">Jouer</span></a>
@@ -133,13 +133,17 @@ button.b{border:0;cursor:pointer}
 <a class="g" href="app/passeport.html" style="--ac:#ff9a9a;--bg:#5c1a1f"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><rect x="18" y="8" width="50" height="70" rx="7" fill="#7a1f27"/><rect x="18" y="8" width="50" height="70" rx="7" fill="none" stroke="#ff9a9a" stroke-opacity=".5" stroke-width="1.5"/><circle cx="43" cy="36" r="13" fill="none" stroke="#ffd23f" stroke-width="2.5"/><path d="M30 36h26M43 23c-6 7-6 19 0 26M43 23c6 7 6 19 0 26" fill="none" stroke="#ffd23f" stroke-width="2"/><rect x="28" y="58" width="30" height="4" rx="2" fill="#ffd23f"/><g transform="rotate(-14 62 62)"><rect x="48" y="52" width="30" height="18" rx="4" fill="none" stroke="#c8ff2e" stroke-width="2.5"/><text x="63" y="65" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="10" fill="#c8ff2e">OK</text></g></svg><div class="gt"><span class="gk">Carte du monde</span><h3>Passeport</h3><p>De quel pays vient ce cinéaste&nbsp;?</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
 </div>
 <p class="fine" style="margin-top:14px"><a href="app/index.html" style="color:#c8ff2e;font-weight:700;text-decoration:none">Tes défis du jour, ton niveau et tes stats →</a></p>
+<p class="fine" style="margin-top:8px">Une date fausse ou une coquille dans une question&nbsp;? <a href="#" data-signal style="color:#fff;text-underline-offset:3px">Signaler une erreur</a></p>
+<div class="h" id="compte"><h2>Ton compte</h2><span>Facultatif et gratuit</span></div>
+<p class="fine" style="margin:0 0 14px;max-width:640px">Joue sans compte si tu veux. Avec un compte Google, ton niveau, tes records et tes séries sont gardés en ligne : tu les retrouves sur cet ordinateur, sur ton téléphone et dans l’appli.</p>
+<div id="acct" style="max-width:520px"></div>
 <div class="h"><h2>Installer Moteur&nbsp;! sur Android</h2><span>En attendant le Google Play</span></div>
 <div class="how">
  <div class="st"><i>1</i><b>Télécharge le fichier</b><p>Touche « Télécharger pour Android » depuis ton téléphone. Le fichier s’appelle moteur.apk.</p></div>
  <div class="st"><i>2</i><b>Ouvre-le</b><p>Android demande d’autoriser l’installation depuis ton navigateur : accepte pour ce fichier.</p></div>
  <div class="st"><i>3</i><b>Joue</b><p>L’icône Moteur&nbsp;! apparaît sur ton écran d’accueil. Les mises à jour s’installent par-dessus, sans perdre ta progression.</p></div>
 </div>
-<footer><span>Moteur&nbsp;! est une appli de <a href="/">cadreum</a>, revue belge de critique de cinéma · <a href="https://www.instagram.com/cs.cadreum/">@cs.cadreum</a></span><span><a href="confidentialite.html">Confidentialité</a> · <a href="mailto:corentinsteeman@gmail.com">Contact</a></span></footer>
+<footer><span>Moteur&nbsp;! est une appli de <a href="/">cadreum</a>, revue belge de critique de cinéma · <a href="https://www.instagram.com/cs.cadreum/">@cs.cadreum</a></span><span><a href="confidentialite.html">Confidentialité</a> · <a href="#" data-signal>Signaler une erreur</a> · <a href="mailto:corentinsteeman@gmail.com">Contact</a></span></footer>
 </div>
 <div class="ios" id="iosm" hidden role="dialog" aria-modal="true" aria-labelledby="iosh"><div class="sh">
 <h3 id="iosh">Moteur&nbsp;! <span>sur iPhone</span></h3>
@@ -161,5 +165,6 @@ m.addEventListener('click',function(e){if(e.target===m)close()});document.addEve
 if(location.hash==='#iphone')open()})();</script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){})}</script>
+<script src="app/compte.js" defer></script><script src="app/signal.js" defer></script>
 </body>
 </html>

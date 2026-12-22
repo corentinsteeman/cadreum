@@ -57,7 +57,7 @@ PC.notif={
     for(var d=0;d<14;d++){var t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,H,0,0);if(t<=now||(d===0&&doneToday()))continue;var n=dN(t);
      var body=first&&run.s>=2&&d<=1?'Ta série de '+run.s+' jours est en jeu. Dix films, trois vies.':BODY[n%BODY.length];first=false;
      L.push({id:7100+d,channelId:'quotidien',title:'La frise n°'+n+' est arrivée',body:body,schedule:{at:t,allowWhileIdle:true},smallIcon:'ic_stat_pleincadre',iconColor:'#C8FF2E',extra:{go:'frise.html#jour'}})}
-    return LN.schedule({notifications:L}).then(function(){return 'ok'})})}).catch(function(){return 'err'})}};
+    return LN.schedule({notifications:window.PC_shareFix?L.map(window.PC_shareFix):L}).then(function(){return 'ok'})})}).catch(function(){return 'err'})}};
 if(NATIVE&&LN){
  try{LN.createChannel({id:'quotidien',name:'La frise du jour',description:'Un rappel par jour quand la nouvelle frise arrive',importance:4,visibility:1,vibration:true}).catch(function(){})}catch(e){}
  LN.addListener('localNotificationActionPerformed',function(a){var g=a&&a.notification&&a.notification.extra&&a.notification.extra.go;if(g&&PC.go)PC.go(g)});
@@ -94,8 +94,8 @@ if(NATIVE&&P.Share){
     if(o.files&&o.files.length&&P.Filesystem){var f=o.files[0];
       return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(f)})
       .then(function(b64){return P.Filesystem.writeFile({path:(f.name||'moteur.png'),data:b64,directory:'CACHE'})})
-      .then(function(w){return P.Share.share({files:[w.uri],text:o.text||'',dialogTitle:'Partager'})})}
-    return P.Share.share({title:o.title,text:o.text,url:o.url,dialogTitle:'Partager'})};
+      .then(function(w){return P.Share.share((window.PC_shareFix||Object)({files:[w.uri],text:o.text||'',dialogTitle:'Partager'}))})}
+    return P.Share.share((window.PC_shareFix||Object)({title:o.title,text:o.text,url:o.url,dialogTitle:'Partager'}))};
   try{Object.defineProperty(navigator,'share',{configurable:true,writable:true,value:share})}catch(e){}
   try{Object.defineProperty(navigator,'canShare',{configurable:true,writable:true,value:function(){return true}})}catch(e){}
 }
@@ -145,13 +145,18 @@ var QP={
 var QG=['frise','quiz','six','pass','pm','duel','intrus','auteur'],QX=['play4','great'],QR=40,QALL=60;
 function today(){var D=J('pc-day');var d0=day();if(!D||D.d!==d0){var h=hash(d0);D={d:d0,games:{},n:0,q:[{id:'vary3',p:0},{id:QG[h%QG.length],p:0},{id:QX[(h>>5)%QX.length],p:0}],all:false};ls('pc-day',JSON.stringify(D))}return D}
 PC.today=function(){var D=today();return D.q.map(function(q){var Q=QP[q.id];return{t:Q.t,n:Q.n,p:Math.min(q.p,Q.n),done:q.p>=Q.n,xp:QR}})};
-PC.run=function(){var R=J('pc-run')||{s:0,best:0,last:''};if(R.last!==day()&&R.last!==day(1))R.s=0;return R};
+/* joker : une journée manquée par semaine (lundi-dimanche) ne casse pas la série */
+function wk(ds){var p=String(ds).split('-'),t=new Date(+p[0],+p[1]-1,+p[2]);t.setDate(t.getDate()-(t.getDay()+6)%7);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function jk(){var o=J('pc-joker');return o&&Array.isArray(o.u)?o:{u:[]}}
+function jFree(ds){var w=wk(ds);return !jk().u.some(function(x){return wk(x)===w})}
+PC.joker=function(){var w=wk(day()),u=jk().u.filter(function(x){return wk(x)===w});return{free:!u.length,used:u[0]||null}};
+PC.run=function(){var R=J('pc-run')||{s:0,best:0,last:''};if(R.last!==day()&&R.last!==day(1)){if(R.last===day(2)&&R.s>0&&jFree(day(1)))R.saved=day(1);else R.s=0}return R};
 PC.byGame=function(){return J('pc-xpg')||{}};PC.plays=function(){return J('pc-gpl')||{}};PC.hist=function(){return J('pc-hist')||{}};PC.day=day;
 /* ev = {g: jeu, x: XP de base, r: réussite 0-1, s: score, win} */
 function award(ev){var D=today(),lines=[],base=Math.max(5,Math.round(ev.x||10)),tot=base,first=!D.games[ev.g];
  lines.push([base,GAMES[ev.g]||'Partie']);
  var R=J('pc-run')||{s:0,best:0,last:''},d0=day();
- if(D.n===0){if(R.last===day(1))R.s++;else if(R.last!==d0)R.s=1;R.last=d0;R.best=Math.max(R.best||0,R.s);ls('pc-run',JSON.stringify(R));tot+=20;lines.push([20,'Première séance du jour'])}
+ if(D.n===0){if(R.last===day(1))R.s++;else if(R.last===day(2)&&R.s>0&&jFree(day(1))){var JK=jk();JK.u=JK.u.concat(day(1)).slice(-30);ls('pc-joker',JSON.stringify(JK));R.s++;lines.push([0,'Joker : ta série est sauvée'])}else if(R.last!==d0)R.s=1;R.last=d0;R.best=Math.max(R.best||0,R.s);ls('pc-run',JSON.stringify(R));tot+=20;lines.push([20,'Première séance du jour'])}
  else if(first){tot+=10;lines.push([10,'Nouveau jeu du jour'])}
  if(R.s>1){var m=Math.round(base*Math.min(.3,(R.s-1)*.05));if(m>0){tot+=m;lines.push([m,'Série de '+R.s+' jours'])}}
  D.games[ev.g]=(D.games[ev.g]||0)+1;D.n++;
@@ -169,7 +174,7 @@ function lvChip(){var x=+ls('pc-xp')||0,L=lvl(x),f=(x-PC.base(L))/(PC.need(L)-PC
 function refreshChip(){var c=d.querySelector('.pclv');if(c)c.outerHTML=lvChip()}
 function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),b0=PC.base(L),b1=PC.need(L),f0=L>L0?0:(xp0-b0)/(b1-b0),f1=(xp-b0)/(b1-b0);
  var t=d.createElement('div');t.className='pc-gain';
- t.innerHTML='<div class="pc-gh"><b>+'+tot+' XP</b><span>Niveau '+L+' · '+title(L)+'</span></div><div class="pc-gb"><i style="width:'+Math.round(f0*100)+'%"></i></div><ul>'+lines.map(function(l,i){return '<li style="animation-delay:'+(250+i*130)+'ms"><span>'+l[1]+'</span><em>+'+l[0]+'</em></li>'}).join('')+'</ul>';
+ t.innerHTML='<div class="pc-gh"><b>+'+tot+' XP</b><span>Niveau '+L+' · '+title(L)+'</span></div><div class="pc-gb"><i style="width:'+Math.round(f0*100)+'%"></i></div><ul>'+lines.map(function(l,i){return '<li style="animation-delay:'+(250+i*130)+'ms"><span>'+l[1]+'</span><em>'+(l[0]?'+'+l[0]:'🃏')+'</em></li>'}).join('')+'</ul>';
  B.appendChild(t);requestAnimationFrame(function(){t.classList.add('on');setTimeout(function(){t.querySelector('.pc-gb i').style.width=Math.round(f1*100)+'%'},350)});
  var close=function(){t.classList.remove('on');setTimeout(function(){t.remove()},400)};t.onclick=close;setTimeout(close,2600+lines.length*500);
  if(done.length)setTimeout(function(){tap('MEDIUM')},700);
