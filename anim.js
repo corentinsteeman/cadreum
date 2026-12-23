@@ -7,6 +7,7 @@ var me=d.currentScript||d.querySelector('script[src$="anim.js"]');
 var root=me?(me.getAttribute('src')||'').replace(/anim\.js.*$/,''):'';
 var E='cubic-bezier(.2,.7,.2,1)';
 var css='@media(max-width:700px){.hero .kicker{margin-bottom:.9em!important}.hero.has-still .bg{clip-path:inset(0 0 2px 0);transform:none!important}.hero.has-still::after{height:calc(56.25vw + 3px)!important;background:linear-gradient(0deg,#0a0a0a 0%,#0a0a0a 4%,rgba(10,10,10,0) 50%)!important}}'
++'@media(min-width:701px) and (max-width:980px){nav .links{gap:14px!important}nav .srch{max-width:130px!important}nav .srch input{width:100%!important;min-width:0!important}}'
 +'.a-prog{position:fixed;top:0;left:0;right:0;height:3px;background:#c8ff2e;transform-origin:0 50%;transform:scaleX(0);z-index:1000;pointer-events:none}'
 +'.rv{opacity:0;transform:translateY(28px);transition:opacity .7s '+E+',transform .8s '+E+'!important;transition-delay:var(--rd,0s)!important}'
 +'.rv.in{opacity:1;transform:none}'
@@ -52,7 +53,6 @@ var css='@media(max-width:700px){.hero .kicker{margin-bottom:.9em!important}.her
 +'@media (max-width:760px){nav{transition:transform .35s '+E+'}nav.a-nh{transform:translateY(-100%)}}'
 +'.a-back.hid{transform:translateY(80px);opacity:0;pointer-events:none}'
 +'@media (prefers-reduced-motion:reduce){.a-tick{overflow-x:auto}.a-tick .tr{animation:none}#mastTitle span{animation:none}.hero .bg{animation:none}}';
-if(/\/dossiers\//.test(location.pathname))css+='@media(max-width:700px){header.hero{position:relative}header.hero::before{content:"";position:absolute;inset:0;background:rgba(10,10,10,.6);pointer-events:none}header.hero>.wrap{position:relative}}';
 var st=d.createElement('style');st.id='anim-css';st.textContent=css;d.head.appendChild(st);
 
 /* 1. Barre de progression de lecture */
@@ -62,7 +62,7 @@ addEventListener('scroll',function(){if(!pt){pt=true;requestAnimationFrame(prog)
 
 /* 1b. Bouton retour (toutes les pages sauf l'accueil) */
 if(!d.querySelector('header.mast')){
-  var bk=d.createElement('button');bk.type='button';bk.className='a-back';bk.setAttribute('aria-label','Revenir à la page précédente');bk.innerHTML='<b>←</b>Retour';
+  var bk=d.createElement('button');bk.type='button';bk.className='a-back';var bl=(d.documentElement.lang||'fr').slice(0,2),bt={en:['Back','Back to the previous page'],es:['Volver','Volver a la página anterior']}[bl]||['Retour','Revenir à la page précédente'];bk.setAttribute('aria-label',bt[1]);bk.innerHTML='<b>←</b>'+bt[0];if(innerWidth<=760||/\/(dossiers|cineastes)|\/critiques(\.html)?$/.test(location.pathname)){/* dosBack */var bv=function(){var c=scrollY<260;bk.style.opacity=c?'0':'';bk.style.visibility=c?'hidden':''};addEventListener('scroll',bv,{passive:true});bv()}
   bk.addEventListener('click',function(){var r=d.referrer,same=false;try{same=r&&new URL(r).origin===location.origin}catch(e){}
     if(same&&history.length>1){history.back();return}
     var m=location.pathname.match(/\/(critiques|cineastes|dossiers)\/[^\/]+$/);location.href=root+(m?m[1]+'.html':'index.html')});
@@ -71,6 +71,12 @@ if(!d.querySelector('header.mast')){
   b.appendChild(bk);
   var ly=scrollY,bt2=false;addEventListener('scroll',function(){if(bt2)return;bt2=true;requestAnimationFrame(function(){bt2=false;var y=scrollY;if(Math.abs(y-ly)>8){bk.classList.toggle('hid',y>ly&&y>300);ly=y}})},{passive:true});
 }
+/* 0. Téléphone : points des carrousels, recherche qui se déplie */
+(function(){var n=d.querySelector('nav .links');if(!n)return;
+['.ug','.cg','.dg'].forEach(function(s){var g=d.querySelector(s);if(!g||innerWidth>760)return;var p=d.createElement('div');p.className='mdots';p.setAttribute('aria-hidden','true');for(var i=0;i<g.children.length;i++)p.appendChild(d.createElement('i'));g.parentNode.insertBefore(p,g.nextSibling);
+var u=function(){var c=g.children,k=0,m=1e9,x0=g.getBoundingClientRect().left+20;for(var i=0;i<c.length;i++){var x=Math.abs(c[i].getBoundingClientRect().left-x0);if(x<m){m=x;k=i}}if(g.scrollLeft>g.scrollWidth-g.clientWidth-6)k=c.length-1;[].forEach.call(p.children,function(e,i){e.classList.toggle('on',i===k)})};g.addEventListener('scroll',u,{passive:true});u()});
+var f=n.querySelector('.srch'),q=f&&f.querySelector('input');if(q)q.addEventListener('input',function(){f.classList.toggle('plein',!!q.value)});
+})();
 /* 1c. Menu qui se cache en descendant sur téléphone */
 var nv=d.querySelector('nav');
 if(nv&&window.matchMedia){

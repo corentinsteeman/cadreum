@@ -124,7 +124,7 @@
   .eh ul.li li::before{content:"— ";color:var(--red)}
   .fc .fq{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--black);background:var(--white);align-self:flex-start;margin:2px 16px 0;padding:4px 8px;border-radius:3px}
   .note-box b{display:block;font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%),url('img/football/hero.webp') center 30%/cover no-repeat}
+  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%)}
   #frise{background:linear-gradient(rgba(10,10,10,.93),rgba(10,10,10,.97)),url('img/football/fond.webp') center/cover fixed}
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -178,6 +178,37 @@
   .lire em{display:block;margin-top:10px;font-size:17px;color:#e9e9e9}
 </style>
 <style id="um-css">.logo .um,.wm .um{color:#0000ff;font-weight:inherit}.wm{font-weight:inherit}</style>
+<style id="dos-hero">
+.hero{padding:0!important;background:#0a0a0a!important;position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,40vw,580px);padding-top:clamp(36px,4vw,64px);padding-bottom:clamp(36px,4vw,64px)}
+.hero .wrap>*{max-width:min(54vw,700px)}
+.hero h1,.hero h1[style*="--hs"]{font-size:clamp(44px,5.6vw,88px);line-height:.95;margin:14px 0 20px;overflow-wrap:break-word;hyphens:manual}
+.hero .tagline{flex-direction:column;gap:20px;align-items:flex-start}.hero .tagline em{font-size:clamp(22px,2.3vw,32px);line-height:1.2}
+.hero .hv{position:absolute;inset:0 0 0 auto;width:40%;background:#151515}
+.hero .hv img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.hero .hv.gr{background:#e3263a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .hv.gr b{font:400 calc(74vw/var(--n))/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:3px #0a0a0a;white-space:nowrap}
+.fc .nt{align-self:flex-start;margin:2px 16px 0;font:700 13px/1 'Archivo',sans-serif;color:#0a0a0a;background:#fff;border-radius:3px;padding:5px 8px}
+@media(max-width:800px){.hero .hv{position:static;width:100%;aspect-ratio:16/10}.hero .hv.gr{aspect-ratio:16/7}.hero .hv.gr b{font-size:min(34vw,calc(180vw/var(--n)))}.hero .wrap{min-height:0;padding-top:26px;padding-bottom:32px}.hero .wrap>*{max-width:none}.hero h1,.hero h1[style*="--hs"]{font-size:clamp(38px,11.5vw,68px)}}
+</style>
+<link rel="stylesheet" href="../dossier.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -195,6 +226,7 @@
 </nav>
 
 <header class="hero">
+  <div class="hv gr" aria-hidden="true" style="--n:3"><b>But</b></div>
   <div class="wrap">
     <p class="label">Dossiers · Football mania</p>
     <h1 class="anton">Football <span>mania</span></h1>
@@ -214,36 +246,36 @@
     <div class="shead"><h2 class="anton">Le <i>classement</i></h2><p>Des films, une série et un court métrage.</p></div>
     <div class="eras">
     <article class="era">
-      <div class="eh"><span class="ep anton">Mon préféré</span><h3 class="anton">La trilogie Goal</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Goal! Naissance d'un prodige</span><span class="fy">Le premier volet</span><span class="fn">Santiago Munez, jeune migrant rêvant de football, part à Newcastle pour prouver qu'il a le talent et le courage d'intégrer un grand club.</span></div><div class="fc noimg"><span class="ft">Goal 2</span><span class="fy">La suite</span><span class="fn">Santiago Munez est devenu la star de Newcastle. L'incroyable se produit quand le Real Madrid le recrute !</span></div><div class="fc noimg"><span class="ft">Goal 3</span><span class="fy">La fin</span><span class="fn">Santiago et deux de ses coéquipiers du Real Madrid vont disputer la Coupe du monde 2006 en Allemagne. Mais un terrible accident va bouleverser leur participation.</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Mon préféré</span><h3 class="anton">La trilogie Goal</h3></div>
+      <div class="ef"><div class="fgrid ty"><div class="fc noimg c0" style="--r:3"><span class="ft">Goal! Naissance d'un prodige</span><span class="fy">Le premier volet</span><span class="fn">Santiago Munez, jeune migrant rêvant de football, part à Newcastle pour prouver qu'il a le talent et le courage d'intégrer un grand club.</span></div><div class="fc noimg c1" style="--r:3"><span class="ft">Goal 2</span><span class="fy">La suite</span><span class="fn">Santiago Munez est devenu la star de Newcastle. L'incroyable se produit quand le Real Madrid le recrute !</span></div><div class="fc noimg c2 der" style="--r:3"><span class="ft">Goal 3</span><span class="fy">La fin</span><span class="fn">Santiago et deux de ses coéquipiers du Real Madrid vont disputer la Coupe du monde 2006 en Allemagne. Mais un terrible accident va bouleverser leur participation.</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Cannes 2026</span><h3 class="anton">Deux films présents à Cannes</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">The Match</span><span class="fy">Argentine–Angleterre, 1986</span><span class="fn">Retour sur le quart de finale de la Coupe du monde 1986 au Mexique, joué le 22 juin.</span></div><div class="fc noimg"><span class="ft">Cantona</span><span class="fy">David Tryhorn et Ben Nicholas</span><span class="fn">Considéré comme ingérable et en disgrâce à 25 ans, Éric Cantona trouve sa rédemption à Manchester United sous la direction d'Alex Ferguson, qui canalise son talent.</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Cannes 2026</span><h3 class="anton">Deux films présents à Cannes</h3></div>
+      <div class="ef"><div class="fgrid ty"><div class="fc noimg c0" style="--r:2"><span class="ft">The Match</span><span class="fy">Argentine–Angleterre, 1986</span><span class="fn">Retour sur le quart de finale de la Coupe du monde 1986 au Mexique, joué le 22 juin.</span></div><div class="fc noimg c1" style="--r:2"><span class="ft">Cantona</span><span class="fy">David Tryhorn et Ben Nicholas</span><span class="fn">Considéré comme ingérable et en disgrâce à 25 ans, Éric Cantona trouve sa rédemption à Manchester United sous la direction d'Alex Ferguson, qui canalise son talent.</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Engagés</span><h3 class="anton">Du terrain au monde</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Hors jeu</span><span class="fy">Jafar Panahi, 2006</span><span class="fq">À rattraper</span><span class="fn">L'équipe d'Iran se qualifie pour la Coupe du monde. Malgré l'interdiction faite aux femmes dans les stades, près de 5 000 supportrices s'y rassemblent.</span></div><div class="fc noimg"><span class="ft">My Name Is Joe</span><span class="fy">Ken Loach, 1998</span><span class="fq">Gage de valeur</span><span class="fn">Joe, ancien alcoolique au chômage, s'investit dans une petite équipe de foot de Glasgow.</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Engagés</span><h3 class="anton">Du terrain au monde</h3></div>
+      <div class="ef"><div class="fgrid ty"><div class="fc noimg c0" style="--r:2"><span class="ft">Hors jeu</span><span class="fy">Jafar Panahi, 2006</span><span class="fq">À rattraper</span><span class="fn">L'équipe d'Iran se qualifie pour la Coupe du monde. Malgré l'interdiction faite aux femmes dans les stades, près de 5 000 supportrices s'y rassemblent.</span></div><div class="fc noimg c1" style="--r:2"><span class="ft">My Name Is Joe</span><span class="fy">Ken Loach, 1998</span><span class="fq">Gage de valeur</span><span class="fn">Joe, ancien alcoolique au chômage, s'investit dans une petite équipe de foot de Glasgow.</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Légendes</span><h3 class="anton">Idoles et tribunes</h3><p class="mark">Maradona compte le plus grand nombre de documentaires !</p></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Maradona par Kusturica</span><span class="fy">Emir Kusturica, 2008</span><span class="fn">L'histoire de Diego Maradona, héros sportif, dieu vivant du football, idole déchue et modèle pour des générations.</span></div><div class="fc noimg"><span class="ft">Hooligans</span><span class="fy">Lexi Alexander, 2005</span><span class="fn">Matt part chez sa sœur en Angleterre. Il y découvre la fièvre du football et surtout les supporters qui défendent la réputation de leur club.</span></div></div></div>
+      <div class="eh"><div class="el"><span class="ep anton">Légendes</span><h3 class="anton">Idoles et tribunes</h3></div><div class="er"><p class="mark">Maradona compte le plus grand nombre de documentaires !</p></div></div>
+      <div class="ef"><div class="fgrid ty"><div class="fc noimg c0" style="--r:2"><span class="ft">Maradona par Kusturica</span><span class="fy">Emir Kusturica, 2008</span><span class="fn">L'histoire de Diego Maradona, héros sportif, dieu vivant du football, idole déchue et modèle pour des générations.</span></div><div class="fc noimg c1" style="--r:2"><span class="ft">Hooligans</span><span class="fy">Lexi Alexander, 2005</span><span class="fn">Matt part chez sa sœur en Angleterre. Il y découvre la fièvre du football et surtout les supporters qui défendent la réputation de leur club.</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">L'exploit</span><h3 class="anton">Rien au monde ne me touche plus</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">The Damned United</span><span class="fy">Tom Hooper, 2009</span><span class="fn">En 1974, Brian Clough entraîne pendant 44 jours Leeds United, champion d'Angleterre.</span></div><div class="fc noimg"><span class="ft">Le Ballon d'or</span><span class="fy">Cheik Doukouré, 1994</span><span class="fn">L'ascension d'un jeune garçon guinéen passionné de football, qui quitte son village pour l'Europe et devenir professionnel.</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">L'exploit</span><h3 class="anton">Rien au monde ne me touche plus</h3></div>
+      <div class="ef"><div class="fgrid ty"><div class="fc noimg c0" style="--r:2"><span class="ft">The Damned United</span><span class="fy">Tom Hooper, 2009</span><span class="fn">En 1974, Brian Clough entraîne pendant 44 jours Leeds United, champion d'Angleterre.</span></div><div class="fc noimg c1" style="--r:2"><span class="ft">Le Ballon d'or</span><span class="fy">Cheik Doukouré, 1994</span><span class="fn">L'ascension d'un jeune garçon guinéen passionné de football, qui quitte son village pour l'Europe et devenir professionnel.</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">À voir</span><h3 class="anton">Ces deux films me tentent de fou</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">L'Angoisse du gardien de but au moment du penalty</span><span class="fy">Wim Wenders, 1972</span><span class="fn">Joseph Bloch, gardien de but international, « décroche » lors d'un match à Vienne et se fait expulser. Il erre dans la ville et finit par étrangler une caissière de cinéma avec qui il a passé la nuit.</span></div><div class="fc noimg"><span class="ft">Les Dieux du dimanche</span><span class="fy">Football et Seconde Guerre mondiale</span><span class="fn">La vie des vedettes du football avant, pendant et après la Seconde Guerre mondiale.</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">À voir</span><h3 class="anton">Ces deux films me tentent de fou</h3></div>
+      <div class="ef"><div class="fgrid ty"><div class="fc noimg c0" style="--r:2"><span class="ft">L'Angoisse du gardien de but au moment du penalty</span><span class="fy">Wim Wenders, 1972</span><span class="fn">Joseph Bloch, gardien de but international, « décroche » lors d'un match à Vienne et se fait expulser. Il erre dans la ville et finit par étrangler une caissière de cinéma avec qui il a passé la nuit.</span></div><div class="fc noimg c1" style="--r:2"><span class="ft">Les Dieux du dimanche</span><span class="fy">Football et Seconde Guerre mondiale</span><span class="fn">La vie des vedettes du football avant, pendant et après la Seconde Guerre mondiale.</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Pépites</span><h3 class="anton">L'enfance du foot</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Le Passager</span><span class="fy">Abbas Kiarostami, 1974</span><span class="fn">Qasem préfère jouer au football dans les rues du village plutôt que faire ses devoirs. Quand il apprend que l'équipe nationale joue à Téhéran, il veut aller au match.</span></div><div class="fc noimg"><span class="ft">Baghdad Messi</span><span class="fy">Sahim Omar Kalifa, 2012</span><span class="fq">Court métrage fabuleux</span><span class="fn">En 2009, au Kurdistan, Hamoudi, 10 ans, attend la finale de la Ligue des champions entre le FC Barcelone et Manchester United. Mais la télévision tombe en panne.</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Pépites</span><h3 class="anton">L'enfance du foot</h3></div>
+      <div class="ef"><div class="fgrid ty"><div class="fc noimg c0" style="--r:2"><span class="ft">Le Passager</span><span class="fy">Abbas Kiarostami, 1974</span><span class="fn">Qasem préfère jouer au football dans les rues du village plutôt que faire ses devoirs. Quand il apprend que l'équipe nationale joue à Téhéran, il veut aller au match.</span></div><div class="fc noimg c1" style="--r:2"><span class="ft">Baghdad Messi</span><span class="fy">Sahim Omar Kalifa, 2012</span><span class="fq">Court métrage fabuleux</span><span class="fn">En 2009, au Kurdistan, Hamoudi, 10 ans, attend la finale de la Ligue des champions entre le FC Barcelone et Manchester United. Mais la télévision tombe en panne.</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Série</span><h3 class="anton">La meilleure série de tous les temps</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Olive et Tom</span><span class="fy">Série animée, 1983</span><span class="fn">Jeune footballeur au talent exceptionnel, Olivier joue pour la Newteam. Entraîné par Roberto, une ancienne gloire du foot, il peut rêver aux plus grands trophées.</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Série</span><h3 class="anton">La meilleure série de tous les temps</h3></div>
+      <div class="ef"><div class="fgrid ty une"><div class="fc noimg c0 der" style="--r:1"><span class="ft">Olive et Tom</span><span class="fy">Série animée, 1983</span><span class="fn">Jeune footballeur au talent exceptionnel, Olivier joue pour la Newteam. Entraîné par Roberto, une ancienne gloire du foot, il peut rêver aux plus grands trophées.</span></div></div></div>
     </article>
     </div>
   </div>
@@ -252,11 +284,10 @@
 <section class="end">
   <div class="wrap">
     <h2 class="anton">Messi est le meilleur joueur de tous les temps.</h2>
-    <a href="../dossiers.html">Tous les dossiers →</a>
-  </div>
+    </div>
 </section>
-<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../dossiers/neon-cannes.html"><b>Neon et Cannes</b><span>Dossier · Actualité</span><em>Sept Palmes d'or consécutives →</em></a><a href="../dossiers/dead-lesbian-syndrome.html"><b>Dead Lesbian Syndrome</b><span>Dossier · Séries</span><em>Elles ne vécurent pas heureuses… →</em></a><a href="../cineastes/xavier-dolan.html"><b>Xavier Dolan</b><span>Portrait de cinéaste</span><em>L'enfant prodige →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>À lire ensuite</h2><a class="tous" href="../dossiers.html">Tous les dossiers →</a></div><div class="sg"><a class="sc d" href="../dossiers/addictions.html"><span class="im"><img src="../dossiers/img/addictions/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Les addictions à travers les films</span><span class="ho">Drogue, alcool, jeu, adrénaline, pouvoir</span></a><a class="sc d" href="../dossiers/rise-and-fall.html"><span class="im"><img src="../dossiers/img/rise-and-fall/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">La chute et ses sommets</span><span class="ho">De « rise » à « fall »</span></a><a class="sc d" href="../dossiers/enseignants.html"><span class="im"><img src="../dossiers/img/enseignants/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Films sur l&#x27;enseignement</span><span class="ho">Vingt films pour la rentrée</span></a><a class="sc d" href="../dossiers/mentors.html"><span class="im"><img src="../dossiers/img/mentors/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Le mentor et l&#x27;élève</span><span class="ho">Relation de transmission ou d&#x27;autorité</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>

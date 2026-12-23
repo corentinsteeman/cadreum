@@ -124,7 +124,7 @@
   .eh ul.li li::before{content:"— ";color:var(--red)}
   .fc .fq{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--black);background:var(--white);align-self:flex-start;margin:2px 16px 0;padding:4px 8px;border-radius:3px}
   .note-box b{display:block;font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%),url('img/effets-pratiques/hero.webp') center 30%/cover no-repeat}
+  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%)}
   #frise{background:linear-gradient(rgba(10,10,10,.93),rgba(10,10,10,.97)),url('img/effets-pratiques/fond.webp') center/cover fixed}
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -179,6 +179,37 @@
 </style>
 <style id="um-css">.logo .um,.wm .um{color:#0000ff;font-weight:inherit}.wm{font-weight:inherit}</style>
 <style id="hs-css">.hero h1[style*="--hs"]{font-size:var(--hs)}</style>
+<style id="dos-hero">
+.hero{padding:0!important;background:#0a0a0a!important;position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,40vw,580px);padding-top:clamp(36px,4vw,64px);padding-bottom:clamp(36px,4vw,64px)}
+.hero .wrap>*{max-width:min(54vw,700px)}
+.hero h1,.hero h1[style*="--hs"]{font-size:clamp(44px,5.6vw,88px);line-height:.95;margin:14px 0 20px;overflow-wrap:break-word;hyphens:manual}
+.hero .tagline{flex-direction:column;gap:20px;align-items:flex-start}.hero .tagline em{font-size:clamp(22px,2.3vw,32px);line-height:1.2}
+.hero .hv{position:absolute;inset:0 0 0 auto;width:40%;background:#151515}
+.hero .hv img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.hero .hv.gr{background:#e3263a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .hv.gr b{font:400 calc(74vw/var(--n))/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:3px #0a0a0a;white-space:nowrap}
+.fc .nt{align-self:flex-start;margin:2px 16px 0;font:700 13px/1 'Archivo',sans-serif;color:#0a0a0a;background:#fff;border-radius:3px;padding:5px 8px}
+@media(max-width:800px){.hero .hv{position:static;width:100%;aspect-ratio:16/10}.hero .hv.gr{aspect-ratio:16/7}.hero .hv.gr b{font-size:min(34vw,calc(180vw/var(--n)))}.hero .wrap{min-height:0;padding-top:26px;padding-bottom:32px}.hero .wrap>*{max-width:none}.hero h1,.hero h1[style*="--hs"]{font-size:clamp(38px,11.5vw,68px)}}
+</style>
+<link rel="stylesheet" href="../dossier.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -196,6 +227,7 @@
 </nav>
 
 <header class="hero">
+  <div class="hv"><img src="img/effets-pratiques/vue.webp" alt="" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <p class="label">Dossiers · Métiers</p>
     <h1 class="anton" style="--hs:clamp(61px,10.0vw,155px)">Les effets pratiques <span>: les icônes</span></h1>
@@ -215,8 +247,8 @@
     <div class="shead"><h2 class="anton">Les <i>icônes</i></h2><p>Un artisan, une filmographie.</p></div>
     <div class="eras">
     <article class="era">
-      <div class="eh"><span class="ep anton">Partie 1</span><h3 class="anton">Les icônes</h3><p class="ed">Avant les images de synthèse, il y avait des mains, du latex et de la patience. <strong>Sept artisans qui ont fabriqué nos cauchemars et nos merveilles.</strong></p></div>
-      <div class="ef"><div class="fgrid"><div class="fc"><img src="img/effets-pratiques/c02.webp" alt="Rick Baker" loading="lazy"><span class="ft">Rick Baker</span><span class="fy">Maquillage, prothèses, transformations</span><span class="fn">7 Oscars. <em>King Kong</em> (1976), <em>Le Loup-garou de Londres</em> (1981), <em>Le Professeur Foldingue</em> (1996), <em>Men in Black</em> (1997), <em>Le Grinch</em> (2000), <em>La Planète des singes</em> (2001).</span></div><div class="fc"><img src="img/effets-pratiques/c03.webp" alt="Stan Winston" loading="lazy"><span class="ft">Stan Winston</span><span class="fy">Animatroniques, créatures, mécaniques complexes</span><span class="fn">4 Oscars. <em>The Thing</em> (1982), <em>Terminator</em> (1984), <em>Aliens, le retour</em> (1986), <em>Predator</em> (1987), <em>Jurassic Park</em> (1993), <em>Iron Man</em> (2008).</span></div><div class="fc"><img src="img/effets-pratiques/c04.webp" alt="Rob Bottin" loading="lazy"><span class="ft">Rob Bottin</span><span class="fy">Effets gores, prothèses mutantes, créatures viscérales</span><span class="fn">Culte absolu dans l'horreur. <em>Fog</em> (1980), <em>Hurlements</em> (1981), <em>The Thing</em> (1982), <em>RoboCop</em> (1987), <em>Les Sorcières d'Eastwick</em> (1987), <em>Total Recall</em> (1990).</span></div><div class="fc"><img src="img/effets-pratiques/c05.webp" alt="Dick Smith" loading="lazy"><span class="ft">Dick Smith</span><span class="fy">Pionnier du maquillage moderne, vieillissement</span><span class="fn">Oscar pour <em>Amadeus</em> et Oscar d'honneur. <em>L'Exorciste</em> (1973), <em>Taxi Driver</em> (1976), <em>Amadeus</em> (1984).</span></div><div class="fc"><img src="img/effets-pratiques/c06.webp" alt="Phil Tippett" loading="lazy"><span class="ft">Phil Tippett</span><span class="fy">Stop-motion, go motion, hybridations numériques</span><span class="fn">2 Oscars. <em>Star Wars</em> (1977-1983), <em>RoboCop</em> (1987), et son œuvre-somme <em>Mad God</em> (2021).</span></div><div class="fc"><img src="img/effets-pratiques/c07.webp" alt="Frank Oz" loading="lazy"><span class="ft">Frank Oz</span><span class="fy">Marionnettiste, voix, réalisateur</span><span class="fn">Co-animateur de personnages cultes : Yoda dans <em>Star Wars</em>, <em>Dark Crystal</em> (1982), les Muppets.</span></div><div class="fc"><img src="img/effets-pratiques/c08.webp" alt="Ray Harryhausen" loading="lazy"><span class="ft">Ray Harryhausen</span><span class="fy">Stop-motion intégrée aux prises de vues réelles</span><span class="fn"><em>Monsieur Joe</em> (1949), <em>Le Monstre des temps perdus</em> (1953), <em>Le Monstre vient de la mer</em> (1955), <em>Le Septième Voyage de Sinbad</em> (1958), <em>Jason et les Argonautes</em> (1963), <em>Le Choc des Titans</em> (1981).</span></div></div></div>
+      <div class="eh"><div class="el"><span class="ep anton">Partie 1</span><h3 class="anton">Les icônes</h3></div><div class="er"><p class="ed">Avant les images de synthèse, il y avait des mains, du latex et de la patience. <strong>Sept artisans qui ont fabriqué nos cauchemars et nos merveilles.</strong></p></div></div>
+      <div class="ef"><div class="fgrid"><div class="fc" style="--r:2"><img src="img/effets-pratiques/c02.webp" alt="Rick Baker" loading="lazy"><span class="ft">Rick Baker</span><span class="fy">Maquillage, prothèses, transformations</span><span class="fn">7 Oscars. <em>King Kong</em> (1976), <em>Le Loup-garou de Londres</em> (1981), <em>Le Professeur Foldingue</em> (1996), <em>Men in Black</em> (1997), <em>Le Grinch</em> (2000), <em>La Planète des singes</em> (2001).</span></div><div class="fc" style="--r:2"><img src="img/effets-pratiques/c03.webp" alt="Stan Winston" loading="lazy"><span class="ft">Stan Winston</span><span class="fy">Animatroniques, créatures, mécaniques complexes</span><span class="fn">4 Oscars. <em>The Thing</em> (1982), <em>Terminator</em> (1984), <em>Aliens, le retour</em> (1986), <em>Predator</em> (1987), <em>Jurassic Park</em> (1993), <em>Iron Man</em> (2008).</span></div><div class="fc" style="--r:2"><img src="img/effets-pratiques/c04.webp" alt="Rob Bottin" loading="lazy"><span class="ft">Rob Bottin</span><span class="fy">Effets gores, prothèses mutantes, créatures viscérales</span><span class="fn">Culte absolu dans l'horreur. <em>Fog</em> (1980), <em>Hurlements</em> (1981), <em>The Thing</em> (1982), <em>RoboCop</em> (1987), <em>Les Sorcières d'Eastwick</em> (1987), <em>Total Recall</em> (1990).</span></div><div class="fc" style="--r:2"><img src="img/effets-pratiques/c05.webp" alt="Dick Smith" loading="lazy"><span class="ft">Dick Smith</span><span class="fy">Pionnier du maquillage moderne, vieillissement</span><span class="fn">Oscar pour <em>Amadeus</em> et Oscar d'honneur. <em>L'Exorciste</em> (1973), <em>Taxi Driver</em> (1976), <em>Amadeus</em> (1984).</span></div><div class="fc" style="--r:3"><img src="img/effets-pratiques/c06.webp" alt="Phil Tippett" loading="lazy"><span class="ft">Phil Tippett</span><span class="fy">Stop-motion, go motion, hybridations numériques</span><span class="fn">2 Oscars. <em>Star Wars</em> (1977-1983), <em>RoboCop</em> (1987), et son œuvre-somme <em>Mad God</em> (2021).</span></div><div class="fc" style="--r:3"><img src="img/effets-pratiques/c07.webp" alt="Frank Oz" loading="lazy"><span class="ft">Frank Oz</span><span class="fy">Marionnettiste, voix, réalisateur</span><span class="fn">Co-animateur de personnages cultes : Yoda dans <em>Star Wars</em>, <em>Dark Crystal</em> (1982), les Muppets.</span></div><div class="fc der" style="--r:3"><img src="img/effets-pratiques/c08.webp" alt="Ray Harryhausen" loading="lazy"><span class="ft">Ray Harryhausen</span><span class="fy">Stop-motion intégrée aux prises de vues réelles</span><span class="fn"><em>Monsieur Joe</em> (1949), <em>Le Monstre des temps perdus</em> (1953), <em>Le Monstre vient de la mer</em> (1955), <em>Le Septième Voyage de Sinbad</em> (1958), <em>Jason et les Argonautes</em> (1963), <em>Le Choc des Titans</em> (1981).</span></div></div></div>
     </article>
     </div>
   </div>
@@ -225,11 +257,10 @@
 <section class="end">
   <div class="wrap">
     <h2 class="anton">Fait main</h2>
-    <a href="../dossiers.html">Tous les dossiers →</a>
-  </div>
+    </div>
 </section>
-<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../dossiers/huis-clos.html"><b>Le huis clos</b><span>Dossier · Mise en scène</span><em>L'espace comme choix narratif →</em></a><a href="../dossiers/cinema-meta.html"><b>Le cinéma méta</b><span>Dossier · Mise en scène</span><em>La check-list des éléments méta →</em></a><a href="../cineastes/kristoffer-borgli.html"><b>Kristoffer Borgli</b><span>Portrait de cinéaste</span><em>La gêne comme moteur comique →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>À lire ensuite</h2><a class="tous" href="../dossiers.html">Tous les dossiers →</a></div><div class="sg"><a class="sc d" href="../dossiers/cinema-meta.html"><span class="im"><img src="../dossiers/img/cinema-meta/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Le cinéma méta</span><span class="ho">La check-list des éléments méta</span></a><a class="sc d" href="../dossiers/regards-camera.html"><span class="im"><img src="../dossiers/img/regards-camera/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Les regards-caméra</span><span class="ho">Quand le personnage nous regarde</span></a><a class="sc d" href="../dossiers/beaute-du-faux.html"><span class="im"><img src="../dossiers/img/beaute-du-faux/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">La beauté du faux</span><span class="ho">Quand le décor ne cache plus son artifice</span></a><a class="sc d" href="../dossiers/hors-champ.html"><span class="im"><img src="../dossiers/img/hors-champ/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Le hors-champ</span><span class="ho">Ce qu&#x27;on voit, ce qu&#x27;on devine, ce qui menace</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>

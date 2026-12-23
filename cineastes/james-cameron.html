@@ -183,6 +183,24 @@
 <link rel="alternate" hreflang="en" href="https://cadreum.fr/en/cineastes/james-cameron.html">
 <link rel="alternate" hreflang="es" href="https://cadreum.fr/es/cineastes/james-cameron.html">
 <link rel="alternate" hreflang="x-default" href="https://cadreum.fr/cineastes/james-cameron.html">
+<link rel="stylesheet" href="../cineaste.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -201,9 +219,10 @@
 </nav>
 
 <header class="hero">
+  <div class="hv"><img src="../cineastes/img/james-cameron.webp" alt="" fetchpriority="high" decoding="async"><span class="cap">Titanic</span></div>
   <div class="wrap">
     <p class="label">Cinéastes — Portrait</p>
-    <h1 class="anton">James <span>Cameron</span></h1>
+    <h1 class="anton" style="--n:7">James <span>Cameron</span></h1>
     <div class="tagline">
       <em>La technique au service du monde</em>
       <div class="facts">
@@ -328,8 +347,8 @@
     <a href="../critiques.html">Toutes les critiques →</a>
   </div>
 </section>
-<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../cineastes/kaouther-ben-hania.html"><b>Kaouther Ben Hania</b><span>Portrait de cinéaste</span><em>Regarder, mais à quel prix ? →</em></a><a href="../cineastes/nathan-ambrosioni.html"><b>Nathan Ambrosioni</b><span>Portrait de cinéaste</span><em>Le cinéaste de l'absence →</em></a><a href="../dossiers/acteurs-2025.html"><b>Les visages les plus vus en 2025</b><span>Dossier · Bilan</span><em>The most seen faces in cinema in 2025 →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>À lire ensuite</h2><a class="tous" href="../cineastes.html">Tous les cinéastes →</a></div><div class="sg"><a class="sc d" href="../dossiers/catastrophes.html"><span class="im"><img src="../dossiers/img/catastrophes/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Cité dans ce dossier</span><span class="tt">Les catastrophes inspirées de faits réels</span><span class="ho">En mémoire de la catastrophe de Tchernobyl</span></a><a class="sc p" href="../cineastes/ridley-scott.html"><span class="im"><img src="../cineastes/img/ridley-scott.webp" alt="" loading="lazy" decoding="async"><span class="ki">Portrait</span></span><span class="pq">Univers proche : le grand spectacle</span><span class="tt">Ridley Scott</span><span class="ho">La paternité, ce vice de fabrication</span></a><a class="sc p" href="../cineastes/christopher-nolan.html"><span class="im"><img src="../cineastes/img/christopher-nolan.webp" alt="" loading="lazy" decoding="async"><span class="ki">Portrait</span></span><span class="pq">Univers proche : le grand spectacle</span><span class="tt">Christopher Nolan</span><span class="ho">Au spectateur de remonter l’horloge</span></a><a class="sc p" href="../cineastes/denis-villeneuve.html"><span class="im"><img src="../cineastes/img/denis-villeneuve.webp" alt="" loading="lazy" decoding="async"><span class="ki">Portrait</span></span><span class="pq">Univers proche : le grand spectacle</span><span class="tt">Denis Villeneuve</span><span class="ho">Le blockbuster en soutane</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>

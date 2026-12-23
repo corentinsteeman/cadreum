@@ -223,6 +223,37 @@
 <link rel="alternate" hreflang="en" href="https://cadreum.fr/en/critiques/marty-supreme.html">
 <link rel="alternate" hreflang="es" href="https://cadreum.fr/es/critiques/marty-supreme.html">
 <link rel="alternate" hreflang="x-default" href="https://cadreum.fr/critiques/marty-supreme.html">
+<style id="verdict-css">
+.verdict{display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin:clamp(18px,2.2vw,28px) 0 0;max-width:680px}
+.verdict .vn{flex:none;font-family:'Anton',Impact,sans-serif;font-size:clamp(52px,6vw,84px);line-height:.95;color:#fff;white-space:nowrap}
+.verdict .vn small{font-size:.42em;color:#c9c9c9;margin-left:.08em}
+.verdict .vt{border-left:4px solid #00f;padding-left:clamp(14px,1.6vw,22px);margin:0}
+.verdict .vs{display:block;font-size:20px;letter-spacing:.06em;line-height:1;color:#fff;margin-bottom:8px}
+.verdict .vp{display:block;font-size:clamp(17px,1.5vw,20px);line-height:1.35;color:#fff}
+.hero .verdict~.meta{margin-top:clamp(16px,1.8vw,24px)}
+@media(max-width:700px){.hero.has-poster{padding-bottom:52px!important}}
+figure.plein{margin:0 0 clamp(72px,9vw,110px)}
+figure.plein img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
+figure.plein figcaption{max-width:720px;margin:12px auto 0;padding:0 20px;font:500 14px/1.45 'Archivo',sans-serif;color:#5f5f5f}
+@media(max-width:700px){figure.plein img{aspect-ratio:3/2}}
+</style>
+<link rel="stylesheet" href="../../mobile.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -261,8 +292,9 @@
     <p class="kicker">Review · a film by Josh Safdie</p>
     <h1 style="--w:3.48">Marty Supreme</h1>
     <p class="hook">A faith that <em>gets in the way</em></p>
+    <div class="verdict"><p class="vn" aria-label="Rating : 3.5/5">3.5<small>/5</small></p><p class="vt"><span class="vs" aria-hidden="true">★★★½</span><span class="vp">Marty believes he’s on a mission, but this certainty never exposes him.</span></p></div>
     <p class="meta">By <a href="../a-propos.html">Corentin Steeman</a> · <a href="https://www.instagram.com/cs.cadreum/" target="_blank" rel="noopener">@cs.cadreum</a> · 2 min read</p>
-    <p class="ba"><a class="ba-btn" href="https://www.allocine.fr/video/player_gen_cmedia=20629685&amp;cfilm=1000007317.html" target="_blank" rel="noopener"><i>▶</i>Watch the trailer</a></p>
+    <p class="ba"><a class="ba-btn" href="https://www.allocine.fr/video/player_gen_cmedia=20629685&amp;cfilm=1000007317.html" data-ba="ac:20629685" target="_blank" rel="noopener"><i>▶</i>Watch the trailer</a></p>
   </div>
 </header>
 
@@ -273,7 +305,7 @@
     <div><dt>Cast</dt><dd>Timothée Chalamet, Gwyneth Paltrow, Odessa A'zion, Tyler, the Creator</dd></div>
     <div><dt>Running time</dt><dd>2 h 29</dd></div>
     <div><dt>French release</dt><dd>February 18, 2026</dd></div>
-  <div class="note"><dt>Rating</dt><dd><span class="stars" aria-hidden="true">★★★½</span> 3.5/5</dd></div></dl>
+  </dl>
 </div>
 <article>
   <section class="part col">
@@ -336,9 +368,8 @@
     <p class="shr" style="font-style:normal;font-family:'Archivo',sans-serif;font-size:15px;margin:18px 0 0">Share on <a href="https://wa.me/?text=Marty%20Supreme%20%3A%20la%20critique%20de%20cadreum%20https%3A//cadreum.fr/critiques/marty-supreme.html" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//cadreum.fr/critiques/marty-supreme.html" target="_blank" rel="noopener" style="color:inherit">Facebook</a> · <a href="https://x.com/intent/post?text=Marty%20Supreme%20%3A%20la%20critique%20de%20cadreum&amp;url=https%3A//cadreum.fr/critiques/marty-supreme.html" target="_blank" rel="noopener" style="color:inherit">X</a> · <a href="https://bsky.app/intent/compose?text=Marty%20Supreme%20%3A%20la%20critique%20de%20cadreum%20https%3A//cadreum.fr/critiques/marty-supreme.html" target="_blank" rel="noopener" style="color:inherit">Bluesky</a></p>
   </div>
 </section>
-<section class="liens"><div class="wrap"><h2>Go <i>further</i></h2><div class="lg"><a class="ld" href="../../dossiers/attendus-2026.html" style="background-image:url('../../dossiers/img/attendus-2026/hero.webp')"><span class="lb">Feature</span><b>The most anticipated films <span>of 2026</span></b><em>Heavy hitters ahead</em></a></div></div></section>
-<section class="lire"><div class="wrap"><h2>Read also</h2><div class="g"><a href="send-help.html"><b>Send Help</b><span>by Sam Raimi</span><em>Something is still missing →</em></a><a href="scream-7.html"><b>Scream 7</b><span>by Kevin Williamson</span><em>A saga under glass →</em></a><a href="aucun-autre-choix.html"><b>No Other Choice</b><span>by Park Chan-wook</span><em>Management-speak as the matrix of crime →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>Read next</h2><a class="tous" href="../../en/critiques.html">All reviews →</a></div><div class="sg"><a class="sc c" href="../../en/critiques/vol-de-nuit-pour-los-angeles.html"><span class="im"><img src="../../critiques/vignettes/vol-de-nuit-pour-los-angeles.webp" alt="" loading="lazy" decoding="async"><span class="ki">Review · 1/5</span></span><span class="pq">Same subject: inspired by a real life</span><span class="tt">Propeller One-Way Night Coach</span><span class="ho">A memory never given</span></a><a class="sc c" href="../../en/critiques/memoire-de-fille.html"><span class="im"><img src="../../critiques/vignettes/memoire-de-fille.webp" alt="" loading="lazy" decoding="async"><span class="ki">Review · 2.5/5</span></span><span class="pq">Same subject: inspired by a real life</span><span class="tt">A Girl&#x27;s Story</span><span class="ho">The films we love</span></a><a class="sc c" href="../../en/critiques/everybody-digs-bill-evans.html"><span class="im"><img src="../../critiques/vignettes/everybody-digs-bill-evans.webp" alt="" loading="lazy" decoding="async"><span class="ki">Review · 3.5/5</span></span><span class="pq">Same subject: inspired by a real life</span><span class="tt">Everybody Digs Bill Evans</span><span class="ho">The pianist who no longer plays</span></a><a class="sc c" href="../../en/critiques/moulin.html"><span class="im"><img src="../../critiques/vignettes/moulin.webp" alt="" loading="lazy" decoding="async"><span class="ki">Review · 3.5/5</span></span><span class="pq">Same subject: inspired by a real life</span><span class="tt">Moulin</span><span class="ho">Political ideas fading away</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>
@@ -372,5 +403,6 @@ document.addEventListener('click',function(e){if(!f.contains(e.target))r.classLi
 </script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
 <script src="../../anim.js" defer></script>
+<script src="../../critique.js" defer></script>
 </body>
 </html>

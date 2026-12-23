@@ -124,7 +124,7 @@
   .eh ul.li li::before{content:"— ";color:var(--red)}
   .fc .fq{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--black);background:var(--white);align-self:flex-start;margin:2px 16px 0;padding:4px 8px;border-radius:3px}
   .note-box b{display:block;font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%),url('img/fiff-2026/hero.webp') center 30%/cover no-repeat}
+  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%)}
   #frise{background:linear-gradient(rgba(10,10,10,.93),rgba(10,10,10,.97)),url('img/fiff-2026/fond.webp') center/cover fixed}
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -178,6 +178,37 @@
   .lire em{display:block;margin-top:10px;font-size:17px;color:#e9e9e9}
 </style>
 <style id="um-css">.logo .um,.wm .um{color:#0000ff;font-weight:inherit}.wm{font-weight:inherit}</style>
+<style id="dos-hero">
+.hero{padding:0!important;background:#0a0a0a!important;position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,40vw,580px);padding-top:clamp(36px,4vw,64px);padding-bottom:clamp(36px,4vw,64px)}
+.hero .wrap>*{max-width:min(54vw,700px)}
+.hero h1,.hero h1[style*="--hs"]{font-size:clamp(44px,5.6vw,88px);line-height:.95;margin:14px 0 20px;overflow-wrap:break-word;hyphens:manual}
+.hero .tagline{flex-direction:column;gap:20px;align-items:flex-start}.hero .tagline em{font-size:clamp(22px,2.3vw,32px);line-height:1.2}
+.hero .hv{position:absolute;inset:0 0 0 auto;width:40%;background:#151515}
+.hero .hv img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.hero .hv.gr{background:#e3263a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .hv.gr b{font:400 calc(74vw/var(--n))/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:3px #0a0a0a;white-space:nowrap}
+.fc .nt{align-self:flex-start;margin:2px 16px 0;font:700 13px/1 'Archivo',sans-serif;color:#0a0a0a;background:#fff;border-radius:3px;padding:5px 8px}
+@media(max-width:800px){.hero .hv{position:static;width:100%;aspect-ratio:16/10}.hero .hv.gr{aspect-ratio:16/7}.hero .hv.gr b{font-size:min(34vw,calc(180vw/var(--n)))}.hero .wrap{min-height:0;padding-top:26px;padding-bottom:32px}.hero .wrap>*{max-width:none}.hero h1,.hero h1[style*="--hs"]{font-size:clamp(38px,11.5vw,68px)}}
+</style>
+<link rel="stylesheet" href="../dossier.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -195,6 +226,7 @@
 </nav>
 
 <header class="hero">
+  <div class="hv"><img src="img/fiff-2026/vue.webp" alt="" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <p class="label">Dossiers · Namur</p>
     <h1 class="anton">Que penser <span>du FIFF 2026 ?</span></h1>
@@ -214,23 +246,23 @@
     <div class="shead"><h2 class="anton">Le <i>diagnostic</i></h2><p>Une édition resserrée, et pourquoi elle compte.</p></div>
     <div class="eras">
     <article class="era">
-      <div class="eh"><span class="ep anton">2025 vs 2026</span><h3 class="anton">Moins de places, donc moins de risques</h3><p class="ed">En 2025, 13 films concouraient pour le Bayard d'or. Cette année, on en annonce 8, dans un festival ramené de huit à cinq jours pour des raisons budgétaires.</p></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft"><a class="il" href="../critiques/marie-madeleine.html">Marie Madeleine</a></span><span class="fy">Gessica Généus</span></div><div class="fc noimg"><span class="ft">Nina Roza</span><span class="fy">Geneviève Dulude-De Celles</span></div><a class="fc noimg on" href="../critiques/si-tu-penses-bien.html"><span class="ft">Si tu penses bien</span><span class="fy">Géraldine Nakache</span><span class="go">Lire la critique →</span></a><div class="fc noimg"><span class="ft">Un détour par Diane</span><span class="fy">Ann Sirot et Raphaël Balboni</span></div><div class="fc noimg"><span class="ft">Un peu avant minuit</span><span class="fy">Nicolas Pariser</span></div><a class="fc noimg on" href="../critiques/15-18.html"><span class="ft">15/18</span><span class="fy">Cédric Kahn</span><span class="go">Lire la critique →</span></a><div class="fc noimg"><span class="ft"><a class="il" href="../critiques/du-fioul-dans-les-arteres.html">Du fioul dans les artères</a></span><span class="fy">Pierre Le Gall</span></div><a class="fc noimg on" href="../critiques/le-corset.html"><span class="ft">Le Corset</span><span class="fy">Louis Clichy</span><span class="go">Lire la critique →</span></a></div></div>
+      <div class="eh"><div class="el"><span class="ep anton">2025 vs 2026</span><h3 class="anton">Moins de places, donc moins de risques</h3></div><div class="er"><p class="ed">En 2025, 13 films concouraient pour le Bayard d'or. Cette année, on en annonce 8, dans un festival ramené de huit à cinq jours pour des raisons budgétaires.</p></div></div>
+      <div class="ef"><div class="fgrid ty pt"><a class="fc noimg on c0" style="--r:4" href="../critiques/marie-madeleine.html"><span class="ft">Marie Madeleine</span><span class="fy">Gessica Généus</span><span class="nt">Ma note : 3,5/5</span><span class="go">Lire la critique →</span></a><div class="fc noimg c1" style="--r:4"><span class="ft">Nina Roza</span><span class="fy">Geneviève Dulude-De Celles</span></div><a class="fc noimg on c2" style="--r:4" href="../critiques/si-tu-penses-bien.html"><span class="ft">Si tu penses bien</span><span class="fy">Géraldine Nakache</span><span class="nt">Ma note : 2,5/5</span><span class="go">Lire la critique →</span></a><div class="fc noimg c0" style="--r:4"><span class="ft">Un détour par Diane</span><span class="fy">Ann Sirot et Raphaël Balboni</span></div><div class="fc noimg c1" style="--r:4"><span class="ft">Un peu avant minuit</span><span class="fy">Nicolas Pariser</span></div><a class="fc noimg on c2" style="--r:4" href="../critiques/15-18.html"><span class="ft">15/18</span><span class="fy">Cédric Kahn</span><span class="nt">Ma note : 1,5/5</span><span class="go">Lire la critique →</span></a><a class="fc noimg on c0" style="--r:4" href="../critiques/du-fioul-dans-les-arteres.html"><span class="ft">Du fioul dans les artères</span><span class="fy">Pierre Le Gall</span><span class="nt">Ma note : 4/5</span><span class="go">Lire la critique →</span></a><a class="fc noimg on c1" style="--r:4" href="../critiques/le-corset.html"><span class="ft">Le Corset</span><span class="fy">Louis Clichy</span><span class="nt">Ma note : 4/5</span><span class="go">Lire la critique →</span></a></div></div>
     </article>
     <article class="era solo">
-      <div class="eh"><span class="ep anton">Donc</span><h3 class="anton">Des films déjà primés</h3><p class="ed">Un tableau des provenances sans exception : Cannes, Berlin et Venise. Donc aussi un gage de qualité.</p><p class="ed">Le Sud passe par Cannes : les films venus de loin (<em>Marie Madeleine</em> et <em>Congo Boy</em>) viennent de la Croisette.</p></div>
+      <div class="eh"><div class="el"><span class="ep anton">Donc</span><h3 class="anton">Des films déjà primés</h3></div><div class="er"><p class="ed">Un tableau des provenances sans exception : Cannes, Berlin et Venise. Donc aussi un gage de qualité.</p><p class="ed">Le Sud passe par Cannes : les films venus de loin (<em>Marie Madeleine</em> et <em>Congo Boy</em>) viennent de la Croisette.</p></div></div>
     </article>
     <article class="era solo">
-      <div class="eh"><span class="ep anton">La perte</span><h3 class="anton">La disparition de Confluence</h3><p class="ed">En 2025, le FIFF avait ouvert « Confluence », une section hors compétition créée cette année-là. Elle devait présenter un large éventail de longs métrages représentatifs de la pluralité des voix et des regards de la francophonie, avec l'ambition affichée de sortir des sentiers battus.</p><p class="ed">Et elle l'a fait : <a class="il" href="../critiques/exile.html"><em>Exile</em></a>, du Tunisien Mehdi Hmili, y a eu sa première mondiale.</p><div class="note-box"><b>Exile</b>Un film incroyable ! Mon préféré de la précédente édition.</div></div>
+      <div class="eh"><div class="el"><span class="ep anton">La perte</span><h3 class="anton">La disparition de Confluence</h3></div><div class="er long"><p class="ed">En 2025, le FIFF avait ouvert « Confluence », une section hors compétition créée cette année-là. Elle devait présenter un large éventail de longs métrages représentatifs de la pluralité des voix et des regards de la francophonie, avec l'ambition affichée de sortir des sentiers battus.</p><p class="ed">Et elle l'a fait : <a class="il" href="../critiques/exile.html"><em>Exile</em></a>, du Tunisien Mehdi Hmili, y a eu sa première mondiale.</p><div class="note-box"><b>Exile</b>Un film incroyable ! Mon préféré de la précédente édition.</div></div></div>
     </article>
     <article class="era solo">
-      <div class="eh"><span class="ep anton">Mais aussi</span><h3 class="anton">Ce qui se fait de mieux</h3><p class="ed">Que je l'aime, ce festival !</p><div class="note-box"><b>L'animation à égalité</b>avec les films en prises de vues réelles.</div><div class="note-box"><b>Les premiers films</b>face aux cinéastes confirmés.</div><div class="note-box"><b>Une parité réelle</b>La moitié des films en compétition sont réalisés ou coréalisés par des femmes. Le FIFF, signataire de la Charte 50/50 depuis 2018, l'applique ici sans en faire un argument de communication.</div><div class="note-box"><b>Une sélection en prise avec son époque</b>Les films dialoguent entre eux et avec l'actualité : la crise agricole, la fonction publique en surchauffe, l'après-#MeToo, un récit queer aussi.</div></div>
+      <div class="eh"><div class="el"><span class="ep anton">Mais aussi</span><h3 class="anton">Ce qui se fait de mieux</h3></div><div class="er long"><p class="ed">Que je l'aime, ce festival !</p><div class="note-box"><b>L'animation à égalité</b>avec les films en prises de vues réelles.</div><div class="note-box"><b>Les premiers films</b>face aux cinéastes confirmés.</div><div class="note-box"><b>Une parité réelle</b>La moitié des films en compétition sont réalisés ou coréalisés par des femmes. Le FIFF, signataire de la Charte 50/50 depuis 2018, l'applique ici sans en faire un argument de communication.</div><div class="note-box"><b>Une sélection en prise avec son époque</b>Les films dialoguent entre eux et avec l'actualité : la crise agricole, la fonction publique en surchauffe, l'après-#MeToo, un récit queer aussi.</div></div></div>
     </article>
     <article class="era solo">
-      <div class="eh"><span class="ep anton">Le contexte</span><h3 class="anton">La culture contre la politique</h3><p class="ed">La culture perd 12,9 millions d'euros dans le budget 2026 de la Fédération Wallonie-Bruxelles, et les subventions ne sont pas indexées cette année. Le festival lui-même reconnaît que son passage à cinq jours tient à ces restrictions. Et c'est ce printemps que s'est ouvert le nouveau cycle d'aides aux festivals pour 2027-2030. Dans un tel contexte, la fréquentation de cette édition servira d'argument, dans un sens ou dans l'autre.</p><div class="note-box"><b>Pourquoi il est impératif que tu sois là</b>Des salles pleines défendent la subvention, des salles clairsemées justifient la coupe suivante. Donc soyez présents ! S'il vous plaît.</div></div>
+      <div class="eh"><div class="el"><span class="ep anton">Le contexte</span><h3 class="anton">La culture contre la politique</h3></div><div class="er long"><p class="ed">La culture perd 12,9 millions d'euros dans le budget 2026 de la Fédération Wallonie-Bruxelles, et les subventions ne sont pas indexées cette année. Le festival lui-même reconnaît que son passage à cinq jours tient à ces restrictions. Et c'est ce printemps que s'est ouvert le nouveau cycle d'aides aux festivals pour 2027-2030. Dans un tel contexte, la fréquentation de cette édition servira d'argument, dans un sens ou dans l'autre.</p><div class="note-box"><b>Pourquoi il est impératif que tu sois là</b>Des salles pleines défendent la subvention, des salles clairsemées justifient la coupe suivante. Donc soyez présents ! S'il vous plaît.</div></div></div>
     </article>
     <article class="era solo">
-      <div class="eh"><span class="ep anton">Aimez le FIFF !</span><h3 class="anton">Ma critique et mon attachement</h3><p class="ed">J'aime le FIFF. On ne se bat pas pour un festival qui nous est indifférent. Namur a révélé des cinéastes, fait entendre des langues qu'on n'entend nulle part ailleurs, et a même osé, avec Confluence, ouvrir une fenêtre sur des films que personne n'avait encore adoubés. Cette audace existe, il ne lui manque que les moyens de revenir. Ma critique et mon attachement portent le même espoir…</p></div>
+      <div class="eh"><div class="el"><span class="ep anton">Aimez le FIFF !</span><h3 class="anton">Ma critique et mon attachement</h3></div><div class="er"><p class="ed">J'aime le FIFF. On ne se bat pas pour un festival qui nous est indifférent. Namur a révélé des cinéastes, fait entendre des langues qu'on n'entend nulle part ailleurs, et a même osé, avec Confluence, ouvrir une fenêtre sur des films que personne n'avait encore adoubés. Cette audace existe, il ne lui manque que les moyens de revenir. Ma critique et mon attachement portent le même espoir…</p></div></div>
     </article>
     </div>
   </div>
@@ -239,11 +271,10 @@
 <section class="end">
   <div class="wrap">
     <h2 class="anton">Soyez présents, s'il vous plaît.</h2>
-    <a href="../dossiers.html">Tous les dossiers →</a>
-  </div>
+    </div>
 </section>
-<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../dossiers/deauville.html"><b>Once upon a time (in) America</b><span>Dossier · Deauville</span><em>Le festival de Deauville à la maison →</em></a><a href="../dossiers/bayards-dor.html"><b>Dix Bayards d'or à voir</b><span>Dossier · Namur</span><em>Qui a la garde de qui ? →</em></a><a href="../cineastes/cristian-mungiu.html"><b>Cristian Mungiu</b><span>Portrait de cinéaste</span><em>Deux Palmes d'or, un plan-séquence →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>À lire ensuite</h2><a class="tous" href="../dossiers.html">Tous les dossiers →</a></div><div class="sg"><a class="sc d" href="../dossiers/bayards-dor.html"><span class="im"><img src="../dossiers/img/bayards-dor/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Dix Bayards d&#x27;or à voir</span><span class="ho">Qui a la garde de qui ?</span></a><a class="sc d" href="../dossiers/bilan-fiff-2026.html"><span class="im"><img src="../dossiers/img/bilan-fiff-2026/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Merci le FIFF</span><span class="ho">Mon palmarès 2026</span></a><a class="sc d" href="../dossiers/fiff-2025.html"><span class="im"><i class="l" aria-hidden="true">Namur</i><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Le FIFF 2025</span><span class="ho">40e Festival international du film francophone de Namur</span></a><a class="sc d" href="../dossiers/neon-cannes.html"><span class="im"><img src="../dossiers/img/neon-cannes/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Dans le même thème</span><span class="tt">Neon et Cannes</span><span class="ho">Sept Palmes d&#x27;or consécutives</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>

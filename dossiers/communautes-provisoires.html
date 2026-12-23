@@ -124,7 +124,7 @@
   .eh ul.li li::before{content:"— ";color:var(--red)}
   .fc .fq{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--black);background:var(--white);align-self:flex-start;margin:2px 16px 0;padding:4px 8px;border-radius:3px}
   .note-box b{display:block;font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%),url('img/communautes-provisoires/hero.webp') center 30%/cover no-repeat}
+  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%)}
   #frise{background:linear-gradient(rgba(10,10,10,.93),rgba(10,10,10,.97)),url('img/communautes-provisoires/fond.webp') center/cover fixed}
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -178,6 +178,37 @@
   .lire em{display:block;margin-top:10px;font-size:17px;color:#e9e9e9}
 </style>
 <style id="um-css">.logo .um,.wm .um{color:#0000ff;font-weight:inherit}.wm{font-weight:inherit}</style>
+<style id="dos-hero">
+.hero{padding:0!important;background:#0a0a0a!important;position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,40vw,580px);padding-top:clamp(36px,4vw,64px);padding-bottom:clamp(36px,4vw,64px)}
+.hero .wrap>*{max-width:min(54vw,700px)}
+.hero h1,.hero h1[style*="--hs"]{font-size:clamp(44px,5.6vw,88px);line-height:.95;margin:14px 0 20px;overflow-wrap:break-word;hyphens:manual}
+.hero .tagline{flex-direction:column;gap:20px;align-items:flex-start}.hero .tagline em{font-size:clamp(22px,2.3vw,32px);line-height:1.2}
+.hero .hv{position:absolute;inset:0 0 0 auto;width:40%;background:#151515}
+.hero .hv img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.hero .hv.gr{background:#e3263a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .hv.gr b{font:400 calc(74vw/var(--n))/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:3px #0a0a0a;white-space:nowrap}
+.fc .nt{align-self:flex-start;margin:2px 16px 0;font:700 13px/1 'Archivo',sans-serif;color:#0a0a0a;background:#fff;border-radius:3px;padding:5px 8px}
+@media(max-width:800px){.hero .hv{position:static;width:100%;aspect-ratio:16/10}.hero .hv.gr{aspect-ratio:16/7}.hero .hv.gr b{font-size:min(34vw,calc(180vw/var(--n)))}.hero .wrap{min-height:0;padding-top:26px;padding-bottom:32px}.hero .wrap>*{max-width:none}.hero h1,.hero h1[style*="--hs"]{font-size:clamp(38px,11.5vw,68px)}}
+</style>
+<link rel="stylesheet" href="../dossier.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -195,6 +226,7 @@
 </nav>
 
 <header class="hero">
+  <div class="hv"><img src="img/communautes-provisoires/vue.webp" alt="" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <p class="label">Dossiers · Thématique</p>
     <h1 class="anton">Les communautés <span>provisoires</span></h1>
@@ -214,11 +246,11 @@
     <div class="shead"><h2 class="anton">Les <i>groupes</i></h2><p>Un collectif, un objectif.</p></div>
     <div class="eras">
     <article class="era">
-      <div class="eh"><span class="ep anton">Les groupes</span><h3 class="anton">Ensemble, pour un temps</h3><p class="ed">Un braquage, une guerre, une mission, une île : <strong>des inconnus forcés de faire groupe, le temps d'une histoire.</strong></p></div>
-      <div class="ef"><div class="fgrid"><div class="fc"><img src="img/communautes-provisoires/c02.webp" alt="Les Huit Salopards" loading="lazy"><span class="ft">Les Huit Salopards</span><span class="fy">2015 · Quentin Tarantino</span><span class="fn">Une communauté autour d'une mercerie.</span></div><div class="fc"><img src="img/communautes-provisoires/c03.webp" alt="La casa de papel" loading="lazy"><span class="ft">La casa de papel</span><span class="fy">2017 · série</span><span class="fn">Une communauté autour du braquage d'une banque.</span></div><div class="fc"><img src="img/communautes-provisoires/c04.webp" alt="Reservoir Dogs" loading="lazy"><span class="ft">Reservoir Dogs</span><span class="fy">1992 · Quentin Tarantino</span><span class="fn">Une communauté autour d'un braquage.</span></div><div class="fc"><img src="img/communautes-provisoires/c05.webp" alt="La Septième Compagnie" loading="lazy"><span class="ft">La Septième Compagnie</span><span class="fy">1973 · Robert Lamoureux</span><span class="fn">Une communauté en pleine guerre.</span></div><div class="fc"><img src="img/communautes-provisoires/c06.webp" alt="Le Seigneur des anneaux" loading="lazy"><span class="ft">Le Seigneur des anneaux</span><span class="fy">2001 · Peter Jackson</span><span class="fn">Une communauté autour d'une mission.</span></div><div class="fc"><img src="img/communautes-provisoires/c07.webp" alt="Lost" loading="lazy"><span class="ft">Lost</span><span class="fy">2004 · série</span><span class="fn">Une communauté autour d'une île déserte.</span></div><div class="fc"><img src="img/communautes-provisoires/c08.webp" alt="The Suicide Squad" loading="lazy"><span class="ft">The Suicide Squad</span><span class="fy">2021 · James Gunn</span><span class="fn">Une communauté autour d'une mission.</span></div><div class="fc"><img src="img/communautes-provisoires/c09.webp" alt="Ocean&#x27;s Eleven" loading="lazy"><span class="ft">Ocean's Eleven</span><span class="fy">2001 · Steven Soderbergh</span><span class="fn">Une communauté autour du braquage d'un casino.</span></div></div></div>
+      <div class="eh"><div class="el"><span class="ep anton">Les groupes</span><h3 class="anton">Ensemble, pour un temps</h3></div><div class="er"><p class="ed">Un braquage, une guerre, une mission, une île : <strong>des inconnus forcés de faire groupe, le temps d'une histoire.</strong></p></div></div>
+      <div class="ef"><div class="fgrid"><div class="fc" style="--r:2"><img src="img/communautes-provisoires/c02.webp" alt="Les Huit Salopards" loading="lazy"><span class="ft">Les Huit Salopards</span><span class="fy">2015 · Quentin Tarantino</span><span class="fn">Une communauté autour d'une mercerie.</span></div><div class="fc" style="--r:2"><img src="img/communautes-provisoires/c03.webp" alt="La casa de papel" loading="lazy"><span class="ft">La casa de papel</span><span class="fy">2017 · série</span><span class="fn">Une communauté autour du braquage d'une banque.</span></div><div class="fc" style="--r:3"><img src="img/communautes-provisoires/c04.webp" alt="Reservoir Dogs" loading="lazy"><span class="ft">Reservoir Dogs</span><span class="fy">1992 · Quentin Tarantino</span><span class="fn">Une communauté autour d'un braquage.</span></div><div class="fc" style="--r:3"><img src="img/communautes-provisoires/c05.webp" alt="La Septième Compagnie" loading="lazy"><span class="ft">La Septième Compagnie</span><span class="fy">1973 · Robert Lamoureux</span><span class="fn">Une communauté en pleine guerre.</span></div><div class="fc" style="--r:3"><img src="img/communautes-provisoires/c06.webp" alt="Le Seigneur des anneaux" loading="lazy"><span class="ft">Le Seigneur des anneaux</span><span class="fy">2001 · Peter Jackson</span><span class="fn">Une communauté autour d'une mission.</span></div><div class="fc" style="--r:3"><img src="img/communautes-provisoires/c07.webp" alt="Lost" loading="lazy"><span class="ft">Lost</span><span class="fy">2004 · série</span><span class="fn">Une communauté autour d'une île déserte.</span></div><div class="fc" style="--r:3"><img src="img/communautes-provisoires/c08.webp" alt="The Suicide Squad" loading="lazy"><span class="ft">The Suicide Squad</span><span class="fy">2021 · James Gunn</span><span class="fn">Une communauté autour d'une mission.</span></div><div class="fc" style="--r:3"><img src="img/communautes-provisoires/c09.webp" alt="Ocean&#x27;s Eleven" loading="lazy"><span class="ft">Ocean's Eleven</span><span class="fy">2001 · Steven Soderbergh</span><span class="fn">Une communauté autour du braquage d'un casino.</span></div></div></div>
     </article>
     <article class="era solo">
-      <div class="eh"><span class="ep anton">Quiz</span><h3 class="anton">De quel film est issu chaque groupe ?</h3><p class="ed">La dernière page du carrousel original propose un quiz.</p></div>
+      <div class="eh"><div class="el"><span class="ep anton">Quiz</span><h3 class="anton">De quel film est issu chaque groupe ?</h3></div><div class="er"><p class="ed">La dernière page du carrousel original propose un quiz.</p></div></div>
     </article>
     </div>
   </div>
@@ -227,11 +259,10 @@
 <section class="end">
   <div class="wrap">
     <h2 class="anton">Faire groupe</h2>
-    <a href="../dossiers.html">Tous les dossiers →</a>
-  </div>
+    </div>
 </section>
-<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../dossiers/rise-and-fall.html"><b>La chute et ses sommets</b><span>Dossier · Thématique</span><em>De « rise » à « fall » →</em></a><a href="../dossiers/monstres-del-toro.html"><b>Le bestiaire de Del Toro</b><span>Dossier · Créatures</span><em>Ses monstres et créatures →</em></a><a href="../cineastes/cesar-diaz.html"><b>César Díaz</b><span>Portrait de cinéaste</span><em>Regard sur César Díaz →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>À lire ensuite</h2><a class="tous" href="../dossiers.html">Tous les dossiers →</a></div><div class="sg"><a class="sc d" href="../dossiers/amities-singulieres.html"><span class="im"><img src="../dossiers/img/amities-singulieres/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Les amitiés singulières</span><span class="ho">Un dragon, un robot, un ballon de volley</span></a><a class="sc d" href="../dossiers/mentors.html"><span class="im"><img src="../dossiers/img/mentors/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Le mentor et l&#x27;élève</span><span class="ho">Relation de transmission ou d&#x27;autorité</span></a><a class="sc d" href="../dossiers/plutot-que-gourou.html"><span class="im"><img src="../dossiers/img/plutot-que-gourou/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Des films à voir à la place de Gourou</span><span class="ho">10 films to watch instead of Guru</span></a><a class="sc p" href="../cineastes/peter-jackson.html"><span class="im"><img src="../cineastes/img/peter-jackson.webp" alt="" loading="lazy" decoding="async"><span class="ki">Portrait</span></span><span class="pq">Cité dans ce dossier</span><span class="tt">Peter Jackson</span><span class="ho">Pourquoi lui remettre la Palme d&#x27;or d&#x27;honneur ?</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>

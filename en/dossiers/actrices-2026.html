@@ -122,7 +122,7 @@
   .eh ul.li li::before{content:"— ";color:var(--red)}
   .fc .fq{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--black);background:var(--white);align-self:flex-start;margin:2px 16px 0;padding:4px 8px;border-radius:3px}
   .note-box b{display:block;font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%),url('../../dossiers/img/actrices-2026/hero.webp') center 25%/cover no-repeat}
+  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%)}
   #frise{background:linear-gradient(rgba(10,10,10,.93),rgba(10,10,10,.97)),url('../../dossiers/img/actrices-2026/fond.webp') center/cover fixed}
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -180,6 +180,38 @@
 <link rel="alternate" hreflang="en" href="https://cadreum.fr/en/dossiers/actrices-2026.html">
 <link rel="alternate" hreflang="es" href="https://cadreum.fr/es/dossiers/actrices-2026.html">
 <link rel="alternate" hreflang="x-default" href="https://cadreum.fr/dossiers/actrices-2026.html">
+<style id="dos-hero">
+.hero{padding:0!important;background:#0a0a0a!important;position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,40vw,580px);padding-top:clamp(36px,4vw,64px);padding-bottom:clamp(36px,4vw,64px)}
+.hero .wrap>*{max-width:min(54vw,700px)}
+.hero h1,.hero h1[style*="--hs"]{font-size:clamp(44px,5.6vw,88px);line-height:.95;margin:14px 0 20px;overflow-wrap:break-word;hyphens:manual}
+.hero .tagline{flex-direction:column;gap:20px;align-items:flex-start}.hero .tagline em{font-size:clamp(22px,2.3vw,32px);line-height:1.2}
+.hero .hv{position:absolute;inset:0 0 0 auto;width:40%;background:#151515}
+.hero .hv img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.hero .hv.gr{background:#e3263a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .hv.gr b{font:400 calc(74vw/var(--n))/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:3px #0a0a0a;white-space:nowrap}
+.fc .nt{align-self:flex-start;margin:2px 16px 0;font:700 13px/1 'Archivo',sans-serif;color:#0a0a0a;background:#fff;border-radius:3px;padding:5px 8px}
+@media(max-width:800px){.hero .hv{position:static;width:100%;aspect-ratio:16/10}.hero .hv.gr{aspect-ratio:16/7}.hero .hv.gr b{font-size:min(34vw,calc(180vw/var(--n)))}.hero .wrap{min-height:0;padding-top:26px;padding-bottom:32px}.hero .wrap>*{max-width:none}.hero h1,.hero h1[style*="--hs"]{font-size:clamp(38px,11.5vw,68px)}}
+</style>
+<link rel="stylesheet" href="../../dossier.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
+<style id="net">.fgrid{--ar:1.85!important}.fgrid .fc img{object-position:50% 40%}</style>
+<link rel="stylesheet" href="../../mobile.css">
 </head>
 <body>
 
@@ -198,6 +230,7 @@
 </nav>
 
 <header class="hero">
+  <div class="hv"><img src="../../dossiers/img/actrices-2026/vue.webp" alt="" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <p class="label">Features · Ranking</p>
     <h1 class="anton">The best actresses <span>of 2026</span></h1>
@@ -206,7 +239,7 @@
       <div class="facts">
         <span class="chip"><b>10</b> performances</span>
         <span class="chip">No. 1: <b>Sandra Hüller</b></span>
-        <span class="chip"><b>7</b> reviews on the site</span>
+        <span class="chip"><b>6</b> reviews on the site</span>
       </div>
     </div>
   </div>
@@ -217,36 +250,29 @@
     <div class="shead"><h2 class="anton">The <i>ranking</i></h2><p>From 10th to 1st.</p></div>
     <div class="eras">
     <article class="era">
-      <div class="eh"><span class="ep anton">10 → 6</span><h3 class="anton">From 10th to 6th place</h3></div>
-      <div class="ef"><div class="fgrid"><a class="fc on" href="../critiques/raison-et-sentiments.html"><img src="../../dossiers/img/actrices-2026/edgar-jones.webp" alt="10 · Daisy Edgar-Jones and Esmé Creed-Miles" loading="lazy"><span class="ft">10 · Daisy Edgar-Jones and Esmé Creed-Miles</span><span class="fy">Sense and Sensibility, Georgia Oakley</span><span class="go">Read the review →</span></a><div class="fc"><img src="../../dossiers/img/actrices-2026/matsu.webp" alt="9 · Takako Matsu and Shizuka Ishibashi" loading="lazy"><span class="ft">9 · Takako Matsu and Shizuka Ishibashi</span><span class="fy">Nagi Notes, Kōji Fukada</span><span class="fn">Original title: <em>Nagi Notes</em>.</span></div><a class="fc on" href="../critiques/garance.html"><img src="../../dossiers/img/actrices-2026/exarchopoulos.webp" alt="8 · Adèle Exarchopoulos" loading="lazy"><span class="ft">8 · Adèle Exarchopoulos</span><span class="fy">Another Day, Jeanne Herry</span><span class="go">Read the review →</span></a><a class="fc on" href="../critiques/l-etre-aime.html"><img src="../../dossiers/img/actrices-2026/luengo.webp" alt="7 · Victoria Luengo" loading="lazy"><span class="ft">7 · Victoria Luengo</span><span class="fy">The Beloved, Rodrigo Sorogoyen</span><span class="go">Read the review →</span></a><a class="fc on" href="../cineastes/chloe-zhao.html"><img src="../../dossiers/img/actrices-2026/buckley.webp" alt="6 · Jessie Buckley" loading="lazy"><span class="ft">6 · Jessie Buckley</span><span class="fy">Hamnet, Chloé Zhao</span><span class="go">Filmmaker portrait →</span></a></div></div>
+      <div class="eh seul"><span class="ep anton">10 → 6</span><h3 class="anton">From 10th to 6th place</h3></div>
+      <div class="ef"><div class="fgrid"><a class="fc on" style="--r:2" href="../critiques/raison-et-sentiments.html"><img src="../../dossiers/img/actrices-2026/edgar-jones-net.webp" alt="10 · Daisy Edgar-Jones and Esmé Creed-Miles" loading="lazy"><span class="ft">10 · Daisy Edgar-Jones and Esmé Creed-Miles</span><span class="fy">Sense and Sensibility, Georgia Oakley</span><span class="nt">My rating: 4/5</span><span class="go">Read the review →</span></a><div class="fc" style="--r:2"><img src="../../dossiers/img/actrices-2026/matsu-net.webp" alt="9 · Takako Matsu and Shizuka Ishibashi" loading="lazy"><span class="ft">9 · Takako Matsu and Shizuka Ishibashi</span><span class="fy">Nagi Notes, Kōji Fukada</span><span class="fn">Original title: <em>Nagi Notes</em>.</span></div><a class="fc on" style="--r:3" href="../critiques/garance.html"><img src="../../dossiers/img/actrices-2026/exarchopoulos-net.webp" alt="8 · Adèle Exarchopoulos" loading="lazy"><span class="ft">8 · Adèle Exarchopoulos</span><span class="fy">Another Day, Jeanne Herry</span><span class="nt">My rating: 4/5</span><span class="go">Read the review →</span></a><a class="fc on" style="--r:3" href="../critiques/l-etre-aime.html"><img src="../../dossiers/img/actrices-2026/luengo-net.webp" alt="7 · Victoria Luengo" loading="lazy"><span class="ft">7 · Victoria Luengo</span><span class="fy">The Beloved, Rodrigo Sorogoyen</span><span class="nt">My rating: 5/5</span><span class="go">Read the review →</span></a><a class="fc on der" style="--r:3" href="../cineastes/chloe-zhao.html"><img src="../../dossiers/img/actrices-2026/buckley-net.webp" alt="6 · Jessie Buckley" loading="lazy"><span class="ft">6 · Jessie Buckley</span><span class="fy">Hamnet, Chloé Zhao</span><span class="go">Filmmaker portrait →</span></a></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">5 → 2</span><h3 class="anton">The top of the ranking</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc"><img src="../../dossiers/img/actrices-2026/navarrette.webp" alt="5 · Inde Navarrette" loading="lazy"><span class="ft">5 · Inde Navarrette</span><span class="fy">Obsession, Curry Barker</span></div><a class="fc on" href="../cineastes/valeska-grisebach.html"><img src="../../dossiers/img/actrices-2026/radeva.webp" alt="4 · Yana Radeva" loading="lazy"><span class="ft">4 · Yana Radeva</span><span class="fy">The Dreamed Adventure, Valeska Grisebach</span><span class="go">Filmmaker portrait →</span></a><a class="fc on" href="../critiques/marie-madeleine.html"><img src="../../dossiers/img/actrices-2026/geneus.webp" alt="3 · Gessica Généus" loading="lazy"><span class="ft">3 · Gessica Généus</span><span class="fy">Mary Magdalene, Gessica Généus</span><span class="go">Read the review →</span></a><a class="fc on" href="../critiques/soudain.html"><img src="../../dossiers/img/actrices-2026/efira.webp" alt="2 · Virginie Efira and Tao Okamoto" loading="lazy"><span class="ft">2 · Virginie Efira and Tao Okamoto</span><span class="fy">All of a Sudden, Ryūsuke Hamaguchi</span><span class="go">Read the review →</span></a></div></div>
+      <div class="eh seul"><span class="ep anton">5 → 2</span><h3 class="anton">The top of the ranking</h3></div>
+      <div class="ef"><div class="fgrid pt"><div class="fc" style="--r:2"><img src="../../dossiers/img/actrices-2026/navarrette-net.webp" alt="5 · Inde Navarrette" loading="lazy"><span class="ft">5 · Inde Navarrette</span><span class="fy">Obsession, Curry Barker</span></div><a class="fc on" style="--r:2" href="../cineastes/valeska-grisebach.html"><img src="../../dossiers/img/actrices-2026/radeva-net.webp" alt="4 · Yana Radeva" loading="lazy"><span class="ft">4 · Yana Radeva</span><span class="fy">The Dreamed Adventure, Valeska Grisebach</span><span class="go">Filmmaker portrait →</span></a><a class="fc on" style="--r:2" href="../critiques/marie-madeleine.html"><img src="../../dossiers/img/actrices-2026/geneus-net.webp" alt="3 · Gessica Généus" loading="lazy"><span class="ft">3 · Gessica Généus</span><span class="fy">Mary Magdalene, Gessica Généus</span><span class="nt">My rating: 3.5/5</span><span class="go">Read the review →</span></a><a class="fc on" style="--r:2" href="../critiques/soudain.html"><img src="../../dossiers/img/actrices-2026/efira-net.webp" alt="2 · Virginie Efira and Tao Okamoto" loading="lazy"><span class="ft">2 · Virginie Efira and Tao Okamoto</span><span class="fy">All of a Sudden, Ryūsuke Hamaguchi</span><span class="nt">My rating: 5/5</span><span class="go">Read the review →</span></a></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">No. 1</span><h3 class="anton">Sandra Hüller</h3></div>
-      <div class="ef"><div class="fgrid"><a class="fc on" href="../critiques/rose.html"><img src="../../dossiers/img/actrices-2026/huller.webp" alt="1 · Sandra Hüller" loading="lazy"><span class="ft">1 · Sandra Hüller</span><span class="fy">Rose, Markus Schleinzer</span><span class="fn">Also in <em>Fatherland</em>, by Paweł Pawlikowski.</span><span class="go">Read the review →</span></a></div></div>
+      <div class="eh seul"><span class="ep anton">No. 1</span><h3 class="anton">Sandra Hüller</h3></div>
+      <div class="ef"><div class="fgrid une"><a class="fc on der" style="--r:1" href="../critiques/rose.html"><img src="../../dossiers/img/actrices-2026/huller-net.webp" alt="1 · Sandra Hüller" loading="lazy"><span class="ft">1 · Sandra Hüller</span><span class="fy">Rose, Markus Schleinzer</span><span class="fn">Also in <em>Fatherland</em>, by Paweł Pawlikowski.</span><span class="nt">My rating: 4.5/5</span><span class="go">Read the review →</span></a></div></div>
     </article>
     </div>
   </div>
 </section>
 
-<section class="block axes">
-  <div class="wrap">
-    <div class="shead"><h2 class="anton">More <i>rankings</i></h2></div>
-    <div class="grid"><article class="card"><h3 class="anton"><a href="acteurs-2026.html">The best actors of 2026 →</a></h3><p>The wildest male performances of the year.</p></article><article class="card"><h3 class="anton"><a href="../../dossiers/enfants-2026.html">The best child actors of 2026 (in French) →</a></h3><p>The wildest under-18 performances of the year.</p></article><article class="card"><h3 class="anton"><a href="top-50-2026.html">The 50 best films of 2026 →</a></h3><p>From 50th to 1st.</p></article></div>
-  </div>
-</section>
 
 <section class="end">
   <div class="wrap">
     <h2 class="anton">Sandra Hüller, twice over.</h2>
-    <a href="../dossiers.html">All features →</a>
-  </div>
+    </div>
 </section>
-<section class="lire"><div class="wrap"><h2>Read also</h2><div class="g"><a href="top-50-2026.html"><b>The 50 best films of 2026</b><span>Feature · Ranking</span><em>From 50th to 1st →</em></a><a href="acteurs-2026.html"><b>The best actors of 2026</b><span>Feature · Ranking</span><em>The wildest male performances →</em></a><a href="../cineastes/james-cameron.html"><b>James Cameron</b><span>Filmmaker portrait</span><em>Technique in the service of the world →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>Read next</h2><a class="tous" href="../../en/dossiers.html">All features →</a></div><div class="sg"><a class="sc d" href="../../en/dossiers/acteurs-2026.html"><span class="im"><img src="../../dossiers/img/acteurs-2026/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Feature</span></span><span class="pq">On a related theme</span><span class="tt">The best actors of 2026</span><span class="ho">The wildest male performances</span></a><a class="sc d" href="../../dossiers/enfants-2026.html"><span class="im"><img src="../../dossiers/img/enfants-2026/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Feature</span></span><span class="pq">On a related theme</span><span class="tt">The best child actors of 2026</span><span class="ho">So much talent already</span></a><a class="sc d" href="../../en/dossiers/top-50-2026.html"><span class="im"><img src="../../dossiers/img/top-50-2026/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Feature</span></span><span class="pq">On a related theme</span><span class="tt">The 50 best films of 2026</span><span class="ho">From 50th to 1st</span></a><a class="sc p" href="../../en/cineastes/valeska-grisebach.html"><span class="im"><img src="../../cineastes/img/valeska-grisebach.webp" alt="" loading="lazy" decoding="async"><span class="ki">Portrait</span></span><span class="pq">Mentioned in this feature</span><span class="tt">Valeska Grisebach</span><span class="ho">Never heard of her? You&#x27;re going to love her!</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>

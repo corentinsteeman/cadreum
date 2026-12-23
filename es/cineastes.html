@@ -385,6 +385,35 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
 <link rel="alternate" hreflang="en" href="https://cadreum.fr/en/cineastes.html">
 <link rel="alternate" hreflang="es" href="https://cadreum.fr/es/cineastes.html">
 <link rel="alternate" hreflang="x-default" href="https://cadreum.fr/cineastes.html">
+<style id="cin-liste">
+section.cineastes{background:#fff!important;color:#1c1c1c;padding:0 0 clamp(64px,8vw,110px)!important}
+.cmast{background:#c8ff2e;padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,64px);margin-bottom:clamp(28px,3.4vw,44px)}
+.cmast .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);gap:32px clamp(24px,4vw,64px);align-items:end}
+.cmast h1{color:#0a0a0a!important;font-size:clamp(64px,13.2vw,196px)!important;line-height:.84!important;margin:0}.cmast h1 small{display:block;font-size:.34em;line-height:1;margin-bottom:.12em}
+.cmast .at{display:block;background:#0a0a0a;color:#fff;border-radius:8px;padding:24px;text-decoration:none;transition:transform .2s}.cmast .at:hover{transform:translateY(-4px)}
+.cmast .at span{font:700 12px 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#c8ff2e;color:#0a0a0a;border-radius:999px;padding:5px 11px;display:inline-block}.cmast .at b{display:block;font:400 clamp(30px,2.8vw,40px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;margin:16px 0 10px}.cmast .at i{font-size:18px;line-height:1.3}
+.cbar{margin:0 0 30px!important}.az button{color:#0a0a0a!important;border-color:#0a0a0a!important;min-width:36px;height:40px}.az button.on,.az button:not(:disabled):hover{background:#0a0a0a!important;color:#c8ff2e!important}.az button:disabled{color:#a9a59b!important;border-color:#dedad1!important}
+.ctools input{background:#fff!important;color:#0a0a0a!important;border:2px solid #0a0a0a!important}.ctools input::placeholder{color:#666!important}.ctools button{background:#0a0a0a!important;color:#fff!important}.ccount{color:#444!important}.cempty{color:#444!important}
+.cgrid{--g:clamp(16px,2vw,28px);display:flex!important;flex-wrap:wrap;gap:clamp(28px,3.4vw,48px) var(--g)!important}
+.cgrid .ccard{flex:0 0 calc((100% - (var(--r) - 1)*var(--g))/var(--r) - .01px);min-width:0;min-height:0!important;display:block!important;background:none!important;border:0!important;padding:0!important;gap:0;color:#1c1c1c;border-radius:0;overflow:visible;box-shadow:none!important;transform:none!important}
+.cgrid .ccard.off{display:none!important}.cgrid.filt .ccard{--r:3!important}
+.ccard .im{display:block;position:relative;overflow:hidden;border-radius:6px;background:#0a0a0a;aspect-ratio:3/2}.ccard .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.ccard:hover .im img{transform:scale(1.05)}
+.ccard .im small{position:absolute;left:0;bottom:0;background:#0a0a0a;color:#fff;font:600 13px/1.3 'Archivo',sans-serif;padding:7px 11px;max-width:92%}
+.ccard .im.gr{display:flex;align-items:center;justify-content:center}.ccard .im.gr b{font:400 clamp(110px,13vw,190px)/1 'Anton',Impact,sans-serif;color:transparent;-webkit-text-stroke:2.5px #c8ff2e}.ccard .im.gr.v{background:#c8ff2e}.ccard .im.gr.v b{-webkit-text-stroke-color:#0a0a0a}
+.cgrid .ccard[style*=normal] h4{white-space:normal}
+.cgrid .ccard h4{color:#0a0a0a!important;font-size:min(calc((min(100vw,1280px) - 180px)*2/var(--r)/var(--n)),68px)!important;line-height:1.02!important;margin:0;white-space:nowrap}.cgrid .ccard[style*=normal] h4{white-space:normal}
+.cgrid .ccard>div{margin-top:18px!important}.cgrid .ccard.new>div{margin-top:0!important}
+.cgrid .ccard h4 span{display:inline-block!important;color:#0a0a0a!important;background:linear-gradient(180deg,transparent 10%,#c8ff2e 10%,#c8ff2e 95%,transparent 95%);padding:0 .1em;margin-left:-.1em;transition:background .2s}
+.cgrid .ccard em{display:block;color:#1c1c1c!important;font-size:20px!important;line-height:1.3;margin-top:10px}.cgrid .ccard .films{display:block;color:#5c5c5c!important;font-size:14px!important;line-height:1.45;margin-top:8px}
+.cgrid .ccard.new{--r:1!important;display:grid!important;grid-template-columns:1.25fr 1fr;background:#0a0a0a!important;border-radius:8px;overflow:hidden}.cgrid.filt .ccard.new{--r:1!important}
+.ccard.new .im{aspect-ratio:auto;min-height:clamp(260px,32vw,440px);border-radius:0;order:2}.ccard.new .im.gr b{font-size:clamp(170px,24vw,340px)}.ccard.new .tx{padding:clamp(24px,4vw,60px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+a.ccard.new .nv{font:700 13px 'Archivo',sans-serif!important;letter-spacing:.1em;text-transform:uppercase;background:#c8ff2e!important;color:#0a0a0a!important;padding:7px 14px!important;margin:0 0 18px}
+.cgrid .ccard.new h4{color:#fff!important;font-size:min(calc(100vw/var(--n)),112px)!important}.cgrid .ccard.new em{color:#fff!important;font-size:clamp(22px,2.2vw,30px)!important}.cgrid .ccard.new .films{color:#c9c9c9!important;font-size:15px!important}
+.ccard.new .b{font:700 16px 'Archivo',sans-serif;background:#c8ff2e;color:#0a0a0a;border-radius:999px;padding:14px 26px;margin-top:22px}.ccard.new:hover .b{background:#fff}
+@media(max-width:900px){.cgrid .ccard:not(.new) h4{font-size:min(calc((100vw - 90px)/var(--n)),60px)!important}.cmast .wrap{grid-template-columns:1fr}.cgrid .ccard,.cgrid.filt .ccard{--r:2!important}}
+@media(max-width:620px){.cgrid .ccard,.cgrid.filt .ccard{--r:1!important}.cgrid .ccard:not(.new) h4{font-size:min(calc(150vw/var(--n)),52px)!important}.cgrid .ccard.new{display:block!important}.ccard.new .im{min-height:0;aspect-ratio:16/8}.cgrid .ccard.new h4{font-size:min(calc(140vw/var(--n)),84px)!important}.ccard .im{aspect-ratio:8/5}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -402,214 +431,66 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
   </div>
 </nav>
 
-<section class="cineastes" id="cineastes" style="min-height:70vh">
-  <div class="wrap">
-    <div class="head">
-      <h1 class="anton">Todos los cine<i>astas</i></h1>
-    </div>
-    <div class="atcta"><a href="atlas.html"><span>Nuevo</span><b>El atlas de los motivos</b><i>Lo que se repite de un cineasta a otro →</i></a></div><!--/atcta-->
+<section class="cineastes" id="cineastes">
+<div class="cmast"><div class="wrap"><h1 class="anton"><small>Todos los</small> cineastas</h1><a class="at" href="atlas.html"><span>Nuevo</span><b>El atlas de los motivos</b><i>Lo que se repite de un cineasta a otro →</i></a></div></div>
+<div class="wrap">
 <div class="cbar">
       <div class="az" role="group" aria-label="Índice alfabético"><button type="button" data-l="" class="on">Todos</button><button type="button" data-l="A">A</button><button type="button" data-l="B">B</button><button type="button" data-l="C">C</button><button type="button" data-l="D">D</button><button type="button" data-l="E" disabled>E</button><button type="button" data-l="F">F</button><button type="button" data-l="G">G</button><button type="button" data-l="H">H</button><button type="button" data-l="I" disabled>I</button><button type="button" data-l="J">J</button><button type="button" data-l="K">K</button><button type="button" data-l="L">L</button><button type="button" data-l="M">M</button><button type="button" data-l="N">N</button><button type="button" data-l="O" disabled>O</button><button type="button" data-l="P">P</button><button type="button" data-l="Q" disabled>Q</button><button type="button" data-l="R">R</button><button type="button" data-l="S">S</button><button type="button" data-l="T">T</button><button type="button" data-l="U" disabled>U</button><button type="button" data-l="V">V</button><button type="button" data-l="W">W</button><button type="button" data-l="X" disabled>X</button><button type="button" data-l="Y" disabled>Y</button><button type="button" data-l="Z">Z</button></div>
       <div class="ctools"><input id="cq" type="search" placeholder="Buscar un cineasta, una película…" aria-label="Buscar un cineasta"><button type="button" id="crand">🎲 Un cineasta al azar</button></div>
       <p class="ccount" id="ccount"></p>
     </div>
-    <div class="cgrid">
-    <a class="ccard new" data-l="M" href="cineastes/bertrand-mandico.html"><span class="ini" aria-hidden="true">BM</span>
-      <span class="label"><b class="nv">Nuevo</b></span>
-      <div><h4>Bertrand <span>Mandico</span></h4><em>Incoherente, decía.</em></div>
-      <span class="films">Los chicos salvajes · After Blue · She Is Conann · Roma Elastica →</span>
-    </a>
-    <a class="ccard" data-l="V" href="cineastes/denis-villeneuve.html"><span class="ini" aria-hidden="true">DV</span>
-      <div><h4>Denis <span>Villeneuve</span></h4><em>El blockbuster con sotana</em></div>
-      <span class="films">Incendies · Prisoners · La llegada · Dune →</span>
-    </a>
-    <a class="ccard" data-l="J" href="cineastes/jean-pierre-jeunet.html"><span class="ini" aria-hidden="true">JJ</span>
-      <div><h4>Jean-Pierre <span>Jeunet</span></h4><em>¡Todo lo que debes saber sobre Jean-Pierre Jeunet!</em></div>
-      <span class="films">Delicatessen · La ciudad de los niños perdidos · Amélie · Micmacs →</span>
-    </a>
-    <a class="ccard" data-l="G" href="cineastes/james-gray.html"><span class="ini" aria-hidden="true">JG</span>
-      <div><h4>James <span>Gray</span></h4><em>¡Todo lo que debes saber antes de ver Paper Tiger!</em></div>
-      <span class="films">Little Odessa · The Yards · Two Lovers · Paper Tiger →</span>
-    </a>
-    <a class="ccard" data-l="C" href="cineastes/sofia-coppola.html"><span class="ini" aria-hidden="true">SC</span>
-      <div><h4>Sofia <span>Coppola</span></h4><em>El nepotismo tiene su lado (muy) bueno</em></div>
-      <span class="films">Las vírgenes suicidas · Lost in Translation · María Antonieta · Priscilla →</span>
-    </a>
-    <a class="ccard" data-l="W" href="cineastes/wong-kar-wai.html"><span class="ini" aria-hidden="true">WK</span>
-      <div><h4>Wong <span>Kar-wai</span></h4><em>¿En el top 10 de los directores?</em></div>
-      <span class="films">Chungking Express · In the Mood for Love · 2046 →</span>
-    </a>
-    <a class="ccard" data-l="B" href="cineastes/charline-bourgeois-tacquet.html"><span class="ini" aria-hidden="true">CB</span>
-      <div><h4>Charline <span>Bourgeois-Tacquet</span></h4><em>¡La brillante!</em></div>
-      <span class="films">Pauline asservie · Anaïs enamorada · La vida de una mujer →</span>
-    </a>
-    <a class="ccard" data-l="S" href="cineastes/ridley-scott.html"><span class="ini" aria-hidden="true">RS</span>
-      <div><h4>Ridley <span>Scott</span></h4><em>¿Te gusta el cine de Ridley Scott?</em></div>
-      <span class="films">Alien · Blade Runner · Gladiator · Napoleón →</span>
-    </a>
-    <a class="ccard" data-l="A" href="cineastes/gregg-araki.html"><span class="ini" aria-hidden="true">GA</span>
-      <div><h4>Gregg <span>Araki</span></h4><em>¿Te gusta el cine de Gregg Araki?</em></div>
-      <span class="films">The Doom Generation · Nowhere · Mysterious Skin · Kaboom →</span>
-    </a>
-    <a class="ccard" data-l="S" href="cineastes/jane-schoenbrun.html"><span class="ini" aria-hidden="true">JS</span>
-      <div><h4>Jane <span>Schoenbrun</span></h4><em>La Spielberg sáfica</em></div>
-      <span class="films">World's Fair · I Saw the TV Glow · Camp Miasma →</span>
-    </a>
-    <a class="ccard" data-l="H" href="cineastes/arthur-harari.html"><span class="ini" aria-hidden="true">AH</span>
-      <div><h4>Arthur <span>Harari</span></h4><em>¡El genio de Arthur Harari!</em></div>
-      <span class="films">Diamant noir · Onoda · L'Inconnue →</span>
-    </a>
-    <a class="ccard" data-l="M" href="cineastes/terrence-malick.html"><span class="ini" aria-hidden="true">TM</span>
-      <div><h4>Terrence <span>Malick</span></h4><em>Una mirada a Terrence Malick</em></div>
-      <span class="films">Malas tierras · La delgada línea roja · El árbol de la vida · Vida oculta →</span>
-    </a>
-    <a class="ccard" data-l="N" href="cineastes/na-hong-jin.html"><span class="ini" aria-hidden="true">NH</span>
-      <div><h4>Na <span>Hong-jin</span></h4><em>¿Mejor que Bong Joon-ho?</em></div>
-      <span class="films">The Chaser · The Yellow Sea · The Wailing · Hope →</span>
-    </a>
-    <a class="ccard" data-l="F" href="cineastes/coralie-fargeat.html"><span class="ini" aria-hidden="true">CF</span>
-      <div><h4>Coralie <span>Fargeat</span></h4><em>En la encrucijada de los subgéneros</em></div>
-      <span class="films">Reality+ · Revenge · The Substance →</span>
-    </a>
-    <a class="ccard" data-l="W" href="cineastes/ti-west.html"><span class="ini" aria-hidden="true">TW</span>
-      <div><h4>Ti <span>West</span></h4><em>Todo lo que debes saber antes de ver Ebenezer</em></div>
-      <span class="films">X · Pearl · MaXXXine · Ebenezer →</span>
-    </a>
-    <a class="ccard" data-l="D" href="cineastes/lukas-dhont.html"><span class="ini" aria-hidden="true">LD</span>
-      <div><h4>Lukas <span>Dhont</span></h4><em>Lo mejor de Bélgica</em></div>
-      <span class="films">Girl · Close · Coward →</span>
-    </a>
-    <a class="ccard" data-l="D" href="cineastes/cesar-diaz.html"><span class="ini" aria-hidden="true">CD</span>
-      <div><h4>César <span>Díaz</span></h4><em>Una mirada a César Díaz</em></div>
-      <span class="films">Nuestras madres · Mexico 86 →</span>
-    </a>
-    <a class="ccard" data-l="G" href="cineastes/valeska-grisebach.html"><span class="ini" aria-hidden="true">VG</span>
-      <div><h4>Valeska <span>Grisebach</span></h4><em>¿No la conoces? ¡Te va a encantar!</em></div>
-      <span class="films">Mein Stern · Sehnsucht · Western · Das geträumte Abenteuer →</span>
-    </a>
-    <a class="ccard" data-l="S" href="cineastes/marjane-satrapi.html"><span class="ini" aria-hidden="true">MS</span>
-      <div><h4>Marjane <span>Satrapi</span></h4><em>¿Te gusta el cine de Marjane Satrapi?</em></div>
-      <span class="films">Persépolis · Pollo con ciruelas · Madame Curie · Paradis Paris →</span>
-    </a>
-    <a class="ccard" data-l="N" href="cineastes/christopher-nolan.html"><span class="ini" aria-hidden="true">CN</span>
-      <div><h4>Christopher <span>Nolan</span></h4><em>¿Te gusta el cine de Christopher Nolan?</em></div>
-      <span class="films">Memento · Origen · Oppenheimer · La Odisea →</span>
-    </a>
-    <a class="ccard" data-l="V" href="cineastes/sebastien-vanicek.html"><span class="ini" aria-hidden="true">SV</span>
-      <div><h4>Sébastien <span>Vaniček</span></h4><em>¿Cuáles son sus demonios?</em></div>
-      <span class="films">Crocs · Vermines · Evil Dead Burn →</span>
-    </a>
-    <a class="ccard" data-l="G" href="cineastes/craig-gillespie.html"><span class="ini" aria-hidden="true">CG</span>
-      <div><h4>Craig <span>Gillespie</span></h4><em>El hombre detrás de la nueva Supergirl</em></div>
-      <span class="films">Lars y una chica de verdad · Yo, Tonya · Cruella · Supergirl →</span>
-    </a>
-    <a class="ccard" data-l="D" href="cineastes/quentin-dupieux.html"><span class="ini" aria-hidden="true">QD</span>
-      <div><h4>Quentin <span>Dupieux</span></h4><em>El tipo más prolífico de los años 2020</em></div>
-      <span class="films">Rubber · Reality · La chaqueta de piel de ciervo · Yannick →</span>
-    </a>
-    <a class="ccard" data-l="D" href="cineastes/xavier-dolan.html"><span class="ini" aria-hidden="true">XD</span>
-      <div><h4>Xavier <span>Dolan</span></h4><em>El niño prodigio</em></div>
-      <span class="films">Yo maté a mi madre · Laurence Anyways · Mommy · Solo el fin del mundo →</span>
-    </a>
-    <a class="ccard" data-l="K" href="cineastes/hirokazu-kore-eda.html"><span class="ini" aria-hidden="true">HK</span>
-      <div><h4>Hirokazu <span>Kore-eda</span></h4><em>¿Puede ganar la Palma de Oro este año?</em></div>
-      <span class="films">Nadie sabe · De tal padre, tal hijo · Un asunto de familia · Monster →</span>
-    </a>
-    <a class="ccard" data-l="F" href="cineastes/asghar-farhadi.html"><span class="ini" aria-hidden="true">AF</span>
-      <div><h4>Asghar <span>Farhadi</span></h4><em>¿Puede ganar la Palma de Oro este año?</em></div>
-      <span class="films">A propósito de Elly · Nader y Simin, una separación · El viajante · Histoires parallèles →</span>
-    </a>
-    <a class="ccard" data-l="S" href="cineastes/steven-spielberg.html"><span class="ini" aria-hidden="true">SS</span>
-      <div><h4>Steven <span>Spielberg</span></h4><em>Mi primer director favorito</em></div>
-      <span class="films">Tiburón · E.T. · La lista de Schindler · Los Fabelman →</span>
-    </a>
-    <a class="ccard" data-l="T" href="cineastes/tarkovski.html"><span class="ini" aria-hidden="true">AT</span>
-      <div><h4>Andreï <span>Tarkovski</span></h4><em>Una mirada a Andréi Tarkovski</em></div>
-      <span class="films">Andréi Rubliov · El espejo · Stalker →</span>
-    </a>
-    <a class="ccard" data-l="A" href="cineastes/pedro-almodovar.html"><span class="ini" aria-hidden="true">PA</span>
-      <div><h4>Pedro <span>Almodóvar</span></h4><em>¿Puede ganar la Palma de Oro este año?</em></div>
-      <span class="films">Todo sobre mi madre · Volver · Dolor y gloria →</span>
-    </a>
-    <a class="ccard" data-l="J" href="cineastes/peter-jackson.html"><span class="ini" aria-hidden="true">PJ</span>
-      <div><h4>Peter <span>Jackson</span></h4><em>¿Por qué darle la Palma de Oro de honor?</em></div>
-      <span class="films">Braindead · El señor de los anillos · King Kong →</span>
-    </a>
-    <a class="ccard" data-l="V" href="cineastes/gus-van-sant.html"><span class="ini" aria-hidden="true">GV</span>
-      <div><h4>Gus <span>Van Sant</span></h4><em>Las soledades americanas</em></div>
-      <span class="films">My Own Private Idaho · Elephant · Paranoid Park →</span>
-    </a>
-    <a class="ccard" data-l="T" href="cineastes/isao-takahata.html"><span class="ini" aria-hidden="true">IT</span>
-      <div><h4>Isao <span>Takahata</span></h4><em>El otro maestro de Ghibli</em></div>
-      <span class="films">La tumba de las luciérnagas · Pompoko · Kaguya →</span>
-    </a>
-    <a class="ccard" data-l="M" href="cineastes/hayao-miyazaki.html"><span class="ini" aria-hidden="true">HM</span>
-      <div><h4>Hayao <span>Miyazaki</span></h4><em>Humanista, pacifista y ecologista</em></div>
-      <span class="films">Totoro · La princesa Mononoke · El viaje de Chihiro →</span>
-    </a>
-    <a class="ccard" data-l="B" href="cineastes/kristoffer-borgli.html"><span class="ini" aria-hidden="true">KB</span>
-      <div><h4>Kristoffer <span>Borgli</span></h4><em>La incomodidad como motor cómico</em></div>
-      <span class="films">Sick of Myself · Dream Scenario · The Drama →</span>
-    </a>
-    <a class="ccard" data-l="G" href="cineastes/maggie-gyllenhaal.html"><span class="ini" aria-hidden="true">MG</span>
-      <div><h4>Maggie <span>Gyllenhaal</span></h4><em>De actriz a directora</em></div>
-      <span class="films">The Lost Daughter · The Bride! →</span>
-    </a>
-    <a class="ccard" data-l="Z" href="cineastes/robert-zemeckis.html"><span class="ini" aria-hidden="true">RZ</span>
-      <div><h4>Robert <span>Zemeckis</span></h4><em>La tecnología al servicio del relato</em></div>
-      <span class="films">Regreso al futuro · Forrest Gump · Here →</span>
-    </a>
-    <a class="ccard" data-l="R" href="cineastes/sam-raimi.html"><span class="ini" aria-hidden="true">SR</span>
-      <div><h4>Sam <span>Raimi</span></h4><em>El mal siempre se da en espectáculo</em></div>
-      <span class="films">Evil Dead · Spider-Man 2 · Send Help →</span>
-    </a>
-    <a class="ccard" data-l="T" href="cineastes/bela-tarr.html"><span class="ini" aria-hidden="true">BT</span>
-      <div><h4>Béla <span>Tarr</span></h4><em>El mundo después de la caída</em></div>
-      <span class="films">Damnation · Sátántangó · El caballo de Turín →</span>
-    </a>
-    <a class="ccard" data-l="Z" href="cineastes/chloe-zhao.html"><span class="ini" aria-hidden="true">CZ</span>
-      <div><h4>Chloé <span>Zhao</span></h4><em>¿Humanista, o demasiado dulce?</em></div>
-      <span class="films">The Rider · Nomadland · Hamnet →</span>
-    </a>
-    <a class="ccard" data-l="J" href="cineastes/jim-jarmusch.html"><span class="ini" aria-hidden="true">JJ</span>
-      <div><h4>Jim <span>Jarmusch</span></h4><em>Lo inacabado como ética</em></div>
-      <span class="films">Bajo el peso de la ley · Dead Man · Paterson →</span>
-    </a>
-    <a class="ccard" data-l="B" href="cineastes/bi-gan.html"><span class="ini" aria-hidden="true">BG</span>
-      <div><h4>Bi <span>Gan</span></h4><em>El plano secuencia como conciencia</em></div>
-      <span class="films">Kaili Blues · Largo viaje hacia la noche · Resurrección →</span>
-    </a>
-    <a class="ccard" data-l="A" href="cineastes/nathan-ambrosioni.html"><span class="ini" aria-hidden="true">NA</span>
-      <div><h4>Nathan <span>Ambrosioni</span></h4><em>El cineasta de la ausencia</em></div>
-      <span class="films">Les Drapeaux de papier · Toni, en famille · Les enfants vont bien →</span>
-    </a>
-    <a class="ccard" data-l="C" href="cineastes/james-cameron.html"><span class="ini" aria-hidden="true">JC</span>
-      <div><h4>James <span>Cameron</span></h4><em>La técnica al servicio del mundo</em></div>
-      <span class="films">Terminator · Titanic · Avatar →</span>
-    </a>
-    <a class="ccard" data-l="B" href="cineastes/kaouther-ben-hania.html"><span class="ini" aria-hidden="true">KB</span>
-      <div><h4>Kaouther <span>Ben Hania</span></h4><em>Mirar, pero ¿a qué precio?</em></div>
-      <span class="films">La bella y los perros · Las cuatro hijas · La voz de Hind Rajab →</span>
-    </a>
-    <a class="ccard" data-l="P" href="cineastes/park-chan-wook.html"><span class="ini" aria-hidden="true">PC</span>
-      <div><h4>Park <span>Chan-wook</span></h4><em>La venganza como construcción metódica</em></div>
-      <span class="films">Oldboy · La doncella · Decision to Leave →</span>
-    </a>
-    <a class="ccard" data-l="F" href="cineastes/emerald-fennell.html"><span class="ini" aria-hidden="true">EF</span>
-      <div><h4>Emerald <span>Fennell</span></h4><em>El pop como señuelo</em></div>
-      <span class="films">Una joven prometedora · Saltburn · Cumbres borrascosas →</span>
-    </a>
-    <a class="ccard" data-l="M" href="cineastes/cristian-mungiu.html"><span class="ini" aria-hidden="true">CM</span>
-      <div><h4>Cristian <span>Mungiu</span></h4><em>Dos Palmas de Oro, un plano secuencia</em></div>
-      <span class="films">4 meses, 3 semanas, 2 días · Los exámenes · Fjord →</span>
-    </a>
-    <a class="ccard" data-l="L" href="cineastes/david-lynch.html"><span class="ini" aria-hidden="true">DL</span>
-      <div><h4>David <span>Lynch</span></h4><em>Lo extraño detrás de las fachadas</em></div>
-      <span class="films">Cabeza borradora · Terciopelo azul · Mulholland Drive →</span>
-    </a>
-    </div>
-    <p class="cempty" id="cempty">Ningún cineasta coincide.</p>
-  </div>
+<div class="cgrid">
+<a class="ccard new" data-l="M" href="cineastes/bertrand-mandico.html" style="--r:1;--n:8"><span class="im gr" aria-hidden="true"><b>BM</b></span><div class="tx"><b class="nv">Nuevo</b><h4>Bertrand<br><span>Mandico</span></h4><em>Incoherente, decía.</em><span class="films">Los chicos salvajes · After Blue · She Is Conann · Roma Elastica</span><span class="b">Leer el retrato →</span></div></a>
+<a class="ccard" data-l="V" href="cineastes/denis-villeneuve.html" style="--r:2;--n:10"><span class="im"><img src="../cineastes/img/denis-villeneuve.webp" alt="" loading="lazy" decoding="async"><small>Dune: Parte tres</small></span><div><h4>Denis<br><span>Villeneuve</span></h4><em>El blockbuster con sotana</em><span class="films">Incendies · Prisoners · La llegada · Dune</span></div></a>
+<a class="ccard" data-l="J" href="cineastes/jean-pierre-jeunet.html" style="--r:2;--n:11"><span class="im"><img src="../cineastes/img/jean-pierre-jeunet.webp" alt="" loading="lazy" decoding="async"><small>Amélie</small></span><div><h4>Jean-Pierre<br><span>Jeunet</span></h4><em>El museo de las caras</em><span class="films">Delicatessen · La ciudad de los niños perdidos · Amélie · Micmacs</span></div></a>
+<a class="ccard" data-l="G" href="cineastes/james-gray.html" style="--r:3;--n:5"><span class="im"><img src="../cineastes/img/james-gray.webp" alt="" loading="lazy" decoding="async"><small>Paper Tiger</small></span><div><h4>James<br><span>Gray</span></h4><em>Mi hermano, mi acreedor</em><span class="films">Little Odessa · The Yards · Two Lovers · Paper Tiger</span></div></a>
+<a class="ccard" data-l="C" href="cineastes/sofia-coppola.html" style="--r:3;--n:7"><span class="im"><img src="../cineastes/img/sofia-coppola.webp" alt="" loading="lazy" decoding="async"><small>Marie-Antoinette</small></span><div><h4>Sofia<br><span>Coppola</span></h4><em>El nepotismo tiene su lado (muy) bueno</em><span class="films">Las vírgenes suicidas · Lost in Translation · María Antonieta · Priscilla</span></div></a>
+<a class="ccard" data-l="W" href="cineastes/wong-kar-wai.html" style="--r:3;--n:7"><span class="im"><img src="../cineastes/img/wong-kar-wai.webp" alt="" loading="lazy" decoding="async"><small>In the Mood for Love</small></span><div><h4>Wong<br><span>Kar-wai</span></h4><em>¿En el top 10 de los directores?</em><span class="films">Chungking Express · In the Mood for Love · 2046</span></div></a>
+<a class="ccard" data-l="B" href="cineastes/charline-bourgeois-tacquet.html" style="--r:4;--n:10;white-space:normal"><span class="im"><img src="../cineastes/img/charline-bourgeois-tacquet.webp" alt="" loading="lazy" decoding="async"><small>La vida de una mujer</small></span><div><h4>Charline<br><span>Bourgeois-Tacquet</span></h4><em>¡La brillante!</em><span class="films">Pauline asservie · Anaïs enamorada · La vida de una mujer</span></div></a>
+<a class="ccard" data-l="S" href="cineastes/ridley-scott.html" style="--r:4;--n:6"><span class="im"><img src="../cineastes/img/ridley-scott.webp" alt="" loading="lazy" decoding="async"><small>The Dog Stars</small></span><div><h4>Ridley<br><span>Scott</span></h4><em>La paternidad, ese defecto de fábrica</em><span class="films">Alien · Blade Runner · Gladiator · Napoleón</span></div></a>
+<a class="ccard" data-l="A" href="cineastes/gregg-araki.html" style="--r:4;--n:5"><span class="im gr v" aria-hidden="true"><b>GA</b></span><div><h4>Gregg<br><span>Araki</span></h4><em>El apocalipsis como parte meteorológico</em><span class="films">The Doom Generation · Nowhere · Mysterious Skin · Kaboom</span></div></a>
+<a class="ccard" data-l="S" href="cineastes/jane-schoenbrun.html" style="--r:4;--n:10"><span class="im"><img src="../cineastes/img/jane-schoenbrun.webp" alt="" loading="lazy" decoding="async"><small>Teenage Sex and Death at Camp Miasma</small></span><div><h4>Jane<br><span>Schoenbrun</span></h4><em>La Spielberg sáfica</em><span class="films">World's Fair · I Saw the TV Glow · Camp Miasma</span></div></a>
+<a class="ccard" data-l="H" href="cineastes/arthur-harari.html" style="--r:3;--n:6"><span class="im"><img src="../cineastes/img/arthur-harari.webp" alt="" loading="lazy" decoding="async"><small>L&#x27;Inconnue</small></span><div><h4>Arthur<br><span>Harari</span></h4><em>¡El genio de Arthur Harari!</em><span class="films">Diamant noir · Onoda · L'Inconnue</span></div></a>
+<a class="ccard" data-l="M" href="cineastes/terrence-malick.html" style="--r:3;--n:8"><span class="im gr" aria-hidden="true"><b>TM</b></span><div><h4>Terrence<br><span>Malick</span></h4><em>El sol, en el papel principal</em><span class="films">Malas tierras · La delgada línea roja · El árbol de la vida · Vida oculta</span></div></a>
+<a class="ccard" data-l="N" href="cineastes/na-hong-jin.html" style="--r:3;--n:8"><span class="im"><img src="../cineastes/img/na-hong-jin.webp" alt="" loading="lazy" decoding="async"><small>Hope</small></span><div><h4>Na<br><span>Hong-jin</span></h4><em>¿Mejor que Bong Joon-ho?</em><span class="films">The Chaser · The Yellow Sea · The Wailing · Hope</span></div></a>
+<a class="ccard" data-l="F" href="cineastes/coralie-fargeat.html" style="--r:2;--n:7"><span class="im"><img src="../cineastes/img/coralie-fargeat.webp" alt="" loading="lazy" decoding="async"><small>Revenge</small></span><div><h4>Coralie<br><span>Fargeat</span></h4><em>En la encrucijada de los subgéneros</em><span class="films">Reality+ · Revenge · The Substance</span></div></a>
+<a class="ccard" data-l="W" href="cineastes/ti-west.html" style="--r:2;--n:4"><span class="im"><img src="../cineastes/img/ti-west.webp" alt="" loading="lazy" decoding="async"><small>Ebenezer</small></span><div><h4>Ti<br><span>West</span></h4><em>Hollywood o el hacha</em><span class="films">X · Pearl · MaXXXine · Ebenezer</span></div></a>
+<a class="ccard" data-l="D" href="cineastes/lukas-dhont.html" style="--r:3;--n:5"><span class="im"><img src="../cineastes/img/lukas-dhont.webp" alt="" loading="lazy" decoding="async"><small>Coward</small></span><div><h4>Lukas<br><span>Dhont</span></h4><em>Lo mejor de Bélgica</em><span class="films">Girl · Close · Coward</span></div></a>
+<a class="ccard" data-l="D" href="cineastes/cesar-diaz.html" style="--r:3;--n:5"><span class="im gr v" aria-hidden="true"><b>CD</b></span><div><h4>César<br><span>Díaz</span></h4><em>Los papeles y los huesos</em><span class="films">Nuestras madres · Mexico 86</span></div></a>
+<a class="ccard" data-l="G" href="cineastes/valeska-grisebach.html" style="--r:3;--n:9"><span class="im"><img src="../cineastes/img/valeska-grisebach.webp" alt="" loading="lazy" decoding="async"><small>Western</small></span><div><h4>Valeska<br><span>Grisebach</span></h4><em>¿No la conoces? ¡Te va a encantar!</em><span class="films">Mein Stern · Sehnsucht · Western · Das geträumte Abenteuer</span></div></a>
+<a class="ccard" data-l="S" href="cineastes/marjane-satrapi.html" style="--r:4;--n:7"><span class="im"><img src="../cineastes/img/marjane-satrapi.webp" alt="" loading="lazy" decoding="async"><small>Persépolis</small></span><div><h4>Marjane<br><span>Satrapi</span></h4><em>El humor como cortesía de la desesperación</em><span class="films">Persépolis · Pollo con ciruelas · Madame Curie · Paradis Paris</span></div></a>
+<a class="ccard" data-l="N" href="cineastes/christopher-nolan.html" style="--r:4;--n:11"><span class="im"><img src="../cineastes/img/christopher-nolan.webp" alt="" loading="lazy" decoding="async"><small>La Odisea</small></span><div><h4>Christopher<br><span>Nolan</span></h4><em>Al espectador le toca dar cuerda al reloj</em><span class="films">Memento · Origen · Oppenheimer · La Odisea</span></div></a>
+<a class="ccard" data-l="V" href="cineastes/sebastien-vanicek.html" style="--r:4;--n:9"><span class="im"><img src="../cineastes/img/sebastien-vanicek.webp" alt="" loading="lazy" decoding="async"><small>Evil Dead Burn</small></span><div><h4>Sébastien<br><span>Vaniček</span></h4><em>¿Cuáles son sus demonios?</em><span class="films">Crocs · Vermines · Evil Dead Burn</span></div></a>
+<a class="ccard" data-l="G" href="cineastes/craig-gillespie.html" style="--r:4;--n:9"><span class="im"><img src="../cineastes/img/craig-gillespie.webp" alt="" loading="lazy" decoding="async"><small>Supergirl</small></span><div><h4>Craig<br><span>Gillespie</span></h4><em>El hombre detrás de la nueva Supergirl</em><span class="films">Lars y una chica de verdad · Yo, Tonya · Cruella · Supergirl</span></div></a>
+<a class="ccard" data-l="D" href="cineastes/quentin-dupieux.html" style="--r:3;--n:7"><span class="im"><img src="../cineastes/img/quentin-dupieux.webp" alt="" loading="lazy" decoding="async"><small>Le Vertige</small></span><div><h4>Quentin<br><span>Dupieux</span></h4><em>El tipo más prolífico de los años 2020</em><span class="films">Rubber · Reality · La chaqueta de piel de ciervo · Yannick</span></div></a>
+<a class="ccard" data-l="D" href="cineastes/xavier-dolan.html" style="--r:3;--n:6"><span class="im"><img src="../cineastes/img/xavier-dolan.webp" alt="" loading="lazy" decoding="async"><small>Los amores imaginarios</small></span><div><h4>Xavier<br><span>Dolan</span></h4><em>El niño prodigio</em><span class="films">Yo maté a mi madre · Laurence Anyways · Mommy · Solo el fin del mundo</span></div></a>
+<a class="ccard" data-l="K" href="cineastes/hirokazu-kore-eda.html" style="--r:3;--n:8"><span class="im"><img src="../cineastes/img/hirokazu-kore-eda.webp" alt="" loading="lazy" decoding="async"><small>Monstruo</small></span><div><h4>Hirokazu<br><span>Kore-eda</span></h4><em>Convivir, más fuerte que la sangre</em><span class="films">Nadie sabe · De tal padre, tal hijo · Un asunto de familia · Monster</span></div></a>
+<a class="ccard" data-l="F" href="cineastes/asghar-farhadi.html" style="--r:2;--n:7"><span class="im"><img src="../cineastes/img/asghar-farhadi.webp" alt="" loading="lazy" decoding="async"><small>Histoires parallèles</small></span><div><h4>Asghar<br><span>Farhadi</span></h4><em>Gente razonable, verdaderos desastres</em><span class="films">A propósito de Elly · Nader y Simin, una separación · El viajante · Histoires parallèles</span></div></a>
+<a class="ccard" data-l="S" href="cineastes/steven-spielberg.html" style="--r:2;--n:9"><span class="im"><img src="../cineastes/img/steven-spielberg.webp" alt="" loading="lazy" decoding="async"><small>Disclosure Day</small></span><div><h4>Steven<br><span>Spielberg</span></h4><em>Mi primer director favorito</em><span class="films">Tiburón · E.T. · La lista de Schindler · Los Fabelman</span></div></a>
+<a class="ccard" data-l="T" href="cineastes/tarkovski.html" style="--r:3;--n:9"><span class="im gr" aria-hidden="true"><b>AT</b></span><div><h4>Andreï<br><span>Tarkovski</span></h4><em>En su cine, llueve dentro de casa</em><span class="films">Andréi Rubliov · El espejo · Stalker</span></div></a>
+<a class="ccard" data-l="A" href="cineastes/pedro-almodovar.html" style="--r:3;--n:9"><span class="im"><img src="../cineastes/img/pedro-almodovar.webp" alt="" loading="lazy" decoding="async"><small>Amarga Navidad</small></span><div><h4>Pedro<br><span>Almodóvar</span></h4><em>Los márgenes ocupan todo el espacio</em><span class="films">Todo sobre mi madre · Volver · Dolor y gloria</span></div></a>
+<a class="ccard" data-l="J" href="cineastes/peter-jackson.html" style="--r:3;--n:7"><span class="im"><img src="../cineastes/img/peter-jackson.webp" alt="" loading="lazy" decoding="async"><small>El señor de los anillos</small></span><div><h4>Peter<br><span>Jackson</span></h4><em>¿Por qué darle la Palma de Oro de honor?</em><span class="films">Braindead · El señor de los anillos · King Kong</span></div></a>
+<a class="ccard" data-l="V" href="cineastes/gus-van-sant.html" style="--r:4;--n:8"><span class="im"><img src="../cineastes/img/gus-van-sant.webp" alt="" loading="lazy" decoding="async"><small>Dead Man&#x27;s Wire</small></span><div><h4>Gus<br><span>Van Sant</span></h4><em>Las soledades americanas</em><span class="films">My Own Private Idaho · Elephant · Paranoid Park</span></div></a>
+<a class="ccard" data-l="T" href="cineastes/isao-takahata.html" style="--r:4;--n:8"><span class="im"><img src="../cineastes/img/isao-takahata.webp" alt="" loading="lazy" decoding="async"><small>Pompoko</small></span><div><h4>Isao<br><span>Takahata</span></h4><em>El otro maestro de Ghibli</em><span class="films">La tumba de las luciérnagas · Pompoko · Kaguya</span></div></a>
+<a class="ccard" data-l="M" href="cineastes/hayao-miyazaki.html" style="--r:4;--n:8"><span class="im"><img src="../cineastes/img/hayao-miyazaki.webp" alt="" loading="lazy" decoding="async"><small>Mi vecino Totoro</small></span><div><h4>Hayao<br><span>Miyazaki</span></h4><em>Humanista, pacifista y ecologista</em><span class="films">Totoro · La princesa Mononoke · El viaje de Chihiro</span></div></a>
+<a class="ccard" data-l="B" href="cineastes/kristoffer-borgli.html" style="--r:4;--n:10"><span class="im"><img src="../cineastes/img/kristoffer-borgli.webp" alt="" loading="lazy" decoding="async"><small>The Drama</small></span><div><h4>Kristoffer<br><span>Borgli</span></h4><em>La incomodidad como motor cómico</em><span class="films">Sick of Myself · Dream Scenario · The Drama</span></div></a>
+<a class="ccard" data-l="G" href="cineastes/maggie-gyllenhaal.html" style="--r:3;--n:10"><span class="im"><img src="../cineastes/img/maggie-gyllenhaal.webp" alt="" loading="lazy" decoding="async"><small>The Bride!</small></span><div><h4>Maggie<br><span>Gyllenhaal</span></h4><em>De actriz a directora</em><span class="films">The Lost Daughter · The Bride!</span></div></a>
+<a class="ccard" data-l="Z" href="cineastes/robert-zemeckis.html" style="--r:3;--n:8"><span class="im"><img src="../cineastes/img/robert-zemeckis.webp" alt="" loading="lazy" decoding="async"><small>Forrest Gump</small></span><div><h4>Robert<br><span>Zemeckis</span></h4><em>La tecnología al servicio del relato</em><span class="films">Regreso al futuro · Forrest Gump · Here</span></div></a>
+<a class="ccard" data-l="R" href="cineastes/sam-raimi.html" style="--r:3;--n:5"><span class="im"><img src="../cineastes/img/sam-raimi.webp" alt="" loading="lazy" decoding="async"><small>Send Help</small></span><div><h4>Sam<br><span>Raimi</span></h4><em>El mal siempre se da en espectáculo</em><span class="films">Evil Dead · Spider-Man 2 · Send Help</span></div></a>
+<a class="ccard" data-l="T" href="cineastes/bela-tarr.html" style="--r:2;--n:4"><span class="im gr v" aria-hidden="true"><b>BT</b></span><div><h4>Béla<br><span>Tarr</span></h4><em>El mundo después de la caída</em><span class="films">Damnation · Sátántangó · El caballo de Turín</span></div></a>
+<a class="ccard" data-l="Z" href="cineastes/chloe-zhao.html" style="--r:2;--n:5"><span class="im"><img src="../cineastes/img/chloe-zhao.webp" alt="" loading="lazy" decoding="async"><small>Hamnet</small></span><div><h4>Chloé<br><span>Zhao</span></h4><em>¿Humanista, o demasiado dulce?</em><span class="films">The Rider · Nomadland · Hamnet</span></div></a>
+<a class="ccard" data-l="J" href="cineastes/jim-jarmusch.html" style="--r:3;--n:8"><span class="im"><img src="../cineastes/img/jim-jarmusch.webp" alt="" loading="lazy" decoding="async"><small>Paterson</small></span><div><h4>Jim<br><span>Jarmusch</span></h4><em>Lo inacabado como ética</em><span class="films">Bajo el peso de la ley · Dead Man · Paterson</span></div></a>
+<a class="ccard" data-l="B" href="cineastes/bi-gan.html" style="--r:3;--n:3"><span class="im gr" aria-hidden="true"><b>BG</b></span><div><h4>Bi<br><span>Gan</span></h4><em>El plano secuencia como conciencia</em><span class="films">Kaili Blues · Largo viaje hacia la noche · Resurrección</span></div></a>
+<a class="ccard" data-l="A" href="cineastes/nathan-ambrosioni.html" style="--r:3;--n:10"><span class="im"><img src="../cineastes/img/nathan-ambrosioni.webp" alt="" loading="lazy" decoding="async"></span><div><h4>Nathan<br><span>Ambrosioni</span></h4><em>El cineasta de la ausencia</em><span class="films">Les Drapeaux de papier · Toni, en famille · Les enfants vont bien</span></div></a>
+<a class="ccard" data-l="C" href="cineastes/james-cameron.html" style="--r:3;--n:7"><span class="im"><img src="../cineastes/img/james-cameron.webp" alt="" loading="lazy" decoding="async"><small>Titanic</small></span><div><h4>James<br><span>Cameron</span></h4><em>La técnica al servicio del mundo</em><span class="films">Terminator · Titanic · Avatar</span></div></a>
+<a class="ccard" data-l="B" href="cineastes/kaouther-ben-hania.html" style="--r:3;--n:9"><span class="im"><img src="../cineastes/img/kaouther-ben-hania.webp" alt="" loading="lazy" decoding="async"><small>La voz de Hind</small></span><div><h4>Kaouther<br><span>Ben Hania</span></h4><em>Mirar, pero ¿a qué precio?</em><span class="films">La bella y los perros · Las cuatro hijas · La voz de Hind Rajab</span></div></a>
+<a class="ccard" data-l="P" href="cineastes/park-chan-wook.html" style="--r:3;--n:9"><span class="im"><img src="../cineastes/img/park-chan-wook.webp" alt="" loading="lazy" decoding="async"><small>No Other Choice</small></span><div><h4>Park<br><span>Chan-wook</span></h4><em>La venganza como construcción metódica</em><span class="films">Oldboy · La doncella · Decision to Leave</span></div></a>
+<a class="ccard" data-l="F" href="cineastes/emerald-fennell.html" style="--r:3;--n:7"><span class="im"><img src="../cineastes/img/emerald-fennell.webp" alt="" loading="lazy" decoding="async"><small>Promising Young Woman</small></span><div><h4>Emerald<br><span>Fennell</span></h4><em>El pop como señuelo</em><span class="films">Una joven prometedora · Saltburn · Cumbres borrascosas</span></div></a>
+<a class="ccard" data-l="M" href="cineastes/cristian-mungiu.html" style="--r:3;--n:8"><span class="im"><img src="../cineastes/img/cristian-mungiu.webp" alt="" loading="lazy" decoding="async"><small>Fjord</small></span><div><h4>Cristian<br><span>Mungiu</span></h4><em>Dos Palmas de Oro, un plano secuencia</em><span class="films">4 meses, 3 semanas, 2 días · Los exámenes · Fjord</span></div></a>
+<a class="ccard" data-l="L" href="cineastes/david-lynch.html" style="--r:3;--n:5"><span class="im"><img src="../cineastes/img/david-lynch.webp" alt="" loading="lazy" decoding="async"><small>Una historia verdadera</small></span><div><h4>David<br><span>Lynch</span></h4><em>Lo extraño detrás de las fachadas</em><span class="films">Cabeza borradora · Terciopelo azul · Mulholland Drive</span></div></a>
+</div>
+<p class="cempty" id="cempty">Ningún cineasta coincide.</p>
+</div>
 </section>
 
 <footer>
@@ -623,7 +504,7 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
 <script id="cfilters-js">(function(){var cards=[].slice.call(document.querySelectorAll('.cgrid .ccard')),l='',q='',cnt=document.getElementById('ccount'),emp=document.getElementById('cempty');
 function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 cards.forEach(function(c){c._t=N(c.textContent)});
-function run(){var n=0,w=N(q).split(/\s+/).filter(Boolean);cards.forEach(function(c){var ok=(!l||c.dataset.l===l)&&w.every(function(t){return c._t.indexOf(t)>-1});c.classList.toggle('off',!ok);if(ok)n++});cnt.textContent=n+' cineasta'+(n>1?'s':'');emp.style.display=n?'none':'block'}
+function run(){var n=0,w=N(q).split(/\s+/).filter(Boolean);cards.forEach(function(c){var ok=(!l||c.dataset.l===l)&&w.every(function(t){return c._t.indexOf(t)>-1});c.classList.toggle('off',!ok);if(ok)n++});cnt.textContent=n+' cineasta'+(n>1?'s':'');emp.style.display=n?'none':'block';document.querySelector('.cgrid').classList.toggle('filt',!!(l||w.length))}
 document.querySelectorAll('.az button').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;l=b.dataset.l;document.querySelectorAll('.az button').forEach(function(x){x.classList.toggle('on',x===b)});run()})});
 document.getElementById('cq').addEventListener('input',function(e){q=e.target.value;run()});
 document.getElementById('crand').addEventListener('click',function(){var v=cards.filter(function(c){return !c.classList.contains('off')});if(!v.length)v=cards;location.href=v[Math.floor(Math.random()*v.length)].getAttribute('href')});

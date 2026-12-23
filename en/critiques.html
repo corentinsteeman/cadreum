@@ -190,6 +190,34 @@
 <link rel="alternate" hreflang="en" href="https://cadreum.fr/en/critiques.html">
 <link rel="alternate" hreflang="es" href="https://cadreum.fr/es/critiques.html">
 <link rel="alternate" hreflang="x-default" href="https://cadreum.fr/critiques.html">
+<style id="crit-liste">
+section.archive{padding:0 0 clamp(64px,8vw,110px)!important;background:#fff}
+.kmast{background:#0000ff;color:#fff;padding:clamp(36px,5vw,72px) 0 clamp(30px,4vw,54px)}
+.kmast .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,380px);gap:26px clamp(24px,4vw,64px);align-items:end}
+.kmast h1{color:#fff!important;font-size:clamp(66px,13vw,194px);line-height:.84;margin:0}.kmast h1 small{display:block;font-size:.34em;line-height:1;margin-bottom:.12em}
+.kmast #search{width:100%;min-width:0;background:#fff;color:#0a0a0a;border:3px solid #fff;font-size:18px;padding:17px 24px}.kmast #search:focus{border-color:#0a0a0a}.kmast #search::placeholder{color:#5c5c5c}
+.kbar{border-bottom:3px solid #0a0a0a;padding:26px 0 24px;margin-bottom:clamp(30px,3.6vw,50px)}
+.kby{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:'Archivo',sans-serif}.kby>span{font-weight:700;font-size:16px;color:#0a0a0a;margin-right:6px}
+.kby button,.kch button{font:700 16px 'Archivo',sans-serif;cursor:pointer;border-radius:999px;min-height:44px;padding:8px 20px;border:2px solid #0a0a0a;background:#fff;color:#0a0a0a;white-space:nowrap;transition:background .15s,color .15s}
+.kby button[aria-pressed=true]{background:#0a0a0a;color:#fff}.kby button:hover:not([aria-pressed=true]){background:#ececec}
+.kch{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.kch button{border-color:#0000ff;color:#0000ff;font-size:15px;padding:6px 16px}.kch button b{font-weight:500;opacity:.75;margin-left:6px}.kch button[aria-pressed=true]{background:#0000ff;color:#fff}.kch button:hover:not([aria-pressed=true]){background:#e8e8ff}
+.kgr{margin:0 0 clamp(50px,6vw,88px)}.kgr>header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;background:none;padding:0}
+.kgr h2{font:400 clamp(38px,5vw,70px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin:0}.kgr h2 i{font:700 16px/1 'Archivo',sans-serif;color:#0000ff;margin-left:12px;vertical-align:.7em;text-transform:none}
+.kgr .kx{font:700 16px 'Archivo',sans-serif;border:0;background:#0000ff;color:#fff;border-radius:999px;min-height:48px;padding:10px 24px;cursor:pointer;margin-top:26px}.kgr .kx:hover{background:#0a0a0a}
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3vw,40px) clamp(14px,1.8vw,24px)}
+.fiche{display:block;color:#1c1c1c;text-decoration:none;min-width:0}.fiche[hidden]{display:none}
+.fiche .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.fiche .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.fiche:hover .im img{transform:scale(1.05)}
+.fiche .im.sans{display:flex;align-items:center;justify-content:center}.fiche .im.sans i{font:400 clamp(34px,4.4vw,64px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #fff}
+.fiche .no{position:absolute;left:0;bottom:0;background:#0000ff;color:#fff;font:400 22px/1 'Anton',Impact,sans-serif;padding:8px 11px 7px}.fiche .no small{font-size:.62em;opacity:.85}
+.fiche .ti{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin:14px 0 0;overflow-wrap:break-word}.fiche:hover .ti{color:#0000ff}
+.fiche .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px}.fiche .de .sp{display:none}.fiche .de{display:block;font:14px/1.4 'Archivo',sans-serif;color:#5c5c5c;margin-top:7px}
+#empty{font-size:22px}
+@media(min-width:1001px){.kgr.une .fiche:first-child{grid-column:span 2;grid-row:span 2}.kgr.une .fiche:first-child .ti{font-size:clamp(44px,5vw,72px);line-height:1}.kgr.une .fiche:first-child .ho{font-size:26px}.kgr.une .fiche:first-child .no{font-size:36px;padding:12px 16px 10px}.kgr.une .fiche:first-child .de{font-size:16px}}
+@media(max-width:1000px){.kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.kmast .wrap{grid-template-columns:1fr}.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kgr.une .fiche:first-child{grid-column:1/-1}.kgr.une .fiche:first-child .ti{font-size:44px}.fiche .ho{font-size:17px}.fiche .ti{font-size:23px}
+.kby{gap:6px}.kby>span{width:100%}.kby button{padding:8px 15px;font-size:15px}.kch{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 20px 4px;scrollbar-width:none}.kch::-webkit-scrollbar{display:none}.kch button{flex:0 0 auto;min-height:44px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -207,855 +235,153 @@
   </div>
 </nav>
 
-<section class="archive" id="critiques" style="padding-top:clamp(56px,8vw,100px)">
+<section class="archive" id="critiques">
+  <div class="kmast"><div class="wrap"><h1 class="anton"><small>All the</small> reviews</h1><input id="search" type="search" placeholder="Search a film, a filmmaker…" aria-label="Search a film, a filmmaker…" autocomplete="off"></div></div>
   <div class="wrap">
-    <div class="head">
-      <h1 class="anton">All reviews</h1>
-      <input id="search" type="search" placeholder="Search a film, a filmmaker…" aria-label="Search a review">
-    </div>
-    <div class="cbar"><p class="count" id="count"></p><div class="sortp" id="sort" role="group" aria-label="Sort reviews"><button type="button" data-m="date" aria-pressed="true"><span class="l">Most recent</span><span class="s">Recent</span></button><button type="button" data-m="best" aria-pressed="false"><span class="l">Highest rated</span><span class="s">Best</span></button><button type="button" data-m="worst" aria-pressed="false"><span class="l">Lowest rated</span><span class="s">Worst</span></button><button type="button" data-m="old" aria-pressed="false"><span class="l">Oldest</span><span class="s">Oldest</span></button></div></div>
-    <div class="list" id="list">
-      <a class="row" href="critiques/gentle-monster.html">
-        <span class="yr">December 23, 2026</span>
-        <span><span class="t">Gentle Monster</span><span class="d" style="display:block">by Marie Kreutzer · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Horror has its own floor</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/ray-gunn.html">
-        <span class="yr">December 22, 2026</span>
-        <span><span class="t">Ray Gunn</span><span class="d" style="display:block">by Brad Bird · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">An unruly original</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/gagne-ton-ciel.html">
-        <span class="yr">December 21, 2026</span>
-        <span><span class="t">The Cost of Heaven</span><span class="d" style="display:block">by Mathieu Denis · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">One man's mistakes</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/le-chat-chapeaute.html">
-        <span class="yr">December 21, 2026</span>
-        <span><span class="t">The Cat in the Hat</span><span class="d" style="display:block">by Erica Rivinoja and Alessandro Carloni · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">A cat who answers to his bosses</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/i-play-rocky.html">
-        <span class="yr">December 20, 2026</span>
-        <span><span class="t">I Play Rocky</span><span class="d" style="display:block">by Peter Farrelly · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">The victory lap</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/dune-troisieme-partie.html">
-        <span class="yr">December 19, 2026</span>
-        <span><span class="t">Dune: Part Three</span><span class="d" style="display:block">by Denis Villeneuve · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">The trial of the messiah</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/avengers-doomsday.html">
-        <span class="yr">December 18, 2026</span>
-        <span><span class="t">Avengers: Doomsday</span><span class="d" style="display:block">by Anthony and Joe Russo · <span class="nt" title="Rating: 0.5/5" style="color:var(--blue);letter-spacing:1px">½</span></span></span>
-        <span class="h">Thirty-six heroes for nothing</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/if-i-go.html">
-        <span class="yr">December 15, 2026</span>
-        <span><span class="t">If I Go Will They Miss Me</span><span class="d" style="display:block">by Walter Thompson-Hernández · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">A myth that owes nothing to the Greeks</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/comment-braquer-une-banque.html">
-        <span class="yr">December 15, 2026</span>
-        <span><span class="t">How to Rob a Bank</span><span class="d" style="display:block">by David Leitch · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">Everything at once</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/nightborn.html">
-        <span class="yr">December 15, 2026</span>
-        <span><span class="t">Nightborn</span><span class="d" style="display:block">by Hanna Bergholm · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">A metaphor spelled out</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/wildwood.html">
-        <span class="yr">December 9, 2026</span>
-        <span><span class="t">Wildwood</span><span class="d" style="display:block">by Travis Knight · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">A dynasty's masterpiece</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/clayface.html">
-        <span class="yr">December 9, 2026</span>
-        <span><span class="t">Clayface</span><span class="d" style="display:block">by James Watkins · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">Clay that holds no shape</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/englouti.html">
-        <span class="yr">December 7, 2026</span>
-        <span><span class="t">Whalefall</span><span class="d" style="display:block">by Brian Duffield · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Holding its breath, it breathed</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/le-vertige.html">
-        <span class="yr">December 7, 2026</span>
-        <span><span class="t">Vertiginous</span><span class="d" style="display:block">by Quentin Dupieux · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">It's the script that needs a patch</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/everybody-digs-bill-evans.html">
-        <span class="yr">December 6, 2026</span>
-        <span><span class="t">Everybody Digs Bill Evans</span><span class="d" style="display:block">by Grant Gee · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">The pianist who no longer plays</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/barca-zou.html">
-        <span class="yr">December 6, 2026</span>
-        <span><span class="t">Rewind Barcelona</span><span class="d" style="display:block">by Paul Nouhet · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">A fond memory, mostly for them</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/fatherland.html">
-        <span class="yr">December 6, 2026</span>
-        <span><span class="t">Fatherland</span><span class="d" style="display:block">by Paweł Pawlikowski · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">The father's forgiveness</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/the-social-reckoning.html">
-        <span class="yr">December 5, 2026</span>
-        <span><span class="t">The Social Reckoning</span><span class="d" style="display:block">by Aaron Sorkin · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">Centrism</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/paper-tiger.html">
-        <span class="yr">December 5, 2026</span>
-        <span><span class="t">Paper Tiger</span><span class="d" style="display:block">by James Gray · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">The paper house</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/you-can-see-everything.html">
-        <span class="yr">December 5, 2026</span>
-        <span><span class="t">You Can See Everything</span><span class="d" style="display:block">by Nathan Fielder and Lance Oppenheim · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
-        <span class="h">Are you being real right now?</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/billie-a-la-croisee-des-mondes.html">
-        <span class="yr">December 5, 2026</span>
-        <span><span class="t">Hexed</span><span class="d" style="display:block">by Jason Hand, Fawn Veerasunthorn and Josie Trinidad · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Plenty of charm</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/du-fioul-dans-les-arteres.html">
-        <span class="yr">December 4, 2026</span>
-        <span><span class="t">Flesh &amp; Fuel</span><span class="d" style="display:block">by Pierre Le Gall · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Anti-road movie</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/asterix-le-royaume-de-nubie.html">
-        <span class="yr">December 4, 2026</span>
-        <span><span class="t">Asterix: The Kingdom of Nubia</span><span class="d" style="display:block">by Alexandre Heboyan · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">It forgets to make us children again</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/aventures-croisees.html">
-        <span class="yr">December 1, 2026</span>
-        <span><span class="t">Swapped</span><span class="d" style="display:block">by Nathan Greno · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">For its fauna and flora</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/la-fille-dans-les-nuages.html">
-        <span class="yr">December 1, 2026</span>
-        <span><span class="t">Cloud Girl</span><span class="d" style="display:block">by Philippe Riche · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">Take-off cancelled</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/frankelda-c-est-moi.html">
-        <span class="yr">November 29, 2026</span>
-        <span><span class="t">I Am Frankelda</span><span class="d" style="display:block">by Arturo and Roy Ambriz · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">Patronage disguised as love</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/big-girls-dont-cry.html">
-        <span class="yr">November 29, 2026</span>
-        <span><span class="t">Big Girls Don't Cry</span><span class="d" style="display:block">by Paloma Schneideman · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">The grey zone was theirs</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/quasimodo-l-ame-de-paris.html">
-        <span class="yr">November 29, 2026</span>
-        <span><span class="t">The Hunchback: Soul of Paris</span><span class="d" style="display:block">by Jean-François Richet · <span class="nt" title="Rating: 0.5/5" style="color:var(--blue);letter-spacing:1px">½</span></span></span>
-        <span class="h">The turkey gets its cult scene</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/wicker.html">
-        <span class="yr">November 29, 2026</span>
-        <span><span class="t">Wicker</span><span class="d" style="display:block">by Eleanor Wilson and Alex Huston Fischer · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">To each the spouse they deserve</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/hunger-games-lever-de-soleil.html">
-        <span class="yr">November 19, 2026</span>
-        <span><span class="t">The Hunger Games: Sunrise on the Reaping</span><span class="d" style="display:block">by Francis Lawrence · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">Power at the editing table</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/un-bon-avocat.html">
-        <span class="yr">November 18, 2026</span>
-        <span><span class="t">The Good Lawyer</span><span class="d" style="display:block">by Tristan Séguéla · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">The portrait beats the trial</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/naza.html">
-        <span class="yr">November 17, 2026</span>
-        <span><span class="t">NAZA</span><span class="d" style="display:block">by Yuval Abraham and Rachel Szor · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
-        <span class="h">We know. You know.</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/scrooge.html">
-        <span class="yr">November 15, 2026</span>
-        <span><span class="t">Ebenezer</span><span class="d" style="display:block">by Ti West · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">The film that acquits Johnny Depp</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/il-faut-bruler-maman.html">
-        <span class="yr">November 15, 2026</span>
-        <span><span class="t">Il faut brûler maman</span><span class="d" style="display:block">by Albert Dupontel · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">A long take spinning its wheels</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/mum-im-alien-pregnant.html">
-        <span class="yr">November 11, 2026</span>
-        <span><span class="t">Mum, I'm Alien Pregnant</span><span class="d" style="display:block">by Jordan Mark Windsor and Sean Wallace · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">Old-school gore</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/coward.html">
-        <span class="yr">November 11, 2026</span>
-        <span><span class="t">Coward</span><span class="d" style="display:block">by Lukas Dhont · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Tolerance pegged to usefulness</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/camembert.html">
-        <span class="yr">November 11, 2026</span>
-        <span><span class="t">Camembert</span><span class="d" style="display:block">by Matthieu Rumani and Nicolas Slomka · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">A whirlwind of laughter</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/cuz-youre-ugly.html">
-        <span class="yr">November 9, 2026</span>
-        <span><span class="t">Cuz You're Ugly</span><span class="d" style="display:block">by Sharon Angelhart · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">The actress as camouflage</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/nervures.html">
-        <span class="yr">November 8, 2026</span>
-        <span><span class="t">Veins</span><span class="d" style="display:block">by Raymond St-Jean · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Fine veins, no backbone</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/invisibles.html">
-        <span class="yr">November 8, 2026</span>
-        <span><span class="t">Invisibles</span><span class="d" style="display:block">by Junna Chif · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">The other, erased work</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/raison-et-sentiments.html">
-        <span class="yr">November 8, 2026</span>
-        <span><span class="t">Sense and Sensibility</span><span class="d" style="display:block">by Georgia Oakley · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Outside you touch, inside you're seen</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/15-18.html">
-        <span class="yr">November 6, 2026</span>
-        <span><span class="t">15/18</span><span class="d" style="display:block">by Cédric Kahn · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Care doesn't exist</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/primetime.html">
-        <span class="yr">November 6, 2026</span>
-        <span><span class="t">Primetime</span><span class="d" style="display:block">by Lance Oppenheim · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">To Catch a Predator for grown-up viewers</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/resident-evil.html">
-        <span class="yr">November 5, 2026</span>
-        <span><span class="t">Resident Evil</span><span class="d" style="display:block">by Zach Cregger · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">The best Resident Evil adaptation</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/in-waves.html">
-        <span class="yr">November 2, 2026</span>
-        <span><span class="t">In Waves</span><span class="d" style="display:block">by Phuong Mai Nguyen · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">All AJ will have left of Kristen is her lines</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/les-miserables.html">
-        <span class="yr">October 30, 2026</span>
-        <span><span class="t">Les Misérables</span><span class="d" style="display:block">by Fred Cavayé · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">Depoliticised to the bone</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/fantome-de-l-opera.html">
-        <span class="yr">October 29, 2026</span>
-        <span><span class="t">The Phantom of the Opera</span><span class="d" style="display:block">by Alexandre Castagnetti · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Twilight in Paris</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/moulin.html">
-        <span class="yr">October 28, 2026</span>
-        <span><span class="t">Moulin</span><span class="d" style="display:block">by László Nemes · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Political ideas fading away</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/hope.html">
-        <span class="yr">October 26, 2026</span>
-        <span><span class="t">Hope</span><span class="d" style="display:block">by Na Hong-jin · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">It hits hard!</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/sanguine.html">
-        <span class="yr">October 26, 2026</span>
-        <span><span class="t">Species</span><span class="d" style="display:block">by Marion Le Corroller · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">From zeal to dread</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/buddy.html">
-        <span class="yr">October 24, 2026</span>
-        <span><span class="t">Buddy</span><span class="d" style="display:block">by Casper Kelly · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">A monster from 1999</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/marie-madeleine.html">
-        <span class="yr">October 20, 2026</span>
-        <span><span class="t">Mary Magdalene</span><span class="d" style="display:block">by Gessica Généus · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Mary deserved to keep her story</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/karma.html">
-        <span class="yr">October 20, 2026</span>
-        <span><span class="t">Karma</span><span class="d" style="display:block">by Guillaume Canet · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Netflix's Sorogoyen</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/digger.html">
-        <span class="yr">October 19, 2026</span>
-        <span><span class="t">Digger</span><span class="d" style="display:block">by Alejandro G. Iñárritu · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">I liked it</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/malfaisante.html">
-        <span class="yr">October 19, 2026</span>
-        <span><span class="t">Other Mommy</span><span class="d" style="display:block">by Rob Savage · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">The mother? A monster</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/street-fighter.html">
-        <span class="yr">October 18, 2026</span>
-        <span><span class="t">Street Fighter</span><span class="d" style="display:block">by Kitao Sakurai · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Everything from the game except what you do in it</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/mochy-le-chien-le-plus-moche-du-monde.html">
-        <span class="yr">October 17, 2026</span>
-        <span><span class="t">Yugly</span><span class="d" style="display:block">by Jérémie Degruson and Yanis Belaïd · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">Fun for kids, forgotten before the credits</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/camp-miasma.html">
-        <span class="yr">October 14, 2026</span>
-        <span><span class="t">Teenage Sex and Death at Camp Miasma</span><span class="d" style="display:block">by Jane Schoenbrun · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Satire swallowed by what it denounces</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/butterfly-jam.html">
-        <span class="yr">October 13, 2026</span>
-        <span><span class="t">Butterfly Jam</span><span class="d" style="display:block">by Kantemir Balagov · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">The people it talks about no longer need to be there</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/animals.html">
-        <span class="yr">October 12, 2026</span>
-        <span><span class="t">Animals</span><span class="d" style="display:block">by Ben Affleck · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">Netflix, AI and lies</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/minotaure.html">
-        <span class="yr">October 11, 2026</span>
-        <span><span class="t">Minotaur</span><span class="d" style="display:block">by Andreï Zviaguintsev · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">War? The excuse for other ills</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/ile-des-souvenirs.html">
-        <span class="yr">October 11, 2026</span>
-        <span><span class="t">Forgotten Island</span><span class="d" style="display:block">by Joel Crawford and Januel Mercado · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">A fantasy Hangover</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/le-corset.html">
-        <span class="yr">October 9, 2026</span>
-        <span><span class="t">Iron Boy</span><span class="d" style="display:block">by Louis Clichy · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">A child judged like a wheat field</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/heart-of-the-beast.html">
-        <span class="yr">October 9, 2026</span>
-        <span><span class="t">Heart of the Beast</span><span class="d" style="display:block">by David Ayer · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">The cinema exit as a recruiting office</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/ducobu-fantome-saint-potache.html">
-        <span class="yr">October 8, 2026</span>
-        <span><span class="t">Ducobu et le fantôme de Saint-Potache</span><span class="d" style="display:block">by Élie Semoun · <span class="nt" title="Rating: 0.5/5" style="color:var(--blue);letter-spacing:1px">½</span></span></span>
-        <span class="h">The teacher on an ego trip</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/l-espece-explosive.html">
-        <span class="yr">October 5, 2026</span>
-        <span><span class="t">Too Many Beasts</span><span class="d" style="display:block">by Sarah Arnold · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">The wild-boar thriller</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/ni-vue-ni-connue.html">
-        <span class="yr">October 5, 2026</span>
-        <span><span class="t">All About Corinne</span><span class="d" style="display:block">by Marc Fitoussi · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">The extra will never be the star</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/memoire-de-fille.html">
-        <span class="yr">October 3, 2026</span>
-        <span><span class="t">A Girl's Story</span><span class="d" style="display:block">by Judith Godrèche · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">The films we love</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/notre-salut.html">
-        <span class="yr">September 30, 2026</span>
-        <span><span class="t">A Man of His Time</span><span class="d" style="display:block">by Emmanuel Marre · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
-        <span class="h">The regime, tailor-made for small men</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/si-tu-penses-bien.html">
-        <span class="yr">September 27, 2026</span>
-        <span><span class="t">Think Good</span><span class="d" style="display:block">by Géraldine Nakache · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Coercive control turned police matter</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/exile.html">
-        <span class="yr">September 27, 2026</span>
-        <span><span class="t">Exile</span><span class="d" style="display:block">by Mehdi Hmili · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
-        <span class="h">The exile dies coming home</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/stop-that-train.html">
-        <span class="yr">September 26, 2026</span>
-        <span><span class="t">Stop! That! Train!</span><span class="d" style="display:block">by Adam Shankman · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">The train bearing down on drag is still running</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/rose.html">
-        <span class="yr">September 24, 2026</span>
-        <span><span class="t">Rose</span><span class="d" style="display:block">by Markus Schleinzer · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">To be seen is to be proven</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/garance.html">
-        <span class="yr">September 23, 2026</span>
-        <span><span class="t">Another Day</span><span class="d" style="display:block">by Jeanne Herry · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">An illness everyone keeps alive</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/her-private-hell.html">
-        <span class="yr">September 19, 2026</span>
-        <span><span class="t">Her Private Hell</span><span class="d" style="display:block">by Nicolas Winding Refn · <span class="nt" title="Rating: 0.5/5" style="color:var(--blue);letter-spacing:1px">½</span></span></span>
-        <span class="h">A mind-numbing anti-entertainment</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/coyote-vs-acme.html">
-        <span class="yr">September 17, 2026</span>
-        <span><span class="t">Coyote vs. Acme</span><span class="d" style="display:block">by Dave Green · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Heart in the right place, story on rails</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/vigilante.html">
-        <span class="yr">September 13, 2026</span>
-        <span><span class="t">Vigilante</span><span class="d" style="display:block">by Olivier Pairoux · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">The serious subject as a permission slip</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/histoires-de-la-nuit.html">
-        <span class="yr">September 9, 2026</span>
-        <span><span class="t">The Birthday Party</span><span class="d" style="display:block">by Léa Mysius · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Controlled, yes. Kept at a distance</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/la-vie-d-une-femme.html">
-        <span class="yr">September 5, 2026</span>
-        <span><span class="t">A Woman's Life</span><span class="d" style="display:block">by Charline Bourgeois-Tacquet · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">The breathless life of an irreplaceable chef</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/salvation.html">
-        <span class="yr">September 2, 2026</span>
-        <span><span class="t">Salvation</span><span class="d" style="display:block">by Emin Alper · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">A land registry of ills</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/mother-mary.html">
-        <span class="yr">August 30, 2026</span>
-        <span><span class="t">Mother Mary</span><span class="d" style="display:block">by David Lowery · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">A camera in place of the believer</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/mutiny.html">
-        <span class="yr">August 28, 2026</span>
-        <span><span class="t">Mutiny</span><span class="d" style="display:block">by Jean-François Richet · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Gift-wrapping emptiness</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/the-dog-stars.html">
-        <span class="yr">August 27, 2026</span>
-        <span><span class="t">The Dog Stars</span><span class="d" style="display:block">by Ridley Scott · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">A dog sacrificed as a down payment</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/degel.html">
-        <span class="yr">August 26, 2026</span>
-        <span><span class="t">Thaw</span><span class="d" style="display:block">by Manuela Martelli · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Silence can be taught</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/pressure.html">
-        <span class="yr">August 25, 2026</span>
-        <span><span class="t">Pressure</span><span class="d" style="display:block">by Anthony Maras · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">A bet that paid off in hindsight</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/la-gradiva.html">
-        <span class="yr">August 23, 2026</span>
-        <span><span class="t">La Gradiva</span><span class="d" style="display:block">by Marine Atlan · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
-        <span class="h">Already my number one of 2026!</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/truly-naked.html">
-        <span class="yr">August 22, 2026</span>
-        <span><span class="t">Truly Naked</span><span class="d" style="display:block">by Muriel d'Ansembourg · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">A production report lost along the way</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/plus-fort-que-moi.html">
-        <span class="yr">August 21, 2026</span>
-        <span><span class="t">I Swear</span><span class="d" style="display:block">by Kirk Jones · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Kindness as work</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/l-inconnue.html">
-        <span class="yr">August 16, 2026</span>
-        <span><span class="t">The Unknown</span><span class="d" style="display:block">by Arthur Harari · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">A queer allegory at no cost</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/la-fin-d-oak-street.html">
-        <span class="yr">August 14, 2026</span>
-        <span><span class="t">The End of Oak Street</span><span class="d" style="display:block">by David Robert Mitchell · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Pieces removed from a draughtboard</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/leviticus.html">
-        <span class="yr">August 11, 2026</span>
-        <span><span class="t">Leviticus</span><span class="d" style="display:block">by Adrian Chiarella · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Informing as proof of love</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/l-invitation.html">
-        <span class="yr">August 11, 2026</span>
-        <span><span class="t">The Invite</span><span class="d" style="display:block">by Olivia Wilde · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">The night was only an interlude</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/soudain.html">
-        <span class="yr">August 8, 2026</span>
-        <span><span class="t">All of a Sudden</span><span class="d" style="display:block">by Ryūsuke Hamaguchi · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
-        <span class="h">Stop turning them into old people</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/les-silences-de-riyad.html">
-        <span class="yr">August 7, 2026</span>
-        <span><span class="t">Unidentified</span><span class="d" style="display:block">by Haifaa Al Mansour · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">The included woman kills</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/colony.html">
-        <span class="yr">August 6, 2026</span>
-        <span><span class="t">Colony</span><span class="d" style="display:block">by Yeon Sang-ho · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">True material, false fable</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/scary-movie.html">
-        <span class="yr">August 5, 2026</span>
-        <span><span class="t">Scary Movie</span><span class="d" style="display:block">by Michael Tiddes · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">The legal department</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/western.html">
-        <span class="yr">August 4, 2026</span>
-        <span><span class="t">Western</span><span class="d" style="display:block">by Valeska Grisebach · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Conquest turned subcontracting</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/l-odyssee.html">
-        <span class="yr">July 17, 2026</span>
-        <span><span class="t">The Odyssey</span><span class="d" style="display:block">by Christopher Nolan · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">I liked it, despite plenty of flaws</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/persepolis.html">
-        <span class="yr">July 16, 2026</span>
-        <span><span class="t">Persepolis</span><span class="d" style="display:block">by Marjane Satrapi and Vincent Paronnaud · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">Nostalgia for a country that no longer exists</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/passenger.html">
-        <span class="yr">July 12, 2026</span>
-        <span><span class="t">Passenger</span><span class="d" style="display:block">by André Øvredal · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">Move along</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/evil-dead-burn.html">
-        <span class="yr">July 10, 2026</span>
-        <span><span class="t">Evil Dead Burn</span><span class="d" style="display:block">by Sébastien Vaniček · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">A real survival film for a real final girl</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/vaiana.html">
-        <span class="yr">July 9, 2026</span>
-        <span><span class="t">Moana</span><span class="d" style="display:block">by Thomas Kail · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Just-in-time nostalgia</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/des-minions-et-des-monstres.html">
-        <span class="yr">July 2, 2026</span>
-        <span><span class="t">Minions &amp; Monsters</span><span class="d" style="display:block">by Pierre Coffin · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Too much ambition</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/supergirl.html">
-        <span class="yr">July 2, 2026</span>
-        <span><span class="t">Supergirl</span><span class="d" style="display:block">by Craig Gillespie · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Painting over the void</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/vol-de-nuit-pour-los-angeles.html">
-        <span class="yr">June 30, 2026</span>
-        <span><span class="t">Propeller One-Way Night Coach</span><span class="d" style="display:block">by John Travolta · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">A memory never given</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/backrooms.html">
-        <span class="yr">June 20, 2026</span>
-        <span><span class="t">Backrooms</span><span class="d" style="display:block">by Kane Parsons · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">All storytelling is architecture</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/toy-story-5.html">
-        <span class="yr">June 18, 2026</span>
-        <span><span class="t">Toy Story 5</span><span class="d" style="display:block">by Andrew Stanton and Kenna Harris · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">That's little, given what the film promised</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/saccharine.html">
-        <span class="yr">June 16, 2026</span>
-        <span><span class="t">Saccharine</span><span class="d" style="display:block">by Natalie Erika James · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">Intentions that never take shape</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/hokum.html">
-        <span class="yr">June 15, 2026</span>
-        <span><span class="t">Hokum</span><span class="d" style="display:block">by Damian McCarthy · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Believing in genre</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/michael.html">
-        <span class="yr">June 12, 2026</span>
-        <span><span class="t">Michael</span><span class="d" style="display:block">by Antoine Fuqua · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">An icon that walks</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/mata.html">
-        <span class="yr">June 12, 2026</span>
-        <span><span class="t">Mata</span><span class="d" style="display:block">by Rachel Lang · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Le Carré without the uncertainty</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/disclosure-day.html">
-        <span class="yr">June 11, 2026</span>
-        <span><span class="t">Disclosure Day</span><span class="d" style="display:block">by Steven Spielberg · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">Larry is in the room</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/jim-queen.html">
-        <span class="yr">June 4, 2026</span>
-        <span><span class="t">Jim Queen</span><span class="d" style="display:block">by Marco Nguyen and Nicolas Athané · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">Laughter that wounds</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/the-plague.html">
-        <span class="yr">May 30, 2026</span>
-        <span><span class="t">The Plague</span><span class="d" style="display:block">by Charlie Polinger · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">An epidemic of belonging</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/la-bataille-de-gaulle-l-age-de-fer.html">
-        <span class="yr">May 29, 2026</span>
-        <span><span class="t">De Gaulle: The Iron Age</span><span class="d" style="display:block">by Antonin Baudry · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Fervour rather than a gaze</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/autofiction.html">
-        <span class="yr">May 27, 2026</span>
-        <span><span class="t">Bitter Christmas</span><span class="d" style="display:block">by Pedro Almodóvar · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">I end up having a good time</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/histoires-paralleles.html">
-        <span class="yr">May 26, 2026</span>
-        <span><span class="t">Parallel Tales</span><span class="d" style="display:block">by Asghar Farhadi · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Not you, Farhadi</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/l-etre-aime.html">
-        <span class="yr">May 25, 2026</span>
-        <span><span class="t">The Beloved</span><span class="d" style="display:block">by Rodrigo Sorogoyen · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
-        <span class="h">At the top of his game</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/the-drama.html">
-        <span class="yr">April 9, 2026</span>
-        <span><span class="t">The Drama</span><span class="d" style="display:block">by Kristoffer Borgli · <span class="nt" title="Rating: 5/5" style="color:var(--blue);letter-spacing:1px">★★★★★</span></span></span>
-        <span class="h">Loving a script</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/super-mario-galaxy-le-film.html">
-        <span class="yr">April 9, 2026</span>
-        <span><span class="t">The Super Mario Galaxy Movie</span><span class="d" style="display:block">by Aaron Horvath and Michael Jelenic · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">An animated showroom</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/send-help.html">
-        <span class="yr">March 27, 2026</span>
-        <span><span class="t">Send Help</span><span class="d" style="display:block">by Sam Raimi · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">Something is still missing</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/la-corde-au-cou.html">
-        <span class="yr">March 26, 2026</span>
-        <span><span class="t">Dead Man's Wire</span><span class="d" style="display:block">by Gus Van Sant · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">Two people tied together</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/projet-derniere-chance.html">
-        <span class="yr">March 25, 2026</span>
-        <span><span class="t">Project Hail Mary</span><span class="d" style="display:block">by Phil Lord and Christopher Miller · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">The strength of the handmade</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/le-testament-d-ann-lee.html">
-        <span class="yr">March 20, 2026</span>
-        <span><span class="t">The Testament of Ann Lee</span><span class="d" style="display:block">by Mona Fastvold · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">A suspended faith</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/greenland-migration.html">
-        <span class="yr">March 18, 2026</span>
-        <span><span class="t">Greenland 2: Migration</span><span class="d" style="display:block">by Ric Roman Waugh · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">The stabilised apocalypse</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/the-bride.html">
-        <span class="yr">March 8, 2026</span>
-        <span><span class="t">The Bride!</span><span class="d" style="display:block">by Maggie Gyllenhaal · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">Stitched together to love, she chooses to exist instead</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/deux-procureurs.html">
-        <span class="yr">March 7, 2026</span>
-        <span><span class="t">Two Prosecutors</span><span class="d" style="display:block">by Sergei Loznitsa · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">Violence as procedure</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/shelter.html">
-        <span class="yr">March 5, 2026</span>
-        <span><span class="t">Shelter</span><span class="d" style="display:block">by Ric Roman Waugh · <span class="nt" title="Rating: 2/5" style="color:var(--blue);letter-spacing:1px">★★</span></span></span>
-        <span class="h">The indomitable Statham</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/jumpers.html">
-        <span class="yr">March 4, 2026</span>
-        <span><span class="t">Hoppers</span><span class="d" style="display:block">by Daniel Chong · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">The film it didn't dare to be</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/scream-7.html">
-        <span class="yr">March 3, 2026</span>
-        <span><span class="t">Scream 7</span><span class="d" style="display:block">by Kevin Williamson · <span class="nt" title="Rating: 1/5" style="color:var(--blue);letter-spacing:1px">★</span></span></span>
-        <span class="h">A saga under glass</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/retour-a-silent-hill.html">
-        <span class="yr">February 28, 2026</span>
-        <span><span class="t">Return to Silent Hill</span><span class="d" style="display:block">by Christophe Gans · <span class="nt" title="Rating: 0.5/5" style="color:var(--blue);letter-spacing:1px">½</span></span></span>
-        <span class="h">A walking thesis with digital effects</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/reconnu-coupable.html">
-        <span class="yr">February 25, 2026</span>
-        <span><span class="t">Mercy</span><span class="d" style="display:block">by Timur Bekmambetov · <span class="nt" title="Rating: 2.5/5" style="color:var(--blue);letter-spacing:1px">★★½</span></span></span>
-        <span class="h">Not that bad, honestly</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/marty-supreme.html">
-        <span class="yr">February 24, 2026</span>
-        <span><span class="t">Marty Supreme</span><span class="d" style="display:block">by Josh Safdie · <span class="nt" title="Rating: 3.5/5" style="color:var(--blue);letter-spacing:1px">★★★½</span></span></span>
-        <span class="h">A faith that gets in the way</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/aucun-autre-choix.html">
-        <span class="yr">February 21, 2026</span>
-        <span><span class="t">No Other Choice</span><span class="d" style="display:block">by Park Chan-wook · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">Management-speak as the matrix of crime</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/goat-rever-plus-haut.html">
-        <span class="yr">February 19, 2026</span>
-        <span><span class="t">GOAT</span><span class="d" style="display:block">by Tyree Dillihay · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">Shared greatness</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/the-rip.html">
-        <span class="yr">February 4, 2026</span>
-        <span><span class="t">The Rip</span><span class="d" style="display:block">by Joe Carnahan · <span class="nt" title="Rating: 3/5" style="color:var(--blue);letter-spacing:1px">★★★</span></span></span>
-        <span class="h">A doubt, well sustained</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/28-ans-plus-tard-le-temple-des-morts.html">
-        <span class="yr">January 20, 2026</span>
-        <span><span class="t">28 Years Later: The Bone Temple</span><span class="d" style="display:block">by Nia DaCosta · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">A tracksuit guru versus Voldemort</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/on-vous-croit.html">
-        <span class="yr">October 7, 2025</span>
-        <span><span class="t">We Believe You</span><span class="d" style="display:block">by Charlotte Devillers and Arnaud Dufeys · <span class="nt" title="Rating: 4/5" style="color:var(--blue);letter-spacing:1px">★★★★</span></span></span>
-        <span class="h">Belief in the conditional</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/substitution-bring-her-back.html">
-        <span class="yr">July 23, 2025</span>
-        <span><span class="t">Bring Her Back</span><span class="d" style="display:block">by Danny and Michael Philippou · <span class="nt" title="Rating: 4.5/5" style="color:var(--blue);letter-spacing:1px">★★★★½</span></span></span>
-        <span class="h">The obsession with repair</span>
-        <span class="go">→</span>
-      </a>
-      <a class="row" href="critiques/l-attachement.html">
-        <span class="yr">March 8, 2025</span>
-        <span><span class="t">The Ties That Bind Us</span><span class="d" style="display:block">by Carine Tardieu · <span class="nt" title="Rating: 1.5/5" style="color:var(--blue);letter-spacing:1px">★½</span></span></span>
-        <span class="h">Kindness is not enough</span>
-        <span class="go">→</span>
-      </a></div>
-    <p class="empty" id="empty">No review matches this search.</p>
+    <div class="kbar"><div class="kby" id="kby" role="group" aria-label="Arrange by"><span>Arrange by</span><button type="button" data-m="date" aria-pressed="true">Date</button><button type="button" data-m="genre" aria-pressed="false">Genre</button><button type="button" data-m="note" aria-pressed="false">Rating</button><button type="button" data-m="titre" aria-pressed="false">Title</button></div><div class="kch" id="kch"></div></div>
+    <div id="list"><div class="kgrid">
+<a class="fiche" href="critiques/gentle-monster.html" data-t="Gentle Monster" data-n="3.5" data-g="drame" data-p="2026-12-23"><span class="im"><img src="../critiques/img/gentle-monster.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Gentle Monster</span><span class="ho">Horror has its own floor</span><span class="de">by Marie Kreutzer<br><i class="sp"> · </i>23 December 2026</span></a>
+<a class="fiche" href="critiques/ray-gunn.html" data-t="Ray Gunn" data-n="4" data-g="anim" data-p="2026-12-22"><span class="im"><img src="../critiques/vignettes/ray-gunn.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Ray Gunn</span><span class="ho">An unruly original</span><span class="de">by Brad Bird<br><i class="sp"> · </i>22 December 2026</span></a>
+<a class="fiche" href="critiques/gagne-ton-ciel.html" data-t="The Cost of Heaven" data-n="3" data-g="drame" data-p="2026-12-21"><span class="im"><img src="../critiques/vignettes/gagne-ton-ciel.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">The Cost of Heaven</span><span class="ho">One man&#x27;s mistakes</span><span class="de">by Mathieu Denis<br><i class="sp"> · </i>21 December 2026</span></a>
+<a class="fiche" href="critiques/le-chat-chapeaute.html" data-t="The Cat in the Hat" data-n="1" data-g="anim" data-p="2026-12-21"><span class="im"><img src="../critiques/vignettes/le-chat-chapeaute.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">The Cat in the Hat</span><span class="ho">A cat who answers to his bosses</span><span class="de">by Erica Rivinoja and Alessandro Carloni<br><i class="sp"> · </i>21 December 2026</span></a>
+<a class="fiche" href="critiques/i-play-rocky.html" data-t="I Play Rocky" data-n="2.5" data-g="drame" data-p="2026-12-20"><span class="im"><img src="../critiques/vignettes/i-play-rocky.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">I Play Rocky</span><span class="ho">The victory lap</span><span class="de">by Peter Farrelly<br><i class="sp"> · </i>20 December 2026</span></a>
+<a class="fiche" href="critiques/dune-troisieme-partie.html" data-t="Dune: Part Three" data-n="4" data-g="sf" data-p="2026-12-19"><span class="im"><img src="../critiques/vignettes/dune-troisieme-partie.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Dune: Part Three</span><span class="ho">The trial of the messiah</span><span class="de">by Denis Villeneuve<br><i class="sp"> · </i>19 December 2026</span></a>
+<a class="fiche" href="critiques/avengers-doomsday.html" data-t="Avengers: Doomsday" data-n="0.5" data-g="sf" data-p="2026-12-18"><span class="im"><img src="../critiques/vignettes/avengers-doomsday.webp" alt="" loading="lazy" decoding="async"><span class="no">0.5<small>/5</small></span></span><span class="ti">Avengers: Doomsday</span><span class="ho">Thirty-six heroes for nothing</span><span class="de">by Anthony and Joe Russo<br><i class="sp"> · </i>18 December 2026</span></a>
+<a class="fiche" href="critiques/if-i-go.html" data-t="If I Go Will They Miss Me" data-n="4" data-g="drame" data-p="2026-12-15"><span class="im"><img src="../critiques/vignettes/if-i-go.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">If I Go Will They Miss Me</span><span class="ho">A myth that owes nothing to the Greeks</span><span class="de">by Walter Thompson-Hernández<br><i class="sp"> · </i>15 December 2026</span></a>
+<a class="fiche" href="critiques/comment-braquer-une-banque.html" data-t="How to Rob a Bank" data-n="2" data-g="thriller" data-p="2026-12-15"><span class="im"><img src="../critiques/vignettes/comment-braquer-une-banque.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">How to Rob a Bank</span><span class="ho">Everything at once</span><span class="de">by David Leitch<br><i class="sp"> · </i>15 December 2026</span></a>
+<a class="fiche" href="critiques/nightborn.html" data-t="Nightborn" data-n="3" data-g="horreur" data-p="2026-12-15"><span class="im"><img src="../critiques/vignettes/nightborn.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Nightborn</span><span class="ho">A metaphor spelled out</span><span class="de">by Hanna Bergholm<br><i class="sp"> · </i>15 December 2026</span></a>
+<a class="fiche" href="critiques/wildwood.html" data-t="Wildwood" data-n="4.5" data-g="anim" data-p="2026-12-09"><span class="im"><img src="../critiques/vignettes/wildwood.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Wildwood</span><span class="ho">A dynasty&#x27;s masterpiece</span><span class="de">by Travis Knight<br><i class="sp"> · </i>9 December 2026</span></a>
+<a class="fiche" href="critiques/clayface.html" data-t="Clayface" data-n="3" data-g="horreur" data-p="2026-12-09"><span class="im"><img src="../critiques/vignettes/clayface.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Clayface</span><span class="ho">Clay that holds no shape</span><span class="de">by James Watkins<br><i class="sp"> · </i>9 December 2026</span></a>
+<a class="fiche" href="critiques/englouti.html" data-t="Whalefall" data-n="2.5" data-g="sf" data-p="2026-12-07"><span class="im"><img src="../critiques/vignettes/englouti.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Whalefall</span><span class="ho">Holding its breath, it breathed</span><span class="de">by Brian Duffield<br><i class="sp"> · </i>7 December 2026</span></a>
+<a class="fiche" href="critiques/le-vertige.html" data-t="Vertiginous" data-n="1.5" data-g="anim" data-p="2026-12-07"><span class="im"><img src="../critiques/vignettes/le-vertige.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Vertiginous</span><span class="ho">It&#x27;s the script that needs a patch</span><span class="de">by Quentin Dupieux<br><i class="sp"> · </i>7 December 2026</span></a>
+<a class="fiche" href="critiques/everybody-digs-bill-evans.html" data-t="Everybody Digs Bill Evans" data-n="3.5" data-g="drame" data-p="2026-12-06"><span class="im"><img src="../critiques/vignettes/everybody-digs-bill-evans.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Everybody Digs Bill Evans</span><span class="ho">The pianist who no longer plays</span><span class="de">by Grant Gee<br><i class="sp"> · </i>6 December 2026</span></a>
+<a class="fiche" href="critiques/barca-zou.html" data-t="Rewind Barcelona" data-n="3.5" data-g="comedie" data-p="2026-12-06"><span class="im"><img src="../critiques/vignettes/barca-zou.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Rewind Barcelona</span><span class="ho">A fond memory, mostly for them</span><span class="de">by Paul Nouhet<br><i class="sp"> · </i>6 December 2026</span></a>
+<a class="fiche" href="critiques/fatherland.html" data-t="Fatherland" data-n="4" data-g="drame" data-p="2026-12-06"><span class="im"><img src="../critiques/vignettes/fatherland.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Fatherland</span><span class="ho">The father&#x27;s forgiveness</span><span class="de">by Paweł Pawlikowski<br><i class="sp"> · </i>6 December 2026</span></a>
+<a class="fiche" href="critiques/the-social-reckoning.html" data-t="The Social Reckoning" data-n="2" data-g="drame" data-p="2026-12-05"><span class="im"><img src="../critiques/vignettes/the-social-reckoning.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">The Social Reckoning</span><span class="ho">Centrism</span><span class="de">by Aaron Sorkin<br><i class="sp"> · </i>5 December 2026</span></a>
+<a class="fiche" href="critiques/paper-tiger.html" data-t="Paper Tiger" data-n="4" data-g="thriller" data-p="2026-12-05"><span class="im"><img src="../critiques/vignettes/paper-tiger.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Paper Tiger</span><span class="ho">The paper house</span><span class="de">by James Gray<br><i class="sp"> · </i>5 December 2026</span></a>
+<a class="fiche" href="critiques/you-can-see-everything.html" data-t="You Can See Everything" data-n="5" data-g="doc" data-p="2026-12-05"><span class="im"><img src="../critiques/vignettes/you-can-see-everything.webp" alt="" loading="lazy" decoding="async"><span class="no">5<small>/5</small></span></span><span class="ti">You Can See Everything</span><span class="ho">Are you being real right now?</span><span class="de">by Nathan Fielder and Lance Oppenheim<br><i class="sp"> · </i>5 December 2026</span></a>
+<a class="fiche" href="critiques/billie-a-la-croisee-des-mondes.html" data-t="Hexed" data-n="2.5" data-g="anim" data-p="2026-12-05"><span class="im"><img src="../critiques/vignettes/billie-a-la-croisee-des-mondes.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Hexed</span><span class="ho">Plenty of charm</span><span class="de">by Jason Hand, Fawn Veerasunthorn and Josie Trinidad<br><i class="sp"> · </i>5 December 2026</span></a>
+<a class="fiche" href="critiques/du-fioul-dans-les-arteres.html" data-t="Flesh &amp; Fuel" data-n="4" data-g="drame" data-p="2026-12-04"><span class="im"><img src="../critiques/vignettes/du-fioul-dans-les-arteres.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Flesh &amp; Fuel</span><span class="ho">Anti-road movie</span><span class="de">by Pierre Le Gall<br><i class="sp"> · </i>4 December 2026</span></a>
+<a class="fiche" href="critiques/asterix-le-royaume-de-nubie.html" data-t="Asterix: The Kingdom of Nubia" data-n="1.5" data-g="anim" data-p="2026-12-04"><span class="im"><img src="../critiques/vignettes/asterix-le-royaume-de-nubie.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Asterix: The Kingdom of Nubia</span><span class="ho">It forgets to make us children again</span><span class="de">by Alexandre Heboyan<br><i class="sp"> · </i>4 December 2026</span></a>
+<a class="fiche" href="critiques/aventures-croisees.html" data-t="Swapped" data-n="3" data-g="anim" data-p="2026-12-01"><span class="im"><img src="../critiques/vignettes/aventures-croisees.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Swapped</span><span class="ho">For its fauna and flora</span><span class="de">by Nathan Greno<br><i class="sp"> · </i>1 December 2026</span></a>
+<a class="fiche" href="critiques/la-fille-dans-les-nuages.html" data-t="Cloud Girl" data-n="1" data-g="anim" data-p="2026-12-01"><span class="im"><img src="../critiques/vignettes/la-fille-dans-les-nuages.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">Cloud Girl</span><span class="ho">Take-off cancelled</span><span class="de">by Philippe Riche<br><i class="sp"> · </i>1 December 2026</span></a>
+<a class="fiche" href="critiques/frankelda-c-est-moi.html" data-t="I Am Frankelda" data-n="4.5" data-g="anim" data-p="2026-11-29"><span class="im"><img src="../critiques/vignettes/frankelda-c-est-moi.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">I Am Frankelda</span><span class="ho">Patronage disguised as love</span><span class="de">by Arturo and Roy Ambriz<br><i class="sp"> · </i>29 November 2026</span></a>
+<a class="fiche" href="critiques/big-girls-dont-cry.html" data-t="Big Girls Don&#x27;t Cry" data-n="3.5" data-g="drame" data-p="2026-11-29"><span class="im"><img src="../critiques/vignettes/big-girls-dont-cry.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Big Girls Don&#x27;t Cry</span><span class="ho">The grey zone was theirs</span><span class="de">by Paloma Schneideman<br><i class="sp"> · </i>29 November 2026</span></a>
+<a class="fiche" href="critiques/quasimodo-l-ame-de-paris.html" data-t="The Hunchback: Soul of Paris" data-n="0.5" data-g="thriller" data-p="2026-11-29"><span class="im"><img src="../critiques/vignettes/quasimodo-l-ame-de-paris.webp" alt="" loading="lazy" decoding="async"><span class="no">0.5<small>/5</small></span></span><span class="ti">The Hunchback: Soul of Paris</span><span class="ho">The turkey gets its cult scene</span><span class="de">by Jean-François Richet<br><i class="sp"> · </i>29 November 2026</span></a>
+<a class="fiche" href="critiques/wicker.html" data-t="Wicker" data-n="3" data-g="sf" data-p="2026-11-29"><span class="im"><img src="../critiques/vignettes/wicker.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Wicker</span><span class="ho">To each the spouse they deserve</span><span class="de">by Eleanor Wilson and Alex Huston Fischer<br><i class="sp"> · </i>29 November 2026</span></a>
+<a class="fiche" href="critiques/hunger-games-lever-de-soleil.html" data-t="The Hunger Games: Sunrise on the Reaping" data-n="3" data-g="sf" data-p="2026-11-19"><span class="im"><img src="../critiques/vignettes/hunger-games-lever-de-soleil.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">The Hunger Games: Sunrise on the Reaping</span><span class="ho">Power at the editing table</span><span class="de">by Francis Lawrence<br><i class="sp"> · </i>19 November 2026</span></a>
+<a class="fiche" href="critiques/un-bon-avocat.html" data-t="The Good Lawyer" data-n="3.5" data-g="thriller" data-p="2026-11-18"><span class="im"><img src="../critiques/vignettes/un-bon-avocat.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">The Good Lawyer</span><span class="ho">The portrait beats the trial</span><span class="de">by Tristan Séguéla<br><i class="sp"> · </i>18 November 2026</span></a>
+<a class="fiche" href="critiques/naza.html" data-t="NAZA" data-n="5" data-g="doc" data-p="2026-11-17"><span class="im"><img src="../critiques/vignettes/naza.webp" alt="" loading="lazy" decoding="async"><span class="no">5<small>/5</small></span></span><span class="ti">NAZA</span><span class="ho">We know. You know.</span><span class="de">by Yuval Abraham and Rachel Szor<br><i class="sp"> · </i>17 November 2026</span></a>
+<a class="fiche" href="critiques/scrooge.html" data-t="Ebenezer" data-n="2.5" data-g="sf" data-p="2026-11-15"><span class="im"><img src="../critiques/vignettes/scrooge.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Ebenezer</span><span class="ho">The film that acquits Johnny Depp</span><span class="de">by Ti West<br><i class="sp"> · </i>15 November 2026</span></a>
+<a class="fiche" href="critiques/il-faut-bruler-maman.html" data-t="Il faut brûler maman" data-n="2" data-g="comedie" data-p="2026-11-15"><span class="im"><img src="../critiques/vignettes/il-faut-bruler-maman.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">Il faut brûler maman</span><span class="ho">A long take spinning its wheels</span><span class="de">by Albert Dupontel<br><i class="sp"> · </i>15 November 2026</span></a>
+<a class="fiche" href="critiques/mum-im-alien-pregnant.html" data-t="Mum, I&#x27;m Alien Pregnant" data-n="2" data-g="horreur" data-p="2026-11-11"><span class="im"><img src="../critiques/vignettes/mum-im-alien-pregnant.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">Mum, I&#x27;m Alien Pregnant</span><span class="ho">Old-school gore</span><span class="de">by Jordan Mark Windsor and Sean Wallace<br><i class="sp"> · </i>11 November 2026</span></a>
+<a class="fiche" href="critiques/coward.html" data-t="Coward" data-n="4" data-g="drame" data-p="2026-11-11"><span class="im"><img src="../critiques/vignettes/coward.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Coward</span><span class="ho">Tolerance pegged to usefulness</span><span class="de">by Lukas Dhont<br><i class="sp"> · </i>11 November 2026</span></a>
+<a class="fiche" href="critiques/camembert.html" data-t="Camembert" data-n="4" data-g="comedie" data-p="2026-11-11"><span class="im"><img src="../critiques/vignettes/camembert.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Camembert</span><span class="ho">A whirlwind of laughter</span><span class="de">by Matthieu Rumani and Nicolas Slomka<br><i class="sp"> · </i>11 November 2026</span></a>
+<a class="fiche" href="critiques/cuz-youre-ugly.html" data-t="Cuz You&#x27;re Ugly" data-n="1.5" data-g="drame" data-p="2026-11-09"><span class="im"><img src="../critiques/vignettes/cuz-youre-ugly.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Cuz You&#x27;re Ugly</span><span class="ho">The actress as camouflage</span><span class="de">by Sharon Angelhart<br><i class="sp"> · </i>9 November 2026</span></a>
+<a class="fiche" href="critiques/nervures.html" data-t="Veins" data-n="2.5" data-g="drame" data-p="2026-11-08"><span class="im"><img src="../critiques/vignettes/nervures.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Veins</span><span class="ho">Fine veins, no backbone</span><span class="de">by Raymond St-Jean<br><i class="sp"> · </i>8 November 2026</span></a>
+<a class="fiche" href="critiques/invisibles.html" data-t="Invisibles" data-n="3" data-g="drame" data-p="2026-11-08"><span class="im"><img src="../critiques/vignettes/invisibles.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Invisibles</span><span class="ho">The other, erased work</span><span class="de">by Junna Chif<br><i class="sp"> · </i>8 November 2026</span></a>
+<a class="fiche" href="critiques/raison-et-sentiments.html" data-t="Sense and Sensibility" data-n="4" data-g="drame" data-p="2026-11-08"><span class="im"><img src="../critiques/vignettes/raison-et-sentiments.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Sense and Sensibility</span><span class="ho">Outside you touch, inside you&#x27;re seen</span><span class="de">by Georgia Oakley<br><i class="sp"> · </i>8 November 2026</span></a>
+<a class="fiche" href="critiques/15-18.html" data-t="A Place to Heal" data-n="1.5" data-g="drame" data-p="2026-11-06"><span class="im"><img src="../critiques/vignettes/15-18.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">A Place to Heal</span><span class="ho">Care doesn&#x27;t exist</span><span class="de">by Cédric Kahn<br><i class="sp"> · </i>6 November 2026</span></a>
+<a class="fiche" href="critiques/primetime.html" data-t="Primetime" data-n="3" data-g="thriller" data-p="2026-11-06"><span class="im"><img src="../critiques/vignettes/primetime.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Primetime</span><span class="ho">To Catch a Predator for grown-up viewers</span><span class="de">by Lance Oppenheim<br><i class="sp"> · </i>6 November 2026</span></a>
+<a class="fiche" href="critiques/resident-evil.html" data-t="Resident Evil" data-n="3.5" data-g="horreur" data-p="2026-11-05"><span class="im"><img src="../critiques/vignettes/resident-evil.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Resident Evil</span><span class="ho">The best Resident Evil adaptation</span><span class="de">by Zach Cregger<br><i class="sp"> · </i>5 November 2026</span></a>
+<a class="fiche" href="critiques/in-waves.html" data-t="In Waves" data-n="3.5" data-g="anim" data-p="2026-11-02"><span class="im"><img src="../critiques/vignettes/in-waves.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">In Waves</span><span class="ho">All AJ will have left of Kristen is her lines</span><span class="de">by Phuong Mai Nguyen<br><i class="sp"> · </i>2 November 2026</span></a>
+<a class="fiche" href="critiques/les-miserables.html" data-t="Les Misérables" data-n="2" data-g="drame" data-p="2026-10-30"><span class="im"><img src="../critiques/vignettes/les-miserables.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">Les Misérables</span><span class="ho">Depoliticised to the bone</span><span class="de">by Fred Cavayé<br><i class="sp"> · </i>30 October 2026</span></a>
+<a class="fiche" href="critiques/fantome-de-l-opera.html" data-t="The Phantom of the Opera" data-n="2.5" data-g="sf" data-p="2026-10-29"><span class="im"><img src="../critiques/vignettes/fantome-de-l-opera.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">The Phantom of the Opera</span><span class="ho">Twilight in Paris</span><span class="de">by Alexandre Castagnetti<br><i class="sp"> · </i>29 October 2026</span></a>
+<a class="fiche" href="critiques/moulin.html" data-t="Moulin" data-n="3.5" data-g="drame" data-p="2026-10-28"><span class="im"><img src="../critiques/vignettes/moulin.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Moulin</span><span class="ho">Political ideas fading away</span><span class="de">by László Nemes<br><i class="sp"> · </i>28 October 2026</span></a>
+<a class="fiche" href="critiques/hope.html" data-t="Hope" data-n="4" data-g="sf" data-p="2026-10-26"><span class="im"><img src="../critiques/vignettes/hope.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Hope</span><span class="ho">It hits hard!</span><span class="de">by Na Hong-jin<br><i class="sp"> · </i>26 October 2026</span></a>
+<a class="fiche" href="critiques/sanguine.html" data-t="Species" data-n="3.5" data-g="horreur" data-p="2026-10-26"><span class="im"><img src="../critiques/vignettes/sanguine.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Species</span><span class="ho">From zeal to dread</span><span class="de">by Marion Le Corroller<br><i class="sp"> · </i>26 October 2026</span></a>
+<a class="fiche" href="critiques/buddy.html" data-t="Buddy" data-n="3.5" data-g="horreur" data-p="2026-10-24"><span class="im"><img src="../critiques/vignettes/buddy.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Buddy</span><span class="ho">A monster from 1999</span><span class="de">by Casper Kelly<br><i class="sp"> · </i>24 October 2026</span></a>
+<a class="fiche" href="critiques/marie-madeleine.html" data-t="Mary Magdalene" data-n="3.5" data-g="drame" data-p="2026-10-20"><span class="im"><img src="../critiques/vignettes/marie-madeleine.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Mary Magdalene</span><span class="ho">Mary deserved to keep her story</span><span class="de">by Gessica Généus<br><i class="sp"> · </i>20 October 2026</span></a>
+<a class="fiche" href="critiques/karma.html" data-t="Karma" data-n="3.5" data-g="thriller" data-p="2026-10-20"><span class="im"><img src="../critiques/vignettes/karma.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Karma</span><span class="ho">Netflix&#x27;s Sorogoyen</span><span class="de">by Guillaume Canet<br><i class="sp"> · </i>20 October 2026</span></a>
+<a class="fiche" href="critiques/digger.html" data-t="Digger" data-n="4" data-g="comedie" data-p="2026-10-19"><span class="im"><img src="../critiques/vignettes/digger.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Digger</span><span class="ho">I liked it</span><span class="de">by Alejandro G. Iñárritu<br><i class="sp"> · </i>19 October 2026</span></a>
+<a class="fiche" href="critiques/malfaisante.html" data-t="Other Mommy" data-n="2.5" data-g="horreur" data-p="2026-10-19"><span class="im"><img src="../critiques/vignettes/malfaisante.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Other Mommy</span><span class="ho">The mother? A monster</span><span class="de">by Rob Savage<br><i class="sp"> · </i>19 October 2026</span></a>
+<a class="fiche" href="critiques/street-fighter.html" data-t="Street Fighter" data-n="1.5" data-g="thriller" data-p="2026-10-18"><span class="im"><img src="../critiques/vignettes/street-fighter.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Street Fighter</span><span class="ho">Everything from the game except what you do in it</span><span class="de">by Kitao Sakurai<br><i class="sp"> · </i>18 October 2026</span></a>
+<a class="fiche" href="critiques/mochy-le-chien-le-plus-moche-du-monde.html" data-t="Yugly" data-n="2" data-g="anim" data-p="2026-10-17"><span class="im"><img src="../critiques/vignettes/mochy-le-chien-le-plus-moche-du-monde.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">Yugly</span><span class="ho">Fun for kids, forgotten before the credits</span><span class="de">by Jérémie Degruson and Yanis Belaïd<br><i class="sp"> · </i>17 October 2026</span></a>
+<a class="fiche" href="critiques/camp-miasma.html" data-t="Teenage Sex and Death at Camp Miasma" data-n="3.5" data-g="horreur" data-p="2026-10-14"><span class="im"><img src="../critiques/vignettes/camp-miasma.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Teenage Sex and Death at Camp Miasma</span><span class="ho">Satire swallowed by what it denounces</span><span class="de">by Jane Schoenbrun<br><i class="sp"> · </i>14 October 2026</span></a>
+<a class="fiche" href="critiques/butterfly-jam.html" data-t="Butterfly Jam" data-n="3" data-g="drame" data-p="2026-10-13"><span class="im"><img src="../critiques/vignettes/butterfly-jam.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Butterfly Jam</span><span class="ho">The people it talks about no longer need to be there</span><span class="de">by Kantemir Balagov<br><i class="sp"> · </i>13 October 2026</span></a>
+<a class="fiche" href="critiques/animals.html" data-t="Animals" data-n="1" data-g="thriller" data-p="2026-10-12"><span class="im"><img src="../critiques/vignettes/animals.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">Animals</span><span class="ho">Netflix, AI and lies</span><span class="de">by Ben Affleck<br><i class="sp"> · </i>12 October 2026</span></a>
+<a class="fiche" href="critiques/minotaure.html" data-t="Minotaur" data-n="4" data-g="drame" data-p="2026-10-11"><span class="im"><img src="../critiques/vignettes/minotaure.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Minotaur</span><span class="ho">War? The excuse for other ills</span><span class="de">by Andreï Zviaguintsev<br><i class="sp"> · </i>11 October 2026</span></a>
+<a class="fiche" href="critiques/ile-des-souvenirs.html" data-t="Forgotten Island" data-n="4.5" data-g="anim" data-p="2026-10-11"><span class="im"><img src="../critiques/vignettes/ile-des-souvenirs.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Forgotten Island</span><span class="ho">A fantasy Hangover</span><span class="de">by Joel Crawford and Januel Mercado<br><i class="sp"> · </i>11 October 2026</span></a>
+<a class="fiche" href="critiques/le-corset.html" data-t="Iron Boy" data-n="4" data-g="anim" data-p="2026-10-09"><span class="im"><img src="../critiques/vignettes/le-corset.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Iron Boy</span><span class="ho">A child judged like a wheat field</span><span class="de">by Louis Clichy<br><i class="sp"> · </i>9 October 2026</span></a>
+<a class="fiche" href="critiques/heart-of-the-beast.html" data-t="Heart of the Beast" data-n="2.5" data-g="thriller" data-p="2026-10-09"><span class="im"><img src="../critiques/vignettes/heart-of-the-beast.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Heart of the Beast</span><span class="ho">The cinema exit as a recruiting office</span><span class="de">by David Ayer<br><i class="sp"> · </i>9 October 2026</span></a>
+<a class="fiche" href="critiques/ducobu-fantome-saint-potache.html" data-t="Ducobu et le fantôme de Saint-Potache" data-n="0.5" data-g="comedie" data-p="2026-10-08"><span class="im"><img src="../critiques/vignettes/ducobu-fantome-saint-potache.webp" alt="" loading="lazy" decoding="async"><span class="no">0.5<small>/5</small></span></span><span class="ti">Ducobu et le fantôme de Saint-Potache</span><span class="ho">The teacher on an ego trip</span><span class="de">by Élie Semoun<br><i class="sp"> · </i>8 October 2026</span></a>
+<a class="fiche" href="critiques/l-espece-explosive.html" data-t="Too Many Beasts" data-n="4" data-g="comedie" data-p="2026-10-05"><span class="im"><img src="../critiques/vignettes/l-espece-explosive.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Too Many Beasts</span><span class="ho">The wild-boar thriller</span><span class="de">by Sarah Arnold<br><i class="sp"> · </i>5 October 2026</span></a>
+<a class="fiche" href="critiques/ni-vue-ni-connue.html" data-t="All About Corinne" data-n="3" data-g="comedie" data-p="2026-10-05"><span class="im"><img src="../critiques/vignettes/ni-vue-ni-connue.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">All About Corinne</span><span class="ho">The extra will never be the star</span><span class="de">by Marc Fitoussi<br><i class="sp"> · </i>5 October 2026</span></a>
+<a class="fiche" href="critiques/memoire-de-fille.html" data-t="A Girl&#x27;s Story" data-n="2.5" data-g="drame" data-p="2026-10-03"><span class="im"><img src="../critiques/vignettes/memoire-de-fille.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">A Girl&#x27;s Story</span><span class="ho">The films we love</span><span class="de">by Judith Godrèche<br><i class="sp"> · </i>3 October 2026</span></a>
+<a class="fiche" href="critiques/notre-salut.html" data-t="A Man of His Time" data-n="5" data-g="drame" data-p="2026-09-30"><span class="im"><img src="../critiques/vignettes/notre-salut.webp" alt="" loading="lazy" decoding="async"><span class="no">5<small>/5</small></span></span><span class="ti">A Man of His Time</span><span class="ho">The regime, tailor-made for small men</span><span class="de">by Emmanuel Marre<br><i class="sp"> · </i>30 September 2026</span></a>
+<a class="fiche" href="critiques/si-tu-penses-bien.html" data-t="Think Good" data-n="2.5" data-g="thriller" data-p="2026-09-27"><span class="im"><img src="../critiques/vignettes/si-tu-penses-bien.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Think Good</span><span class="ho">Coercive control turned police matter</span><span class="de">by Géraldine Nakache<br><i class="sp"> · </i>27 September 2026</span></a>
+<a class="fiche" href="critiques/exile.html" data-t="Exile" data-n="5" data-g="thriller" data-p="2026-09-27"><span class="im"><img src="../critiques/vignettes/exile.webp" alt="" loading="lazy" decoding="async"><span class="no">5<small>/5</small></span></span><span class="ti">Exile</span><span class="ho">The exile dies coming home</span><span class="de">by Mehdi Hmili<br><i class="sp"> · </i>27 September 2026</span></a>
+<a class="fiche" href="critiques/stop-that-train.html" data-t="Stop! That! Train!" data-n="3.5" data-g="comedie" data-p="2026-09-26"><span class="im"><img src="../critiques/vignettes/stop-that-train.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Stop! That! Train!</span><span class="ho">The train bearing down on drag is still running</span><span class="de">by Adam Shankman<br><i class="sp"> · </i>26 September 2026</span></a>
+<a class="fiche" href="critiques/rose.html" data-t="Rose" data-n="4.5" data-g="drame" data-p="2026-09-24"><span class="im"><img src="../critiques/vignettes/rose.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Rose</span><span class="ho">To be seen is to be proven</span><span class="de">by Markus Schleinzer<br><i class="sp"> · </i>24 September 2026</span></a>
+<a class="fiche" href="critiques/garance.html" data-t="Another Day" data-n="4" data-g="drame" data-p="2026-09-23"><span class="im"><img src="../critiques/vignettes/garance.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Another Day</span><span class="ho">An illness everyone keeps alive</span><span class="de">by Jeanne Herry<br><i class="sp"> · </i>23 September 2026</span></a>
+<a class="fiche" href="critiques/her-private-hell.html" data-t="Her Private Hell" data-n="0.5" data-g="sf" data-p="2026-09-19"><span class="im"><img src="../critiques/vignettes/her-private-hell.webp" alt="" loading="lazy" decoding="async"><span class="no">0.5<small>/5</small></span></span><span class="ti">Her Private Hell</span><span class="ho">A mind-numbing anti-entertainment</span><span class="de">by Nicolas Winding Refn<br><i class="sp"> · </i>19 September 2026</span></a>
+<a class="fiche" href="critiques/coyote-vs-acme.html" data-t="Coyote vs. Acme" data-n="3.5" data-g="anim" data-p="2026-09-17"><span class="im"><img src="../critiques/vignettes/coyote-vs-acme.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Coyote vs. Acme</span><span class="ho">Heart in the right place, story on rails</span><span class="de">by Dave Green<br><i class="sp"> · </i>17 September 2026</span></a>
+<a class="fiche" href="critiques/vigilante.html" data-t="Vigilante" data-n="1" data-g="thriller" data-p="2026-09-13"><span class="im"><img src="../critiques/vignettes/vigilante.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">Vigilante</span><span class="ho">The serious subject as a permission slip</span><span class="de">by Olivier Pairoux<br><i class="sp"> · </i>13 September 2026</span></a>
+<a class="fiche" href="critiques/histoires-de-la-nuit.html" data-t="The Birthday Party" data-n="2.5" data-g="thriller" data-p="2026-09-09"><span class="im"><img src="../critiques/vignettes/histoires-de-la-nuit.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">The Birthday Party</span><span class="ho">Controlled, yes. Kept at a distance</span><span class="de">by Léa Mysius<br><i class="sp"> · </i>9 September 2026</span></a>
+<a class="fiche" href="critiques/la-vie-d-une-femme.html" data-t="A Woman&#x27;s Life" data-n="2.5" data-g="drame" data-p="2026-09-05"><span class="im"><img src="../critiques/vignettes/la-vie-d-une-femme.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">A Woman&#x27;s Life</span><span class="ho">The breathless life of an irreplaceable chef</span><span class="de">by Charline Bourgeois-Tacquet<br><i class="sp"> · </i>5 September 2026</span></a>
+<a class="fiche" href="critiques/salvation.html" data-t="Salvation" data-n="3" data-g="drame" data-p="2026-09-02"><span class="im"><img src="../critiques/vignettes/salvation.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Salvation</span><span class="ho">A land registry of ills</span><span class="de">by Emin Alper<br><i class="sp"> · </i>2 September 2026</span></a>
+<a class="fiche" href="critiques/mother-mary.html" data-t="Mother Mary" data-n="2" data-g="sf" data-p="2026-08-30"><span class="im"><img src="../critiques/vignettes/mother-mary.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">Mother Mary</span><span class="ho">A camera in place of the believer</span><span class="de">by David Lowery<br><i class="sp"> · </i>30 August 2026</span></a>
+<a class="fiche" href="critiques/mutiny.html" data-t="Mutiny" data-n="1.5" data-g="thriller" data-p="2026-08-28"><span class="im"><img src="../critiques/vignettes/mutiny.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Mutiny</span><span class="ho">Gift-wrapping emptiness</span><span class="de">by Jean-François Richet<br><i class="sp"> · </i>28 August 2026</span></a>
+<a class="fiche" href="critiques/the-dog-stars.html" data-t="The Dog Stars" data-n="2" data-g="sf" data-p="2026-08-27"><span class="im"><img src="../critiques/vignettes/the-dog-stars.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">The Dog Stars</span><span class="ho">A dog sacrificed as a down payment</span><span class="de">by Ridley Scott<br><i class="sp"> · </i>27 August 2026</span></a>
+<a class="fiche" href="critiques/degel.html" data-t="Thaw" data-n="4" data-g="drame" data-p="2026-08-26"><span class="im sans"><i aria-hidden="true">Thaw</i><span class="no">4<small>/5</small></span></span><span class="ti">Thaw</span><span class="ho">Silence can be taught</span><span class="de">by Manuela Martelli<br><i class="sp"> · </i>26 August 2026</span></a>
+<a class="fiche" href="critiques/pressure.html" data-t="Pressure" data-n="2.5" data-g="drame" data-p="2026-08-25"><span class="im"><img src="../critiques/vignettes/pressure.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Pressure</span><span class="ho">A bet that paid off in hindsight</span><span class="de">by Anthony Maras<br><i class="sp"> · </i>25 August 2026</span></a>
+<a class="fiche" href="critiques/la-gradiva.html" data-t="La Gradiva" data-n="5" data-g="drame" data-p="2026-08-23"><span class="im"><img src="../critiques/vignettes/la-gradiva.webp" alt="" loading="lazy" decoding="async"><span class="no">5<small>/5</small></span></span><span class="ti">La Gradiva</span><span class="ho">Already my number one of 2026!</span><span class="de">by Marine Atlan<br><i class="sp"> · </i>23 August 2026</span></a>
+<a class="fiche" href="critiques/truly-naked.html" data-t="Truly Naked" data-n="2.5" data-g="drame" data-p="2026-08-22"><span class="im"><img src="../critiques/vignettes/truly-naked.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Truly Naked</span><span class="ho">A production report lost along the way</span><span class="de">by Muriel d&#x27;Ansembourg<br><i class="sp"> · </i>22 August 2026</span></a>
+<a class="fiche" href="critiques/plus-fort-que-moi.html" data-t="I Swear" data-n="3.5" data-g="drame" data-p="2026-08-21"><span class="im"><img src="../critiques/vignettes/plus-fort-que-moi.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">I Swear</span><span class="ho">Kindness as work</span><span class="de">by Kirk Jones<br><i class="sp"> · </i>21 August 2026</span></a>
+<a class="fiche" href="critiques/l-inconnue.html" data-t="The Unknown" data-n="1.5" data-g="sf" data-p="2026-08-16"><span class="im"><img src="../critiques/vignettes/l-inconnue.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">The Unknown</span><span class="ho">A queer allegory at no cost</span><span class="de">by Arthur Harari<br><i class="sp"> · </i>16 August 2026</span></a>
+<a class="fiche" href="critiques/la-fin-d-oak-street.html" data-t="The End of Oak Street" data-n="4" data-g="sf" data-p="2026-08-14"><span class="im"><img src="../critiques/vignettes/la-fin-d-oak-street.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">The End of Oak Street</span><span class="ho">Pieces removed from a draughtboard</span><span class="de">by David Robert Mitchell<br><i class="sp"> · </i>14 August 2026</span></a>
+<a class="fiche" href="critiques/leviticus.html" data-t="Leviticus" data-n="4" data-g="horreur" data-p="2026-08-11"><span class="im"><img src="../critiques/vignettes/leviticus.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Leviticus</span><span class="ho">Informing as proof of love</span><span class="de">by Adrian Chiarella<br><i class="sp"> · </i>11 August 2026</span></a>
+<a class="fiche" href="critiques/l-invitation.html" data-t="The Invite" data-n="3.5" data-g="comedie" data-p="2026-08-11"><span class="im"><img src="../critiques/vignettes/l-invitation.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">The Invite</span><span class="ho">The night was only an interlude</span><span class="de">by Olivia Wilde<br><i class="sp"> · </i>11 August 2026</span></a>
+<a class="fiche" href="critiques/soudain.html" data-t="All of a Sudden" data-n="5" data-g="drame" data-p="2026-08-08"><span class="im"><img src="../critiques/vignettes/soudain.webp" alt="" loading="lazy" decoding="async"><span class="no">5<small>/5</small></span></span><span class="ti">All of a Sudden</span><span class="ho">Stop turning them into old people</span><span class="de">by Ryūsuke Hamaguchi<br><i class="sp"> · </i>8 August 2026</span></a>
+<a class="fiche" href="critiques/les-silences-de-riyad.html" data-t="Unidentified" data-n="2" data-g="thriller" data-p="2026-08-07"><span class="im"><img src="../critiques/vignettes/les-silences-de-riyad.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">Unidentified</span><span class="ho">The included woman kills</span><span class="de">by Haifaa Al Mansour<br><i class="sp"> · </i>7 August 2026</span></a>
+<a class="fiche" href="critiques/colony.html" data-t="Colony" data-n="2.5" data-g="horreur" data-p="2026-08-06"><span class="im"><img src="../critiques/vignettes/colony.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Colony</span><span class="ho">True material, false fable</span><span class="de">by Yeon Sang-ho<br><i class="sp"> · </i>6 August 2026</span></a>
+<a class="fiche" href="critiques/scary-movie.html" data-t="Scary Movie" data-n="1" data-g="comedie" data-p="2026-08-05"><span class="im"><img src="../critiques/vignettes/scary-movie.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">Scary Movie</span><span class="ho">The legal department</span><span class="de">by Michael Tiddes<br><i class="sp"> · </i>5 August 2026</span></a>
+<a class="fiche" href="critiques/western.html" data-t="Western" data-n="4" data-g="drame" data-p="2026-08-04"><span class="im"><img src="../critiques/vignettes/western.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Western</span><span class="ho">Conquest turned subcontracting</span><span class="de">by Valeska Grisebach<br><i class="sp"> · </i>4 August 2026</span></a>
+<a class="fiche" href="critiques/l-odyssee.html" data-t="The Odyssey" data-n="4" data-g="sf" data-p="2026-07-17"><span class="im"><img src="../critiques/vignettes/l-odyssee.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">The Odyssey</span><span class="ho">I liked it, despite plenty of flaws</span><span class="de">by Christopher Nolan<br><i class="sp"> · </i>17 July 2026</span></a>
+<a class="fiche" href="critiques/persepolis.html" data-t="Persepolis" data-n="4.5" data-g="anim" data-p="2026-07-16"><span class="im"><img src="../critiques/vignettes/persepolis.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Persepolis</span><span class="ho">Nostalgia for a country that no longer exists</span><span class="de">by Marjane Satrapi and Vincent Paronnaud<br><i class="sp"> · </i>16 July 2026</span></a>
+<a class="fiche" href="critiques/passenger.html" data-t="Passenger" data-n="1" data-g="horreur" data-p="2026-07-12"><span class="im"><img src="../critiques/vignettes/passenger.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">Passenger</span><span class="ho">Move along</span><span class="de">by André Øvredal<br><i class="sp"> · </i>12 July 2026</span></a>
+<a class="fiche" href="critiques/evil-dead-burn.html" data-t="Evil Dead Burn" data-n="4" data-g="horreur" data-p="2026-07-10"><span class="im"><img src="../critiques/vignettes/evil-dead-burn.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">Evil Dead Burn</span><span class="ho">A real survival film for a real final girl</span><span class="de">by Sébastien Vaniček<br><i class="sp"> · </i>10 July 2026</span></a>
+<a class="fiche" href="critiques/vaiana.html" data-t="Moana" data-n="1.5" data-g="sf" data-p="2026-07-09"><span class="im"><img src="../critiques/vignettes/vaiana.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Moana</span><span class="ho">Just-in-time nostalgia</span><span class="de">by Thomas Kail<br><i class="sp"> · </i>9 July 2026</span></a>
+<a class="fiche" href="critiques/des-minions-et-des-monstres.html" data-t="Minions &amp; Monsters" data-n="2.5" data-g="anim" data-p="2026-07-02"><span class="im"><img src="../critiques/vignettes/des-minions-et-des-monstres.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Minions &amp; Monsters</span><span class="ho">Too much ambition</span><span class="de">by Pierre Coffin<br><i class="sp"> · </i>2 July 2026</span></a>
+<a class="fiche" href="critiques/supergirl.html" data-t="Supergirl" data-n="1.5" data-g="sf" data-p="2026-07-02"><span class="im"><img src="../critiques/vignettes/supergirl.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Supergirl</span><span class="ho">Painting over the void</span><span class="de">by Craig Gillespie<br><i class="sp"> · </i>2 July 2026</span></a>
+<a class="fiche" href="critiques/vol-de-nuit-pour-los-angeles.html" data-t="Propeller One-Way Night Coach" data-n="1" data-g="drame" data-p="2026-06-30"><span class="im"><img src="../critiques/vignettes/vol-de-nuit-pour-los-angeles.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">Propeller One-Way Night Coach</span><span class="ho">A memory never given</span><span class="de">by John Travolta<br><i class="sp"> · </i>30 June 2026</span></a>
+<a class="fiche" href="critiques/backrooms.html" data-t="Backrooms" data-n="3" data-g="horreur" data-p="2026-06-20"><span class="im"><img src="../critiques/vignettes/backrooms.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Backrooms</span><span class="ho">All storytelling is architecture</span><span class="de">by Kane Parsons<br><i class="sp"> · </i>20 June 2026</span></a>
+<a class="fiche" href="critiques/toy-story-5.html" data-t="Toy Story 5" data-n="2" data-g="anim" data-p="2026-06-18"><span class="im"><img src="../critiques/vignettes/toy-story-5.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">Toy Story 5</span><span class="ho">That&#x27;s little, given what the film promised</span><span class="de">by Andrew Stanton and Kenna Harris<br><i class="sp"> · </i>18 June 2026</span></a>
+<a class="fiche" href="critiques/saccharine.html" data-t="Saccharine" data-n="3" data-g="horreur" data-p="2026-06-16"><span class="im"><img src="../critiques/vignettes/saccharine.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Saccharine</span><span class="ho">Intentions that never take shape</span><span class="de">by Natalie Erika James<br><i class="sp"> · </i>16 June 2026</span></a>
+<a class="fiche" href="critiques/hokum.html" data-t="Hokum" data-n="3.5" data-g="horreur" data-p="2026-06-15"><span class="im"><img src="../critiques/vignettes/hokum.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Hokum</span><span class="ho">Believing in genre</span><span class="de">by Damian McCarthy<br><i class="sp"> · </i>15 June 2026</span></a>
+<a class="fiche" href="critiques/michael.html" data-t="Michael" data-n="1" data-g="drame" data-p="2026-06-12"><span class="im"><img src="../critiques/vignettes/michael.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">Michael</span><span class="ho">An icon that walks</span><span class="de">by Antoine Fuqua<br><i class="sp"> · </i>12 June 2026</span></a>
+<a class="fiche" href="critiques/mata.html" data-t="Mata" data-n="1.5" data-g="thriller" data-p="2026-06-12"><span class="im"><img src="../critiques/vignettes/mata.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Mata</span><span class="ho">Le Carré without the uncertainty</span><span class="de">by Rachel Lang<br><i class="sp"> · </i>12 June 2026</span></a>
+<a class="fiche" href="critiques/disclosure-day.html" data-t="Disclosure Day" data-n="4.5" data-g="sf" data-p="2026-06-11"><span class="im"><img src="../critiques/vignettes/disclosure-day.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Disclosure Day</span><span class="ho">Larry is in the room</span><span class="de">by Steven Spielberg<br><i class="sp"> · </i>11 June 2026</span></a>
+<a class="fiche" href="critiques/jim-queen.html" data-t="Jim Queen" data-n="4.5" data-g="anim" data-p="2026-06-04"><span class="im"><img src="../critiques/vignettes/jim-queen.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Jim Queen</span><span class="ho">Laughter that wounds</span><span class="de">by Marco Nguyen and Nicolas Athané<br><i class="sp"> · </i>4 June 2026</span></a>
+<a class="fiche" href="critiques/the-plague.html" data-t="The Plague" data-n="4.5" data-g="drame" data-p="2026-05-30"><span class="im"><img src="../critiques/vignettes/the-plague.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">The Plague</span><span class="ho">An epidemic of belonging</span><span class="de">by Charlie Polinger<br><i class="sp"> · </i>30 May 2026</span></a>
+<a class="fiche" href="critiques/la-bataille-de-gaulle-l-age-de-fer.html" data-t="De Gaulle: The Iron Age" data-n="1.5" data-g="drame" data-p="2026-05-29"><span class="im"><img src="../critiques/vignettes/la-bataille-de-gaulle-l-age-de-fer.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">De Gaulle: The Iron Age</span><span class="ho">Fervour rather than a gaze</span><span class="de">by Antonin Baudry<br><i class="sp"> · </i>29 May 2026</span></a>
+<a class="fiche" href="critiques/autofiction.html" data-t="Bitter Christmas" data-n="2.5" data-g="drame" data-p="2026-05-27"><span class="im"><img src="../critiques/vignettes/autofiction.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Bitter Christmas</span><span class="ho">I end up having a good time</span><span class="de">by Pedro Almodóvar<br><i class="sp"> · </i>27 May 2026</span></a>
+<a class="fiche" href="critiques/histoires-paralleles.html" data-t="Parallel Tales" data-n="1.5" data-g="drame" data-p="2026-05-26"><span class="im"><img src="../critiques/vignettes/histoires-paralleles.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Parallel Tales</span><span class="ho">Not you, Farhadi</span><span class="de">by Asghar Farhadi<br><i class="sp"> · </i>26 May 2026</span></a>
+<a class="fiche" href="critiques/l-etre-aime.html" data-t="The Beloved" data-n="5" data-g="drame" data-p="2026-05-25"><span class="im"><img src="../critiques/vignettes/l-etre-aime.webp" alt="" loading="lazy" decoding="async"><span class="no">5<small>/5</small></span></span><span class="ti">The Beloved</span><span class="ho">At the top of his game</span><span class="de">by Rodrigo Sorogoyen<br><i class="sp"> · </i>25 May 2026</span></a>
+<a class="fiche" href="critiques/the-drama.html" data-t="The Drama" data-n="5" data-g="comedie" data-p="2026-04-09"><span class="im"><img src="../critiques/vignettes/the-drama.webp" alt="" loading="lazy" decoding="async"><span class="no">5<small>/5</small></span></span><span class="ti">The Drama</span><span class="ho">Loving a script</span><span class="de">by Kristoffer Borgli<br><i class="sp"> · </i>9 April 2026</span></a>
+<a class="fiche" href="critiques/super-mario-galaxy-le-film.html" data-t="The Super Mario Galaxy Movie" data-n="1" data-g="anim" data-p="2026-04-09"><span class="im"><img src="../critiques/vignettes/super-mario-galaxy-le-film.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">The Super Mario Galaxy Movie</span><span class="ho">An animated showroom</span><span class="de">by Aaron Horvath and Michael Jelenic<br><i class="sp"> · </i>9 April 2026</span></a>
+<a class="fiche" href="critiques/send-help.html" data-t="Send Help" data-n="3" data-g="horreur" data-p="2026-03-27"><span class="im"><img src="../critiques/vignettes/send-help.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">Send Help</span><span class="ho">Something is still missing</span><span class="de">by Sam Raimi<br><i class="sp"> · </i>27 March 2026</span></a>
+<a class="fiche" href="critiques/la-corde-au-cou.html" data-t="Dead Man&#x27;s Wire" data-n="4.5" data-g="thriller" data-p="2026-03-26"><span class="im"><img src="../critiques/vignettes/la-corde-au-cou.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Dead Man&#x27;s Wire</span><span class="ho">Two people tied together</span><span class="de">by Gus Van Sant<br><i class="sp"> · </i>26 March 2026</span></a>
+<a class="fiche" href="critiques/projet-derniere-chance.html" data-t="Project Hail Mary" data-n="4.5" data-g="sf" data-p="2026-03-25"><span class="im"><img src="../critiques/vignettes/projet-derniere-chance.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Project Hail Mary</span><span class="ho">The strength of the handmade</span><span class="de">by Phil Lord and Christopher Miller<br><i class="sp"> · </i>25 March 2026</span></a>
+<a class="fiche" href="critiques/le-testament-d-ann-lee.html" data-t="The Testament of Ann Lee" data-n="3.5" data-g="drame" data-p="2026-03-20"><span class="im"><img src="../critiques/vignettes/le-testament-d-ann-lee.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">The Testament of Ann Lee</span><span class="ho">A suspended faith</span><span class="de">by Mona Fastvold<br><i class="sp"> · </i>20 March 2026</span></a>
+<a class="fiche" href="critiques/greenland-migration.html" data-t="Greenland 2: Migration" data-n="1.5" data-g="sf" data-p="2026-03-18"><span class="im"><img src="../critiques/vignettes/greenland-migration.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">Greenland 2: Migration</span><span class="ho">The stabilised apocalypse</span><span class="de">by Ric Roman Waugh<br><i class="sp"> · </i>18 March 2026</span></a>
+<a class="fiche" href="critiques/the-bride.html" data-t="The Bride!" data-n="3.5" data-g="sf" data-p="2026-03-08"><span class="im"><img src="../critiques/vignettes/the-bride.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">The Bride!</span><span class="ho">Stitched together to love, she chooses to exist instead</span><span class="de">by Maggie Gyllenhaal<br><i class="sp"> · </i>8 March 2026</span></a>
+<a class="fiche" href="critiques/deux-procureurs.html" data-t="Two Prosecutors" data-n="4.5" data-g="drame" data-p="2026-03-07"><span class="im"><img src="../critiques/vignettes/deux-procureurs.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Two Prosecutors</span><span class="ho">Violence as procedure</span><span class="de">by Sergei Loznitsa<br><i class="sp"> · </i>7 March 2026</span></a>
+<a class="fiche" href="critiques/shelter.html" data-t="Shelter" data-n="2" data-g="thriller" data-p="2026-03-05"><span class="im"><img src="../critiques/vignettes/shelter.webp" alt="" loading="lazy" decoding="async"><span class="no">2<small>/5</small></span></span><span class="ti">Shelter</span><span class="ho">The indomitable Statham</span><span class="de">by Ric Roman Waugh<br><i class="sp"> · </i>5 March 2026</span></a>
+<a class="fiche" href="critiques/jumpers.html" data-t="Hoppers" data-n="2.5" data-g="anim" data-p="2026-03-04"><span class="im"><img src="../critiques/vignettes/jumpers.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Hoppers</span><span class="ho">The film it didn&#x27;t dare to be</span><span class="de">by Daniel Chong<br><i class="sp"> · </i>4 March 2026</span></a>
+<a class="fiche" href="critiques/scream-7.html" data-t="Scream 7" data-n="1" data-g="horreur" data-p="2026-03-03"><span class="im"><img src="../critiques/vignettes/scream-7.webp" alt="" loading="lazy" decoding="async"><span class="no">1<small>/5</small></span></span><span class="ti">Scream 7</span><span class="ho">A saga under glass</span><span class="de">by Kevin Williamson<br><i class="sp"> · </i>3 March 2026</span></a>
+<a class="fiche" href="critiques/retour-a-silent-hill.html" data-t="Return to Silent Hill" data-n="0.5" data-g="horreur" data-p="2026-02-28"><span class="im"><img src="../critiques/vignettes/retour-a-silent-hill.webp" alt="" loading="lazy" decoding="async"><span class="no">0.5<small>/5</small></span></span><span class="ti">Return to Silent Hill</span><span class="ho">A walking thesis with digital effects</span><span class="de">by Christophe Gans<br><i class="sp"> · </i>28 February 2026</span></a>
+<a class="fiche" href="critiques/reconnu-coupable.html" data-t="Mercy" data-n="2.5" data-g="sf" data-p="2026-02-25"><span class="im"><img src="../critiques/vignettes/reconnu-coupable.webp" alt="" loading="lazy" decoding="async"><span class="no">2.5<small>/5</small></span></span><span class="ti">Mercy</span><span class="ho">Not that bad, honestly</span><span class="de">by Timur Bekmambetov<br><i class="sp"> · </i>25 February 2026</span></a>
+<a class="fiche" href="critiques/marty-supreme.html" data-t="Marty Supreme" data-n="3.5" data-g="drame" data-p="2026-02-24"><span class="im"><img src="../critiques/vignettes/marty-supreme.webp" alt="" loading="lazy" decoding="async"><span class="no">3.5<small>/5</small></span></span><span class="ti">Marty Supreme</span><span class="ho">A faith that gets in the way</span><span class="de">by Josh Safdie<br><i class="sp"> · </i>24 February 2026</span></a>
+<a class="fiche" href="critiques/aucun-autre-choix.html" data-t="No Other Choice" data-n="4.5" data-g="thriller" data-p="2026-02-21"><span class="im"><img src="../critiques/vignettes/aucun-autre-choix.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">No Other Choice</span><span class="ho">Management-speak as the matrix of crime</span><span class="de">by Park Chan-wook<br><i class="sp"> · </i>21 February 2026</span></a>
+<a class="fiche" href="critiques/goat-rever-plus-haut.html" data-t="GOAT" data-n="4.5" data-g="anim" data-p="2026-02-19"><span class="im"><img src="../critiques/vignettes/goat-rever-plus-haut.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">GOAT</span><span class="ho">Shared greatness</span><span class="de">by Tyree Dillihay<br><i class="sp"> · </i>19 February 2026</span></a>
+<a class="fiche" href="critiques/the-rip.html" data-t="The Rip" data-n="3" data-g="thriller" data-p="2026-02-04"><span class="im"><img src="../critiques/vignettes/the-rip.webp" alt="" loading="lazy" decoding="async"><span class="no">3<small>/5</small></span></span><span class="ti">The Rip</span><span class="ho">A doubt, well sustained</span><span class="de">by Joe Carnahan<br><i class="sp"> · </i>4 February 2026</span></a>
+<a class="fiche" href="critiques/28-ans-plus-tard-le-temple-des-morts.html" data-t="28 Years Later: The Bone Temple" data-n="4" data-g="horreur" data-p="2026-01-20"><span class="im"><img src="../critiques/vignettes/28-ans-plus-tard-le-temple-des-morts.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">28 Years Later: The Bone Temple</span><span class="ho">A tracksuit guru versus Voldemort</span><span class="de">by Nia DaCosta<br><i class="sp"> · </i>20 January 2026</span></a>
+<a class="fiche" href="critiques/on-vous-croit.html" data-t="We Believe You" data-n="4" data-g="drame" data-p="2025-10-07"><span class="im"><img src="../critiques/vignettes/on-vous-croit.webp" alt="" loading="lazy" decoding="async"><span class="no">4<small>/5</small></span></span><span class="ti">We Believe You</span><span class="ho">Belief in the conditional</span><span class="de">by Charlotte Devillers and Arnaud Dufeys<br><i class="sp"> · </i>7 October 2025</span></a>
+<a class="fiche" href="critiques/substitution-bring-her-back.html" data-t="Bring Her Back" data-n="4.5" data-g="horreur" data-p="2025-07-23"><span class="im"><img src="../critiques/vignettes/substitution-bring-her-back.webp" alt="" loading="lazy" decoding="async"><span class="no">4.5<small>/5</small></span></span><span class="ti">Bring Her Back</span><span class="ho">The obsession with repair</span><span class="de">by Danny and Michael Philippou<br><i class="sp"> · </i>23 July 2025</span></a>
+<a class="fiche" href="critiques/l-attachement.html" data-t="The Ties That Bind Us" data-n="1.5" data-g="drame" data-p="2025-03-08"><span class="im"><img src="../critiques/vignettes/l-attachement.webp" alt="" loading="lazy" decoding="async"><span class="no">1.5<small>/5</small></span></span><span class="ti">The Ties That Bind Us</span><span class="ho">Kindness is not enough</span><span class="de">by Carine Tardieu<br><i class="sp"> · </i>8 March 2025</span></a>
+    </div></div>
+    <p class="empty" id="empty" style="display:none">No review matches this search.</p>
   </div>
 </section>
 
@@ -1067,25 +393,42 @@
   </div>
 </footer>
 
-<script src="critiques-data.js"></script>
-<script>
-  const list = document.getElementById('list'), empty = document.getElementById('empty'), count = document.getElementById('count');
-  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  let mode='date', q='';
-  const LAB={date:'from newest to oldest',old:'from oldest to newest',best:'from highest to lowest rated',worst:'from lowest to highest rated'};
-  function render(){
-    const n = norm(q);
-    let items = parSortie().filter(c => !n || norm(c.titre+' '+c.cineaste+' '+c.accroche).includes(n));
-    const nt = c => c.note==null ? null : +c.note;
-    if(mode==='old') items = items.slice().reverse();
-    if(mode==='best'||mode==='worst'){const d=mode==='best'?-1:1;items = items.slice().sort((a,b)=>{const x=nt(a),y=nt(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*d})}
-    list.innerHTML = items.map(c=>rowHTML(c)).join('');
-    empty.style.display = items.length ? 'none' : 'block';
-    count.textContent = items.length + ' review' + (items.length>1?'s':'');
-  }
-  document.getElementById('search').addEventListener('input', e => {q=e.target.value;render()});
-  document.getElementById('sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#sort button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-  render();
+<script id="crit-js">
+(function(){
+var L={"tout": "All", "voir": "See all {n} reviews", "retour": "← Show everything", "n1": "review", "n": "reviews", "g": {"drame": "Drama", "comedie": "Comedy", "thriller": "Thriller and action", "horreur": "Horror", "sf": "Sci-fi and fantasy", "anim": "Animation", "doc": "Documentary"}, "b": ["4.5 and 5 stars", "3.5 and 4 stars", "2.5 and 3 stars", "1.5 and 2 stars", "1 star or less"], "mo": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "old": "In 2025"},d=document,out=d.getElementById('list'),ch=d.getElementById('kch'),by=d.getElementById('kby'),inp=d.getElementById('search'),emp=d.getElementById('empty');
+var F=[].slice.call(d.querySelectorAll('.fiche')),MAX=innerWidth>1000?9:innerWidth>760?6:6,mode='date',only='',q='';
+var N=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ')};
+var tri=function(f){return N(f.dataset.t).replace(/^(les?|la|l|une?|the|an?|el|los|las|una?)\s+/,'')};
+F.forEach(function(f,i){f.i=i;f.s=N(f.textContent);f.z=tri(f);f.n=+f.dataset.n});
+var AZ=[['0-c','0 – C',/^[^d-z]/],['d-g','D – G',/^[d-g]/],['h-l','H – L',/^[h-l]/],['m-p','M – P',/^[m-p]/],['q-s','Q – S',/^[q-s]/],['t-z','T – Z',/^[t-z]/]];
+var cle={date:function(f){var p=f.dataset.p;return p<'2026'?'2025':p.slice(0,7)},genre:function(f){return f.dataset.g},note:function(f){return f.n>=4.5?'5':f.n>=3.5?'4':f.n>=2.5?'3':f.n>=1.5?'2':'1'},titre:function(f){for(var i=0;i<6;i++)if(AZ[i][2].test(f.z))return AZ[i][0]}};
+var nom={date:function(k){return k==='2025'?L.old:L.mo[+k.slice(5)-1]},genre:function(k){return L.g[k]},note:function(k){return L.b[5-k]},titre:function(k){return AZ.filter(function(a){return a[0]===k})[0][1]}};
+function groupes(){var o={},r=[];F.forEach(function(f){var k=cle[mode](f);(o[k]=o[k]||[]).push(f)});r=Object.keys(o);
+  if(mode==='genre'){var g=Object.keys(L.g);r.sort(function(a,b){return g.indexOf(a)-g.indexOf(b)})}else if(mode==='titre')r.sort();else r.sort().reverse();
+  return r.map(function(k){var l=o[k].slice().sort(function(a,b){return mode==='note'?b.n-a.n||a.i-b.i:mode==='titre'?(a.z<b.z?-1:1):a.i-b.i});return{k:k,l:l}})}
+function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function bloc(t,l,all,k,une){var s=el('section','kgr'+(une?' une':'')),h=el('header'),h2=el('h2','',t);h2.appendChild(el('i','',l.length+' '+(l.length>1?L.n:L.n1)));h.appendChild(h2);s.appendChild(h);
+  var g=el('div','kgrid'),m=une?MAX:(innerWidth>1000?8:6);l.forEach(function(f,i){f.hidden=!all&&i>=m;g.appendChild(f)});s.appendChild(g);
+  if(!all&&l.length>m){var b=el('button','kx',L.voir.replace('{n}',l.length));b.type='button';b.onclick=function(){aller(k,true)};s.appendChild(b)}
+  if(all&&only){var r=el('button','kx',L.retour);r.type='button';r.onclick=function(){aller('',true)};s.appendChild(r)}
+  return s}
+function rendre(){
+  var G=groupes(),fr=d.createDocumentFragment();ch.textContent='';
+  if(only&&!G.some(function(g){return g.k===only}))only='';
+  [{k:'',l:F}].concat(G).forEach(function(g){var x=g.k?nom[mode](g.k):L.tout,b=el('button','',x[0].toUpperCase()+x.slice(1));b.type='button';b.appendChild(el('b','',g.l.length));b.setAttribute('aria-pressed',!q&&g.k===only);b.onclick=function(){aller(g.k)};ch.appendChild(b)});
+  [].forEach.call(by.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});
+  var n=N(q).trim(),v=0;
+  if(n){var w=n.split(/\s+/),r=F.filter(function(f){return w.every(function(x){return f.s.indexOf(x)>-1})});v=r.length;if(v)fr.appendChild(bloc('“'+q.trim()+'”',r,true,'',false))}
+  else G.forEach(function(g){if(only&&g.k!==only)return;v++;fr.appendChild(bloc(nom[mode](g.k),g.l,!!only,g.k,mode==='date'&&!only&&v===1))});
+  out.textContent='';out.appendChild(fr);emp.style.display=v?'none':'block';
+}
+function lien(){try{history.replaceState(null,'',mode==='date'&&!only?location.pathname+location.search:'#'+mode+(only?'='+only:''))}catch(e){}}
+function aller(k,haut){only=k;q='';inp.value='';rendre();lien();if(haut)d.querySelector('.kbar').scrollIntoView({block:'start'})}
+by.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.m;aller('')});
+inp.addEventListener('input',function(){q=inp.value;rendre()});
+var h=location.hash.slice(1).split('=');if(cle[h[0]]){mode=h[0];only=h[1]||''}
+rendre();
+})();
 </script>
 <script id="srch-js">
 (function(){var f=document.querySelector('nav .srch');if(!f)return;var i=f.querySelector('input'),r=f.querySelector('.sres'),root=f.dataset.root||'',D=null,sel=-1,res=[];

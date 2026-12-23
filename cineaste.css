@@ -1,0 +1,55 @@
+/* cadreum — portraits de cinéastes, version magazine */
+body{background:#fff!important;color:#1c1c1c}
+.hero,section.block{--white:#0a0a0a;--ink:#1c1c1c;--card:#fff;--line:#dedad1;--muted:#5c5c5c}
+.hero{padding:0!important;background:#c8ff2e!important;border:0!important;position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(400px,43vw,620px);padding-top:44px;padding-bottom:44px}
+.hero .wrap>*{max-width:min(54vw,690px)}
+.hero .label{color:#0a0a0a}.hero h1{color:#0a0a0a;font-size:min(calc(min(52vw,650px)*2.02/var(--n)),190px);line-height:1.03;margin:.2em 0 20px;white-space:nowrap}
+.hero h1 span{color:#0a0a0a;-webkit-text-stroke:0}
+.hero .tagline{flex-direction:column;gap:20px;align-items:flex-start}.hero .tagline em{color:#0a0a0a;font-size:clamp(23px,2.5vw,36px);line-height:1.15}
+.hero .chip{background:#0a0a0a;border-color:#0a0a0a;color:#fff}.hero .chip b{color:#c8ff2e}
+.hero .hv{position:absolute;inset:0 0 0 auto;width:40%;background:#0a0a0a}.hero .hv img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.hv .cap{position:absolute;right:0;bottom:0;background:#0a0a0a;color:#fff;font:600 13px/1.3 'Archivo',sans-serif;padding:8px 12px;max-width:100%}
+.hv.gr{display:flex;align-items:center;justify-content:center;overflow:hidden}.hv.gr b{font:400 clamp(180px,24vw,360px)/1 'Anton',Impact,sans-serif;color:transparent;-webkit-text-stroke:3px #c8ff2e}
+section.block{background:#fff;border:0!important}
+section.block .shead h2{font-size:clamp(50px,8.6vw,124px)}
+.shead h2 i,.bio .lead span{color:#0a0a0a!important;background:linear-gradient(180deg,transparent 14%,#c8ff2e 14%,#c8ff2e 94%,transparent 94%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bio p{color:#1c1c1c;font-size:clamp(19px,1.6vw,22px)}.bio .lead{color:#0a0a0a;line-height:1.08;font-size:clamp(34px,4.2vw,60px)}
+.bio strong,.card p strong,section.block p strong{color:#0a0a0a;background:linear-gradient(180deg,transparent 58%,#c8ff2e 58%);font-weight:600}
+.bio>div>p:first-child::first-letter{font:400 4.2em/.8 'Anton',Impact,sans-serif;float:left;color:#0a0a0a;padding:.09em .1em 0 0}
+/* filmographie : bande noire */
+#filmographie{background:#0a0a0a;--white:#fff;--line:#333;--muted:#b9b9b9;--card:#161616;--ink:#fff}
+#filmographie .shead h2{color:#fff}
+#filmographie .flist{display:block;columns:2;column-gap:clamp(24px,5vw,80px);border-top:0}#filmographie .frow{break-inside:avoid}#filmographie .frow{border-top:1px solid #333;border-bottom:0;grid-template-columns:62px 1fr auto;padding:16px 0}
+#filmographie .fn{color:#8a8a8a}#filmographie .fy{color:#c8ff2e}
+#filmographie a.fnew{background:#c8ff2e;padding:16px}#filmographie a.fnew *{color:#0a0a0a!important}#filmographie a.fnew:hover{background:#fff}
+#filmographie .film .num{color:#262626}
+#thematique{background:#f3f1ec}
+/* cartes */
+section.block .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+section.block .grid>.card{grid-column:span 2;background:#fff;border:0!important;border-radius:6px;padding:26px 26px 26px;box-shadow:0 0 0 1px #dedad1;transition:transform .2s,box-shadow .2s}
+@media(min-width:1001px){section.block .grid>.card:nth-last-child(2):nth-child(3n+1),section.block .grid>.card:last-child:nth-child(3n+2),section.block .grid:has(>.card:last-child:nth-child(3n+1))>.card:nth-last-child(-n+4){grid-column:span 3}section.block .grid>.card:only-child{grid-column:1/-1}}
+section.block .grid>.card:hover{transform:translateY(-4px);box-shadow:0 0 0 3px #0a0a0a}
+.card .n{font:400 58px/1 'Anton',Impact,sans-serif!important;letter-spacing:0!important;color:transparent!important;-webkit-text-stroke:2px #0a0a0a}
+.card h3{color:#0a0a0a;font-size:clamp(27px,2.3vw,34px)}.card p{color:#1c1c1c;font-size:18px}
+.card .tags span{background:#efece4;color:#3a3a3a}.card .tags span.on{background:#c8ff2e;color:#0a0a0a}
+.formal .grid>.card{background:#0a0a0a!important;box-shadow:none!important}.formal .grid>.card:hover{box-shadow:0 0 0 4px #c8ff2e!important}
+.formal .card .n{-webkit-text-stroke-color:#c8ff2e!important}.formal .card h3{color:#fff}.formal .card p{color:#fff}.formal .card p strong{color:#0a0a0a;background:#c8ff2e;padding:0 .15em}.formal .card .tags span{background:#2b2b2b;color:#ddd}
+.crit h2{color:#0a0a0a}
+.lire{background:#f3f1ec!important}.lire h2{color:#0a0a0a!important}
+.lire a{background:#0a0a0a;border:0!important;padding:0 0 24px!important;overflow:hidden;transition:transform .2s}.lire a:hover{transform:translateY(-5px)}
+.lire .vi{display:block;aspect-ratio:16/9;overflow:hidden;margin-bottom:20px;background:#0a0a0a}.lire .vi img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.lire .vi.t{display:flex;align-items:center;justify-content:center}.lire .vi.t i{font:400 clamp(90px,10vw,140px)/1 'Anton',Impact,sans-serif;color:transparent;-webkit-text-stroke:2px #c8ff2e}.lire .vi.d i{-webkit-text-stroke-color:#ff6d7c;text-transform:uppercase;font-size:clamp(60px,7vw,100px)}
+.lire a b,.lire a>span:not(.vi),.lire a em{margin-left:22px;margin-right:22px}.lire a>span:not(.vi){display:block;color:#c9c9c9!important}
+footer{background:#0a0a0a;color:#b9b9b9}
+@media(max-width:1000px){section.block .grid>.card{grid-column:span 3}section.block .grid>.card:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:800px){.hero .hv{position:relative;width:100%;aspect-ratio:16/10}.hv.gr{aspect-ratio:16/8!important}.hero .wrap{min-height:0;padding-top:26px;padding-bottom:34px}.hero .wrap>*{max-width:none}.hero h1{font-size:min(calc(87vw*2.02/var(--n)),120px)}#filmographie .flist{columns:1}}
+@media(max-width:640px){section.block .grid>.card{grid-column:1/-1!important}}
+/* blocs « ce qu'on dit rarement », fiches de films, sources */
+section.block .rare p{background:#f3f1ec!important;border:0!important;color:#1c1c1c;border-radius:6px}
+section.block .rare p b{color:#0a0a0a!important;background:#c8ff2e;display:table!important;padding:4px 9px;border-radius:3px;margin-bottom:12px!important}
+.sources{border-top-color:#0a0a0a!important}
+#filmographie .film{display:flex;flex-direction:column;gap:18px}#filmographie .film .yr,#filmographie .film .note{position:relative!important;inset:auto!important}#filmographie .film h3{position:relative;margin:auto 0!important}
+section.block .shead h2,.crit h2{line-height:1.1!important}
+.hero .chip{display:inline-block!important}
+section.block .rare{display:flex!important;flex-wrap:wrap;gap:20px}section.block .rare p{flex:1 1 300px;margin:0!important}

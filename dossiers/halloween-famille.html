@@ -124,7 +124,7 @@
   .eh ul.li li::before{content:"— ";color:var(--red)}
   .fc .fq{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--black);background:var(--white);align-self:flex-start;margin:2px 16px 0;padding:4px 8px;border-radius:3px}
   .note-box b{display:block;font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%),url('img/halloween-famille/hero.webp') center 30%/cover no-repeat}
+  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%)}
   #frise{background:linear-gradient(rgba(10,10,10,.93),rgba(10,10,10,.97)),url('img/halloween-famille/fond.webp') center/cover fixed}
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -178,6 +178,37 @@
   .lire em{display:block;margin-top:10px;font-size:17px;color:#e9e9e9}
 </style>
 <style id="um-css">.logo .um,.wm .um{color:#0000ff;font-weight:inherit}.wm{font-weight:inherit}</style>
+<style id="dos-hero">
+.hero{padding:0!important;background:#0a0a0a!important;position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,40vw,580px);padding-top:clamp(36px,4vw,64px);padding-bottom:clamp(36px,4vw,64px)}
+.hero .wrap>*{max-width:min(54vw,700px)}
+.hero h1,.hero h1[style*="--hs"]{font-size:clamp(44px,5.6vw,88px);line-height:.95;margin:14px 0 20px;overflow-wrap:break-word;hyphens:manual}
+.hero .tagline{flex-direction:column;gap:20px;align-items:flex-start}.hero .tagline em{font-size:clamp(22px,2.3vw,32px);line-height:1.2}
+.hero .hv{position:absolute;inset:0 0 0 auto;width:40%;background:#151515}
+.hero .hv img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.hero .hv.gr{background:#e3263a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .hv.gr b{font:400 calc(74vw/var(--n))/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:3px #0a0a0a;white-space:nowrap}
+.fc .nt{align-self:flex-start;margin:2px 16px 0;font:700 13px/1 'Archivo',sans-serif;color:#0a0a0a;background:#fff;border-radius:3px;padding:5px 8px}
+@media(max-width:800px){.hero .hv{position:static;width:100%;aspect-ratio:16/10}.hero .hv.gr{aspect-ratio:16/7}.hero .hv.gr b{font-size:min(34vw,calc(180vw/var(--n)))}.hero .wrap{min-height:0;padding-top:26px;padding-bottom:32px}.hero .wrap>*{max-width:none}.hero h1,.hero h1[style*="--hs"]{font-size:clamp(38px,11.5vw,68px)}}
+</style>
+<link rel="stylesheet" href="../dossier.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -195,6 +226,7 @@
 </nav>
 
 <header class="hero">
+  <div class="hv"><img src="img/halloween-famille/vue.webp" alt="" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <p class="label">Dossiers · Halloween</p>
     <h1 class="anton">Halloween <span>en famille</span></h1>
@@ -214,16 +246,16 @@
     <div class="shead"><h2 class="anton">Trois <i>paliers</i></h2><p>De 6 à 12 ans.</p></div>
     <div class="eras">
     <article class="era">
-      <div class="eh"><span class="ep anton">Dès 6 ans</span><h3 class="anton">Pour frissonner doucement</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Monstres et Cie</span><span class="fy">Pete Docter, 2001</span></div><div class="fc noimg"><span class="ft">Coco</span><span class="fy">Lee Unkrich et Adrian Molina, 2017</span></div><div class="fc noimg"><span class="ft">Hôtel Transylvanie</span><span class="fy">Genndy Tartakovsky, 2012</span></div><div class="fc noimg"><span class="ft">Frankenweenie</span><span class="fy">Tim Burton, 2012</span></div><div class="fc noimg"><span class="ft">Igor</span><span class="fy">Tony Leondis, 2008</span></div><div class="fc noimg"><span class="ft">Wallace et Gromit : Le Mystère du lapin-garou</span><span class="fy">Nick Park et Steve Box, 2005</span></div><div class="fc noimg"><span class="ft">Le Voyage de Chihiro</span><span class="fy">Hayao Miyazaki, 2001</span></div><div class="fc noimg"><span class="ft">L'Étrange Noël de monsieur Jack</span><span class="fy">Henry Selick, 1993</span></div><div class="fc noimg"><span class="ft">Les Noces funèbres</span><span class="fy">Tim Burton, 2005</span></div><div class="fc noimg"><span class="ft">Hocus Pocus</span><span class="fy">Kenny Ortega, 1993</span></div><div class="fc noimg"><span class="ft">Monster House</span><span class="fy">Gil Kenan, 2006</span></div><div class="fc noimg"><span class="ft">Casper</span><span class="fy">Brad Silberling, 1995</span></div><div class="fc noimg"><span class="ft">Petit Vampire</span><span class="fy">Joann Sfar, 2020</span></div><div class="fc noimg"><span class="ft">Scooby-Doo</span><span class="fy">Raja Gosnell, 2002</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Dès 6 ans</span><h3 class="anton">Pour frissonner doucement</h3></div>
+      <div class="ef"><div class="fgrid ty pt"><div class="fc noimg c0" style="--r:4"><span class="ft">Monstres et Cie</span><span class="fy">Pete Docter, 2001</span></div><div class="fc noimg c1" style="--r:4"><span class="ft">Coco</span><span class="fy">Lee Unkrich et Adrian Molina, 2017</span></div><div class="fc noimg c2" style="--r:4"><span class="ft">Hôtel Transylvanie</span><span class="fy">Genndy Tartakovsky, 2012</span></div><div class="fc noimg c0" style="--r:4"><span class="ft">Frankenweenie</span><span class="fy">Tim Burton, 2012</span></div><div class="fc noimg c1" style="--r:5"><span class="ft">Igor</span><span class="fy">Tony Leondis, 2008</span></div><div class="fc noimg c2" style="--r:5"><span class="ft">Wallace et Gromit : Le Mystère du lapin-garou</span><span class="fy">Nick Park et Steve Box, 2005</span></div><div class="fc noimg c0" style="--r:5"><span class="ft">Le Voyage de Chihiro</span><span class="fy">Hayao Miyazaki, 2001</span></div><div class="fc noimg c1" style="--r:5"><span class="ft">L'Étrange Noël de monsieur Jack</span><span class="fy">Henry Selick, 1993</span></div><div class="fc noimg c2" style="--r:5"><span class="ft">Les Noces funèbres</span><span class="fy">Tim Burton, 2005</span></div><div class="fc noimg c0" style="--r:5"><span class="ft">Hocus Pocus</span><span class="fy">Kenny Ortega, 1993</span></div><div class="fc noimg c1" style="--r:5"><span class="ft">Monster House</span><span class="fy">Gil Kenan, 2006</span></div><div class="fc noimg c2" style="--r:5"><span class="ft">Casper</span><span class="fy">Brad Silberling, 1995</span></div><div class="fc noimg c0" style="--r:5"><span class="ft">Petit Vampire</span><span class="fy">Joann Sfar, 2020</span></div><div class="fc noimg c1" style="--r:5"><span class="ft">Scooby-Doo</span><span class="fy">Raja Gosnell, 2002</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Dès 9 ans</span><h3 class="anton">Pour avoir un peu peur</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Coraline</span><span class="fy">Henry Selick, 2009</span></div><div class="fc noimg"><span class="ft">L'Étrange Pouvoir de Norman</span><span class="fy">Chris Butler et Sam Fell, 2012</span></div><div class="fc noimg"><span class="ft">Harry Potter à l'école des sorciers</span><span class="fy">Chris Columbus, 2001</span></div><div class="fc noimg"><span class="ft">Chair de poule</span><span class="fy">Rob Letterman, 2015</span></div><a class="fc noimg on" href="../cineastes/steven-spielberg.html"><span class="ft">E.T.</span><span class="fy">Steven Spielberg, 1982</span><span class="go">Portrait du cinéaste →</span></a><div class="fc noimg"><span class="ft">SOS Fantômes</span><span class="fy">Ivan Reitman, 1984</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Dès 9 ans</span><h3 class="anton">Pour avoir un peu peur</h3></div>
+      <div class="ef"><div class="fgrid ty pt"><div class="fc noimg c0" style="--r:3"><span class="ft">Coraline</span><span class="fy">Henry Selick, 2009</span></div><div class="fc noimg c1" style="--r:3"><span class="ft">L'Étrange Pouvoir de Norman</span><span class="fy">Chris Butler et Sam Fell, 2012</span></div><div class="fc noimg c2" style="--r:3"><span class="ft">Harry Potter à l'école des sorciers</span><span class="fy">Chris Columbus, 2001</span></div><div class="fc noimg c1" style="--r:3"><span class="ft">Chair de poule</span><span class="fy">Rob Letterman, 2015</span></div><a class="fc noimg on c2" style="--r:3" href="../cineastes/steven-spielberg.html"><span class="ft">E.T.</span><span class="fy">Steven Spielberg, 1982</span><span class="go">Portrait du cinéaste →</span></a><div class="fc noimg c0" style="--r:3"><span class="ft">SOS Fantômes</span><span class="fy">Ivan Reitman, 1984</span></div></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Dès 12 ans</span><h3 class="anton">Pour vraiment trembler</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Gremlins</span><span class="fy">Joe Dante, 1984</span></div><a class="fc noimg on" href="../cineastes/steven-spielberg.html"><span class="ft">Jurassic Park</span><span class="fy">Steven Spielberg, 1993</span><span class="go">Portrait du cinéaste →</span></a><div class="fc noimg"><span class="ft">Super 8</span><span class="fy">J. J. Abrams, 2011</span></div><div class="fc noimg"><span class="ft">Beetlejuice</span><span class="fy">Tim Burton, 1988</span></div><div class="fc noimg"><span class="ft">Numéro 9</span><span class="fy">Shane Acker, 2009</span></div><div class="fc noimg"><span class="ft">La Petite Boutique des horreurs</span><span class="fy">Frank Oz, 1986</span></div><div class="fc noimg"><span class="ft">Wendell et Wild</span><span class="fy">Henry Selick, 2022</span></div><div class="fc noimg"><span class="ft">La Famille Addams</span><span class="fy">Barry Sonnenfeld, 1991</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Dès 12 ans</span><h3 class="anton">Pour vraiment trembler</h3></div>
+      <div class="ef"><div class="fgrid ty pt"><div class="fc noimg c0" style="--r:4"><span class="ft">Gremlins</span><span class="fy">Joe Dante, 1984</span></div><a class="fc noimg on c1" style="--r:4" href="../cineastes/steven-spielberg.html"><span class="ft">Jurassic Park</span><span class="fy">Steven Spielberg, 1993</span><span class="go">Portrait du cinéaste →</span></a><div class="fc noimg c2" style="--r:4"><span class="ft">Super 8</span><span class="fy">J. J. Abrams, 2011</span></div><div class="fc noimg c0" style="--r:4"><span class="ft">Beetlejuice</span><span class="fy">Tim Burton, 1988</span></div><div class="fc noimg c1" style="--r:4"><span class="ft">Numéro 9</span><span class="fy">Shane Acker, 2009</span></div><div class="fc noimg c2" style="--r:4"><span class="ft">La Petite Boutique des horreurs</span><span class="fy">Frank Oz, 1986</span></div><div class="fc noimg c0" style="--r:4"><span class="ft">Wendell et Wild</span><span class="fy">Henry Selick, 2022</span></div><div class="fc noimg c1" style="--r:4"><span class="ft">La Famille Addams</span><span class="fy">Barry Sonnenfeld, 1991</span></div></div></div>
     </article>
     </div>
   </div>
@@ -232,11 +264,10 @@
 <section class="end">
   <div class="wrap">
     <h2 class="anton">Joyeux Halloween !</h2>
-    <a href="../dossiers.html">Tous les dossiers →</a>
-  </div>
+    </div>
 </section>
-<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../dossiers/razzie-awards.html"><b>Les Razzie Awards</b><span>Dossier · Halloween</span><em>Mon marathon d'Halloween →</em></a><a href="../dossiers/scrooge.html"><b>Tous les Scrooge</b><span>Dossier · Noël</span><em>De 1901 à Ti West →</em></a><a href="../cineastes/craig-gillespie.html"><b>Craig Gillespie</b><span>Portrait de cinéaste</span><em>L'homme derrière le nouveau Supergirl →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>À lire ensuite</h2><a class="tous" href="../dossiers.html">Tous les dossiers →</a></div><div class="sg"><a class="sc d" href="../dossiers/scrooge.html"><span class="im"><img src="../dossiers/img/scrooge/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Tous les Scrooge</span><span class="ho">De 1901 à Ti West</span></a><a class="sc d" href="../dossiers/tomber-amoureux.html"><span class="im"><img src="../dossiers/img/tomber-amoureux/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Les films qui donnent envie de tomber amoureux</span><span class="ho">Films that make you want to fall in love</span></a><a class="sc d" href="../dossiers/disney.html"><span class="im"><img src="../dossiers/img/disney/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">De quelle maladie est atteint Disney ?</span><span class="ho">(Bien trop)</span></a><a class="sc p" href="../cineastes/steven-spielberg.html"><span class="im"><img src="../cineastes/img/steven-spielberg.webp" alt="" loading="lazy" decoding="async"><span class="ki">Portrait</span></span><span class="pq">Cité dans ce dossier</span><span class="tt">Steven Spielberg</span><span class="ho">Mon premier réalisateur préféré</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>

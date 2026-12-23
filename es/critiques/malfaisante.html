@@ -204,6 +204,37 @@
 <link rel="alternate" hreflang="en" href="https://cadreum.fr/en/critiques/malfaisante.html">
 <link rel="alternate" hreflang="es" href="https://cadreum.fr/es/critiques/malfaisante.html">
 <link rel="alternate" hreflang="x-default" href="https://cadreum.fr/critiques/malfaisante.html">
+<style id="verdict-css">
+.verdict{display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin:clamp(18px,2.2vw,28px) 0 0;max-width:680px}
+.verdict .vn{flex:none;font-family:'Anton',Impact,sans-serif;font-size:clamp(52px,6vw,84px);line-height:.95;color:#fff;white-space:nowrap}
+.verdict .vn small{font-size:.42em;color:#c9c9c9;margin-left:.08em}
+.verdict .vt{border-left:4px solid #00f;padding-left:clamp(14px,1.6vw,22px);margin:0}
+.verdict .vs{display:block;font-size:20px;letter-spacing:.06em;line-height:1;color:#fff;margin-bottom:8px}
+.verdict .vp{display:block;font-size:clamp(17px,1.5vw,20px);line-height:1.35;color:#fff}
+.hero .verdict~.meta{margin-top:clamp(16px,1.8vw,24px)}
+@media(max-width:700px){.hero.has-poster{padding-bottom:52px!important}}
+figure.plein{margin:0 0 clamp(72px,9vw,110px)}
+figure.plein img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
+figure.plein figcaption{max-width:720px;margin:12px auto 0;padding:0 20px;font:500 14px/1.45 'Archivo',sans-serif;color:#5f5f5f}
+@media(max-width:700px){figure.plein img{aspect-ratio:3/2}}
+</style>
+<link rel="stylesheet" href="../../mobile.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
 </head>
 <body>
 <div id="progress"></div>
@@ -242,8 +273,9 @@
     <p class="kicker">Crítica · una película de Rob Savage</p>
     <h1 style="--w:5.02">Other Mommy</h1>
     <p class="hook">¿La madre? <em>Un monstruo</em></p>
+    <div class="verdict"><p class="vn" aria-label="Nota : 2,5/5">2,5<small>/5</small></p><p class="vt"><span class="vs" aria-hidden="true">★★½</span><span class="vp">Corta y tensa, la película no cansa, pero nunca afloja para mirar lo que sienten sus personajes.</span></p></div>
     <p class="meta">Por <a href="../a-propos.html">Corentin Steeman</a> · <a href="https://www.instagram.com/cs.cadreum/" target="_blank" rel="noopener">@cs.cadreum</a> · 2 min de lectura</p>
-    <p class="ba"><a class="ba-btn" href="https://www.allocine.fr/video/player_gen_cmedia=20641463&amp;cfilm=1000023068.html" target="_blank" rel="noopener"><i>▶</i>Ver el tráiler</a></p>
+    <p class="ba"><a class="ba-btn" href="https://www.allocine.fr/video/player_gen_cmedia=20641463&amp;cfilm=1000023068.html" data-ba="ac:20641463" target="_blank" rel="noopener"><i>▶</i>Ver el tráiler</a></p>
   </div>
 </header>
 
@@ -254,8 +286,7 @@
     <div><dt>Reparto</dt><dd>Jessica Chastain, Arabella Olivia Clark, Jay Duplass, Dichen Lachman</dd></div>
     <div><dt>Duración</dt><dd>1 h 33</dd></div>
     <div><dt>Estreno en Francia</dt><dd>8 de mayo de 2026</dd></div>
-    <div><dt>País</dt><dd>Estados Unidos</dd></div>
-  <div class="note"><dt>Nota</dt><dd><span class="stars" aria-hidden="true">★★½</span> 2,5/5</dd></div></dl>
+  </dl>
 </div>
 <article>
   <section class="part col">
@@ -290,8 +321,8 @@
     <p class="shr" style="font-style:normal;font-family:'Archivo',sans-serif;font-size:15px;margin:18px 0 0">Compartir en <a href="https://wa.me/?text=Malfaisante%20%3A%20la%20critique%20de%20cadreum%20https%3A//cadreum.fr/critiques/malfaisante.html" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//cadreum.fr/critiques/malfaisante.html" target="_blank" rel="noopener" style="color:inherit">Facebook</a> · <a href="https://x.com/intent/post?text=Malfaisante%20%3A%20la%20critique%20de%20cadreum&amp;url=https%3A//cadreum.fr/critiques/malfaisante.html" target="_blank" rel="noopener" style="color:inherit">X</a> · <a href="https://bsky.app/intent/compose?text=Malfaisante%20%3A%20la%20critique%20de%20cadreum%20https%3A//cadreum.fr/critiques/malfaisante.html" target="_blank" rel="noopener" style="color:inherit">Bluesky</a></p>
   </div>
 </section>
-<section class="lire"><div class="wrap"><h2>También en cadreum</h2><div class="g"><a href="aventures-croisees.html"><b>Swapped</b><span>de Nathan Greno</span><em>Por su fauna y su flora →</em></a><a href="histoires-paralleles.html"><b>Histoires parallèles</b><span>de Asghar Farhadi</span><em>Tú no, Farhadi →</em></a><a href="hokum.html"><b>Hokum</b><span>de Damian McCarthy</span><em>Creer en el género →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>Para seguir leyendo</h2><a class="tous" href="../../es/critiques.html">Todas las críticas →</a></div><div class="sg"><a class="sc c" href="../../es/critiques/hokum.html"><span class="im"><img src="../../critiques/vignettes/hokum.webp" alt="" loading="lazy" decoding="async"><span class="ki">Crítica · 3,5/5</span></span><span class="pq">Mismo tema: el mal en casa</span><span class="tt">Hokum</span><span class="ho">Creer en el género</span></a><a class="sc c" href="../../es/critiques/evil-dead-burn.html"><span class="im"><img src="../../critiques/vignettes/evil-dead-burn.webp" alt="" loading="lazy" decoding="async"><span class="ki">Crítica · 4/5</span></span><span class="pq">Mismo tema: el mal en casa</span><span class="tt">Evil Dead Burn</span><span class="ho">Un auténtico survival para una auténtica final girl</span></a><a class="sc c" href="../../es/critiques/substitution-bring-her-back.html"><span class="im"><img src="../../critiques/vignettes/substitution-bring-her-back.webp" alt="" loading="lazy" decoding="async"><span class="ki">Crítica · 4,5/5</span></span><span class="pq">Mismo tema: el mal en casa</span><span class="tt">Bring Her Back</span><span class="ho">La obsesión por reparar</span></a><a class="sc c" href="../../es/critiques/passenger.html"><span class="im"><img src="../../critiques/vignettes/passenger.webp" alt="" loading="lazy" decoding="async"><span class="ki">Crítica · 1/5</span></span><span class="pq">Mismo tema: el mal en casa</span><span class="tt">Passenger</span><span class="ho">Siga su camino</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>
@@ -325,5 +356,6 @@ document.addEventListener('click',function(e){if(!f.contains(e.target))r.classLi
 </script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
 <script src="../../anim.js" defer></script>
+<script src="../../critique.js" defer></script>
 </body>
 </html>

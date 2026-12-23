@@ -124,7 +124,7 @@
   .eh ul.li li::before{content:"— ";color:var(--red)}
   .fc .fq{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--black);background:var(--white);align-self:flex-start;margin:2px 16px 0;padding:4px 8px;border-radius:3px}
   .note-box b{display:block;font-family:'Archivo',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
-  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%),url('img/reims-polar/hero.webp') center 40%/cover no-repeat}
+  .hero{padding:clamp(90px,12vw,170px) 0 clamp(48px,6vw,80px);border-bottom:6px solid var(--red);background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%)}
   #frise{background:linear-gradient(rgba(10,10,10,.93),rgba(10,10,10,.97)),url('img/reims-polar/fond.webp') center/cover fixed}
   /* nav-std */
   nav{position:sticky!important;top:0;z-index:50}
@@ -178,6 +178,37 @@
   .lire em{display:block;margin-top:10px;font-size:17px;color:#e9e9e9}
 </style>
 <style id="um-css">.logo .um,.wm .um{color:#0000ff;font-weight:inherit}.wm{font-weight:inherit}</style>
+<style id="dos-hero">
+.hero{padding:0!important;background:#0a0a0a!important;position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(380px,40vw,580px);padding-top:clamp(36px,4vw,64px);padding-bottom:clamp(36px,4vw,64px)}
+.hero .wrap>*{max-width:min(54vw,700px)}
+.hero h1,.hero h1[style*="--hs"]{font-size:clamp(44px,5.6vw,88px);line-height:.95;margin:14px 0 20px;overflow-wrap:break-word;hyphens:manual}
+.hero .tagline{flex-direction:column;gap:20px;align-items:flex-start}.hero .tagline em{font-size:clamp(22px,2.3vw,32px);line-height:1.2}
+.hero .hv{position:absolute;inset:0 0 0 auto;width:40%;background:#151515}
+.hero .hv img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.hero .hv.gr{background:#e3263a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .hv.gr b{font:400 calc(74vw/var(--n))/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:3px #0a0a0a;white-space:nowrap}
+.fc .nt{align-self:flex-start;margin:2px 16px 0;font:700 13px/1 'Archivo',sans-serif;color:#0a0a0a;background:#fff;border-radius:3px;padding:5px 8px}
+@media(max-width:800px){.hero .hv{position:static;width:100%;aspect-ratio:16/10}.hero .hv.gr{aspect-ratio:16/7}.hero .hv.gr b{font-size:min(34vw,calc(180vw/var(--n)))}.hero .wrap{min-height:0;padding-top:26px;padding-bottom:32px}.hero .wrap>*{max-width:none}.hero h1,.hero h1[style*="--hs"]{font-size:clamp(38px,11.5vw,68px)}}
+</style>
+<link rel="stylesheet" href="../dossier.css">
+<style id="suite-css">
+section.suite{background:#fff;color:#1c1c1c;padding:clamp(48px,6vw,88px) 0;border:0}
+.suite .sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:clamp(24px,3vw,38px)}
+.suite h2{font:400 clamp(44px,6vw,84px)/1 'Anton',Impact,sans-serif!important;text-transform:uppercase;color:#0a0a0a!important;margin:0!important}
+.suite .tous{font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border-radius:999px;min-height:48px;padding:13px 26px;display:inline-flex;align-items:center;text-decoration:none}.suite .tous:hover{background:#0000ff}
+.suite .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,1.8vw,24px)}
+.suite .sc{display:block;color:#1c1c1c;text-decoration:none;min-width:0;--c:#0000ff;--t:#fff}.suite .sc.p{--c:#c8ff2e;--t:#0a0a0a}.suite .sc.d{--c:#d61f33}
+.suite .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.suite .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.suite .sc:hover img{transform:scale(1.05)}
+.suite .im i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 clamp(46px,5.6vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #fff;padding-bottom:12px;text-align:center}.suite .p .im i{-webkit-text-stroke-color:#c8ff2e;font-size:clamp(80px,9vw,130px)}.suite .im i.l{font-size:clamp(28px,3vw,46px)}
+.suite .ki{position:absolute;left:0;bottom:0;background:var(--c);color:var(--t);font:700 14px/1.2 'Archivo',sans-serif;padding:8px 12px}
+.suite .pq{display:block;font:600 14px/1.35 'Archivo',sans-serif;color:#5c5c5c;margin-top:13px}
+.suite .tt{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin-top:5px;overflow-wrap:break-word}.suite .sc:hover .tt{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.suite .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px;color:#1c1c1c}
+@media(max-width:900px){.suite .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:480px){.suite .tt{font-size:23px}.suite .ho{font-size:17px}.suite .pq{font-size:13px}.suite .ki{font-size:13px;padding:6px 10px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -195,6 +226,7 @@
 </nav>
 
 <header class="hero">
+  <div class="hv gr" aria-hidden="true" style="--n:5"><b>Polar</b></div>
   <div class="wrap">
     <p class="label">Dossiers · Festival</p>
     <h1 class="anton">Reims Polar <span>2026</span></h1>
@@ -214,25 +246,25 @@
     <div class="shead"><h2 class="anton">Le <i>festival</i></h2><p>Prix, hommage, jury, sélection.</p></div>
     <div class="eras">
     <article class="era solo">
-      <div class="eh"><span class="ep anton">Le prix</span><h3 class="anton">Le Prix Claude Chabrol</h3><p class="ed">Créé en 2011 après la disparition de Claude Chabrol, ce prix récompense chaque année un film français sorti dans l'année écoulée qui fait honneur au genre policier.</p><p class="ed"><strong>Les précédents lauréats</strong> : <em>Le Royaume</em> (Julien Colonna, 2025), <em>Les Algues vertes</em> (Pierre Jolivet, 2024), <em>L'Origine du mal</em> (Sébastien Marnier, 2023), <em>Boîte noire</em> (Yann Gozlan, 2022), <em>Roubaix, une lumière</em> (Arnaud Desplechin, 2020), <em>Jusqu'à la garde</em> (Xavier Legrand, 2019), <em>Petit paysan</em> (Hubert Charuel, 2018), <em>Diamant noir</em> (<a class="il" href="../cineastes/arthur-harari.html">Arthur Harari</a>, 2017), <em>Coup de chaud</em> (Raphaël Jacoulot, 2016), <em>La Chambre bleue</em> (Mathieu Amalric, 2015), <em>Foxfire, confessions d'un gang de filles</em> (Laurent Cantet, 2014), <em>38 Témoins</em> (Lucas Belvaux) et <em>Mains armées</em> (Pierre Jolivet, 2013), <em>Présumé coupable</em> (Vincent Garenq, 2012).</p></div>
+      <div class="eh"><div class="el"><span class="ep anton">Le prix</span><h3 class="anton">Le Prix Claude Chabrol</h3></div><div class="er long"><p class="ed">Créé en 2011 après la disparition de Claude Chabrol, ce prix récompense chaque année un film français sorti dans l'année écoulée qui fait honneur au genre policier.</p><p class="ed"><strong>Les précédents lauréats</strong> : <em>Le Royaume</em> (Julien Colonna, 2025), <em>Les Algues vertes</em> (Pierre Jolivet, 2024), <em>L'Origine du mal</em> (Sébastien Marnier, 2023), <em>Boîte noire</em> (Yann Gozlan, 2022), <em>Roubaix, une lumière</em> (Arnaud Desplechin, 2020), <em>Jusqu'à la garde</em> (Xavier Legrand, 2019), <em>Petit paysan</em> (Hubert Charuel, 2018), <em>Diamant noir</em> (<a class="il" href="../cineastes/arthur-harari.html">Arthur Harari</a>, 2017), <em>Coup de chaud</em> (Raphaël Jacoulot, 2016), <em>La Chambre bleue</em> (Mathieu Amalric, 2015), <em>Foxfire, confessions d'un gang de filles</em> (Laurent Cantet, 2014), <em>38 Témoins</em> (Lucas Belvaux) et <em>Mains armées</em> (Pierre Jolivet, 2013), <em>Présumé coupable</em> (Vincent Garenq, 2012).</p></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Hommage</span><h3 class="anton">Gus Van Sant, l'intimité du crime</h3><p class="ed">Figure majeure du cinéma indépendant américain, <a href="../cineastes/gus-van-sant.html">Gus Van Sant</a> s'impose dès 1989 avec <em>Drugstore Cowboy</em>, film noir et mélancolique qui prolonge les thèmes de <em>Mala Noche</em> : marginalité, adolescence, exclusion, violence sociale. Chez lui, le crime n'est jamais spectaculaire mais intime, ancré dans une Amérique périphérique filmée avec humanité.</p><p class="ed">Il alterne expérimentations radicales (<em>Gerry</em>, <em>Elephant</em>, son remake plan par plan de <em>Psychose</em>) et incursions hollywoodiennes (<em>Prête à tout</em>, <em>Will Hunting</em>, <em>Harvey Milk</em>). Son dernier film, <em><a href="../critiques/la-corde-au-cou.html">La Corde au cou</a></em>, ouvre le festival : un film de prise d'otage qui mêle colère sociale et esthétique des polars des années 70.</p></div>
-      <div class="ef"><div class="fgrid"><a class="fc on" href="../critiques/la-corde-au-cou.html"><img src="img/reims-polar/c03.webp" alt="La Corde au cou" loading="lazy"><span class="ft">La Corde au cou</span><span class="fy">Gus Van Sant · film d'ouverture</span><span class="go">Lire la critique →</span></a></div></div>
+      <div class="eh"><div class="el"><span class="ep anton">Hommage</span><h3 class="anton">Gus Van Sant, l'intimité du crime</h3></div><div class="er long"><p class="ed">Figure majeure du cinéma indépendant américain, <a href="../cineastes/gus-van-sant.html">Gus Van Sant</a> s'impose dès 1989 avec <em>Drugstore Cowboy</em>, film noir et mélancolique qui prolonge les thèmes de <em>Mala Noche</em> : marginalité, adolescence, exclusion, violence sociale. Chez lui, le crime n'est jamais spectaculaire mais intime, ancré dans une Amérique périphérique filmée avec humanité.</p><p class="ed">Il alterne expérimentations radicales (<em>Gerry</em>, <em>Elephant</em>, son remake plan par plan de <em>Psychose</em>) et incursions hollywoodiennes (<em>Prête à tout</em>, <em>Will Hunting</em>, <em>Harvey Milk</em>). Son dernier film, <em><a href="../critiques/la-corde-au-cou.html">La Corde au cou</a></em>, ouvre le festival : un film de prise d'otage qui mêle colère sociale et esthétique des polars des années 70.</p></div></div>
+      <div class="ef"><div class="fgrid une pt"><a class="fc on der" style="--r:1" href="../critiques/la-corde-au-cou.html"><img src="img/reims-polar/c03.webp" alt="La Corde au cou" loading="lazy"><span class="ft">La Corde au cou</span><span class="fy">Gus Van Sant · film d'ouverture</span><span class="nt">Ma note : 4,5/5</span><span class="go">Lire la critique →</span></a></div></div>
     </article>
     <article class="era solo">
-      <div class="eh"><span class="ep anton">Jury</span><h3 class="anton">Emmanuelle Devos préside</h3><p class="ed">Révélée par Arnaud Desplechin, Emmanuelle Devos a reçu le César de la meilleure actrice en 2002 pour <em>Sur mes lèvres</em> de Jacques Audiard, puis celui du meilleur second rôle en 2010 pour <em>À l'origine</em> de Xavier Giannoli. À ses côtés : Ophélie Bau, Mathieu Demy, Delphine Gleize, Thierry Klifa, Grégory Montel et Alix Poisson.</p><p class="ed">Le jury Sang neuf est présidé par Eye Haïdara.</p></div>
+      <div class="eh"><div class="el"><span class="ep anton">Jury</span><h3 class="anton">Emmanuelle Devos préside</h3></div><div class="er"><p class="ed">Révélée par Arnaud Desplechin, Emmanuelle Devos a reçu le César de la meilleure actrice en 2002 pour <em>Sur mes lèvres</em> de Jacques Audiard, puis celui du meilleur second rôle en 2010 pour <em>À l'origine</em> de Xavier Giannoli. À ses côtés : Ophélie Bau, Mathieu Demy, Delphine Gleize, Thierry Klifa, Grégory Montel et Alix Poisson.</p><p class="ed">Le jury Sang neuf est présidé par Eye Haïdara.</p></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Compétition</span><h3 class="anton">Neuf polars en lice</h3><p class="ed">Beaucoup de films que je ne connais pas encore, mais j'ai vraiment hâte de les découvrir.</p></div>
-      <div class="ef"><div class="fgrid"><div class="fc noimg"><span class="ft">Disaster</span><span class="fy">Yutaro Seki et Kentaro Hirase</span></div><div class="fc noimg"><span class="ft">Gagne ton ciel</span><span class="fy">Mathieu Denis</span></div><div class="fc noimg"><span class="ft">Keep Quiet</span><span class="fy">Vincent Grashaw</span></div><div class="fc noimg"><span class="ft">Le Maure de Karatas</span><span class="fy">Adilkhan Yerzhanov</span></div><a class="fc noimg on" href="../critiques/les-silences-de-riyad.html"><span class="ft">Les Silences de Riyad</span><span class="fy">Haifaa Al-Mansour</span><span class="go">Lire la critique →</span></a><div class="fc noimg"><span class="ft">Mi amor</span><span class="fy">Guillaume Nicloux</span></div><div class="fc noimg"><span class="ft">Red Code Blue</span><span class="fy">Oskars Rupenheits</span></div><div class="fc noimg"><span class="ft">Sons of the Neon Night</span><span class="fy">Juno Mak</span></div><div class="fc noimg"><span class="ft">Winter of the Crow</span><span class="fy">Kasia Adamik</span></div></div></div>
+      <div class="eh"><div class="el"><span class="ep anton">Compétition</span><h3 class="anton">Neuf polars en lice</h3></div><div class="er"><p class="ed">Beaucoup de films que je ne connais pas encore, mais j'ai vraiment hâte de les découvrir.</p></div></div>
+      <div class="ef"><div class="fgrid ty pt"><div class="fc noimg c0" style="--r:4"><span class="ft">Disaster</span><span class="fy">Yutaro Seki et Kentaro Hirase</span></div><a class="fc noimg on c1" style="--r:4" href="../critiques/gagne-ton-ciel.html"><span class="ft">Gagne ton ciel</span><span class="fy">Mathieu Denis</span><span class="nt">Ma note : 3/5</span><span class="go">Lire la critique →</span></a><div class="fc noimg c2" style="--r:4"><span class="ft">Keep Quiet</span><span class="fy">Vincent Grashaw</span></div><div class="fc noimg c0" style="--r:4"><span class="ft">Le Maure de Karatas</span><span class="fy">Adilkhan Yerzhanov</span></div><a class="fc noimg on c1" style="--r:5" href="../critiques/les-silences-de-riyad.html"><span class="ft">Les Silences de Riyad</span><span class="fy">Haifaa Al-Mansour</span><span class="nt">Ma note : 2/5</span><span class="go">Lire la critique →</span></a><div class="fc noimg c2" style="--r:5"><span class="ft">Mi amor</span><span class="fy">Guillaume Nicloux</span></div><div class="fc noimg c0" style="--r:5"><span class="ft">Red Code Blue</span><span class="fy">Oskars Rupenheits</span></div><div class="fc noimg c1" style="--r:5"><span class="ft">Sons of the Neon Night</span><span class="fy">Juno Mak</span></div><div class="fc noimg c2 der" style="--r:5"><span class="ft">Winter of the Crow</span><span class="fy">Kasia Adamik</span></div></div></div>
     </article>
     <article class="era solo">
-      <div class="eh"><span class="ep anton">Sang neuf</span><h3 class="anton">Les premiers pas</h3><p class="ed"><em>Father</em> (Tereza Nvotová), <em>Growing Down</em> (Bálint Dániel Sós), <em>Morte cucina</em> (Pen-Ek Ratanaruang), <em>Sister</em> (Jin Sung-moon), <em>Sous emprise</em> (Fernando Franco), <em>Sovereign</em> (Christian Swegal).</p></div>
+      <div class="eh"><div class="el"><span class="ep anton">Sang neuf</span><h3 class="anton">Les premiers pas</h3></div><div class="er"><p class="ed"><em>Father</em> (Tereza Nvotová), <em>Growing Down</em> (Bálint Dániel Sós), <em>Morte cucina</em> (Pen-Ek Ratanaruang), <em>Sister</em> (Jin Sung-moon), <em>Sous emprise</em> (Fernando Franco), <em>Sovereign</em> (Christian Swegal).</p></div></div>
     </article>
     <article class="era">
-      <div class="eh"><span class="ep anton">Avant-premières</span><h3 class="anton">Hors compétition</h3></div>
-      <div class="ef"><div class="fgrid"><div class="fc"><img src="img/reims-polar/c06.webp" alt="Le Cri des gardes" loading="lazy"><span class="ft">Le Cri des gardes</span><span class="fy">Claire Denis</span></div><a class="fc noimg on" href="../critiques/mata.html"><span class="ft">Mata</span><span class="fy">Rachel Lang · film de clôture</span><span class="go">Lire la critique →</span></a><div class="fc noimg"><span class="ft">Sham</span><span class="fy">Takashi Miike</span></div><div class="fc noimg"><span class="ft">The Last Viking</span><span class="fy">Anders Thomas Jensen</span></div><div class="fc noimg"><span class="ft">The Criminals</span><span class="fy">David Mackenzie</span></div></div></div>
+      <div class="eh seul"><span class="ep anton">Avant-premières</span><h3 class="anton">Hors compétition</h3></div>
+      <div class="ef"><div class="fgrid pt"><div class="fc" style="--r:2"><img src="img/reims-polar/c06.webp" alt="Le Cri des gardes" loading="lazy"><span class="ft">Le Cri des gardes</span><span class="fy">Claire Denis</span></div><a class="fc noimg on c1" style="--r:2" href="../critiques/mata.html"><span class="ft">Mata</span><span class="fy">Rachel Lang · film de clôture</span><span class="nt">Ma note : 1,5/5</span><span class="go">Lire la critique →</span></a><div class="fc noimg c0" style="--r:3"><span class="ft">Sham</span><span class="fy">Takashi Miike</span></div><div class="fc noimg c1" style="--r:3"><span class="ft">The Last Viking</span><span class="fy">Anders Thomas Jensen</span></div><div class="fc noimg c2 der" style="--r:3"><span class="ft">The Criminals</span><span class="fy">David Mackenzie</span></div></div></div>
     </article>
     </div>
   </div>
@@ -241,11 +273,10 @@
 <section class="end">
   <div class="wrap">
     <h2 class="anton">Tapis jaune et noir</h2>
-    <a href="../dossiers.html">Tous les dossiers →</a>
-  </div>
+    </div>
 </section>
-<section class="lire"><div class="wrap"><h2>À lire aussi</h2><div class="g"><a href="../dossiers/acteurs-realisateurs.html"><b>Les acteurs-réalisateurs</b><span>Dossier · Portraits croisés</span><em>The actors/directors →</em></a><a href="../dossiers/classement-cannes-2026.html"><b>Quelques classements des films de la compétition</b><span>Dossier · Festival</span><em>Cannes 2026 : on met les films dans des cases →</em></a><a href="../cineastes/hayao-miyazaki.html"><b>Hayao Miyazaki</b><span>Portrait de cinéaste</span><em>Humaniste, pacifiste et écologiste →</em></a></div></div></section>
 
+<section class="suite"><div class="wrap"><div class="sh"><h2>À lire ensuite</h2><a class="tous" href="../dossiers.html">Tous les dossiers →</a></div><div class="sg"><a class="sc d" href="../dossiers/deauville.html"><span class="im"><img src="../dossiers/img/deauville/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Once upon a time (in) America</span><span class="ho">Le festival de Deauville à la maison</span></a><a class="sc d" href="../dossiers/prix-deauville.html"><span class="im"><i class="l" aria-hidden="true">Prix</i><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Le Grand Prix de Deauville</span><span class="ho">Trente ans de cinéma indépendant américain</span></a><a class="sc d" href="../dossiers/bayards-dor.html"><span class="im"><img src="../dossiers/img/bayards-dor/vue.webp" alt="" loading="lazy" decoding="async"><span class="ki">Dossier</span></span><span class="pq">Sur un thème proche</span><span class="tt">Dix Bayards d&#x27;or à voir</span><span class="ho">Qui a la garde de qui ?</span></a><a class="sc p" href="../cineastes/gus-van-sant.html"><span class="im"><img src="../cineastes/img/gus-van-sant.webp" alt="" loading="lazy" decoding="async"><span class="ki">Portrait</span></span><span class="pq">Cité dans ce dossier</span><span class="tt">Gus Van Sant</span><span class="ho">Les solitudes américaines</span></a></div></div></section>
 <footer>
   <div class="wrap">
     <a class="logo" href="../index.html">cadre<b class="um">um</b></a>

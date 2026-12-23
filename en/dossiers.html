@@ -386,6 +386,54 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
 <link rel="alternate" hreflang="en" href="https://cadreum.fr/en/dossiers.html">
 <link rel="alternate" hreflang="es" href="https://cadreum.fr/es/dossiers.html">
 <link rel="alternate" hreflang="x-default" href="https://cadreum.fr/dossiers.html">
+<style id="dos-liste">
+section.dosl{padding:0 0 clamp(64px,8vw,110px)!important;background:#fff}
+.kmast{background:#d61f33;color:#fff;padding:clamp(36px,5vw,72px) 0 clamp(30px,4vw,54px)}
+.kmast .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,380px);gap:26px clamp(24px,4vw,64px);align-items:end}
+.kmast h1{color:#fff!important;font-size:clamp(66px,13vw,194px);line-height:.84;margin:0}.kmast h1 small{display:block;font-size:.34em;line-height:1;margin-bottom:.12em}
+.kmast #search{width:100%;min-width:0;background:#fff;color:#0a0a0a;border:3px solid #fff;font-size:18px;padding:17px 24px}.kmast #search:focus{border-color:#0a0a0a}.kmast #search::placeholder{color:#5c5c5c}
+.kbar{border-bottom:3px solid #0a0a0a;padding:26px 0 24px;margin-bottom:clamp(30px,3.6vw,50px)}
+.kby{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:'Archivo',sans-serif}.kby>span{font-weight:700;font-size:16px;color:#0a0a0a;margin-right:6px}
+.kby button,.kch button{font:700 16px 'Archivo',sans-serif;cursor:pointer;border-radius:999px;min-height:44px;padding:8px 20px;border:2px solid #0a0a0a;background:#fff;color:#0a0a0a;white-space:nowrap;transition:background .15s,color .15s}
+.kby button[aria-pressed=true]{background:#0a0a0a;color:#fff}.kby button:hover:not([aria-pressed=true]){background:#ececec}
+.kch{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.kch button{border-color:#d61f33;color:#d61f33;font-size:15px;padding:6px 16px}.kch button b{font-weight:500;opacity:.75;margin-left:6px}.kch button[aria-pressed=true]{background:#d61f33;color:#fff}.kch button:hover:not([aria-pressed=true]){background:#fbe6e8}
+.kgr{margin:0 0 clamp(50px,6vw,88px)}.kgr>header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;background:none;padding:0}
+.kgr h2{font:400 clamp(38px,5vw,70px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin:0}.kgr h2 i{font:700 16px/1 'Archivo',sans-serif;color:#d61f33;margin-left:12px;vertical-align:.7em;text-transform:none}
+.kgr .kx{font:700 16px 'Archivo',sans-serif;border:0;background:#d61f33;color:#fff;border-radius:999px;min-height:48px;padding:10px 24px;cursor:pointer;margin-top:26px}.kgr .kx:hover{background:#0a0a0a}
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3vw,40px) clamp(14px,1.8vw,24px)}
+.fiche{display:block;color:#1c1c1c;text-decoration:none;min-width:0}.fiche[hidden]{display:none}
+.fiche .im{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:#0a0a0a}.fiche .im img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .4s}.fiche:hover .im img{transform:scale(1.05)}
+.fiche .im.sans{display:flex;align-items:center;justify-content:center}.fiche .im.sans i{font:400 clamp(34px,4.4vw,64px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #fff}
+.fiche .no{position:absolute;left:0;bottom:0;background:#d61f33;color:#fff;font:400 22px/1 'Anton',Impact,sans-serif;padding:8px 11px 7px}.fiche .no small{font-size:.62em;opacity:.85}
+.fiche .ti{display:block;font:400 clamp(24px,2.1vw,31px)/1.06 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin:14px 0 0;overflow-wrap:break-word}.fiche:hover .ti{color:#d61f33}
+.fiche .ho{display:block;font-style:italic;font-size:18.5px;line-height:1.28;margin-top:7px}.fiche .de .sp{display:none}.fiche .de{display:block;font:14px/1.4 'Archivo',sans-serif;color:#5c5c5c;margin-top:7px}
+#empty{font-size:22px}
+@media(min-width:1001px){.kgr.une .fiche:first-child{grid-column:span 2;grid-row:span 2}.kgr.une .fiche:first-child .ti{font-size:clamp(44px,5vw,72px);line-height:1}.kgr.une .fiche:first-child .ho{font-size:26px}.kgr.une .fiche:first-child .no{font-size:36px;padding:12px 16px 10px}.kgr.une .fiche:first-child .de{font-size:16px}}
+@media(max-width:1000px){.kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.kmast .wrap{grid-template-columns:1fr}.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kgr.une .fiche:first-child{grid-column:1/-1}.kgr.une .fiche:first-child .ti{font-size:44px}.fiche .ho{font-size:17px}.fiche .ti{font-size:23px}
+.kby{gap:6px}.kby>span{width:100%}.kby button{padding:8px 15px;font-size:15px}.kch{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 20px 4px;scrollbar-width:none}.kch::-webkit-scrollbar{display:none}.kch button{flex:0 0 auto;min-height:44px}}
+</style>
+<style id="dos-themes">
+section.dosl .kmast{margin-bottom:clamp(30px,3.6vw,50px)}
+.kmast .sr{display:flex;gap:10px}.kmast .sr #search{flex:1 1 auto}.kmast .has{flex:0 0 auto;font:700 16px 'Archivo',sans-serif;background:#0a0a0a;color:#fff;border:0;border-radius:999px;padding:0 22px;min-height:60px;cursor:pointer;white-space:nowrap}.kmast .has:hover{background:#fff;color:#0a0a0a}
+.kmast .wrap{grid-template-columns:minmax(0,1fr) minmax(300px,500px)!important}
+.dth h2{font:400 clamp(38px,5vw,70px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:#0a0a0a;margin:0 0 22px}
+.dtg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:clamp(46px,6vw,84px)}
+.dtg button{position:relative;aspect-ratio:1/.8;border:0;padding:0;border-radius:8px;overflow:hidden;background:#0a0a0a;color:#fff;text-align:left;cursor:pointer;min-width:0}.dtg button:nth-child(-n+2){grid-column:span 2;aspect-ratio:auto}
+.dtg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .4s}.dtg button:hover img{transform:scale(1.05)}
+.dtg button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.05) 25%,rgba(10,10,10,.88) 88%)}.dtg button:hover::after{background:linear-gradient(180deg,rgba(214,31,51,.1) 10%,rgba(214,31,51,.95) 88%)}
+.dtg span{position:absolute;left:16px;right:14px;bottom:14px;z-index:2;font:400 clamp(23px,2vw,30px)/1.04 'Anton',Impact,sans-serif;text-transform:uppercase}.dtg button:nth-child(-n+2) span{font-size:clamp(32px,3.4vw,50px)}
+.dtg button:nth-child(2) img{object-position:50% 42%}.dosl .kgr.une{background:none!important;padding:0!important;color:inherit!important}
+.dtg b{display:block;font:600 14px/1.3 'Archivo',sans-serif;text-transform:none;margin-top:6px}
+.dtg button:focus-visible{outline:4px solid #0a0a0a;outline-offset:3px}
+.dtg[hidden],.dth[hidden],.kbar[hidden]{display:none!important}
+.dosl .kbar{padding-top:0;border:0;padding-bottom:0}.dosl .kch{margin-top:0}
+.fiche .im.mot{background:#fff;box-shadow:inset 0 0 0 2px #0a0a0a}.fiche .im.mot i{font:400 clamp(44px,5vw,80px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #0a0a0a}.fiche .im.mot{display:flex;align-items:center;justify-content:center}
+@media(max-width:1000px){.dtg{grid-template-columns:repeat(3,minmax(0,1fr))}.dtg button:nth-child(2){grid-column:auto;aspect-ratio:1/.8}.dtg button:nth-child(2) span{font-size:clamp(23px,2vw,30px)}}
+@media(max-width:760px){.kmast .wrap{grid-template-columns:minmax(0,1fr)!important}.dth h2{font-size:34px;margin-bottom:12px}.dtg{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:36px}.dtg button,.dtg button:nth-child(-n+2){aspect-ratio:auto;height:104px}.dtg button:first-child{height:124px}.dtg button:nth-child(2){grid-column:auto}.dtg span,.dtg button:nth-child(2) span{font-size:22px;left:12px;right:10px;bottom:10px}.dtg button:first-child span{font-size:32px}.dtg b{font-size:13px;margin-top:3px}
+.kmast .has{width:52px;padding:0;min-height:0;font-size:0}.kmast .has::before{content:"🎲";font-size:22px}}
+</style>
+<link rel="stylesheet" href="../mobile.css">
 </head>
 <body>
 
@@ -403,521 +451,139 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
   </div>
 </nav>
 
-<section class="dossiers" id="dossiers" style="min-height:70vh">
+<section class="dosl" id="dossiers">
+  <div class="kmast"><div class="wrap"><h1 class="anton"><small>All the</small> features</h1><div class="sr"><input id="search" type="search" placeholder="Search a feature, a film…" aria-label="Search a feature, a film…" autocomplete="off"><button type="button" class="has" id="has" aria-label="A random feature">🎲 Random</button></div></div></div>
   <div class="wrap">
-    <div class="head">
-      <h1 class="anton">All fea<i>tures</i></h1>
-    </div>
-    <div class="dbar">
-      <div class="dchips" role="group" aria-label="Filter features"><button type="button" data-f="" class="on">All <b>100</b></button><button type="button" data-f="classements">Rankings <b>14</b></button><button type="button" data-f="festivals">Festivals <b>12</b></button><button type="button" data-f="actu">News &amp; debates <b>7</b></button><button type="button" data-f="mise-en-scene">Filmmaking <b>8</b></button><button type="button" data-f="horreur">Horror <b>10</b></button><button type="button" data-f="societe">Society &amp; characters <b>30</b></button><button type="button" data-f="pop">Pop culture <b>9</b></button><button type="button" data-f="fetes">Holidays &amp; seasons <b>6</b></button><button type="button" data-f="coulisses">Actors &amp; behind the scenes <b>4</b></button></div>
-      <div class="dtools"><input id="dq" type="search" placeholder="Search a feature…" aria-label="Search a feature"><button type="button" id="drand">🎲 A random feature</button></div>
-      <p class="dcount" id="dcount"></p>
-    </div>
-    <div class="dgrid">
-      <a class="dcard" data-f="actu" href="../dossiers/sorties-2027.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/sorties-2027/hero.webp') center 30%/cover">
-        
-        <div><h4>All the biggest bangers <span>of 2027</span></h4><em>What does 2027 have in store at the movies?</em></div>
-        <span class="films">Narnia · Avengers: Secret Wars · Shrek 5 · Fonda →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/enfants-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/enfants-2026/hero.webp') center 20%/cover">
-        
-        <div><h4>The best child actors <span>of 2026</span></h4><em>So much talent already</em></div>
-        <span class="films">Hamnet · Buddy · Fjord · The President's Cake →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="dossiers/acteurs-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/acteurs-2026/hero.webp') center 20%/cover">
-        
-        <div><h4>The best actors <span>of 2026</span></h4><em>The wildest male performances</em></div>
-        <span class="films">Coward · Blue Moon · The Beloved · A Man of His Time →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="dossiers/actrices-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/actrices-2026/hero.webp') center 20%/cover">
-        
-        <div><h4>The best actresses <span>of 2026</span></h4><em>The wildest female performances</em></div>
-        <span class="films">Another Day · Hamnet · All of a Sudden · Rose →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="dossiers/top-50-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/top-50-2026/hero.webp') center 25%/cover">
-        
-        <div><h4>The 50 best films <span>of 2026</span></h4><em>From 50th to 1st</em></div>
-        <span class="films">Fjord · The Odyssey · La Gradiva · A Man of His Time →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="dossiers/pires-films-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/pires-films-2026/hero.webp') center 20%/cover">
-        
-        <div><h4>The worst cinema <span>did in 2026</span></h4><em>Ten films, in no particular order</em></div>
-        <span class="films">The Hunchback · Street Fighter · Nuremberg · Guru →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/horreur-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/horreur-2026/hero.webp') center 20%/cover">
-        
-        <div><h4>The best <span>of horror in 2026</span></h4><em>You've surely missed a few gems…</em></div>
-        <span class="films">Backrooms · Hokum · Buddy · Obsession →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/precocite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/precocite/hero.webp') center 25%/cover">
-        
-        <div><h4>Records <span>of precocity</span></h4><em>They're all younger than me…</em></div>
-        <span class="films">Louis Malle · Orson Welles · Agnès Varda · Xavier Dolan →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/qui-regarde.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/qui-regarde/hero.webp') center 30%/cover">
-        
-        <div><h4>Who watches <span>the killing games?</span></h4><em>We watch who dies, rarely who's watching</em></div>
-        <span class="films">Zaroff · The Prize of Peril · Nerve · Squid Game →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/arene.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/arene/hero.webp') center 40%/cover">
-        
-        <div><h4>The arena <span>a geography of slaughter</span></h4><em>Six grounds for killing each other</em></div>
-        <span class="films">Gladiator · Battle Royale · Cube · Squid Game →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/ghibli-jupes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/ghibli-jupes/hero.webp') center 20%/cover">
-        
-        <div><h4>Up <span>girls' skirts</span></h4><em>An uncomfortable question, put to filmmakers</em></div>
-        <span class="films">Shinkai · Miyazaki · Otsuka · Kondō →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/miyazaki-feminisme.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/miyazaki-feminisme/hero.webp') center 40%/cover">
-        
-        <div><h4>Miyazaki <span>and feminism</span></h4><em>"A friend or a support, never a saviour"</em></div>
-        <span class="films">Nausicaä · Kiki · Mononoke · Chihiro →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/histoire-queer.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/histoire-queer/hero.webp') center 30%/cover">
-        
-        <div><h4>From the Hays Code <span>to Bury Your Gays</span></h4><em>A brief history of queer cinema</em></div>
-        <span class="films">Psycho · Boys Don't Cry · The Danish Girl →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/transidentite.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/transidentite/hero.webp') center 25%/cover">
-        
-        <div><h4>Representing <span>trans identity</span></h4><em>Cis actor, trans actress: two femininities</em></div>
-        <span class="films">Laurence Anyways · Wild Side · Emilia Pérez →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/sexploitation.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/sexploitation/hero.webp') center 30%/cover">
-        
-        <div><h4>Sexploitation <span>and its offshoots</span></h4><em>"Sell the sizzle, not the steak"</em></div>
-        <span class="films">Russ Meyer · Emmanuelle · Showgirls · Babygirl →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/body-horror-feminin.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/body-horror/hero.webp') center 30%/cover">
-        
-        <div><h4>Female <span>body horror</span></h4><em>From the monstrous-feminine to recognition</em></div>
-        <span class="films">Possession · Raw · Titane · The Substance →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/psycho-biddy.html" style="background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url('../dossiers/img/psycho-biddy/hero.webp') center 30%/cover">
-        
-        <div><h4>Whatever happened <span>to old women?</span></h4><em>60 years of stars turned into monsters</em></div>
-        <span class="films">Baby Jane · Carrie · Auntie Danielle · The Substance →</span>
-      </a>
-      <a class="dcard" data-f="fetes" href="../dossiers/scrooge.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/scrooge/hero.webp') center 30%/cover">
-        
-        <div><h4>Every <span>Scrooge</span></h4><em>From 1901 to Ti West</em></div>
-        <span class="films">Zemeckis · Muppets · Hurst · Ti West →</span>
-      </a>
-      <a class="dcard" data-f="fetes" href="../dossiers/halloween-famille.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/halloween-famille/hero.webp') center 30%/cover">
-        
-        <div><h4>Halloween <span>with the family</span></h4><em>The kids' Halloween catalogue</em></div>
-        <span class="films">Coco · Coraline · Gremlins · Beetlejuice →</span>
-      </a>
-      <a class="dcard" data-f="fetes" href="../dossiers/razzie-awards.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/razzie-awards/hero.webp') center 30%/cover">
-        
-        <div><h4>The Razzie <span>Awards</span></h4><em>My Halloween marathon</em></div>
-        <span class="films">Showgirls · Catwoman · Cats · War of the Worlds →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/twisted-childhood.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/twisted-childhood/hero.webp') center 30%/cover">
-        
-        <div><h4>Twisted <span>Childhood Universe</span></h4><em>They want to destroy your childhood…</em></div>
-        <span class="films">Winnie · Bambi · Peter Pan · Pinocchio →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/bilan-fiff-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/bilan-fiff-2026/hero.webp') center 30%/cover">
-        
-        <div><h4>Thank you, <span>FIFF</span></h4><em>My 2026 awards</em></div>
-        <span class="films">Congo Boy · L'Estive · Camembert · A Place to Heal →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/bayards-dor.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/bayards-dor/hero.webp') center 30%/cover">
-        
-        <div><h4>Ten Golden Bayards <span>to see</span></h4><em>Who has custody of whom?</em></div>
-        <span class="films">I Killed My Mother · M · The Fam · We Believe You →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/fiff-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/fiff-2026/hero.webp') center 30%/cover">
-        
-        <div><h4>What to make <span>of FIFF 2026?</span></h4><em>Why this edition has to succeed</em></div>
-        <span class="films">A Place to Heal · Iron Boy · Mary Magdalene · Exile →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/deauville.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/deauville/hero.webp') center 30%/cover">
-        
-        <div><h4>Once upon a time <span>(in) America</span></h4><em>The Deauville festival at home</em></div>
-        <span class="films">Django · Heaven's Gate · Selma · She Said →</span>
-      </a>
-      <a class="dcard" data-f="fetes" href="../dossiers/enseignants.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/enseignants/hero.webp') center 30%/cover">
-        
-        <div><h4>Films about <span>teaching</span></h4><em>Twenty films for back to school</em></div>
-        <span class="films">To Be and to Have · The Teachers' Lounge · Playground · A Real Job →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/rome.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/rome/hero.webp') center 30%/cover">
-        
-        <div><h4>Rome <span>through cinema's eye</span></h4><em>Rome, Cinecittà, Vatican</em></div>
-        <span class="films">La Dolce Vita · The Conformist · Conclave →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/dead-lesbian-syndrome.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/dead-lesbian-syndrome/hero.webp') center 30%/cover">
-        
-        <div><h4>Dead Lesbian <span>Syndrome</span></h4><em>They did not live happily ever after…</em></div>
-        <span class="films">Babylon 5 · The 100 · The Walking Dead · The Last of Us →</span>
-      </a>
-      <a class="dcard" data-f="fetes" href="../dossiers/football.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/football/hero.webp') center 30%/cover">
-        
-        <div><h4>Football <span>mania</span></h4><em>The best films about football</em></div>
-        <span class="films">Goal · Offside · My Name Is Joe · Captain Tsubasa →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/neon-cannes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/neon-cannes/hero.webp') center 30%/cover">
-        
-        <div><h4>Neon <span>and Cannes</span></h4><em>Seven Palmes d'Or in a row</em></div>
-        <span class="films">Parasite · Titane · Anora · Fjord →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/maternite-horreur.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/maternite-horreur/hero.webp') center 30%/cover">
-        
-        <div><h4>Motherhood <span>in French horror</span></h4><em>The Final Mom</em></div>
-        <span class="films">High Tension · Martyrs · Frontier(s) · Inside →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/cannes-feminism-washing.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/cannes-feminism-washing/hero.webp') center 30%/cover">
-        
-        <div><h4>Feminism washing <span>at Cannes?</span></h4><em>A hasty conclusion</em></div>
-        <span class="films">Juries · Actresses · Women directors →</span>
-      </a>
-      <a class="dcard" data-f="actu" href="../dossiers/disney.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/disney/hero.webp') center 30%/cover">
-        
-        <div><h4>What illness <span>is Disney suffering from?</span></h4><em>(Far too)</em></div>
-        <span class="films">Toy Story 5 · Frozen III · Avengers · Avatar 4 →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/cannes-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/cannes-2026/hero.webp') center 30%/cover">
-        
-        <div><h4>The films <span>of the 2026 line-up</span></h4><em>Filmmakers, cast and synopses</em></div>
-        <span class="films">Fjord · Minotaur · Coward · All of a Sudden →</span>
-      </a>
-      <a class="dcard" data-f="actu" href="../dossiers/projet-derniere-chance.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/projet-derniere-chance/hero.webp') center 30%/cover">
-        
-        <div><h4>Let's support <span>tangible worlds</span></h4><em>Why you should see Project Hail Mary</em></div>
-        <span class="films">Rocky · Hail Mary · Greig Fraser →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/top-ghibli.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/top-ghibli/hero.webp') center 30%/cover">
-        
-        <div><h4>My top 15 <span>Studio Ghibli films</span></h4><em>(I do what I want)</em></div>
-        <span class="films">Totoro · Chihiro · Pom Poko · The Boy and the Heron →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/yokai-ghibli.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/yokai-ghibli/hero.webp') center 30%/cover">
-        
-        <div><h4>Yōkai <span>at Ghibli</span></h4><em>Tradition versus its Ghibli version</em></div>
-        <span class="films">Chihiro · Mononoke · Pom Poko →</span>
-      </a>
-      <a class="dcard" data-f="mise-en-scene" href="../dossiers/hors-champ.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/hors-champ/hero.webp') center 30%/cover">
-        
-        <div><h4>The <span>off-screen</span></h4><em>What we see, what we guess, what threatens</em></div>
-        <span class="films">Jaws · Jeanne Dielman · Parasite · The Zone of Interest →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/palmes-dor.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/palmes-dor/hero.webp') center 30%/cover">
-        
-        <div><h4>The Palmes <span>d'Or</span></h4><em>Every Palme since 1955</em></div>
-        <span class="films">Marty · Taxi Driver · Parasite · Fjord →</span>
-      </a>
-      <a class="dcard" data-f="mise-en-scene" href="../dossiers/objets-silencieux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/objets-silencieux/hero.webp') center 30%/cover">
-        
-        <div><h4>Silent <span>objects</span></h4><em>&amp; MacGuffins, Chekhov's gun</em></div>
-        <span class="films">Citizen Kane · Inception · Get Out · Her →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/palestine.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/palestine/hero.webp') center 30%/cover">
-        
-        <div><h4>Palestine <span>and Gaza on screen</span></h4><em>What cinema has seen of Palestine</em></div>
-        <span class="films">Farha · No Other Land · The Voice of Hind Rajab · Naza →</span>
-      </a>
-      <a class="dcard" data-f="coulisses" href="../dossiers/influences-critiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/influences-critiques/hero.webp') center 30%/cover">
-        
-        <div><h4>My <span>critical influences</span></h4><em>Those who taught me to look</em></div>
-        <span class="films">Réalisé sans trucage · Roger Ebert · Le Fossoyeur de Films →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/mecs-gentils.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/mecs-gentils/hero.webp') center 30%/cover">
-        
-        <div><h4>The <span>nice guy syndrome</span></h4><em>Beware of nice guys</em></div>
-        <span class="films">The Night of the Hunter · Companion · Le Boucher · The Stepford Wives →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/portes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/portes/hero.webp') center 30%/cover">
-        
-        <div><h4>The most famous <span>doors in cinema</span></h4><em>Which is the most famous door?</em></div>
-        <span class="films">The Shining · Narnia · Monsters, Inc. · The Truman Show →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/autoroute.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/autoroute/hero.webp') center 30%/cover">
-        
-        <div><h4>What if motorways were <span>cinema's greatest villains?</span></h4><em>Let me share my hatred of motorways</em></div>
-        <span class="films">Cars · Roger Rabbit · Crash · Citizen Jane →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/classement-scary-movie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/classement-scary-movie/hero.webp') center 30%/cover">
-        
-        <div><h4>Ranking <span>Scary Movie</span></h4><em>A franchise less dumb than it looks?</em></div>
-        <span class="films">Scary Movie 5 · 2 · 4 · 3 · 1 →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/piscine.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/piscine/hero.webp') center 30%/cover">
-        
-        <div><h4>Swimming pools <span>in cinema</span></h4><em>Splaaash: a guide to good practice</em></div>
-        <span class="films">La Piscine · A Bigger Splash · Aftersun · Sink or Swim →</span>
-      </a>
-      <a class="dcard" data-f="coulisses" href="../dossiers/premieres-critiques-10-ans.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/premieres-critiques-10-ans/hero.webp') center 30%/cover">
-        
-        <div><h4>My first reviews <span>are (almost) ten years old</span></h4><em>The birth of a passion</em></div>
-        <span class="films">Her · The Hateful Eight · Amélie →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/classement-cannes-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/classement-cannes-2026/hero.webp') center 30%/cover">
-        
-        <div><h4>A few rankings <span>of the competition films</span></h4><em>Cannes 2026: putting the films in boxes</em></div>
-        <span class="films">Fjord · Coward · Hope · Moulin →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/reims-polar.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/reims-polar/hero.webp') center 30%/cover">
-        
-        <div><h4>Reims Polar <span>2026</span></h4><em>International crime film festival</em></div>
-        <span class="films">Dead Man's Wire · Mata · Unidentified · Sham →</span>
-      </a>
-      <a class="dcard" data-f="coulisses" href="../dossiers/acteurs-realisateurs.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/acteurs-realisateurs/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Actor-directors</span></h4><em>The actors/directors</em></div>
-        <span class="films">Chaplin · Laughton · Gibson · Affleck →</span>
-      </a>
-      <a class="dcard" data-f="coulisses" href="../dossiers/roles-refuses.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/roles-refuses/hero.webp') center 30%/cover">
-        
-        <div><h4>Actors who <span>turned down a cult role</span></h4><em>Actors and actresses who turned down a cult role</em></div>
-        <span class="films">Will Smith · Travolta · Harrison Ford · Sean Connery →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/classement-spielberg.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/classement-spielberg/hero.webp') center 30%/cover">
-        
-        <div><h4>Ranking <span>Spielberg's filmography</span></h4><em>Top 30 Spielberg films — yes, I've seen everything</em></div>
-        <span class="films">Jurassic Park · Ready Player One · Schindler's List · The BFG →</span>
-      </a>
-      <a class="dcard" data-f="actu" href="../dossiers/plutot-que-gourou.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/plutot-que-gourou/hero.webp') center 30%/cover">
-        
-        <div><h4>Films to watch <span>instead of Guru</span></h4><em>10 films to watch instead of Guru</em></div>
-        <span class="films">The Master · Midsommar · The Witch · Martha Marcy May Marlene →</span>
-      </a>
-      <a class="dcard" data-f="fetes" href="../dossiers/tomber-amoureux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/tomber-amoureux/hero.webp') center 30%/cover">
-        
-        <div><h4>Films that make you want <span>to fall in love</span></h4><em>Films that make you want to fall in love</em></div>
-        <span class="films">Before Sunrise · Paterson · Her · Titanic →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/film-pop.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/film-pop/hero.webp') center 30%/cover">
-        
-        <div><h4>Films <span>impossible to summarise</span></h4><em>Films that are impossible to summarize</em></div>
-        <span class="films">Scott Pilgrim · Everything Everywhere All at Once · Run Lola Run · I'm a Cyborg, But That's OK →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/film-politique.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/film-politique/hero.webp') center 30%/cover">
-        
-        <div><h4>The resurgence <span>of the political film</span></h4><em>From diffuse cinema to thesis cinema</em></div>
-        <span class="films">A Touch of Sin · Still Life · Resurrection · The Seed of the Sacred Fig →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/acteurs-2025.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/acteurs-2025/hero.webp') center 30%/cover">
-        
-        <div><h4>The most seen <span>faces of 2025</span></h4><em>The most seen faces in cinema in 2025</em></div>
-        <span class="films">Bouillon · Lottin · Pascal · Cottin →</span>
-      </a>
-      <a class="dcard" data-f="actu" href="../dossiers/francais-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/francais-2026/hero.webp') center 30%/cover">
-        
-        <div><h4>French films <span>to look forward to in 2026</span></h4><em>French cinema edition</em></div>
-        <span class="films">The Bojarski Affair · Guru · Marsupilami · A Girl's Story →</span>
-      </a>
-      <a class="dcard" data-f="actu" href="../dossiers/attendus-2026.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/attendus-2026/hero.webp') center 30%/cover">
-        
-        <div><h4>The most anticipated films <span>of 2026</span></h4><em>Heavy hitters ahead</em></div>
-        <span class="films">The Odyssey · Dune: Part Three · Disclosure Day · Werwulf →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/clowns.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/clowns/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Clowns</span></h4><em>Laughter that scares</em></div>
-        <span class="films">Terrifier · It · 31 · American Horror Story: Freak Show →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/monstres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/monstres/hero.webp') center 30%/cover">
-        
-        <div><h4>Monsters <span>in culture</span></h4><em>What is a monster?</em></div>
-        <span class="films">Joker · Alien · The Elephant Man · Dracula →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/pere-fils.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/pere-fils/hero.webp') center 30%/cover">
-        
-        <div><h4>Fathers, mothers, <span>daughters and sons</span></h4><em>Three carousels about family ties</em></div>
-        <span class="films">Big Daddy &amp; Hit-Girl · Johnny Marco &amp; Cleo · Calum &amp; Sophie · Bill Dancer &amp; Curly Sue →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/fiff-2025.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/fiff-2025/hero.webp') center 30%/cover">
-        
-        <div><h4>FIFF <span>2025</span></h4><em>40th Namur International French-Language Film Festival</em></div>
-        <span class="films">The Kids Are Fine · We Believe You · Nino · Exile →</span>
-      </a>
-      <a class="dcard" data-f="horreur" href="../dossiers/monstres-del-toro.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/monstres-del-toro/hero.webp') center 30%/cover">
-        
-        <div><h4>Del Toro's <span>bestiary</span></h4><em>His monsters and creatures</em></div>
-        <span class="films">The mechanical insect · The Judas Breed · The Reapers · Hellboy →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/communautes-provisoires.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/communautes-provisoires/hero.webp') center 30%/cover">
-        
-        <div><h4>Temporary <span>communities</span></h4><em>Belonging to a group</em></div>
-        <span class="films">The Hateful Eight · Money Heist · Reservoir Dogs · La Septième Compagnie →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/rise-and-fall.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/rise-and-fall/hero.webp') center 30%/cover">
-        
-        <div><h4>The fall <span>and its peaks</span></h4><em>From "rise" to "fall"</em></div>
-        <span class="films">Boogie Nights · There Will Be Blood · The Wolf of Wall Street · Citizen Kane →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/mentors.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/mentors/hero.webp') center 30%/cover">
-        
-        <div><h4>The mentor <span>and the pupil</span></h4><em>A bond of transmission or of authority</em></div>
-        <span class="films">Terence Fletcher &amp; Andrew Neiman · Pai Mei &amp; Beatrix Kiddo · Master Shifu &amp; Po · Walt Kowalski &amp; Thao →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/mere-fille.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/mere-fille/hero.webp') center 30%/cover">
-        
-        <div><h4>The <span>mother–daughter</span> bond</h4><em>A tie between chaos and tenderness</em></div>
-        <span class="films">Lorelai &amp; Rory · Georgia &amp; Ginny · Ashley &amp; Hanna · Lucinda &amp; Taylor →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/doudous.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/doudous/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Plush toys</span></h4><em>Cinema's best little companions</em></div>
-        <span class="films">Lotso · Teddy · Ted · Winnie →</span>
-      </a>
-      <a class="dcard" data-f="festivals" href="../dossiers/prix-deauville.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/prix-deauville/hero.webp') center 30%/cover">
-        
-        <div><h4>The Deauville <span>Grand Prix</span></h4><em>Thirty years of American independent cinema</em></div>
-        <span class="films">Living in Oblivion · Next Stop Wonderland · Sunday · What If →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/chats.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/chats/hero.webp') center 30%/cover">
-        
-        <div><h4>Famous <span>cats</span></h4><em>A look at the animal that isn't quite as good as the dog</em></div>
-        <span class="films">Puss in Boots · Figaro · The Cheshire Cat · Duchess, O'Malley, Marie, Toulouse and Berlioz →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/triangles-amoureux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/triangles-amoureux/hero.webp') center 30%/cover">
-        
-        <div><h4>Love <span>triangles</span></h4><em>Between complicity and rivalry</em></div>
-        <span class="films">Challengers · Materialists · The Favourite · Twilight →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/chiens.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/chiens/hero.webp') center 30%/cover">
-        
-        <div><h4>Famous <span>dogs</span></h4><em>Cinema's best companions</em></div>
-        <span class="films">Beethoven · Doug · Scooby-Doo · Milo →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/enfants.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/enfants/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Mischievous</span> kids</h4><em>Mischievous, cheeky or defiant</em></div>
-        <span class="films">Kevin McCallister · Matilda Wormwood · Dennis Mitchell · Hugo Cabret →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/voitures-celebres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/voitures-celebres/hero.webp') center 30%/cover">
-        
-        <div><h4>Cult <span>cars</span></h4><em>My favourites</em></div>
-        <span class="films">DeLorean DMC-12 · Aston Martin DB5 · Plymouth Fury 1958 · Ecto-1 (Cadillac ambulance) →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/films-de-voyage.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/films-de-voyage/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Road movies</span></h4><em>Films that celebrate escape</em></div>
-        <span class="films">Little Miss Sunshine · The Straight Story · Nomadland · The Darjeeling Limited →</span>
-      </a>
-      <a class="dcard" data-f="mise-en-scene" href="../dossiers/cinema-meta.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/cinema-meta/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Meta</span> cinema</h4><em>The checklist of meta elements</em></div>
-        <span class="films">Day for Night · 8½ · The Player · Adaptation →</span>
-      </a>
-      <a class="dcard" data-f="mise-en-scene" href="../dossiers/effets-pratiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/effets-pratiques/hero.webp') center 30%/cover">
-        
-        <div><h4>Practical effects<span>: the icons</span></h4><em>Latex, animatronics and stop-motion</em></div>
-        <span class="films">Rick Baker · Stan Winston · Rob Bottin · Dick Smith →</span>
-      </a>
-      <a class="dcard" data-f="mise-en-scene" href="../dossiers/huis-clos.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/huis-clos/hero.webp') center 30%/cover">
-        
-        <div><h4>The <span>closed room</span></h4><em>Space as a narrative choice</em></div>
-        <span class="films">The Hateful Eight · Room · The Guilty · Rear Window →</span>
-      </a>
-      <a class="dcard" data-f="mise-en-scene" href="../dossiers/beaute-du-faux.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/beaute-du-faux/hero.webp') center 30%/cover">
-        
-        <div><h4>The beauty <span>of the fake</span></h4><em>When the set stops hiding its artifice</em></div>
-        <span class="films">Georges Méliès · Karel Zeman · Wes Anderson · At Eternity's Gate →</span>
-      </a>
-      <a class="dcard" data-f="mise-en-scene" href="../dossiers/regards-camera.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/regards-camera/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Looks to camera</span></h4><em>When the character looks at us</em></div>
-        <span class="films">The most terrifying · The most moving · The most disturbing · The coolest →</span>
-      </a>
-      <a class="dcard" data-f="mise-en-scene" href="../dossiers/disputes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/disputes/hero.webp') center 30%/cover">
-        
-        <div><h4>Couples' <span>arguments</span></h4><em>Couples arguments</em></div>
-        <span class="films">Stronger · La La Land · Brothers · The Wolf of Wall Street →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/foi-chretienne.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/foi-chretienne/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Christian</span> faith</h4><em>Popes, conclaves and prophets</em></div>
-        <span class="films">The Two Popes · We Have a Pope · Conclave · The Young Pope →</span>
-      </a>
-      <a class="dcard" data-f="actu" href="../dossiers/qui-peut-jouer-quoi.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/qui-peut-jouer-quoi/hero.webp') center 30%/cover">
-        
-        <div><h4>Who can <span>play what?</span></h4><em>Casting, diversity and faithfulness to stories</em></div>
-        <span class="films"> →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/catastrophes.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/catastrophes/hero.webp') center 30%/cover">
-        
-        <div><h4>Disasters <span>based on true events</span></h4><em>In memory of the Chernobyl disaster</em></div>
-        <span class="films">Chernobyl · Titanic · The Impossible · Deepwater →</span>
-      </a>
-      <a class="dcard" data-f="pop" href="../dossiers/gastronomie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/gastronomie/hero.webp') center 30%/cover">
-        
-        <div><h4>A guide to <span>table manners</span></h4><em>The art of the table</em></div>
-        <span class="films">1. Get your pets involved · 2. Eat greedily · 3. Involve your guests · 4. Save room for dessert →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/guerison.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/guerison/hero.webp') center 30%/cover">
-        
-        <div><h4>Healing <span>through film</span></h4><em>Of the body, of grief, of addiction, of the soul</em></div>
-        <span class="films">Without Further Ado · Forrest Gump · The Intouchables · Pieces of a Woman →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/emancipation.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/emancipation/hero.webp') center 30%/cover">
-        
-        <div><h4>Emancipation <span>through film</span></h4><em>Breaking free, film by film</em></div>
-        <span class="films">The Shawshank Redemption · 12 Years a Slave · Les Misérables · Lion →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/parent-enfant.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/parent-enfant/hero.webp') center 30%/cover">
-        
-        <div><h4><span>Single-parent</span> families</h4><em>One parent, a whole life</em></div>
-        <span class="films">Room · Capernaum · A Quiet Place · Finding Nemo →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/amities-singulieres.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/amities-singulieres/hero.webp') center 30%/cover">
-        
-        <div><h4>Unusual <span>friendships</span></h4><em>A dragon, a robot, a volleyball</em></div>
-        <span class="films">Hiccup &amp; Toothless · Will &amp; Caesar · Elliott &amp; E.T. · Hogarth &amp; the Iron Giant →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/fin-enfance.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/fin-enfance/hero.webp') center 30%/cover">
-        
-        <div><h4>The end <span>of childhood</span></h4><em>Losing innocence, film by film</em></div>
-        <span class="films">Where the Wild Things Are · Alice in Wonderland · Pinocchio · The Florida Project →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/top-historique.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/top-historique/hero.webp') center 30%/cover">
-        
-        <div><h4>The least historical <span>historical films</span></h4><em>When Hollywood rewrites History</em></div>
-        <span class="films">Braveheart · Gladiator · 300 · The Patriot →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/addictions.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/addictions/hero.webp') center 30%/cover">
-        
-        <div><h4>Addiction <span>through film</span></h4><em>Drugs, alcohol, gambling, adrenaline, power</em></div>
-        <span class="films">Requiem for a Dream · Shame · Another Round · Good Time →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/top-ia.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/top-ia/hero.webp') center 30%/cover">
-        
-        <div><h4>Artificial intelligence <span>and its dangers</span></h4><em>Ten films that warned us</em></div>
-        <span class="films">2001: A Space Odyssey · Blade Runner · Terminator · Her →</span>
-      </a>
-      <a class="dcard" data-f="classements" href="../dossiers/top-dystopies.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/top-dystopies/hero.webp') center 30%/cover">
-        
-        <div><h4>Dystopias <span>that keep getting more real</span></h4><em>Ten futures that look like our present</em></div>
-        <span class="films">The Lobster · The Circle · Children of Men · Don't Look Up →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/relations-toxiques.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/relations-toxiques/hero.webp') center 30%/cover">
-        
-        <div><h4>Toxic relationships <span>through film</span></h4><em>Manipulation, control, dependence</em></div>
-        <span class="films">Gone Girl · Phantom Thread · Revolutionary Road · The Invisible Man →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/deuil.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/deuil/hero.webp') center 30%/cover">
-        
-        <div><h4>Grief <span>through film</span></h4><em>The stages of loss, film by film</em></div>
-        <span class="films">All of Us Strangers · A Monster Calls · A Ghost Story · Three Billboards Outside Ebbing, Missouri →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/schizophrenie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/schizophrenie/hero.webp') center 30%/cover">
-        
-        <div><h4>Schizophrenia <span>in film</span></h4><em>Delusions, hallucinations, dissociation</em></div>
-        <span class="films">Shutter Island · Take Shelter · Donnie Darko · The Lighthouse →</span>
-      </a>
-      <a class="dcard" data-f="societe" href="../dossiers/anorexie.html" style="background:linear-gradient(180deg,rgba(10,10,10,.82),rgba(10,10,10,.95)),url('../dossiers/img/anorexie/hero.webp') center 30%/cover">
-        
-        <div><h4>Anorexia <span>in film</span></h4><em>Rarely just an eating disorder</em></div>
-        <span class="films">To the Bone · The Machinist · Club Zero · Black Swan →</span>
-      </a>
-    </div>
-    <p class="dempty" id="dempty">No feature matches.</p>
+    <div class="dth" id="dth"><h2>Pick a theme</h2></div>
+    <div class="dtg" id="dtg"><button type="button" data-k="bilans"><img src="../dossiers/img/top-50-2026/vue.webp" alt="" decoding="async"><span>Best of and coming soon<b>10 features</b></span></button><button type="button" data-k="soir"><img src="../dossiers/img/halloween-famille/vue.webp" alt="" decoding="async"><span>What to watch tonight?<b>8 features</b></span></button><button type="button" data-k="horreur"><img src="../dossiers/img/clowns/vue.webp" alt="" decoding="async"><span>Horror<b>11 features</b></span></button><button type="button" data-k="festivals"><img src="../dossiers/img/cannes-2026/vue.webp" alt="" decoding="async"><span>Festivals<b>12 features</b></span></button><button type="button" data-k="famille"><img src="../dossiers/img/fin-enfance/vue.webp" alt="" decoding="async"><span>Family and childhood<b>8 features</b></span></button><button type="button" data-k="amour"><img src="../dossiers/img/tomber-amoureux/vue.webp" alt="" decoding="async"><span>Love and friendship<b>6 features</b></span></button><button type="button" data-k="queer"><img src="../dossiers/img/histoire-queer/vue.webp" alt="" decoding="async"><span>Queer cinema<b>4 features</b></span></button><button type="button" data-k="ghibli"><img src="../dossiers/img/top-ghibli/vue.webp" alt="" decoding="async"><span>Ghibli and Disney<b>5 features</b></span></button><button type="button" data-k="epreuves"><img src="../dossiers/img/deuil/vue.webp" alt="" decoding="async"><span>Trials and healing<b>7 features</b></span></button><button type="button" data-k="histoire"><img src="../dossiers/img/rome/vue.webp" alt="" decoding="async"><span>History and politics<b>8 features</b></span></button><button type="button" data-k="scene"><img src="../dossiers/img/effets-pratiques/vue.webp" alt="" decoding="async"><span>Directing<b>8 features</b></span></button><button type="button" data-k="objets"><img src="../dossiers/img/voitures-celebres/vue.webp" alt="" decoding="async"><span>Objects, places, animals<b>7 features</b></span></button><button type="button" data-k="coulisses"><img src="../dossiers/img/precocite/vue.webp" alt="" decoding="async"><span>Actors and backstage<b>6 features</b></span></button></div>
+    <div class="kbar" id="kbar" hidden><div class="kch" id="kch"></div></div>
+    <div id="list"><div class="kgrid">
+<a class="fiche" href="../dossiers/sorties-2027.html" data-g="bilans"><span class="im"><img src="../dossiers/img/sorties-2027/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">All the biggest bangers of 2027</span><span class="ho">What does 2027 have in store at the movies?</span><span class="de">Narnia · Avengers: Secret Wars · Shrek 5 · Fonda</span></a>
+<a class="fiche" href="../dossiers/enfants-2026.html" data-g="bilans"><span class="im"><img src="../dossiers/img/enfants-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The best child actors of 2026</span><span class="ho">So much talent already</span><span class="de">Hamnet · Buddy · Fjord · The President&#x27;s Cake</span></a>
+<a class="fiche" href="dossiers/acteurs-2026.html" data-g="bilans"><span class="im"><img src="../dossiers/img/acteurs-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The best actors of 2026</span><span class="ho">The wildest male performances</span><span class="de">Coward · Blue Moon · The Beloved · A Man of His Time</span></a>
+<a class="fiche" href="dossiers/actrices-2026.html" data-g="bilans"><span class="im"><img src="../dossiers/img/actrices-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The best actresses of 2026</span><span class="ho">The wildest female performances</span><span class="de">Another Day · Hamnet · All of a Sudden · Rose</span></a>
+<a class="fiche" href="dossiers/top-50-2026.html" data-g="bilans"><span class="im"><img src="../dossiers/img/top-50-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The 50 best films of 2026</span><span class="ho">From 50th to 1st</span><span class="de">Fjord · The Odyssey · La Gradiva · A Man of His Time</span></a>
+<a class="fiche" href="dossiers/pires-films-2026.html" data-g="bilans"><span class="im"><img src="../dossiers/img/pires-films-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The worst cinema did in 2026</span><span class="ho">Ten films, in no particular order</span><span class="de">The Hunchback · Street Fighter · Nuremberg · Guru</span></a>
+<a class="fiche" href="../dossiers/horreur-2026.html" data-g="bilans"><span class="im"><img src="../dossiers/img/horreur-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The best of horror in 2026</span><span class="ho">You&#x27;ve surely missed a few gems…</span><span class="de">Backrooms · Hokum · Buddy · Obsession</span></a>
+<a class="fiche" href="../dossiers/precocite.html" data-g="coulisses"><span class="im"><img src="../dossiers/img/precocite/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Records of precocity</span><span class="ho">They&#x27;re all younger than me…</span><span class="de">Louis Malle · Orson Welles · Agnès Varda · Xavier Dolan</span></a>
+<a class="fiche" href="../dossiers/qui-regarde.html" data-g="horreur"><span class="im"><img src="../dossiers/img/qui-regarde/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Who watches the killing games?</span><span class="ho">We watch who dies, rarely who&#x27;s watching</span><span class="de">Zaroff · The Prize of Peril · Nerve · Squid Game</span></a>
+<a class="fiche" href="../dossiers/arene.html" data-g="horreur"><span class="im"><img src="../dossiers/img/arene/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The arena, a geography of slaughter</span><span class="ho">Six grounds for killing each other</span><span class="de">Gladiator · Battle Royale · Cube · Squid Game</span></a>
+<a class="fiche" href="../dossiers/ghibli-jupes.html" data-g="ghibli"><span class="im"><img src="../dossiers/img/ghibli-jupes/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Up girls&#x27; skirts</span><span class="ho">An uncomfortable question, put to filmmakers</span><span class="de">Shinkai · Miyazaki · Otsuka · Kondō</span></a>
+<a class="fiche" href="../dossiers/miyazaki-feminisme.html" data-g="ghibli"><span class="im"><img src="../dossiers/img/miyazaki-feminisme/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Miyazaki and feminism</span><span class="ho">&quot;A friend or a support, never a saviour&quot;</span><span class="de">Nausicaä · Kiki · Mononoke · Chihiro</span></a>
+<a class="fiche" href="../dossiers/histoire-queer.html" data-g="queer"><span class="im"><img src="../dossiers/img/histoire-queer/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">From the Hays Code to Bury Your Gays</span><span class="ho">A brief history of queer cinema</span><span class="de">Psycho · Boys Don&#x27;t Cry · The Danish Girl</span></a>
+<a class="fiche" href="../dossiers/transidentite.html" data-g="queer"><span class="im"><img src="../dossiers/img/transidentite/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Representing trans identity</span><span class="ho">Cis actor, trans actress: two femininities</span><span class="de">Laurence Anyways · Wild Side · Emilia Pérez</span></a>
+<a class="fiche" href="../dossiers/sexploitation.html" data-g="horreur"><span class="im"><img src="../dossiers/img/sexploitation/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Sexploitation and its offshoots</span><span class="ho">&quot;Sell the sizzle, not the steak&quot;</span><span class="de">Russ Meyer · Emmanuelle · Showgirls · Babygirl</span></a>
+<a class="fiche" href="../dossiers/body-horror-feminin.html" data-g="horreur"><span class="im"><img src="../dossiers/img/body-horror/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Female body horror</span><span class="ho">From the monstrous-feminine to recognition</span><span class="de">Possession · Raw · Titane · The Substance</span></a>
+<a class="fiche" href="../dossiers/psycho-biddy.html" data-g="horreur"><span class="im"><img src="../dossiers/img/psycho-biddy/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Whatever happened to old women?</span><span class="ho">60 years of stars turned into monsters</span><span class="de">Baby Jane · Carrie · Auntie Danielle · The Substance</span></a>
+<a class="fiche" href="../dossiers/scrooge.html" data-g="soir"><span class="im"><img src="../dossiers/img/scrooge/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Every Scrooge</span><span class="ho">From 1901 to Ti West</span><span class="de">Zemeckis · Muppets · Hurst · Ti West</span></a>
+<a class="fiche" href="../dossiers/halloween-famille.html" data-g="soir"><span class="im"><img src="../dossiers/img/halloween-famille/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Halloween with the family</span><span class="ho">The kids&#x27; Halloween catalogue</span><span class="de">Coco · Coraline · Gremlins · Beetlejuice</span></a>
+<a class="fiche" href="../dossiers/razzie-awards.html" data-g="coulisses"><span class="im"><img src="../dossiers/img/razzie-awards/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The Razzie Awards</span><span class="ho">My Halloween marathon</span><span class="de">Showgirls · Catwoman · Cats · War of the Worlds</span></a>
+<a class="fiche" href="../dossiers/twisted-childhood.html" data-g="horreur"><span class="im"><img src="../dossiers/img/twisted-childhood/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Twisted Childhood Universe</span><span class="ho">They want to destroy your childhood…</span><span class="de">Winnie · Bambi · Peter Pan · Pinocchio</span></a>
+<a class="fiche" href="../dossiers/bilan-fiff-2026.html" data-g="festivals"><span class="im"><img src="../dossiers/img/bilan-fiff-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Thank you, FIFF</span><span class="ho">My 2026 awards</span><span class="de">Congo Boy · L&#x27;Estive · Camembert · A Place to Heal</span></a>
+<a class="fiche" href="../dossiers/bayards-dor.html" data-g="festivals"><span class="im"><img src="../dossiers/img/bayards-dor/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Ten Golden Bayards to see</span><span class="ho">Who has custody of whom?</span><span class="de">I Killed My Mother · M · The Fam · We Believe You</span></a>
+<a class="fiche" href="../dossiers/fiff-2026.html" data-g="festivals"><span class="im"><img src="../dossiers/img/fiff-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">What to make of FIFF 2026?</span><span class="ho">Why this edition has to succeed</span><span class="de">A Place to Heal · Iron Boy · Mary Magdalene · Exile</span></a>
+<a class="fiche" href="../dossiers/deauville.html" data-g="festivals"><span class="im"><img src="../dossiers/img/deauville/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Once upon a time (in) America</span><span class="ho">The Deauville festival at home</span><span class="de">Django · Heaven&#x27;s Gate · Selma · She Said</span></a>
+<a class="fiche" href="../dossiers/enseignants.html" data-g="famille"><span class="im"><img src="../dossiers/img/enseignants/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Films about teaching</span><span class="ho">Twenty films for back to school</span><span class="de">To Be and to Have · The Teachers&#x27; Lounge · Playground · A Real Job</span></a>
+<a class="fiche" href="../dossiers/rome.html" data-g="histoire"><span class="im"><img src="../dossiers/img/rome/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Rome through cinema&#x27;s eye</span><span class="ho">Rome, Cinecittà, Vatican</span><span class="de">La Dolce Vita · The Conformist · Conclave</span></a>
+<a class="fiche" href="../dossiers/dead-lesbian-syndrome.html" data-g="queer"><span class="im"><img src="../dossiers/img/dead-lesbian-syndrome/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Dead Lesbian Syndrome</span><span class="ho">They did not live happily ever after…</span><span class="de">Babylon 5 · The 100 · The Walking Dead · The Last of Us</span></a>
+<a class="fiche" href="../dossiers/football.html" data-g="soir"><span class="im mot" aria-hidden="true"><i>But</i></span><span class="ti">Football mania</span><span class="ho">The best films about football</span><span class="de">Goal · Offside · My Name Is Joe · Captain Tsubasa</span></a>
+<a class="fiche" href="../dossiers/neon-cannes.html" data-g="festivals"><span class="im"><img src="../dossiers/img/neon-cannes/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Neon and Cannes</span><span class="ho">Seven Palmes d&#x27;Or in a row</span><span class="de">Parasite · Titane · Anora · Fjord</span></a>
+<a class="fiche" href="../dossiers/maternite-horreur.html" data-g="horreur"><span class="im"><img src="../dossiers/img/maternite-horreur/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Motherhood in French horror</span><span class="ho">The Final Mom</span><span class="de">High Tension · Martyrs · Frontier(s) · Inside</span></a>
+<a class="fiche" href="../dossiers/cannes-feminism-washing.html" data-g="festivals"><span class="im mot" aria-hidden="true"><i>Cannes</i></span><span class="ti">Feminism washing at Cannes?</span><span class="ho">A hasty conclusion</span><span class="de">Juries · Actresses · Women directors</span></a>
+<a class="fiche" href="../dossiers/disney.html" data-g="ghibli"><span class="im"><img src="../dossiers/img/disney/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">What illness is Disney suffering from?</span><span class="ho">(Far too)</span><span class="de">Toy Story 5 · Frozen III · Avengers · Avatar 4</span></a>
+<a class="fiche" href="../dossiers/cannes-2026.html" data-g="festivals"><span class="im"><img src="../dossiers/img/cannes-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The films of the 2026 line-up</span><span class="ho">Filmmakers, cast and synopses</span><span class="de">Fjord · Minotaur · Coward · All of a Sudden</span></a>
+<a class="fiche" href="../dossiers/projet-derniere-chance.html" data-g="scene"><span class="im"><img src="../dossiers/img/projet-derniere-chance/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Let&#x27;s support tangible worlds</span><span class="ho">Why you should see Project Hail Mary</span><span class="de">Rocky · Hail Mary · Greig Fraser</span></a>
+<a class="fiche" href="../dossiers/top-ghibli.html" data-g="ghibli"><span class="im"><img src="../dossiers/img/top-ghibli/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">My top 15 Studio Ghibli films</span><span class="ho">(I do what I want)</span><span class="de">Totoro · Chihiro · Pom Poko · The Boy and the Heron</span></a>
+<a class="fiche" href="../dossiers/yokai-ghibli.html" data-g="ghibli"><span class="im"><img src="../dossiers/img/yokai-ghibli/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Yōkai at Ghibli</span><span class="ho">Tradition versus its Ghibli version</span><span class="de">Chihiro · Mononoke · Pom Poko</span></a>
+<a class="fiche" href="../dossiers/hors-champ.html" data-g="scene"><span class="im"><img src="../dossiers/img/hors-champ/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The off-screen</span><span class="ho">What we see, what we guess, what threatens</span><span class="de">Jaws · Jeanne Dielman · Parasite · The Zone of Interest</span></a>
+<a class="fiche" href="../dossiers/palmes-dor.html" data-g="festivals"><span class="im mot" aria-hidden="true"><i>Or</i></span><span class="ti">The Palmes d&#x27;Or</span><span class="ho">Every Palme since 1955</span><span class="de">Marty · Taxi Driver · Parasite · Fjord</span></a>
+<a class="fiche" href="../dossiers/objets-silencieux.html" data-g="scene"><span class="im"><img src="../dossiers/img/objets-silencieux/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Silent objects</span><span class="ho">&amp; MacGuffins, Chekhov&#x27;s gun</span><span class="de">Citizen Kane · Inception · Get Out · Her</span></a>
+<a class="fiche" href="../dossiers/palestine.html" data-g="histoire"><span class="im"><img src="../dossiers/img/palestine/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Palestine and Gaza on screen</span><span class="ho">What cinema has seen of Palestine</span><span class="de">Farha · No Other Land · The Voice of Hind Rajab · Naza</span></a>
+<a class="fiche" href="../dossiers/influences-critiques.html" data-g="coulisses"><span class="im"><img src="../dossiers/img/influences-critiques/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">My critical influences</span><span class="ho">Those who taught me to look</span><span class="de">Réalisé sans trucage · Roger Ebert · Le Fossoyeur de Films</span></a>
+<a class="fiche" href="../dossiers/mecs-gentils.html" data-g="amour"><span class="im"><img src="../dossiers/img/mecs-gentils/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The nice guy syndrome</span><span class="ho">Beware of nice guys</span><span class="de">The Night of the Hunter · Companion · Le Boucher · The Stepford Wives</span></a>
+<a class="fiche" href="../dossiers/portes.html" data-g="objets"><span class="im"><img src="../dossiers/img/portes/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The most famous doors in cinema</span><span class="ho">Which is the most famous door?</span><span class="de">The Shining · Narnia · Monsters, Inc. · The Truman Show</span></a>
+<a class="fiche" href="../dossiers/autoroute.html" data-g="objets"><span class="im"><img src="../dossiers/img/autoroute/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">What if motorways were cinema&#x27;s greatest villains?</span><span class="ho">Let me share my hatred of motorways</span><span class="de">Cars · Roger Rabbit · Crash · Citizen Jane</span></a>
+<a class="fiche" href="../dossiers/classement-scary-movie.html" data-g="horreur"><span class="im"><img src="../dossiers/img/classement-scary-movie/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Ranking Scary Movie</span><span class="ho">A franchise less dumb than it looks?</span><span class="de">Scary Movie 5 · 2 · 4 · 3 · 1</span></a>
+<a class="fiche" href="../dossiers/piscine.html" data-g="objets"><span class="im"><img src="../dossiers/img/piscine/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Swimming pools in cinema</span><span class="ho">Splaaash: a guide to good practice</span><span class="de">La Piscine · A Bigger Splash · Aftersun · Sink or Swim</span></a>
+<a class="fiche" href="../dossiers/premieres-critiques-10-ans.html" data-g="coulisses"><span class="im"><img src="../dossiers/img/premieres-critiques-10-ans/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">My first reviews are (almost) ten years old</span><span class="ho">The birth of a passion</span><span class="de">Her · The Hateful Eight · Amélie</span></a>
+<a class="fiche" href="../dossiers/classement-cannes-2026.html" data-g="festivals"><span class="im"><img src="../dossiers/img/classement-cannes-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">A few rankings of the competition films</span><span class="ho">Cannes 2026: putting the films in boxes</span><span class="de">Fjord · Coward · Hope · Moulin</span></a>
+<a class="fiche" href="../dossiers/reims-polar.html" data-g="festivals"><span class="im mot" aria-hidden="true"><i>Polar</i></span><span class="ti">Reims Polar 2026</span><span class="ho">International crime film festival</span><span class="de">Dead Man&#x27;s Wire · Mata · Unidentified · Sham</span></a>
+<a class="fiche" href="../dossiers/acteurs-realisateurs.html" data-g="coulisses"><span class="im"><img src="../dossiers/img/acteurs-realisateurs/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Actor-directors</span><span class="ho">The actors/directors</span><span class="de">Chaplin · Laughton · Gibson · Affleck</span></a>
+<a class="fiche" href="../dossiers/roles-refuses.html" data-g="coulisses"><span class="im"><img src="../dossiers/img/roles-refuses/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Actors who turned down a cult role</span><span class="ho">Actors and actresses who turned down a cult role</span><span class="de">Will Smith · Travolta · Harrison Ford · Sean Connery</span></a>
+<a class="fiche" href="../dossiers/classement-spielberg.html" data-g="soir"><span class="im"><img src="../dossiers/img/classement-spielberg/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Ranking Spielberg&#x27;s filmography</span><span class="ho">Top 30 Spielberg films — yes, I&#x27;ve seen everything</span><span class="de">Jurassic Park · Ready Player One · Schindler&#x27;s List · The BFG</span></a>
+<a class="fiche" href="../dossiers/plutot-que-gourou.html" data-g="soir"><span class="im"><img src="../dossiers/img/plutot-que-gourou/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Films to watch instead of Guru</span><span class="ho">10 films to watch instead of Guru</span><span class="de">The Master · Midsommar · The Witch · Martha Marcy May Marlene</span></a>
+<a class="fiche" href="../dossiers/tomber-amoureux.html" data-g="soir"><span class="im"><img src="../dossiers/img/tomber-amoureux/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Films that make you want to fall in love</span><span class="ho">Films that make you want to fall in love</span><span class="de">Before Sunrise · Paterson · Her · Titanic</span></a>
+<a class="fiche" href="../dossiers/film-pop.html" data-g="soir"><span class="im"><img src="../dossiers/img/film-pop/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Films impossible to summarise</span><span class="ho">Films that are impossible to summarize</span><span class="de">Scott Pilgrim · Everything Everywhere All at Once · Run Lola Run · I&#x27;m a Cyborg, But That&#x27;s OK</span></a>
+<a class="fiche" href="../dossiers/film-politique.html" data-g="histoire"><span class="im"><img src="../dossiers/img/film-politique/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The resurgence of the political film</span><span class="ho">From diffuse cinema to thesis cinema</span><span class="de">A Touch of Sin · Still Life · Resurrection · The Seed of the Sacred Fig</span></a>
+<a class="fiche" href="../dossiers/acteurs-2025.html" data-g="bilans"><span class="im"><img src="../dossiers/img/acteurs-2025/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The most seen faces of 2025</span><span class="ho">The most seen faces in cinema in 2025</span><span class="de">Bouillon · Lottin · Pascal · Cottin</span></a>
+<a class="fiche" href="../dossiers/francais-2026.html" data-g="bilans"><span class="im"><img src="../dossiers/img/francais-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">French films to look forward to in 2026</span><span class="ho">French cinema edition</span><span class="de">The Bojarski Affair · Guru · Marsupilami · A Girl&#x27;s Story</span></a>
+<a class="fiche" href="../dossiers/attendus-2026.html" data-g="bilans"><span class="im"><img src="../dossiers/img/attendus-2026/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The most anticipated films of 2026</span><span class="ho">Heavy hitters ahead</span><span class="de">The Odyssey · Dune: Part Three · Disclosure Day · Werwulf</span></a>
+<a class="fiche" href="../dossiers/clowns.html" data-g="horreur"><span class="im"><img src="../dossiers/img/clowns/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Clowns</span><span class="ho">Laughter that scares</span><span class="de">Terrifier · It · 31 · American Horror Story: Freak Show</span></a>
+<a class="fiche" href="../dossiers/monstres.html" data-g="horreur"><span class="im"><img src="../dossiers/img/monstres/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Monsters in culture</span><span class="ho">What is a monster?</span><span class="de">Joker · Alien · The Elephant Man · Dracula</span></a>
+<a class="fiche" href="../dossiers/pere-fils.html" data-g="famille"><span class="im"><img src="../dossiers/img/pere-fils/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Fathers, mothers, daughters and sons</span><span class="ho">Three carousels about family ties</span><span class="de">Big Daddy &amp; Hit-Girl · Johnny Marco &amp; Cleo · Calum &amp; Sophie · Bill Dancer &amp; Curly Sue</span></a>
+<a class="fiche" href="../dossiers/fiff-2025.html" data-g="festivals"><span class="im mot" aria-hidden="true"><i>Namur</i></span><span class="ti">FIFF 2025</span><span class="ho">40th Namur International French-Language Film Festival</span><span class="de">The Kids Are Fine · We Believe You · Nino · Exile</span></a>
+<a class="fiche" href="../dossiers/monstres-del-toro.html" data-g="horreur"><span class="im"><img src="../dossiers/img/monstres-del-toro/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Del Toro&#x27;s bestiary</span><span class="ho">His monsters and creatures</span><span class="de">The mechanical insect · The Judas Breed · The Reapers · Hellboy</span></a>
+<a class="fiche" href="../dossiers/communautes-provisoires.html" data-g="amour"><span class="im"><img src="../dossiers/img/communautes-provisoires/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Temporary communities</span><span class="ho">Belonging to a group</span><span class="de">The Hateful Eight · Money Heist · Reservoir Dogs · La Septième Compagnie</span></a>
+<a class="fiche" href="../dossiers/rise-and-fall.html" data-g="epreuves"><span class="im"><img src="../dossiers/img/rise-and-fall/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The fall and its peaks</span><span class="ho">From &quot;rise&quot; to &quot;fall&quot;</span><span class="de">Boogie Nights · There Will Be Blood · The Wolf of Wall Street · Citizen Kane</span></a>
+<a class="fiche" href="../dossiers/mentors.html" data-g="famille"><span class="im"><img src="../dossiers/img/mentors/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The mentor and the pupil</span><span class="ho">A bond of transmission or of authority</span><span class="de">Terence Fletcher &amp; Andrew Neiman · Pai Mei &amp; Beatrix Kiddo · Master Shifu &amp; Po · Walt Kowalski &amp; Thao</span></a>
+<a class="fiche" href="../dossiers/mere-fille.html" data-g="famille"><span class="im"><img src="../dossiers/img/mere-fille/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The mother–daughter bond</span><span class="ho">A tie between chaos and tenderness</span><span class="de">Lorelai &amp; Rory · Georgia &amp; Ginny · Ashley &amp; Hanna · Lucinda &amp; Taylor</span></a>
+<a class="fiche" href="../dossiers/doudous.html" data-g="famille"><span class="im"><img src="../dossiers/img/doudous/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Plush toys</span><span class="ho">Cinema&#x27;s best little companions</span><span class="de">Lotso · Teddy · Ted · Winnie</span></a>
+<a class="fiche" href="../dossiers/prix-deauville.html" data-g="festivals"><span class="im mot" aria-hidden="true"><i>Prix</i></span><span class="ti">The Deauville Grand Prix</span><span class="ho">Thirty years of American independent cinema</span><span class="de">Living in Oblivion · Next Stop Wonderland · Sunday · What If</span></a>
+<a class="fiche" href="../dossiers/chats.html" data-g="objets"><span class="im"><img src="../dossiers/img/chats/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Famous cats</span><span class="ho">A look at the animal that isn&#x27;t quite as good as the dog</span><span class="de">Puss in Boots · Figaro · The Cheshire Cat · Duchess, O&#x27;Malley, Marie, Toulouse and Berlioz</span></a>
+<a class="fiche" href="../dossiers/triangles-amoureux.html" data-g="amour"><span class="im"><img src="../dossiers/img/triangles-amoureux/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Love triangles</span><span class="ho">Between complicity and rivalry</span><span class="de">Challengers · Materialists · The Favourite · Twilight</span></a>
+<a class="fiche" href="../dossiers/chiens.html" data-g="objets"><span class="im"><img src="../dossiers/img/chiens/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Famous dogs</span><span class="ho">Cinema&#x27;s best companions</span><span class="de">Beethoven · Doug · Scooby-Doo · Milo</span></a>
+<a class="fiche" href="../dossiers/enfants.html" data-g="famille"><span class="im"><img src="../dossiers/img/enfants/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Mischievous kids</span><span class="ho">Mischievous, cheeky or defiant</span><span class="de">Kevin McCallister · Matilda Wormwood · Dennis Mitchell · Hugo Cabret</span></a>
+<a class="fiche" href="../dossiers/voitures-celebres.html" data-g="objets"><span class="im"><img src="../dossiers/img/voitures-celebres/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Cult cars</span><span class="ho">My favourites</span><span class="de">DeLorean DMC-12 · Aston Martin DB5 · Plymouth Fury 1958 · Ecto-1 (Cadillac ambulance)</span></a>
+<a class="fiche" href="../dossiers/films-de-voyage.html" data-g="soir"><span class="im"><img src="../dossiers/img/films-de-voyage/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Road movies</span><span class="ho">Films that celebrate escape</span><span class="de">Little Miss Sunshine · The Straight Story · Nomadland · The Darjeeling Limited</span></a>
+<a class="fiche" href="../dossiers/cinema-meta.html" data-g="scene"><span class="im"><img src="../dossiers/img/cinema-meta/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Meta cinema</span><span class="ho">The checklist of meta elements</span><span class="de">Day for Night · 8½ · The Player · Adaptation</span></a>
+<a class="fiche" href="../dossiers/effets-pratiques.html" data-g="scene"><span class="im"><img src="../dossiers/img/effets-pratiques/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Practical effects: the icons</span><span class="ho">Latex, animatronics and stop-motion</span><span class="de">Rick Baker · Stan Winston · Rob Bottin · Dick Smith</span></a>
+<a class="fiche" href="../dossiers/huis-clos.html" data-g="scene"><span class="im"><img src="../dossiers/img/huis-clos/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The closed room</span><span class="ho">Space as a narrative choice</span><span class="de">The Hateful Eight · Room · The Guilty · Rear Window</span></a>
+<a class="fiche" href="../dossiers/beaute-du-faux.html" data-g="scene"><span class="im"><img src="../dossiers/img/beaute-du-faux/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The beauty of the fake</span><span class="ho">When the set stops hiding its artifice</span><span class="de">Georges Méliès · Karel Zeman · Wes Anderson · At Eternity&#x27;s Gate</span></a>
+<a class="fiche" href="../dossiers/regards-camera.html" data-g="scene"><span class="im"><img src="../dossiers/img/regards-camera/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Looks to camera</span><span class="ho">When the character looks at us</span><span class="de">The most terrifying · The most moving · The most disturbing · The coolest</span></a>
+<a class="fiche" href="../dossiers/disputes.html" data-g="amour"><span class="im"><img src="../dossiers/img/disputes/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Couples&#x27; arguments</span><span class="ho">Couples arguments</span><span class="de">Stronger · La La Land · Brothers · The Wolf of Wall Street</span></a>
+<a class="fiche" href="../dossiers/foi-chretienne.html" data-g="histoire"><span class="im"><img src="../dossiers/img/foi-chretienne/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Christian faith</span><span class="ho">Popes, conclaves and prophets</span><span class="de">The Two Popes · We Have a Pope · Conclave · The Young Pope</span></a>
+<a class="fiche" href="../dossiers/qui-peut-jouer-quoi.html" data-g="queer"><span class="im"><img src="../dossiers/img/qui-peut-jouer-quoi/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Who can play what?</span><span class="ho">Casting, diversity and faithfulness to stories</span><span class="de">→</span></a>
+<a class="fiche" href="../dossiers/catastrophes.html" data-g="histoire"><span class="im"><img src="../dossiers/img/catastrophes/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Disasters based on true events</span><span class="ho">In memory of the Chernobyl disaster</span><span class="de">Chernobyl · Titanic · The Impossible · Deepwater</span></a>
+<a class="fiche" href="../dossiers/gastronomie.html" data-g="objets"><span class="im"><img src="../dossiers/img/gastronomie/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">A guide to table manners</span><span class="ho">The art of the table</span><span class="de">1. Get your pets involved · 2. Eat greedily · 3. Involve your guests · 4. Save room for dessert</span></a>
+<a class="fiche" href="../dossiers/guerison.html" data-g="epreuves"><span class="im"><img src="../dossiers/img/guerison/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Healing through film</span><span class="ho">Of the body, of grief, of addiction, of the soul</span><span class="de">Without Further Ado · Forrest Gump · The Intouchables · Pieces of a Woman</span></a>
+<a class="fiche" href="../dossiers/emancipation.html" data-g="epreuves"><span class="im"><img src="../dossiers/img/emancipation/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Emancipation through film</span><span class="ho">Breaking free, film by film</span><span class="de">The Shawshank Redemption · 12 Years a Slave · Les Misérables · Lion</span></a>
+<a class="fiche" href="../dossiers/parent-enfant.html" data-g="famille"><span class="im"><img src="../dossiers/img/parent-enfant/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Single-parent families</span><span class="ho">One parent, a whole life</span><span class="de">Room · Capernaum · A Quiet Place · Finding Nemo</span></a>
+<a class="fiche" href="../dossiers/amities-singulieres.html" data-g="amour"><span class="im"><img src="../dossiers/img/amities-singulieres/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Unusual friendships</span><span class="ho">A dragon, a robot, a volleyball</span><span class="de">Hiccup &amp; Toothless · Will &amp; Caesar · Elliott &amp; E.T. · Hogarth &amp; the Iron Giant</span></a>
+<a class="fiche" href="../dossiers/fin-enfance.html" data-g="famille"><span class="im"><img src="../dossiers/img/fin-enfance/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The end of childhood</span><span class="ho">Losing innocence, film by film</span><span class="de">Where the Wild Things Are · Alice in Wonderland · Pinocchio · The Florida Project</span></a>
+<a class="fiche" href="../dossiers/top-historique.html" data-g="histoire"><span class="im"><img src="../dossiers/img/top-historique/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">The least historical historical films</span><span class="ho">When Hollywood rewrites History</span><span class="de">Braveheart · Gladiator · 300 · The Patriot</span></a>
+<a class="fiche" href="../dossiers/addictions.html" data-g="epreuves"><span class="im"><img src="../dossiers/img/addictions/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Addiction through film</span><span class="ho">Drugs, alcohol, gambling, adrenaline, power</span><span class="de">Requiem for a Dream · Shame · Another Round · Good Time</span></a>
+<a class="fiche" href="../dossiers/top-ia.html" data-g="histoire"><span class="im"><img src="../dossiers/img/top-ia/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Artificial intelligence and its dangers</span><span class="ho">Ten films that warned us</span><span class="de">2001: A Space Odyssey · Blade Runner · Terminator · Her</span></a>
+<a class="fiche" href="../dossiers/top-dystopies.html" data-g="histoire"><span class="im"><img src="../dossiers/img/top-dystopies/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Dystopias that keep getting more real</span><span class="ho">Ten futures that look like our present</span><span class="de">The Lobster · The Circle · Children of Men · Don&#x27;t Look Up</span></a>
+<a class="fiche" href="../dossiers/relations-toxiques.html" data-g="amour"><span class="im"><img src="../dossiers/img/relations-toxiques/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Toxic relationships through film</span><span class="ho">Manipulation, control, dependence</span><span class="de">Gone Girl · Phantom Thread · Revolutionary Road · The Invisible Man</span></a>
+<a class="fiche" href="../dossiers/deuil.html" data-g="epreuves"><span class="im"><img src="../dossiers/img/deuil/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Grief through film</span><span class="ho">The stages of loss, film by film</span><span class="de">All of Us Strangers · A Monster Calls · A Ghost Story · Three Billboards Outside Ebbing, Missouri</span></a>
+<a class="fiche" href="../dossiers/schizophrenie.html" data-g="epreuves"><span class="im"><img src="../dossiers/img/schizophrenie/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Schizophrenia in film</span><span class="ho">Delusions, hallucinations, dissociation</span><span class="de">Shutter Island · Take Shelter · Donnie Darko · The Lighthouse</span></a>
+<a class="fiche" href="../dossiers/anorexie.html" data-g="epreuves"><span class="im"><img src="../dossiers/img/anorexie/vue.webp" alt="" loading="lazy" decoding="async"></span><span class="ti">Anorexia in film</span><span class="ho">Rarely just an eating disorder</span><span class="de">To the Bone · The Machinist · Club Zero · Black Swan</span></a>
+    </div></div>
+    <p class="empty" id="empty" style="display:none">No feature matches this search.</p>
   </div>
 </section>
+<script id="dosl-js">
+(function(){var L={"t": {"bilans": "Best of and coming soon", "soir": "What to watch tonight?", "horreur": "Horror", "festivals": "Festivals", "famille": "Family and childhood", "amour": "Love and friendship", "queer": "Queer cinema", "ghibli": "Ghibli and Disney", "epreuves": "Trials and healing", "histoire": "History and politics", "scene": "Directing", "objets": "Objects, places, animals", "coulisses": "Actors and backstage"}, "der": "Latest features", "tous": "See all {n} features", "ret": "← All themes", "n1": "feature", "n": "features"},d=document,F=[].slice.call(d.querySelectorAll('.fiche')),out=d.getElementById('list'),tg=d.getElementById('dtg'),th=d.getElementById('dth'),bar=d.getElementById('kbar'),ch=d.getElementById('kch'),inp=d.getElementById('search'),emp=d.getElementById('empty'),t='',q='';
+var N=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ')};F.forEach(function(f){f.s=N(f.textContent+' '+L.t[f.dataset.g])});
+function el(a,c,x){var e=d.createElement(a);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function bloc(n,l,une,nb){var s=el('section','kgr'+(une?' une':'')),h=el('header'),h2=el('h2','',n);if(nb)h2.appendChild(el('i','',l.length+' '+(l.length>1?L.n:L.n1)));h.appendChild(h2);s.appendChild(h);var g=el('div','kgrid');l.forEach(function(f){f.hidden=false;g.appendChild(f)});s.appendChild(g);return s}
+function bt(x,f){var b=el('button','kx',x);b.type='button';b.onclick=f;return b}
+function par(k){return F.filter(function(f){return f.dataset.g===k})}
+function rendre(){var fr=d.createDocumentFragment(),w=N(q).split(/\s+/).filter(Boolean),v=1,acc=!t&&!w.length;F.forEach(function(f){f.hidden=true});
+th.hidden=tg.hidden=!acc;bar.hidden=acc;
+if(w.length){var r=F.filter(function(f){return w.every(function(x){return f.s.indexOf(x)>-1})});v=r.length;if(v)fr.appendChild(bloc('“'+q.trim()+'”',r,false,true))}
+else if(acc){var s=bloc(L.der,F.slice(0,innerWidth>1000?9:innerWidth>760?7:6),true,false);s.appendChild(bt(L.tous.replace('{n}',F.length),function(){aller('tous')}));fr.appendChild(s)}
+else if(t==='tous')Object.keys(L.t).forEach(function(k){fr.appendChild(bloc(L.t[k],par(k),false,true))});
+else{var s2=bloc(L.t[t],par(t),false,true);s2.appendChild(bt(L.ret,function(){aller('')}));fr.appendChild(s2)}
+F.forEach(function(f){if(f.hidden)fr.appendChild(f)});out.textContent='';out.appendChild(fr);emp.style.display=v?'none':'block';
+[].forEach.call(ch.children,function(b){b.setAttribute('aria-pressed',!w.length&&b.dataset.k===t)});var on=ch.querySelector('[aria-pressed=true]');if(on)ch.scrollLeft=on.offsetLeft-ch.offsetLeft-60}
+function aller(k,pas){t=k;q='';inp.value='';rendre();if(!pas){try{history.pushState(null,'',k?'#'+k:location.pathname+location.search)}catch(e){}var y=(k?bar:d.querySelector('.dosl')).getBoundingClientRect().top+scrollY-(k?110:0);scrollTo(0,Math.max(0,y))}}
+var b0=el('button','',L.ret);b0.type='button';b0.dataset.k='';b0.onclick=function(){aller('')};ch.appendChild(b0);
+Object.keys(L.t).forEach(function(k){var b=el('button','',L.t[k]);b.type='button';b.dataset.k=k;b.onclick=function(){aller(k)};ch.appendChild(b)});
+tg.addEventListener('click',function(e){var b=e.target.closest('button');if(b)aller(b.dataset.k)});inp.addEventListener('input',function(){q=inp.value;rendre()});
+d.getElementById('has').addEventListener('click',function(){var v=t&&t!=='tous'?par(t):F;location.href=v[Math.floor(Math.random()*v.length)].getAttribute('href')});
+function lire(){var h=location.hash.slice(1);aller(h==='tous'||L.t[h]?h:'',true)}addEventListener('popstate',lire);lire()})();
+</script>
 
 <footer>
   <div class="wrap">
@@ -927,14 +593,6 @@ a.ccard.new>div,a.dcard.new>div{margin-top:auto}
   </div>
 </footer>
 
-<script id="dfilters-js">(function(){var cards=[].slice.call(document.querySelectorAll('.dgrid .dcard')),f='',q='',cnt=document.getElementById('dcount'),emp=document.getElementById('dempty');
-function N(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-cards.forEach(function(c){c._t=N(c.textContent)});
-function run(){var n=0,w=N(q).split(/\s+/).filter(Boolean);cards.forEach(function(c){var ok=(!f||c.dataset.f===f)&&w.every(function(t){return c._t.indexOf(t)>-1});c.classList.toggle('off',!ok);if(ok)n++});cnt.textContent=n+' dossier'+(n>1?'s':'');emp.style.display=n?'none':'block'}
-document.querySelectorAll('.dchips button').forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;document.querySelectorAll('.dchips button').forEach(function(x){x.classList.toggle('on',x===b)});run()})});
-document.getElementById('dq').addEventListener('input',function(e){q=e.target.value;run()});
-document.getElementById('drand').addEventListener('click',function(){var v=cards.filter(function(c){return !c.classList.contains('off')});if(!v.length)v=cards;location.href=v[Math.floor(Math.random()*v.length)].getAttribute('href')});
-run()})();</script>
 <script>
   /* Ajuste la taille des grands titres pour qu'ils ne dépassent jamais du cadre */
   function fitTitles(){
