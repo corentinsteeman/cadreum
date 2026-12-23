@@ -261,7 +261,7 @@ Jessica Hausner|AT|3|Lourdes (2009);Little Joe (2019);Club Zero (2023)||
 Ingmar Bergman|SE|1|Le Septième Sceau (1957);Persona (1966);Fanny et Alexandre (1982)||
 Ruben Östlund|SE|2|Snow Therapy (2014);The Square (2017);Sans filtre (2022)||
 Roy Andersson|SE|3|Chansons du deuxième étage (2000);Un pigeon perché sur une branche philosophait sur l’existence (2014);Pour l’éternité (2019)||
-Lukas Moodysson|SE|3|Fucking Åmål (1998);Together (2000);Lilya 4-ever (2002)||
+Lukas Moodysson|SE|3|Show Me Love (1998);Together (2000);Lilya 4-ever (2002)||
 Lars von Trier|DK|1|Breaking the Waves (1996);Dancer in the Dark (2000);Melancholia (2011)||
 Thomas Vinterberg|DK|2|Festen (1998);La Chasse (2012);Drunk (2020)||
 Nicolas Winding Refn|DK|2|Pusher (1996);Drive (2011);The Neon Demon (2016)||

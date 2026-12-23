@@ -1065,6 +1065,8 @@ body:not(.tton) #fline:before,body:not(.tton) #fline:after{width:12px}
 @media (max-width:720px){.fopt>span{font-size:11px}.seg button{font-size:12px;padding:6px 9px}}
 @media (max-width:720px){.fon .fline.fon-act,.fon .fline.fon-mine{padding:12px 8px}.fon-bar>b{font-size:19px}.fon .fbonus span{display:none}.fon .fbonus:before{content:"★ année ?"}}
 body.fonon{overflow:hidden}
+.exok{flex:none;font:700 14px 'Archivo',sans-serif;color:#0a0a0a;background:#ffd23e;border:0;border-radius:999px;min-width:48px;min-height:40px;padding:0 12px;cursor:pointer}.exok[hidden]{display:none}.exok:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fbonus.exno{animation:exno .35s}@keyframes exno{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@media (prefers-reduced-motion:reduce){.fbonus.exno{animation:none}}
 </style>
 <meta name="theme-color" content="#0a0a0a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1099,6 +1101,8 @@ body.fonon{overflow:hidden}
 
 #fline li.lbr{flex-basis:100%;height:0;margin:0;padding:0;list-style:none}
 
+@media (max-width:480px){#fplay .fbonus:has(.exok:not([hidden])){font-size:0!important;gap:6px;padding-left:5px}}
+.tt .fbonus:has(.exok:not([hidden])) #fbl{display:none}.tt .exok{min-height:34px;font-size:calc(var(--sq)*.034)}
 .fonpriv{margin:6px 2px 0;font:500 12.5px/1.45 'Archivo',sans-serif;color:#8d8d92}.fonpriv a{color:#c8ff2e}
 </style>
 <link rel="stylesheet" href="app.css">
@@ -1174,7 +1178,7 @@ body.fonon{overflow:hidden}
 </div>
 </div>
 <div class="fact" id="fact">
-<label class="fbonus">Bonus ★&nbsp;: <span id="fbl">l’année exacte&nbsp;?</span> <input id="fex" type="text" inputmode="numeric" maxlength="4" placeholder="Année ?" autocomplete="off"></label>
+<label class="fbonus">Bonus ★&nbsp;: <span id="fbl">l’année exacte&nbsp;?</span> <input id="fex" type="text" inputmode="numeric" maxlength="4" placeholder="Année ?" autocomplete="off" enterkeyhint="go"><button type="button" class="exok" id="fexok" aria-label="Valider" hidden>OK</button></label>
 <button class="gn o" type="button" id="fpass">Passer (1 ★)</button>
 </div>
 <div class="fmine" id="fmine" hidden></div>
@@ -1199,7 +1203,7 @@ body.fonon{overflow:hidden}
 <ol class="fline fon-act" id="fonact"></ol>
 </div>
 <div class="fon-me" id="fonmebox">
-<div class="fon-bar"><b id="fonme"></b><span id="fonmes"></span><span class="fon-tools" id="fontools"><label class="fbonus"><span>Bonus ★ : l’année exacte ?</span><input id="fonex" inputmode="numeric" maxlength="4" placeholder="ex. 1994" autocomplete="off"></label><button type="button" class="fonpass" id="fonpass">Passer (1 ★)</button></span></div>
+<div class="fon-bar"><b id="fonme"></b><span id="fonmes"></span><span class="fon-tools" id="fontools"><label class="fbonus"><span>Bonus ★ : l’année exacte ?</span><input id="fonex" inputmode="numeric" maxlength="4" placeholder="ex. 1994" autocomplete="off" enterkeyhint="go"><button type="button" class="exok" id="fonexok" aria-label="Valider" hidden>OK</button></label><button type="button" class="fonpass" id="fonpass">Passer (1 ★)</button></span></div>
 <ol class="fline fon-mine" id="fonmine"></ol>
 </div>
 <div class="fon-end" id="fonend" hidden><h3 id="fonendt"></h3><ol class="fon-rank" id="fonrank"></ol><div class="fon-endb"><button type="button" class="fonbig" id="fonagain" hidden>Rejouer</button><p class="fonwait" id="fonendw"></p><button type="button" class="fonleave" id="fonquit2">Quitter</button></div></div>
@@ -1314,7 +1318,7 @@ function draw(){
  var hc=$('fhc');hc.style.visibility='';hc.classList.remove('flip');hc.classList.add('drg','idle');var fr=hc.querySelector('.hc-f');fr.style.animation='none';void fr.offsetWidth;fr.style.animation='';
  $('fhb').className='hc-b';$('fy').textContent='';$('fbd').textContent='';$('fbt').textContent='';$('fy2').textContent='';$('fbt2').textContent='';$('fct2').textContent=f[0];$('fcd2').textContent=hint()?f[1]:'';
  hc.setAttribute('aria-label','Film '+nfilm+' : '+f[0]+(hint()?', de '+f[1]:''));
- $('fex').value='';$('fex').disabled=false;$('fact').classList.remove('off');
+ $('fex').value='';$('fex').disabled=false;$('fexok').hidden=true;$('fact').classList.remove('off');
  hud();render();
 }
 function mini(i){return '<i class="mc '+dec(i)+'" title="'+esc(F[i][0]+' ('+lab(i)+')')+'">'+(isD()?esc(lab(i)):F[i][2])+'</i>'}
@@ -1490,6 +1494,16 @@ var untilt=function(){var hc=$('fhc');hc.classList.remove('tilt');hc.style.trans
  hc.addEventListener('dragstart',function(e){e.preventDefault()});
 })();
 function fits(line,s,y){return (s===0||Y(line[s-1])<=y)&&(s===line.length||y<=Y(line[s]))}
+function exSlot(v,line,y){
+ if(isD()){var m=monthOf(v);if(m<1)return -1;return truePos(line,m===mon(y)?y:Math.floor(y/10000)*10000+m*100+15)}
+ var g=parseInt(v,10);if(!/^\d{4}$/.test(String(v).trim())||g<1880||g>2100)return -1;return truePos(line,g)}
+function exBind(inp,btn,go){
+ function sync(){btn.hidden=inp.disabled||exSlot(inp.value,[],isD()?20260101:0)<0}
+ function val(){if(inp.disabled)return;if(exSlot(inp.value,[],isD()?20260101:0)<0){var l=inp.closest('.fbonus');l.classList.remove('exno');void l.offsetWidth;l.classList.add('exno');return}inp.blur();go(inp.value.trim())}
+ inp.addEventListener('input',sync);
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();val()}});
+ btn.addEventListener('click',function(e){e.preventDefault();val()});
+ inp.exSync=sync}
 function truePos(line,y){for(var s=0;s<=line.length;s++)if(fits(line,s,y))return s;return line.length}
 function stamp(t,good){var v=$('fverdict');v.className='verdict';void v.offsetWidth;v.textContent=t;v.className='verdict on '+(good?'good':'bad')}
 // la carte retournée s'envole jusqu'à sa place sur la frise
@@ -1520,7 +1534,7 @@ function conMsg(){if(!CT)return;var w=$('ftwho');
  if(CT.i<0)w.innerHTML='Quelqu’un conteste&nbsp;? <span>'+CT.n+'</span>';
  else w.innerHTML='<span>'+esc(P[CT.i].name)+'</span> conteste<small>'+(CT.s<0?'Choisis une autre place sur la frise de '+esc(P[turn].name):'Verdict…')+'</small>'}
 function openCon(s){
- phase='con';sel=s;CT={i:-1,s:-1,n:3};$('ftrot').classList.add('conph');$('fhc').classList.remove('drg','idle');untilt();$('fex').disabled=true;$('fact').classList.add('off');
+ phase='con';sel=s;CT={i:-1,s:-1,n:3};$('ftrot').classList.add('conph');$('fhc').classList.remove('drg','idle');untilt();$('fex').disabled=true;$('fexok').hidden=true;$('fact').classList.add('off');
  render();seatsTT();sfx('pick');buzz(12);
  clearInterval(CTI);CTI=setInterval(function(){if(!CT||CT.i>=0){clearInterval(CTI);return}CT.n--;if(CT.n<=0){clearInterval(CTI);CT=null;seatsTT();reveal(sel);return}conMsg();sfx('pick')},1000);
 }
@@ -1536,7 +1550,7 @@ function reveal(s){
  var p=P[turn],line=p.line,y=Y(cur),ok=fits(line,s,y),guess=parseInt($('fex').value,10),exact=isD()?monthOf($('fex').value)===mon(y):guess===y;
  var cq=CT&&CT.i>=0&&CT.s>=0?P[CT.i]:null,cok=!!cq&&!ok&&fits(line,CT.s,y);if(!cq)CT=null;
  $('fhb').className='hc-b '+dec(cur);$('fy').innerHTML=labH(cur);$('fy2').innerHTML=labH(cur);$('fbt2').textContent=F[cur][0];$('fbd').textContent=F[cur][1];$('fbt').textContent=F[cur][0];$('fhc').classList.add('flip');
- $('fex').disabled=true;$('fact').classList.add('off');
+ $('fex').disabled=true;$('fexok').hidden=true;$('fact').classList.add('off');
  if(exact)p.tok++;
  G.push(ok?(exact?'s':'g'):'r');
  var pts=scorePts(p,ok,exact),cmb=p.combo;sfx('flip');
@@ -1564,6 +1578,7 @@ function reveal(s){
 }
 function monthOf(v){v=String(v).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g,'');if(!v)return -1;var n=parseInt(v,10);if(n>=1&&n<=12)return n;var N=['janv','fev','mars','avr','mai','juin','juil','aout','sept','oct','nov','dec'];for(var k=0;k<12;k++){if(v.indexOf(N[k])===0||(v.length>=3&&N[k].indexOf(v)===0))return k+1}if(v==='ju')return -1;return -1}
 $('fex').addEventListener('input',function(){if(!isD())this.value=this.value.replace(/\D/g,'').slice(0,4)});
+exBind($('fex'),$('fexok'),function(v){if(phase==='place')place(exSlot(v,P[turn].line,Y(cur)))});
 $('fpass').addEventListener('click',function(){var p=P[turn];if(p.tok<1||phase!=='place')return;p.tok--;nfilm--;draw()});
 function showTurn(first){
  if(TT){$('fverdict').className='verdict';draw();return}
@@ -1877,7 +1892,7 @@ function renderOn(){var r=ON.room,st=normSt(r&&r.st?JSON.parse(JSON.stringify(r.
  // sons, nouveau tour
  if(st.n!==ON.lastN){var prevN=ON.lastN;ON.lastN=st.n;
   if(ph==='reveal'&&res){if(res.cok)sfx(res.cu===me?'exact':'bad');else if(res.ok)sfx(res.ex?'exact':'ok',st.cmb[act]);else sfx('bad');buzz(res.ok?20:[30,40,30])}
-  else if(ph==='place'&&mine&&ON.lastTurnKey!==st.turn+':'+st.cur){ON.lastTurnKey=st.turn+':'+st.cur;sfx('pick');buzz(15);$('fonex').value=''}
+  else if(ph==='place'&&mine&&ON.lastTurnKey!==st.turn+':'+st.cur){ON.lastTurnKey=st.turn+':'+st.cur;sfx('pick');buzz(15);$('fonex').value='';$('fonexok').hidden=true}
   else if(ph==='con'&&!mine&&st.tok[me]>0)sfx('flip')}
  // fin
  if(ph==='end'||r.status==='end'){var ord=st.order.slice().sort(function(a,b){return st.lines[b].length-st.lines[a].length}),w=ord[0],W=ord.filter(function(u){return st.lines[u].length>=st.goal});if(!W.length)W=ord.filter(function(u){return st.lines[u].length===st.lines[w].length});
@@ -1890,6 +1905,8 @@ function renderOn(){var r=ON.room,st=normSt(r&&r.st?JSON.parse(JSON.stringify(r.
 }
 $('fonmine').addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(!b||b.disabled)return;var st=ON.room&&ON.room.st;if(!st||st.ph!=='place'||st.order[st.turn]!==ON.me)return;
  b.closest('.slot').classList.add('sel');[].forEach.call($('fonmine').querySelectorAll('button'),function(x){x.disabled=true});sfx('flip');sendAct({t:'place',s:+b.getAttribute('data-s'),y:$('fonex').value.trim()})});
+exBind($('fonex'),$('fonexok'),function(v){var st=ON.room&&ON.room.st;if(!st||st.ph!=='place'||st.order[st.turn]!==ON.me)return;
+ var s=exSlot(v,st.lines[ON.me]||[],F[st.cur][2]),b=$('fonmine').querySelector('button[data-s="'+s+'"]');if(b&&!b.disabled)b.click()});
 $('fonact').addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(!b||b.disabled)return;var st=ON.room&&ON.room.st;if(!st||st.ph!=='cpick'||!st.cs||st.cs.u!==ON.me)return;
  [].forEach.call($('fonact').querySelectorAll('button'),function(x){x.disabled=true});sendAct({t:'cpick',s:+b.getAttribute('data-s')})});
 $('foncon').addEventListener('click',function(e){if(!e.target.closest('#fonconb'))return;e.target.closest('#fonconb').disabled=true;sfx('pick');buzz([20,30,20]);sendAct({t:'con'})});
