@@ -1,5 +1,6 @@
 // Liste de toutes les critiques du site. Pour en ajouter une : une ligne de plus.
 const CRITIQUES = [
+    { titre: "Gentle Monster", cineaste: "Marie Kreutzer", sortie: "2027-01-13", accroche: "L’horreur a son étage", page: "critiques/gentle-monster.html", note: 3.5, pub: "2026-12-23", likes: 2 },
     { titre: "Ray Gunn", cineaste: "Brad Bird", sortie: "2026-12-18", accroche: "Un original rétif", page: "critiques/ray-gunn.html", note: 4, pub: "2026-12-22", likes: 16 },
     { titre: "Gagne ton ciel", cineaste: "Mathieu Denis", sortie: "2027-01-06", accroche: "Les fautes d’un seul homme", page: "critiques/gagne-ton-ciel.html", note: 3, pub: "2026-12-21", likes: 3 },
     { titre: "Le Chat chapeauté", cineaste: "Erica Rivinoja et Alessandro Carloni", sortie: "2026-12-09", accroche: "Un chat qui rend des comptes", page: "critiques/le-chat-chapeaute.html", note: 1, pub: "2026-12-21", likes: 0 },
