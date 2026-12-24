@@ -1,5 +1,6 @@
 // Liste de toutes les critiques du site. Pour en ajouter une : une ligne de plus.
 const CRITIQUES = [
+    { titre: "Las nuevas desventuras de Cliff Booth", cineaste: "David Fincher", sortie: "2026-12-23", accroche: "Todo se regatea", page: "critiques/cliff-booth.html", note: 4, pub: "2026-12-24", likes: 0 },
     { titre: "Gentle Monster", cineaste: "Marie Kreutzer", sortie: "2027-01-13", accroche: "El horror tiene su planta", page: "critiques/gentle-monster.html", note: 3.5, pub: "2026-12-23", likes: 2 },
     { titre: "Ray Gunn", cineaste: "Brad Bird", sortie: "2026-12-18", accroche: "Un original rebelde", page: "critiques/ray-gunn.html", note: 4, pub: "2026-12-22", likes: 16 },
     { titre: "Gagne ton ciel", cineaste: "Mathieu Denis", sortie: "2027-01-06", accroche: "Los errores de un solo hombre", page: "critiques/gagne-ton-ciel.html", note: 3, pub: "2026-12-21", likes: 3 },
