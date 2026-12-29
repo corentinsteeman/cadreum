@@ -22,8 +22,8 @@ function corps(id,k){const p=P(k),c=PK[id];return `<div style="position:absolute
 function pack(id,k,I,o){k=k||1;o=o||{};const p=P(k),c=PK[id];return `<div style="position:relative;flex:none;width:${p(300)};height:${p(480)}${o.ombre===0?'':`;filter:drop-shadow(0 ${p(22)} ${p(30)} rgba(0,0,0,.6))`}">${corps(id,k)}${sertis(p,true,c)}${sertis(p,false,c)}</div>`}
 /* le pack en deux morceaux, pour l'animation d'ouverture : bande du haut et corps au bord déchiré */
 function parts(id,k,I){const p=P(k),Y=68,b=[];for(let i=0;i<=20;i++)b.push((i*5)+'% '+p(Y+(i%2?2.6:-2.2)));const plein=pack(id,k,I,{ombre:0}),m=(poly,h)=>`<div style="position:absolute;inset:0;-webkit-clip-path:polygon(${poly});clip-path:polygon(${poly})">${h}</div>`;return {bas:m(b.join(',')+',100% 100%,0 100%',plein),haut:m('0 0,100% 0,'+b.slice().reverse().join(','),plein)}}
-/* une carte tirée : 85 % film, 12 % acteur, 3 % cinéaste. Le pack ne change que le nombre de tirages. */
-const TAUX={cineaste:.03,acteur:.12,film:.85};
+/* une carte tirée : 81 % film, 14 % acteur, 5 % cinéaste. Le pack ne change que le nombre de tirages. */
+const TAUX={cineaste:.05,acteur:.14,film:.81};
 const chance=(fam,n)=>(1-Math.pow(1-TAUX[fam],n))*100,moyenne=(fam,n)=>TAUX[fam]*n;
 const pc=v=>(v>=99.95?'100':v<10?v.toFixed(1).replace('.',K.vir||','):Math.round(v)+'')+(K.pct||' %');
 return {pack,parts,PK,TAUX,chance,moyenne,pc}};

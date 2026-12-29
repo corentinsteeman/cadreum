@@ -18,7 +18,7 @@
 html,body{height:auto;min-height:100%;overflow:visible}
 body{margin:0;background:var(--fond)!important;color:#fff;font:500 16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}
-h1,h2,h3,.vert,.loin,.barre b,td,#aide,.seg button,.paire b,.complet b{text-transform:uppercase}
+h1,h2,h3,.vert,.loin,td,#aide,.seg button,.paire b,.complet b{text-transform:uppercase}
 #aide small{text-transform:none}
 h1{font-size:28px}h2{font-size:24px}h3{font-size:19px}
 p{margin:0}
@@ -54,9 +54,7 @@ main.large{max-width:1180px}
 .bas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bas [aria-current]{color:#fff}.bas [aria-current] span{background:#26310a;color:var(--vert)}
 /* packs */
-.barre,.ligne,.avisech{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;padding:8px 14px 8px 16px;background:#1b1b1f;box-shadow:inset 0 0 0 1.5px #38383f;text-align:left}
-.barre span{font-weight:600;font-size:14.5px;color:#c9c9cf}
-.barre em{flex:none;font-style:normal;font-weight:700;font-size:14px;color:#c9c9cf}.barre b{flex:1;font:400 18.5px/1.25 Anton,Impact,sans-serif}
+.ligne,.avisech{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;padding:8px 14px 8px 16px;background:#1b1b1f;box-shadow:inset 0 0 0 1.5px #38383f;text-align:left}
 .avisech{margin-bottom:10px;background:#222c08;box-shadow:inset 0 0 0 1.5px var(--vert)}.avisech span{flex:1;font-size:15px;line-height:1.35}.avisech em{font-style:normal;font-weight:700;background:var(--vert);color:#0a0a0a;border-radius:12px;padding:8px 14px}
 .rayons{display:grid;gap:10px;margin-top:10px}
 .rayon{--u:1;--g:53px;position:relative;isolation:isolate;overflow:hidden;padding:calc(158px*var(--u) + 12px) 14px 18px;border-radius:24px;text-align:center;background:radial-gradient(90% 48% at 50% 30%,var(--f1),var(--f2))}
@@ -152,7 +150,7 @@ th,td{padding:12px 0;text-align:right;border-top:1px solid #29292d}
 thead th{border:0;padding:0 0 10px;font-weight:700;font-size:13.5px;line-height:1.25;vertical-align:bottom}
 th+th,td+td{padding-left:9px}
 th:first-child,td:first-child{text-align:left}
-td{font:400 21px/1.2 Anton,Impact,sans-serif}
+td{font:400 21px/1.2 Anton,Impact,sans-serif;white-space:nowrap}
 td:first-child{font-size:18.5px}
 td i{display:inline-block;width:22px;height:31px;border-radius:5px;margin-right:9px;vertical-align:middle}
 .bloc{margin-top:18px;padding:18px;border-radius:22px;background:var(--plan);display:grid;gap:10px}
@@ -200,7 +198,7 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 .complet{width:100%;border:0;border-radius:22px;padding:16px;text-align:center;background:radial-gradient(120% 130% at 50% 0,#7a5406,#241905 75%);box-shadow:inset 0 0 0 1.5px #d39a26;animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
 .complet b{display:block;font:400 24px/1.2 Anton,Impact,sans-serif;color:var(--or)}.complet span{display:block;font-weight:700;font-size:17px;line-height:1.35}.complet small{display:block;margin-top:3px;font-size:14.5px;color:#f1e3bd}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}
-/* carte en grand, thèmes, échanges */
+/* carte en grand, échanges */
 .haut{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:calc(12px + var(--sat)) 14px 12px;pointer-events:none}
 .haut button{pointer-events:auto}
 #fiche>div:last-child{max-width:1080px;margin:auto;padding:0 18px 60px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:26px 46px;align-items:start}
@@ -216,19 +214,13 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 .liees .cols{display:flex;flex-wrap:wrap;gap:8px}
 .liees .cols button{border:1px solid var(--trait);background:var(--plan);border-radius:12px;padding:9px 13px;font-weight:700;font-size:14.5px;min-height:44px}
 .act{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.act .gris{flex:1 1 200px}
-#theme>div:last-child,#ech>div:last-child{max-width:600px;margin:auto;padding:0 16px 50px;display:grid;gap:16px}
-#theme p,#ech p{color:#dcdce2}#theme label{display:block;font-weight:700;margin-bottom:8px}
-.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
-.tuiles button{border:0;padding:0;background:none;border-radius:16px;display:block}
-.tuiles svg{width:100%;height:auto;display:block}
-.tuiles [aria-pressed=true]{box-shadow:0 0 0 3px var(--fond),0 0 0 6px var(--vert)}
-.liste button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;border:0;border-top:1px solid #29292d;background:none;text-align:left;font-weight:700;font-size:15.5px;padding:8px 2px}
-.liste span{flex:none;color:var(--doux);font-weight:600;font-size:14px}
+#ech>div:last-child{max-width:600px;margin:auto;padding:0 16px 50px;display:grid;gap:16px}
+#ech p{color:#dcdce2}
 .paire{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}
 .paire b{display:block;font:400 21px/1.2 Anton,Impact,sans-serif;margin-bottom:10px}.paire svg.carte{width:100%;height:auto}.paire small{display:block;margin-top:8px;font-weight:600;font-size:14px;color:var(--doux)}
 .paire>i{position:absolute;left:50%;top:48%;z-index:2;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--vert);display:grid;place-items:center;box-shadow:0 0 0 6px var(--fond)}
 #avis{position:fixed;left:50%;bottom:calc(96px + var(--sab));transform:translateX(-50%);z-index:40;background:#fff;color:#0a0a0a;font-weight:700;font-size:15px;line-height:1.3;border-radius:16px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:max-content;max-width:min(420px,calc(100% - 32px));text-align:center}
-@media(max-width:384px){.jauge>span{font-size:12.5px}.jauge b{font-size:16.5px}.seg button{padding:0 11px;font-size:20px}}
+@media(max-width:384px){header h1{font-size:20px}.jauge>span{font-size:12.5px}.jauge b{font-size:16.5px}.seg button{padding:0 11px;font-size:20px}}
 @media(max-width:860px){#fiche>div:last-child{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:356px){.jauge>span{font-size:11.5px}.jauge b{font-size:15px}}
 @media(max-width:334px){.jauge>span{font-size:10px}.jauge b{font-size:13px}}
@@ -236,7 +228,7 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 @media(min-width:1020px){.rayon{--u:1;--g:53px}}
 @media(min-width:1020px) and (max-width:1139px){.jauge>span{font-size:12px}.jauge b{font-size:15.5px}}
 @media(min-width:1140px){.rayon{--u:1.14;--g:57px}}
-@media(min-width:620px) and (max-width:1019px){.rayon{--u:1.32}.jauge>span{font-size:15px}.jauge b{font-size:20px}.rayons,.barre,.ligne,.avisech{max-width:440px;margin-left:auto;margin-right:auto}}
+@media(min-width:620px) and (max-width:1019px){.rayon{--u:1.32}.jauge>span{font-size:15px}.jauge b{font-size:20px}.rayons,.ligne,.avisech{max-width:440px;margin-left:auto;margin-right:auto}}
 @media(min-width:620px){:root{--cw:118px}.grille{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.grille.page{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.tfs{grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:11px}.file button{width:128px}.periodes{gap:28px}}
 @media(min-width:1000px){.grille.page{grid-template-columns:repeat(10,minmax(0,1fr))}.file{flex-wrap:wrap;overflow:hidden;max-height:192px;margin:0;padding:0}}
 @media(min-width:1020px){main.large{padding-top:14px}.rayons{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}.tetea input{max-width:420px;margin-left:auto}}
@@ -257,7 +249,6 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 <div id="ouv" data-notr hidden><div id="lueur"></div><div id="scene"></div><button id="passer" type="button" data-m="Passer">Passer</button><p id="aide"></p><button id="suite" class="vert" type="button" hidden></button></div>
 <div id="cont" data-notr hidden><div></div></div>
 <dialog id="fiche" data-notr aria-label="La carte en grand"><div class="haut"><button class="gris" type="button" data-ferme data-m="Fermer">Fermer</button></div><div></div></dialog>
-<dialog id="theme" data-notr aria-label="Choisir un thème"><div class="haut"><button class="gris" type="button" data-ferme data-m="Fermer">Fermer</button></div><div></div></dialog>
 <dialog id="ech" data-notr aria-label="Échange de cartes"><div class="haut"><button class="gris" type="button" data-ferme data-m="Fermer">Fermer</button></div><div></div></dialog>
 <div id="avis" role="status" data-notr hidden></div>
 <script src="cartes/langue.js"></script>
