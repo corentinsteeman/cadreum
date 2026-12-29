@@ -33,7 +33,7 @@ button{cursor:pointer;touch-action:manipulation}
 .gris{border:1.5px solid #38383f;border-radius:16px;background:#1d1d21;font-weight:700;font-size:15.5px;padding:10px 16px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px}
 .px{display:inline-flex;align-items:center;gap:5px}.px.or{color:var(--or)}
 .lien{border:0;background:none;padding:10px 0;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
-.doux{color:var(--doux)}
+.doux{color:var(--doux)}.lien.doux{justify-self:start;font-weight:500;font-size:14.5px}
 .carte{overflow:visible}
 [hidden]{display:none!important}
 dialog{border:0;padding:0;background:var(--fond);color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;overflow-y:auto;overscroll-behavior:contain}
@@ -221,7 +221,7 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 <div id="avis" role="status" data-notr hidden></div>
 <script src="cartes/langue.js"></script>
 <script>/* les quelques mots écrits dans la page elle-même */(function(){var T=CARTES_LANGUE.t;if(CARTES_LANGUE.l==='fr')return;[].forEach.call(document.querySelectorAll('[data-m]'),function(e){e.textContent=T(e.getAttribute('data-m'))});[].forEach.call(document.querySelectorAll('[aria-label]'),function(e){e.setAttribute('aria-label',T(e.getAttribute('aria-label')))})})();</script>
-<script src="app.js"></script><script src="canal.js"></script><script src="compte.js"></script>
+<script src="app.js"></script><script src="canal.js"></script><script src="compte.js"></script><script src="signal.js" defer></script>
 <script src="cartes/carte.js"></script><script src="cartes/dessin.js"></script><script src="cartes/packs.js"></script><script src="cartes/ouverture.js"></script>
 <script>document.getElementById('piece').innerHTML=PC.piece(25)</script>
 <script src="cartes/cartes.js"></script>
