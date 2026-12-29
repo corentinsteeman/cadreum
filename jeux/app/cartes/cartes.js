@@ -215,7 +215,7 @@ function ferme() { $('cont').hidden = true; $('ouv').hidden = true; $('scene').t
 const libre = () => $('ouv').hidden && $('cont').hidden && !document.querySelector('dialog[open]');
 
 /* ————— les écrans ————— */
-let vue = ['packs'], onglet = 'col', lot = null;
+let vue = ['packs'], onglet = 'f', lot = null;
 const MAT = { cineaste: { nom: T('Cinéaste'), f: 'linear-gradient(100deg,#b87a14 0%,#ffe58c 20%,#d6951a 40%,#fff6cf 58%,#dba636 78%,#ffdf73 100%)', c: '#ffd95e' }, acteur: { nom: T('Acteur'), f: 'linear-gradient(100deg,#b9b4d8 0%,#ffffff 24%,#a9bfe8 48%,#f6d3ea 72%,#c9c4ea 100%)', c: '#e3e0f6' }, film: { nom: T('Film'), f: '#ffd60a', c: '#ffd60a' } };
 const piece = (s) => PC.piece(s);
 let affiche = 0;
@@ -282,7 +282,6 @@ function vPacks() {
 }
 /* album */
 const FL = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`, FLG = FL('M15 5l-7 7 7 7'), FLD = FL('M9 5l7 7-7 7');
-const ligne = (x) => { const n = trouves(x.l), t = x.l.length; return `<div class="serie"><button class="h" type="button" data-k="${esc(x.k)}"><b>${esc(nomCol(x))}</b><span>${nf(n)} / ${nf(t)}</span>${FLD}</button><span class="fil"><i style="width:${(n / t * 100).toFixed(1)}%"></i></span>${ruban(x)}</div>`; };
 const dedans = (c, page) => `${a(c) ? recto(c) : manque(c, page)}${qte(c) > 1 ? `<span class="x2">×${qte(c)}</span>` : ''}`;
 const case_ = (c, leg, page) => `<button type="button" data-c="${c}">${dedans(c, page)}${leg ? `<span class="legende">${esc(nomDe(c))}</span>` : ''}</button>`;
 /* ————— les rangées : les cartes défilent du doigt, avec le pack à gagner au bout de chaque série.
@@ -309,25 +308,25 @@ function veille() {
   if (!oeil) oeil = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { oeil.unobserve(e.target); remplit(e.target); } }), { rootMargin: '700px 0px' });
   $('vue').querySelectorAll('.rub,.lazy').forEach((el) => { if (FAITS.has(el)) return; const q = el.getBoundingClientRect(); if (q.top < innerHeight + 60 && q.bottom > -60) remplit(el); else oeil.observe(el); });
 }
-function coule(l, f, pas) { const z = $('coule'); let i = 0; const suite = () => { const n = l.slice(i, i + pas); if (!n.length) return false; i += pas; z.insertAdjacentHTML('beforeend', n.map(f).join('')); if (f === ligne) veille(); return true; }; suite(); lot = suite; guette(); }
+function coule(l, f, pas) { const z = $('coule'); let i = 0; const suite = () => { const n = l.slice(i, i + pas); if (!n.length) return false; i += pas; z.insertAdjacentHTML('beforeend', n.map(f).join('')); return true; }; suite(); lot = suite; guette(); }
 const guette = () => { while (lot && $('coule') && $('coule').getBoundingClientRect().bottom < innerHeight + 900) if (!lot()) { lot = null; break; } };
 addEventListener('scroll', guette, { passive: true });
 let INDEX = null; const cherche = (q) => { if (!INDEX) INDEX = Array.from({ length: nC }, (_, c) => ' ' + plat(nomDe(c) + (c < nF && F[c][9] ? ' ' + F[c][9] : ''))); const m = plat(q).split(' ').filter(Boolean); if (!m.length) return []; const l = []; for (let c = 0; c < nC; c++) if (m.every((x) => INDEX[c].includes(' ' + x))) l.push(c); return l.sort((x, y) => a(y) - a(x) || renom(y) - renom(x)).slice(0, 120); };
 let mot = '';
 function vAlbum() {
-  const tous = [...Q.keys()], nb = { f: 0, a: 0, c: 0 }, db = doubles(); tous.forEach((c) => nb[fam(c)]++); if (onglet === 'd' && !db.length) onglet = 'col';
+  const tous = [...Q.keys()], nb = { f: 0, a: 0, c: 0 }, db = doubles(); tous.forEach((c) => nb[fam(c)]++); if (onglet === 'd' && !db.length) onglet = 'f';
   if (!tous.length) { $('vue').innerHTML = `<div class="vide"><h2>${T('Ton album est vide')}</h2><p class="doux">${T('Ouvre un premier pack pour le commencer.')}</p><button class="vert" type="button" data-va="packs">${T('Voir les packs')}</button></div>`; return; }
-  const O_ = [['col', T('Collections')], ['f', T('Films') + ' ' + nf(nb.f)], ['c', T('Cinéastes') + ' ' + nf(nb.c)], ['a', T('Acteurs') + ' ' + nf(nb.a)]].concat(db.length ? [['d', T('Doubles') + ' ' + nf(db.length)]] : []);
+  const O_ = [['f', T('Films') + ' ' + nf(nb.f)], ['c', T('Cinéastes') + ' ' + nf(nb.c)], ['a', T('Acteurs') + ' ' + nf(nb.a)]].concat(db.length ? [['d', T('Doubles') + ' ' + nf(db.length)]] : []);
   $('vue').innerHTML = `<div class="tetea"><p class="doux"><b>${pl(tous.length, '{0} carte', '{0} cartes')}</b> ${T('sur {0}', nf(nC))}</p><input id="rech" type="search" placeholder="${esc(T('Chercher une carte'))}" aria-label="${esc(T('Chercher une carte'))}" autocomplete="off" value="${esc(mot)}"></div><div class="onglets" id="ong">${O_.map(([k, t]) => `<button type="button" data-onglet="${k}" aria-pressed="${k === onglet}">${t}</button>`).join('')}</div><div id="corps"></div>`;
+  const o = $('ong'); o.scrollLeft += o.querySelector('[aria-pressed=true]').getBoundingClientRect().right + 16 - o.getBoundingClientRect().right; /* l'onglet choisi reste visible */
   const corps = () => {
     lot = null; $('ong').hidden = !!mot; const z = $('corps');
     if (mot) { const l = cherche(mot); z.innerHTML = l.length ? '<div id="coule" class="grille"></div>' : `<p class="rien">${T('Aucune carte de ce nom.')}</p>`; if (l.length) coule(l, (c) => case_(c, 1), 36); return; }
-    if (onglet === 'col') { z.innerHTML = '<div id="coule" class="series"></div>'; const l = COLS.filter((x) => x.t !== 'pg').concat(tous.filter((c) => fam(c) === 'c').map(filmo)).map((x) => { const n = trouves(x.l), y = grande(x) ? x.f.pages[avance(x.f)] : x.l; return { x, n, z: n === x.l.length ? 1 : trouves(y) / y.length }; }).filter((r) => r.n || r.x.tete !== undefined).sort((p, q) => q.z - p.z || q.n - p.n).map((r) => r.x); coule(l, ligne, 8); return; }
     if (onglet === 'f') return vFilms(z, tous);
     const l = onglet === 'd' ? db.sort((x, y) => rang(y) - rang(x) || qte(y) - qte(x)) : tous.filter((c) => fam(c) === onglet).reverse();
     if (!l.length) { z.innerHTML = `<p class="rien">${T(onglet === 'c' ? 'Aucun cinéaste pour l’instant : 3 cartes sur 100 en sont un.' : 'Rien ici pour l’instant.')}</p>`; return; }
     z.innerHTML = `${onglet === 'd' ? `<div class="vente"><p>${T('Un double s’échange avec un ami ou se revend.')}</p><button class="gris" type="button" id="revt">${T('Tout revendre')}<span class="px or">+${nf(prixDoubles(l))} ${piece(19)}</span></button></div>` : ''}<div id="coule" class="grille"></div>`;
-    coule(l, (c) => case_(c), 36); if ($('revt')) $('revt').onclick = () => { const n = revend(doubles()); avis(T('+{0} points', nf(n))); onglet = 'col'; montre(); };
+    coule(l, (c) => case_(c), 36); if ($('revt')) $('revt').onclick = () => { const n = revend(doubles()); avis(T('+{0} points', nf(n))); onglet = 'f'; montre(); };
   };
   corps(); let tr = 0; $('rech').oninput = () => { clearTimeout(tr); tr = setTimeout(() => { mot = $('rech') ? $('rech').value.trim() : ''; corps(); }, 160); };
 }
@@ -360,7 +359,7 @@ function vAide() {
 <div class="bloc or"><h3>${T('Une Séance offerte chaque jour')}</h3><p>${T('Les points se gagnent en jouant, jamais avec de l’argent. Ils comptent aussi pour ton niveau, qui ne baisse pas quand tu achètes un pack.')}</p><button class="vert" type="button" data-hub="">${T('Jouer')}</button></div>
 <h2 class="esp">${T('Tes chances')}</h2><table><thead><tr><th class="doux">${T('Chance d’en avoir<br>au moins un')}</th>${K3.map((k) => `<th>${PACKS.PK[k].titre.replace('-', '-<wbr>')}<br>${T('{0} cartes', PACKS.PK[k].n)}</th>`).join('')}</tr></thead><tbody>${['cineaste', 'acteur', 'film'].map((f) => `<tr><td style="color:${MAT[f].c}"><i style="background:${MAT[f].f}"></i>${MAT[f].nom}</td>${K3.map((k) => `<td>${PACKS.pc(PACKS.chance(f, PACKS.PK[k].n))}</td>`).join('')}</tr>`).join('')}</tbody></table>
 <div class="bloc"><h3>${T('Pour chaque carte tirée')}</h3><div class="part" aria-hidden="true">${['film', 'acteur', 'cineaste'].map((f) => `<i style="width:${TX[f] * 100}%;background:${MAT[f].f}"></i>`).join('')}</div><div class="sous">${['film', 'acteur', 'cineaste'].map((f) => `<span style="color:${MAT[f].c}">${MAT[f].nom} ${Math.round(TX[f] * 100)}${W.pct}</span>`).join('')}</div><p>${T('Les chances sont les mêmes dans les trois packs : un pack plus cher contient simplement plus de cartes. Un film sur deux est tiré parmi les {0} plus connus.', nf(PAR.connus.length))}</p></div>
-<div class="bloc"><h3>${T('Les collections')}</h3><p>${T('Un film d’Hollywood se range chez son studio, les autres dans leur pays. Les grandes familles se remplissent par séries d’une vingtaine de cartes.')}</p><p>${T('Il y a aussi les sagas, les genres et les filmographies. Complète une série ou une collection et tu gagnes un pack : une Séance de 3 à 5 cartes, une Avant-première de 6 à 14, un Tapis rouge à partir de 15.')}</p><p>${T('Pour viser juste, choisis un thème, ou une période de ton album : un film sur quatre en viendra, et ce sera toujours une carte qui te manque.')}</p></div>
+<div class="bloc"><h3>${T('Les collections')}</h3><p>${T('Un film d’Hollywood se range chez son studio, les autres dans leur pays. Les grandes familles se remplissent par séries d’une vingtaine de cartes.')}</p><p>${T('Il y a aussi les sagas, les genres et les filmographies, à retrouver en touchant une carte. Complète une série ou une collection et tu gagnes un pack : une Séance de 3 à 5 cartes, une Avant-première de 6 à 14, un Tapis rouge à partir de 15.')}</p><p>${T('Pour viser juste, choisis un thème, ou une période de ton album : un film sur quatre en viendra, et ce sera toujours une carte qui te manque.')}</p></div>
 <div class="bloc"><h3>${T('Les doubles')}</h3><p>${T('Un double s’échange avec un ami, un film contre un film, un acteur contre un acteur, un cinéaste contre un cinéaste. Il peut aussi se revendre.')}</p></div>
 ${t ? `<div class="bloc"><h3>${T('Tes tirages jusqu’ici')}</h3><dl><dt>${T('Films')}</dt><dd>${nf(tir[0])} (${pc(tir[0])})</dd><dt>${T('Acteurs')}</dt><dd>${nf(tir[1])} (${pc(tir[1])})</dd><dt>${T('Cinéastes')}</dt><dd>${nf(tir[2])} (${pc(tir[2])})</dd>${K3.map((k, i) => op[i] ? `<dt>${PACKS.PK[k].titre}</dt><dd>${nf(op[i])}</dd>` : '').join('')}<dt>${T('Points dépensés')}</dt><dd>${nf(num('pc-dep'))}</dd></dl></div>` : ''}`;
 }
