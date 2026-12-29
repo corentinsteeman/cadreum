@@ -238,14 +238,47 @@ function boutonPack(k) {
   if (m) return `<button class="vert" type="button" data-pack="${k}">${T('Acheter')} ${nf(p)} ${piece(21)}</button>`;
   return `<button class="loin" type="button" data-pack="${k}" style="--p:${(pts / p * 100).toFixed(1)}%"><span>${T('Encore {0}', nf(p - pts))} ${piece(18)}</span></button>`;
 }
+/* ————— la vitrine : derrière chaque paquet, des stars de l'album, les acteurs à gauche et les cinéastes à droite.
+   Six et six par jour : une pour la Séance, deux pour l'Avant-première, trois pour le Tapis rouge. Chaque ligne est une journée. ————— */
+const VITRINE = [[
+  'Alain Delon|Meryl Streep|Al Pacino|Audrey Hepburn|Robert De Niro|Marilyn Monroe',
+  'Marlon Brando|Isabelle Huppert|Tom Hanks|Sophia Loren|Brad Pitt|Zendaya',
+  'Jeanne Moreau|Leonardo DiCaprio|Catherine Deneuve|Sean Connery|Scarlett Johansson|Jean Gabin',
+  'Jack Nicholson|Natalie Portman|Toshirō Mifune|Grace Kelly|Louis de Funès|Marion Cotillard',
+  'Romy Schneider|Jean-Paul Belmondo|Kate Winslet|James Dean|Penélope Cruz|Denzel Washington',
+  'Bruce Lee|Elizabeth Taylor|Keanu Reeves|Isabelle Adjani|Timothée Chalamet|Cate Blanchett',
+  'Juliette Binoche|Humphrey Bogart|Emma Stone|Jackie Chan|Ingrid Bergman|Marcello Mastroianni',
+  'Sigourney Weaver|Harrison Ford|Uma Thurman|Greta Garbo|Morgan Freeman|Judy Garland'], [
+  'Charlie Chaplin|Jane Campion|David Lynch|Jacques Tati|Ingmar Bergman|Christopher Nolan',
+  'Hayao Miyazaki|Orson Welles|Pedro Almodóvar|Jean Renoir|Kathryn Bigelow|François Truffaut',
+  'David Fincher|Greta Gerwig|John Ford|Spike Lee|Jacques Demy|Wong Kar-wai',
+  'Jean-Luc Godard|Chantal Akerman|Ridley Scott|Bong Joon-ho|Sofia Coppola|Guillermo del Toro',
+  'Andreï Tarkovski|Fritz Lang|Peter Jackson|Céline Sciamma|James Cameron|Luchino Visconti',
+  'Alfred Hitchcock|Stanley Kubrick|Quentin Tarantino|Sergio Leone|Martin Scorsese|Federico Fellini',
+  'Steven Spielberg|Agnès Varda|Akira Kurosawa|Billy Wilder|Tim Burton|Francis Ford Coppola']];
+const EVENTAIL = { seance: [21], avant: [27, 11], tapis: [34, 22, 9.5] };
+let stars = null, ouverte = false;
+function distribution() {
+  const d = new Date(), j = Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); if (stars && stars.j === j) return stars;
+  const n = new Map(); P.forEach((x, i) => n.set(x[0] + nomDe(nF + i), nF + i));
+  const [a, c] = VITRINE.map((l, q) => l[j % l.length].split('|').map((x) => n.get((q ? 0 : 1) + x))); let i = 0; stars = { j };
+  for (const k in EVENTAIL) { const g = EVENTAIL[k], m = g.length; stars[k] = g.map((r, z) => [a[i + z], -r]).concat(g.map((r, z) => [c[i + z], g[m - 1 - z]])).filter((x) => x[0]); i += m; }
+  return stars;
+}
+const eventail = (k) => `<div class="ev${ouverte ? '' : ' plie'}" aria-hidden="true">${distribution()[k].map(([c, r]) => `<i style="--r:${r}deg">${recto(c)}</i>`).join('')}</div>`;
+/* au premier affichage, l'éventail s'ouvre dès que les lettrages de ces cartes sont là */
+function deploie() {
+  if (ouverte || !document.querySelector('.ev.plie')) return; const va = () => { ouverte = true; document.querySelectorAll('.ev.plie').forEach((e) => e.classList.remove('plie')); };
+  requestAnimationFrame(() => requestAnimationFrame(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(va, va)));
+}
 function vPacks() {
   const th = theme(), jl = jourLibre();
   $('vue').innerHTML = `${ECH.map((e) => `<button type="button" class="avisech" data-ech="${esc(e.id)}"><span><b>${esc(e.fromName || T('Un ami'))}</b> ${T('te propose un échange')}</span><em>${T('Voir')}</em></button>`).join('')}<button class="barre" type="button" id="versth"><span>${T('Mon thème')}</span><b>${th ? esc(nomCol(th)) : T('Tout le cinéma')}</b>${th ? `<em>${nf(trouves(th.l))} / ${nf(th.l.length)}</em>` : ''}<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="rayons">${['seance', 'avant', 'tapis'].map((k) => { const p = PACKS.PK[k]; return `<section class="rayon" style="background:radial-gradient(110% 120% at 20% 42%,${p.fond2},${p.fond} 64%);box-shadow:inset 0 0 0 1.5px ${p.or ? 'rgba(255,214,110,.75)' : 'rgba(255,255,255,.2)'}"><div class="p">${PACKS.pack(k, .35, 0)}</div><div class="i"><div class="t"><h2>${p.titre}</h2><span>${T('{0} cartes', p.n)}</span></div><small>${T('Chance d’en avoir au moins un')}</small>${jauge('cineaste', p.n)}${jauge('acteur', p.n)}${boutonPack(k)}</div></section>`; }).join('')}</div>
+<div class="rayons">${['seance', 'avant', 'tapis'].map((k) => { const p = PACKS.PK[k]; return `<section class="rayon" aria-label="${esc(p.titre)}, ${T('{0} cartes', p.n)}" style="--f1:${p.fond2};--f2:${p.fond};--l:${p.or ? 'rgba(255,214,110,.75)' : 'rgba(255,255,255,.2)'}">${eventail(k)}<div class="p">${PACKS.pack(k, 92 / 300, 0)}</div><div class="ch">${jauge('acteur', p.n)}${jauge('cineaste', p.n)}</div><small>${T('Chance d’en avoir au moins un')}</small>${boutonPack(k)}</section>`; }).join('')}</div>
 <p class="sousp">${jl ? '' : T('Ta prochaine Séance offerte arrive demain.')}</p>
 <button class="ligne" type="button" data-va="aide"><span>${T('Toutes les chances, et comment gagner des points')}</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="ligne" type="button" id="vite" role="switch" aria-checked="${vite()}"><span>${T('Ouverture rapide')}<small>${T('La carte sort juste après la déchirure')}</small></span><i class="sw"></i></button>`;
-  $('versth').onclick = themes; $('vite').onclick = () => { const v = !vite(); ls('pc-cartes-vite', v ? '1' : '0'); $('vite').setAttribute('aria-checked', String(v)); };
+  deploie(); $('versth').onclick = themes; $('vite').onclick = () => { const v = !vite(); ls('pc-cartes-vite', v ? '1' : '0'); $('vite').setAttribute('aria-checked', String(v)); };
 }
 /* album */
 const FL = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`, FLG = FL('M15 5l-7 7 7 7'), FLD = FL('M9 5l7 7-7 7');
