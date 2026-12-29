@@ -25,15 +25,22 @@ function objet(c, plein) {
   return { q: p[0] ? 'a' : 'c', role: L.role[p[0]][p[10]], p: p[2], n: p[3], g: L.g[p[4]], y: p[5], c: L.c[p[6]] || '', pays: LF.c[p[6]] || '', vie: W.vie(p[7], p[10]), num: p[12], an: [F[p[11][0]][1], F[p[11][p[11].length - 1]][1]], av2: p[13] >= 0 ? G[p[13]] : '', pr: p[0] ? [] : D.palmares(p[11].flatMap((k) => (F[k][10] || []).map((x) => L.pc[x]))), total: p[11].length, f: l.map((k, j) => [t[j], F[k][1], plein || a(k) ? 1 : 0]) };
 }
 const dessine = (o, k) => o.q === 'f' ? D.film(o, k) : o.q === 'a' ? D.acteur(o, k) : D.cineaste(o, k), recto = (c, k, plein) => dessine(objet(c, plein), k || .5);
-/* une carte manquante : son numéro dans l'album, son année et son studio ou son pays ailleurs */
-const manque = (c, page) => { const f = c < nF, x = f && maFamille(c), gros = !f ? '?' : page ? nf(x.i) : String(F[c][1]), bas = !f ? D.mots().num + ' ' + P[c - nF][12] : page ? String(F[c][1]) : x.n.toLocaleUpperCase('fr'); return `<svg viewBox="0 0 300 440" role="img" aria-label="${esc(f ? T('Carte manquante : {0}, {1} sur {2}', x.nom, nf(x.i), nf(x.t)) : T('Carte manquante, n° {0}', P[c - nF][12]))}" style="display:block"><path d="${D.ticket(4, 14, 11, 336)}" fill="#131316" stroke="#4a4a52" stroke-width="3" stroke-dasharray="9 8"/><path d="M20 336H280" stroke="#4a4a52" stroke-width="3" stroke-dasharray="9 8"/><text x="150" y="212" text-anchor="middle" ${C.css('anton')} font-size="${gros.length > 3 ? 78 : 100}" fill="#8f8f99">${gros}</text><text x="150" y="${f && !page ? 399 : 402}" text-anchor="middle" ${C.css('anton')} font-size="${Math.min(38, 252 / C.mes('anton', bas).av).toFixed(1)}" fill="#8f8f99">${esc(bas)}</text></svg>`; };
+/* une carte manquante : son titre en gris, son numéro, son année (dans sa famille) ou son studio et son pays (ailleurs) */
+const manque = (c, page) => {
+  const f = c < nF, x = f && maFamille(c), t = nomDe(c).toLocaleUpperCase('fr'), bas = !f ? D.mots().num + ' ' + P[c - nF][12] : page ? String(F[c][1]) : x.n.toLocaleUpperCase('fr'), an = C.css('anton'), g = '#92929c'; let k = 0, l;
+  /* composé d'un seul corps ; au-delà de sept mots, coupé au fil des lignes */
+  if (C.mots(t).length < 8) { const u = C.uni(t, 'anton', 244, 226, { max: 46, lignes: 5, lh: 1.18 }); k = u.s[0]; l = u.l; }
+  else for (const z of [36, 31, 26, 21]) { l = D.lignes(t, 'anton', k = z, 244, z > 21 ? 0 : 9); if (l.length * z * 1.18 <= 232 && l.every((x) => C.mes('anton', x).av * z <= 246)) break; }
+  const y = 194 - (l.length * k * 1.18) / 2 + k * 1.02;
+  return `<svg viewBox="0 0 300 440" role="img" aria-label="${esc(f ? T('Carte manquante : {0}, {1}, {2} sur {3}', nomDe(c), x.nom, nf(x.i), nf(x.t)) : T('Carte manquante : {0}', nomDe(c)))}" style="display:block"><path d="${D.ticket(4, 14, 11, 336)}" fill="#141417" stroke="#4a4a52" stroke-width="3" stroke-dasharray="9 8"/><path d="M20 336H280" stroke="#4a4a52" stroke-width="3" stroke-dasharray="9 8"/>${f ? `<text x="278" y="49" text-anchor="end" ${an} font-size="29" fill="${g}">${nf(x.i)}<tspan ${C.css('archivo8')} font-size="19"> / ${nf(x.t)}</tspan></text>` : ''}${l.map((z, i) => `<text x="150" y="${(y + i * k * 1.18).toFixed(1)}" text-anchor="middle" ${an} font-size="${k.toFixed(1)}" fill="${g}">${esc(z)}</text>`).join('')}<text x="150" y="${page && f ? 402 : 400}" text-anchor="middle" ${an} font-size="${Math.min(page && f ? 38 : 34, 252 / C.mes('anton', bas).av).toFixed(1)}" fill="${g}">${esc(bas)}</text></svg>`;
+};
 function verso(c) {
   const o = objet(c), li = (l, s) => l.map((x) => s[x]).join(', ');
   if (c < nF) { const f = F[c], la = li(f[14] || [], L.l); o.fiche = [[T('Réalisation'), noms(f[3]).join(', '), 2], [T('Scénario'), noms(f[13]).join(', '), 2], [T('D’après'), LG_FR ? f[17] || '' : ''], [T('Avec'), noms(f[4]).join(', '), 4], [T('Musique'), noms(f[11]).join(', '), 2], [T('Image'), noms(f[12]).join(', '), 2], [T('Pays'), li(f[5], L.c), 2], [T((f[14] || []).length > 1 ? 'Langues' : 'Langue'), la.replace(/^./, (x) => x.toUpperCase()), 2], [T('Durée'), f[6] ? D.duree(f[6]) : ''], [T('Entrées'), f[15] ? T('{0} en France', nf(f[15])) : ''], [T('Palmarès'), li(f[10] || [], L.p), 4], [T('Saga'), li(f[16] || [], L.s), 2]]; o.cols = colsDe(c).filter((x) => !grande(x)).sort((x, y) => !!y.f - !!x.f || x.l.length - y.l.length).slice(0, 5).map((x) => [x.n, trouves(x.l) + ' / ' + nf(x.l.length)]); return D.verso(o, 1); }
   const p = P[c - nF]; o.fiche = choix(p[11], 16).map((k) => [String(F[k][1]), titre(k), 1]); o.tit = T('Repères'); o.cols = [[T('Du premier au dernier film'), o.an[0] === o.an[1] ? o.an[0] + '' : o.an.join('-')], [T('Genre principal'), D.mots().genre(o.g)]].concat(o.av2 ? [[T(p[0] ? 'Souvent chez' : 'Souvent avec'), o.av2]] : []).concat(o.pr.length ? [[T('Prix de ses films'), o.pr.slice(0, 2).join(', ')]] : []); return D.verso(o, 1);
 }
 /* ————— les familles : un film d'Hollywood rejoint son studio, les autres leur pays. Un grand nom se découpe en périodes,
-   et une famille nombreuse en pages de 20 cartes ; un reste de moins de 10 cartes finit la dernière page. ————— */
+   et une famille nombreuse en séries de 20 cartes ; un reste de moins de 10 cartes finit la dernière série. ————— */
 const PAGE = 20, code = (s) => plat(s).replace(/ /g, '-');
 let FA = [], PLACE = [], NOMS = new Map();
 function familles() {
@@ -57,7 +64,7 @@ function monte() {
   const M = new Map(), aj = (t, id, n, c) => { const k = t + '.' + id; let x = M.get(k); if (!x) M.set(k, x = { k, n, t, l: [] }); x.l.push(c); };
   const ps = LF.pp.map((x) => x && code(x)), ss = LF.s.map(code), ts = LF.t.map(code), cs = LF.c.map(code);
   F.forEach((f, i) => { const g = L.g[f[2]], vus = new Set(); (f[10] || []).forEach((x) => { if (ps[x] && !vus.has(ps[x])) { vus.add(ps[x]); aj('p', ps[x], L.pp[x], i); } }); (f[18] || []).forEach((x) => aj('t', ts[x], L.t[x], i)); (f[16] || []).forEach((x) => aj('s', ss[x], L.s[x], i)); f[5].forEach((x) => aj('c', cs[x], L.c[x], i)); if (W.genres[g]) aj('h', g, W.genres[g], i); const d = Math.floor(f[1] / 10) * 10; if (d >= 1920) aj('d', d, T('Les années {0}', d), i); });
-  const e = FA.flatMap((x) => [{ k: x.k, n: x.nom, t: 'e', l: x.l, f: x }].concat(x.pages.length < 2 ? [] : x.pages.map((l, p) => ({ k: x.k + '.' + (p + 1), n: T('{0}, page {1}', x.nom, p + 1), t: 'pg', l, f: x, p }))));
+  const e = FA.flatMap((x) => [{ k: x.k, n: x.nom, t: 'e', l: x.l, f: x }].concat(x.pages.length < 2 ? [] : x.pages.map((l, p) => ({ k: x.k + '.' + (p + 1), n: T('{0}, cartes {1} à {2}', x.nom, nf(p * PAGE + 1), nf(p * PAGE + l.length)), t: 'pg', l, f: x, p }))));
   return e.concat([...M.values()].filter((x) => x.l.length >= MINI[x.t]));
 }
 let DE = null, PARCLE = null;
@@ -69,11 +76,11 @@ const nomCol = (x) => x.t === 'q' ? W.films(x.n) : x.n;
 const RECOMP = (n) => n >= 15 ? 'tapis' : n >= 6 ? 'avant' : 'seance';
 
 /* ————— ce que le joueur possède ————— */
-let R = new Map(), Q = new Map(), FINI = new Set(), brut = '', tSync = 0;            // R : clé → [reçues, parties] ; Q : carte → combien il en a
+let R = new Map(), Q = new Map(), FINI = new Set(), brut = '', tSync = 0, vers = 0, versF = 0;            // R : clé → [reçues, parties] ; Q : carte → combien il en a
 const a = (c) => Q.has(c), qte = (c) => Q.get(c) || 0, trouves = (l) => { let n = 0; for (const c of l) if (Q.has(c)) n++; return n; };
 function lit() { brut = ls('pc-cartes') || ''; const o = PCCol.lire(brut); R = o.c; FINI = o.k; Q = new Map(); R.forEach((v, k) => { const c = deCle(k), n = v[0] - v[1]; if (c >= 0 && n > 0) Q.set(c, n); }); }
 function ecrit() {
-  brut = PCCol.texte(R, FINI); ls('pc-cartes', brut); let ci = 0; Q.forEach((n, c) => { if (c >= nF && !P[c - nF][0]) ci++; });
+  vers++; brut = PCCol.texte(R, FINI); ls('pc-cartes', brut); let ci = 0; Q.forEach((n, c) => { if (c >= nF && !P[c - nF][0]) ci++; });
   [['n', Q.size], ['c', ci], ['f', FINI.size]].forEach(([k, n]) => { if (n > num('pc-cartes-' + k)) ls('pc-cartes-' + k, String(n)); });
   clearTimeout(tSync); if (self.PCAcct && PCAcct.me()) tSync = setTimeout(synchro, 2500);
 }
@@ -87,12 +94,12 @@ const jourLibre = () => ls('pc-cartes-jour') !== PC.day(), cadeaux = (k) => Math
 const moyen = (k) => k === 'seance' && jourLibre() ? 'jour' : cadeaux(k) ? 'cadeau' : PC.pts() >= PACKS.PK[k].prix ? 'points' : '';
 
 /* ————— le tirage : 85 % de films, 12 % d'acteurs, 3 % de cinéastes. Un film sur quatre vient du thème choisi, un sur deux des plus connus.
-   Le thème donne toujours une carte qui manque : sans cela, une page de 20 films demanderait 17 Tapis rouges au lieu de 5 ————— */
+   Le thème donne toujours une carte qui manque : sans cela, une série de 20 films demanderait 17 Tapis rouges au lieu de 5 ————— */
 const pris1 = (l) => l[Math.floor(Math.random() * l.length)];
-/* un thème complet ne donnerait plus que des doubles : une page terminée passe la main à la page la plus avancée de sa famille, sinon on revient à tout le cinéma */
-const theme = () => { const x = collection(ls('pc-cartes-theme')); if (!x || !x.l.every(a)) return x; const s = x.t === 'pg' && !x.f.l.every(a) ? collection(x.f.k + '.' + (avance(x.f) + 1)) : null; ls('pc-cartes-theme', s ? s.k : ''); return s; };
+/* un thème complet ne donnerait plus que des doubles : on revient alors à tout le cinéma. Une grande famille se remplit série après série */
+const theme = () => { let x = collection(ls('pc-cartes-theme')); if (x && x.t === 'pg') ls('pc-cartes-theme', (x = collection(x.f.k)).k); if (!x || !x.l.every(a)) return x; ls('pc-cartes-theme', ''); return null; };
 function tire(k) {
-  const n = PACKS.PK[k].n, th = theme(), l = new Set(), TX = PACKS.TAUX, m = th ? th.l.filter((c) => !a(c)) : [], vise = () => { const r = m.filter((c) => !l.has(c)); return pris1(r.length ? r : PAR.f); };
+  const n = PACKS.PK[k].n, th = theme(), l = new Set(), TX = PACKS.TAUX, libres = (z) => z.filter((c) => !a(c) && !l.has(c)), vise = () => { const s = th.f ? libres(th.f.pages[avance(th.f)]) : [], r = s.length ? s : libres(th.l); return pris1(r.length ? r : PAR.f); };
   while (l.size < n) { const x = Math.random(); l.add(x < TX.cineaste ? pris1(PAR.c) : x < TX.cineaste + TX.acteur ? pris1(PAR.a) : th && Math.random() < .25 ? vise() : Math.random() < .5 ? pris1(PAR.connus) : pris1(PAR.f)); }
   return [...l];
 }
@@ -133,7 +140,7 @@ function achete(k) {
   const m = moyen(k), pk = PACKS.PK[k]; if (!m && !force) { avis(pl(pk.prix - PC.pts(), 'Encore {0} point pour ce pack.', 'Encore {0} points pour ce pack.')); return; }
   const avant = new Set(Q.keys()), l = force || tire(k); force = null;
   if (m === 'jour') ls('pc-cartes-jour', PC.day()); else if (m === 'cadeau') plus('pc-cadu-' + k, 1); else if (m === 'points') plus('pc-dep', pk.prix);
-  l.forEach(prend); plus('pc-packs-' + k, 1); ['f', 'a', 'c'].forEach((x) => { const n = l.filter((c) => fam(c) === x).length; if (n) plus('pc-tir-' + x, n); });
+  l.forEach(prend); PLACES.clear(); plus('pc-packs-' + k, 1); ['f', 'a', 'c'].forEach((x) => { const n = l.filter((c) => fam(c) === x).length; if (n) plus('pc-tir-' + x, n); });
   const gagnes = recompense(l); ecrit(); bourse(true); track('pack-' + k + (m === 'points' ? '' : '-offert'));
   const d = mise(k, l, avant), s = OUV.ouverture(d); SON.reveil();
   document.documentElement.style.overflow = 'hidden'; $('cont').hidden = true;
@@ -197,7 +204,7 @@ function bilan(o) {
   const l = [...V.values()].map((x) => { const n = trouves(x.l), t = x.l.length, av = x.l.filter((c) => o.avant.has(c)).length; return { x, a: n, n: t, av, z: n ? n / t + (x.t === 'q' ? .04 : 0) : -t / 1e4 }; }).filter((r) => (r.a > r.av || r.x.t === 'q') && r.a < r.n).sort((x, y) => y.z - x.z).slice(0, 3);
   const g = o.gagnes.slice().sort((x, y) => x.x.l.length - y.x.l.length).slice(0, 3), dessine_ = () => {
     const m = moyen(k), rv = prixDoubles(db), kg = ['tapis', 'avant', 'seance'].find((q) => o.gagnes.some((y) => y.k === q) && cadeaux(q));
-    $('pied').innerHTML = `${g.map(({ x, k: q }) => `<button type="button" class="complet" data-k="${esc(x.k)}"><b>${T(x.t === 'pg' ? 'Page terminée' : 'Collection complète')}</b><span>${esc(nomCol(x))}</span><small>${T('Tu gagnes {0}.', UNPACK(q))}</small></button>`).join('')}${l.length ? `<div class="avance"><h3>${T(l.some((r) => r.a) ? 'Tes collections avancent' : 'Nouvelles collections à remplir')}</h3>${l.map((r) => `<button type="button" data-k="${esc(r.x.k)}"><span><b>${esc(nomCol(r.x))}</b><b>${nf(r.a)} / ${nf(r.n)}</b></span><i class="fil"><i style="width:${(r.av / r.n * 100).toFixed(1)}%" data-l="${(r.a / r.n * 100).toFixed(1)}"></i></i></button>`).join('')}</div>` : ''}${kg ? `<button class="vert" type="button" id="gagne">${T('Ouvrir le pack gagné')}</button>` : ''}${m ? `<button class="${kg ? 'gris' : 'vert'}" type="button" id="encore">${T(k === 'tapis' ? 'En ouvrir un autre' : 'En ouvrir une autre')}${m === 'points' ? `<span class="px">${nf(PACKS.PK[k].prix)} ${piece(21)}</span>` : ''}</button>` : ''}${rv ? `<button class="gris" type="button" id="rev">${T(db.length > 1 ? 'Revendre mes doubles' : 'Revendre mon double')}<span class="px or">+${nf(rv)} ${piece(19)}</span></button>` : ''}<button class="${m || kg ? 'gris' : 'vert'}" type="button" id="range">${T('Ranger mes cartes')}</button>`;
+    $('pied').innerHTML = `${g.map(({ x, k: q }) => `<button type="button" class="complet" data-k="${esc(x.k)}"><b>${T(x.t === 'pg' ? 'Série complète' : 'Collection complète')}</b><span>${esc(nomCol(x))}</span><small>${T('Tu gagnes {0}.', UNPACK(q))}</small></button>`).join('')}${l.length ? `<div class="avance"><h3>${T(l.some((r) => r.a) ? 'Tes collections avancent' : 'Nouvelles collections à remplir')}</h3>${l.map((r) => `<button type="button" data-k="${esc(r.x.k)}"><span><b>${esc(nomCol(r.x))}</b><b>${nf(r.a)} / ${nf(r.n)}</b></span><i class="fil"><i style="width:${(r.av / r.n * 100).toFixed(1)}%" data-l="${(r.a / r.n * 100).toFixed(1)}"></i></i></button>`).join('')}</div>` : ''}${kg ? `<button class="vert" type="button" id="gagne">${T('Ouvrir le pack gagné')}</button>` : ''}${m ? `<button class="${kg ? 'gris' : 'vert'}" type="button" id="encore">${T(k === 'tapis' ? 'En ouvrir un autre' : 'En ouvrir une autre')}${m === 'points' ? `<span class="px">${nf(PACKS.PK[k].prix)} ${piece(21)}</span>` : ''}</button>` : ''}${rv ? `<button class="gris" type="button" id="rev">${T(db.length > 1 ? 'Revendre mes doubles' : 'Revendre mon double')}<span class="px or">+${nf(rv)} ${piece(19)}</span></button>` : ''}<button class="${m || kg ? 'gris' : 'vert'}" type="button" id="range">${T('Ranger mes cartes')}</button>`;
     requestAnimationFrame(() => requestAnimationFrame(() => $('pied').querySelectorAll('[data-l]').forEach((e) => { e.style.width = e.dataset.l + '%'; })));
     if ($('encore')) $('encore').onclick = () => achete(k); if ($('gagne')) $('gagne').onclick = () => achete(kg); $('range').onclick = () => { ferme(); va('album'); };
     if ($('rev')) $('rev').onclick = () => { const n = revend(db); avis(T('+{0} points', nf(n))); $('cont').querySelectorAll('.x2').forEach((e) => e.remove()); dessine_(); };
@@ -213,12 +220,15 @@ const MAT = { cineaste: { nom: T('Cinéaste'), f: 'linear-gradient(100deg,#b87a1
 const piece = (s) => PC.piece(s);
 let affiche = 0;
 function bourse(anime) { const n = PC.pts(), b = $('sous'); if (!b) return; if (!anime || calme || n === affiche) { affiche = n; b.textContent = nf(n); return; } const d = affiche, t0 = performance.now(); affiche = n; const pas = (t) => { const x = Math.min(1, (t - t0) / 600); b.textContent = nf(Math.round(d + (n - d) * x)); if (x < 1 && affiche === n) requestAnimationFrame(pas); }; requestAnimationFrame(pas); }
-function va(...v) { vue = v; try { sessionStorage.setItem('pc-cartes-vue', JSON.stringify(v)); } catch { /* rien */ } montre(); scrollTo(0, 0); }
+const HAUT = new Map();                                                                // où l'on était dans chaque écran
+function va(...v) { if (pret) HAUT.set(JSON.stringify(vue), scrollY); vue = v; try { sessionStorage.setItem('pc-cartes-vue', JSON.stringify(v)); } catch { /* rien */ } montre(); if ($('ici')) $('ici').scrollIntoView(); else scrollTo(0, 0); veille(); }
+/* revenir en arrière retrouve l'endroit qu'on avait quitté */
+const remonte = (...v) => { const y = HAUT.get(JSON.stringify(v)) || 0; va(...v); while (lot && document.documentElement.scrollHeight < y + innerHeight) if (!lot()) lot = null; scrollTo(0, y); veille(); };
 function montre() {
   if (!pret) return; const [v, x] = vue, c = v === 'collection' && collection(x), g = v === 'famille' && NOMS.get(x), racine = v === 'packs' || v === 'album';
   $('seg').hidden = !racine; $('retour').hidden = racine; $('titre').hidden = racine; $('titre').textContent = c ? c.f ? c.f.n : nomCol(c) : g ? g.n : v === 'aide' ? T('Comment ça marche') : '';
   document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.va === v)));
-  $('vue').className = v === 'aide' ? '' : 'large'; lot = null; bourse(); ({ packs: vPacks, album: vAlbum, collection: () => vCollection(c), famille: () => vFamille(g), aide: vAide }[v] || vPacks)();
+  $('vue').className = v === 'aide' ? '' : 'large'; lot = null; if (oeil) oeil.disconnect(); oeil = null; bourse(); ({ packs: vPacks, album: vAlbum, collection: () => vCollection(c), famille: () => vFamille(g), aide: vAide }[v] || vPacks)(); veille();
 }
 const jauge = (f, n) => { const v = PACKS.chance(f, n); return `<span class="jauge"><span>${MAT[f].nom}<b>${PACKS.pc(v)}</b></span><i style="--v:${Math.max(2.5, v).toFixed(1)}%;--c:${MAT[f].f}"></i></span>`; };
 function boutonPack(k) {
@@ -239,9 +249,34 @@ function vPacks() {
 }
 /* album */
 const FL = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`, FLG = FL('M15 5l-7 7 7 7'), FLD = FL('M9 5l7 7-7 7');
-const ligne = (x) => { const n = x.l.length, eu = x.l.filter(a), m = (x.tete !== undefined ? [x.tete] : []).concat(eu.slice(-3)).slice(0, 3), pas = x.l.filter((c) => !a(c)); while (m.length < 4 && pas.length) m.push(-1 - pas.shift()); return `<button class="serie" type="button" data-k="${esc(x.k)}"><span class="h"><b>${esc(nomCol(x))}</b><span>${nf(eu.length)} / ${nf(n)}</span></span><span class="fil"><i style="width:${(eu.length / n * 100).toFixed(1)}%"></i></span><span class="quatre">${m.map((c) => c < 0 ? manque(-1 - c, x.f) : recto(c)).join('')}</span></button>`; };
-const case_ = (c, leg, page) => `<button type="button" data-c="${c}">${a(c) ? recto(c) : manque(c, page)}${qte(c) > 1 ? `<span class="x2">×${qte(c)}</span>` : ''}${leg ? `<span class="legende">${esc(nomDe(c))}</span>` : ''}</button>`;
-function coule(l, f, pas) { const z = $('coule'); let i = 0; const suite = () => { const n = l.slice(i, i + pas); if (!n.length) return false; i += pas; z.insertAdjacentHTML('beforeend', n.map(f).join('')); return true; }; suite(); lot = suite; guette(); }
+const ligne = (x) => { const n = trouves(x.l), t = x.l.length; return `<div class="serie"><button class="h" type="button" data-k="${esc(x.k)}"><b>${esc(nomCol(x))}</b><span>${nf(n)} / ${nf(t)}</span>${FLD}</button><span class="fil"><i style="width:${(n / t * 100).toFixed(1)}%"></i></span>${ruban(x)}</div>`; };
+const dedans = (c, page) => `${a(c) ? recto(c) : manque(c, page)}${qte(c) > 1 ? `<span class="x2">×${qte(c)}</span>` : ''}`;
+const case_ = (c, leg, page) => `<button type="button" data-c="${c}">${dedans(c, page)}${leg ? `<span class="legende">${esc(nomDe(c))}</span>` : ''}</button>`;
+/* ————— les rangées : les cartes défilent du doigt, avec le pack à gagner au bout de chaque série.
+   On ne dessine que ce qui approche de l'écran : la France des années 2000 compte 518 cartes. ————— */
+const lots = (x) => x.f && x.t === 'e' ? x.f.pages : [x.l], PLACES = new Map(), FAITS = new WeakSet();
+const pochette = (k) => `<img src="cartes/pack-${k}-${W.l}.webp" width="204" height="327" alt="" decoding="async">`;
+const prime = (l, de, x) => { const n = trouves(l), t = l.length, k = RECOMP(t), ok = n === t && !(x.t === 'q' && !a(x.tete)), dit = ok ? T('Tu as déjà gagné ce pack.') : lots(x).length > 1 ? T('Réunis les cartes {0} à {1} pour gagner {2}.', nf(de), nf(de + t - 1), UNPACK(k)) : T(x.t === 'q' && !a(x.tete) ? 'Trouve sa carte et tous ses films pour gagner {0}.' : 'Réunis toutes ces cartes pour gagner {0}.', UNPACK(k)); return `<button type="button" class="prime${ok ? ' ok' : ''}" data-dit="${esc(dit)}" aria-label="${esc(dit)}" style="--v:${(n / t * 100).toFixed(1)}%">${pochette(k)}<b>${ok ? T('Gagné') : nf(n) + ' / ' + nf(t)}</b></button>`; };
+const ruban = (x) => `<div class="rubb"><button type="button" class="fl g" data-fl="-1" aria-label="${T('Cartes précédentes')}" disabled>${FLG}</button><div class="rub" data-r="${esc(x.k)}"></div><button type="button" class="fl d" data-fl="1" aria-label="${T('Cartes suivantes')}">${FLD}</button></div>`;
+function tend(el) {
+  if (FAITS.has(el)) return; FAITS.add(el); const x = collection(el.dataset.r); if (!x) return;
+  const S = x.t === 'q' ? [x.tete] : [], L_ = lots(x), deb = []; let de = 1; L_.forEach((l) => { deb.push(S.length); S.push(...l); if (l.length >= 3) S.push(prime(l, de, x)); de += l.length; });
+  el.innerHTML = S.map((c) => typeof c === 'number' ? `<button type="button" data-c="${c}"></button>` : c).join('');
+  const B = el.children, pas = B.length > 1 ? B[1].offsetLeft - B[0].offsetLeft : 1, vus = new Set(), [g, d] = [el.previousElementSibling, el.nextElementSibling]; let im = 0;
+  const peint = () => { im = 0; const z = el.scrollLeft, l = el.clientWidth, n = Math.min(S.length, Math.ceil((z + l + 320) / pas)); for (let i = Math.max(0, Math.floor((z - 320) / pas)); i < n; i++) if (!vus.has(i)) { vus.add(i); if (typeof S[i] === 'number') B[i].innerHTML = dedans(S[i], x.f); } PLACES.set(x.k, z); g.disabled = z < 4; d.disabled = z + l > el.scrollWidth - 4; };
+  /* la rangée s'ouvre sur la première carte trouvée de la série la plus avancée, avec un bout de la carte d'avant */
+  let z = PLACES.get(x.k); if (z === undefined) { const p = L_.length > 1 ? avance(x.f) : 0, i = L_[p].findIndex(a); z = i > 0 || p > 0 && i === 0 ? (deb[p] + i) * pas - 40 : 0; }
+  if (z) el.scrollLeft = z; peint(); el.addEventListener('scroll', () => { if (!im) im = requestAnimationFrame(peint); }, { passive: true });
+}
+/* une série en entier, dans la vue d'une période */
+function plein(el) { if (FAITS.has(el)) return; FAITS.add(el); [...el.children].forEach((b) => { b.innerHTML = dedans(+b.dataset.c, 1); }); }
+let oeil = null;
+const remplit = (el) => el.classList.contains('rub') ? tend(el) : plein(el);
+function veille() {
+  if (!oeil) oeil = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { oeil.unobserve(e.target); remplit(e.target); } }), { rootMargin: '700px 0px' });
+  $('vue').querySelectorAll('.rub,.lazy').forEach((el) => { if (FAITS.has(el)) return; const q = el.getBoundingClientRect(); if (q.top < innerHeight + 60 && q.bottom > -60) remplit(el); else oeil.observe(el); });
+}
+function coule(l, f, pas) { const z = $('coule'); let i = 0; const suite = () => { const n = l.slice(i, i + pas); if (!n.length) return false; i += pas; z.insertAdjacentHTML('beforeend', n.map(f).join('')); if (f === ligne) veille(); return true; }; suite(); lot = suite; guette(); }
 const guette = () => { while (lot && $('coule') && $('coule').getBoundingClientRect().bottom < innerHeight + 900) if (!lot()) { lot = null; break; } };
 addEventListener('scroll', guette, { passive: true });
 let INDEX = null; const cherche = (q) => { if (!INDEX) INDEX = Array.from({ length: nC }, (_, c) => ' ' + plat(nomDe(c) + (c < nF && F[c][9] ? ' ' + F[c][9] : ''))); const m = plat(q).split(' ').filter(Boolean); if (!m.length) return []; const l = []; for (let c = 0; c < nC; c++) if (m.every((x) => INDEX[c].includes(' ' + x))) l.push(c); return l.sort((x, y) => a(y) - a(x) || renom(y) - renom(x)).slice(0, 120); };
@@ -254,7 +289,7 @@ function vAlbum() {
   const corps = () => {
     lot = null; $('ong').hidden = !!mot; const z = $('corps');
     if (mot) { const l = cherche(mot); z.innerHTML = l.length ? '<div id="coule" class="grille"></div>' : `<p class="rien">${T('Aucune carte de ce nom.')}</p>`; if (l.length) coule(l, (c) => case_(c, 1), 36); return; }
-    if (onglet === 'col') { z.innerHTML = '<div id="coule" class="series"></div>'; const l = COLS.filter((x) => !grande(x)).concat(tous.filter((c) => fam(c) === 'c').map(filmo)).map((x) => ({ x, n: trouves(x.l) })).filter((r) => r.n || r.x.tete !== undefined).sort((p, q) => q.n / q.x.l.length - p.n / p.x.l.length || q.n - p.n).map((r) => r.x); coule(l, ligne, 8); return; }
+    if (onglet === 'col') { z.innerHTML = '<div id="coule" class="series"></div>'; const l = COLS.filter((x) => x.t !== 'pg').concat(tous.filter((c) => fam(c) === 'c').map(filmo)).map((x) => { const n = trouves(x.l), y = grande(x) ? x.f.pages[avance(x.f)] : x.l; return { x, n, z: n === x.l.length ? 1 : trouves(y) / y.length }; }).filter((r) => r.n || r.x.tete !== undefined).sort((p, q) => q.z - p.z || q.n - p.n).map((r) => r.x); coule(l, ligne, 8); return; }
     if (onglet === 'f') return vFilms(z, tous);
     const l = onglet === 'd' ? db.sort((x, y) => rang(y) - rang(x) || qte(y) - qte(x)) : tous.filter((c) => fam(c) === onglet).reverse();
     if (!l.length) { z.innerHTML = `<p class="rien">${T(onglet === 'c' ? 'Aucun cinéaste pour l’instant : 3 cartes sur 100 en sont un.' : 'Rien ici pour l’instant.')}</p>`; return; }
@@ -264,24 +299,24 @@ function vAlbum() {
   corps(); let tr = 0; $('rech').oninput = () => { clearTimeout(tr); tr = setTimeout(() => { mot = $('rech') ? $('rech').value.trim() : ''; corps(); }, 160); };
 }
 /* l'onglet Films : l'index de l'album, les studios puis les pays, ceux qu'on a commencés d'abord */
-const seule = (g) => g.f.length === 1 && g.f[0].pages.length === 1;
+const seule = (g) => g.f.length === 1;
 const tuileF = (g, n) => { const e = D.encres(g.fr); return `<button type="button" class="tf${n ? '' : ' non'}" data-g="${g.c}" style="--a:${e[0]};--b:${e[1]}"><b>${esc(g.n)}</b><span>${nf(n)} / ${nf(g.l.length)}</span><i style="--v:${(n / g.l.length * 100).toFixed(1)}%"></i></button>`; };
 function vFilms(z, tous) {
   const der = tous.filter((c) => c < nF).reverse().slice(0, 12), G2 = [...NOMS.values()].map((g) => ({ g, n: trouves(g.l) })).sort((x, y) => y.n - x.n || (x.g.fr === 'Indépendants') - (y.g.fr === 'Indépendants') || x.g.n.localeCompare(y.g.n, W.nl));
   z.innerHTML = `${der.length ? `<h2 class="esp">${T('Derniers films reçus')}</h2><div class="file">${der.map((c) => case_(c)).join('')}</div>` : ''}${[[1, 'Les studios d’Hollywood'], [0, 'Les pays']].map(([st, t]) => { const l = G2.filter((x) => !!x.g.st === !!st); return `<h2 class="esp">${T(t)}<small>${T('{0} sur {1}', nf(l.filter((x) => x.n).length), nf(l.length))}</small></h2><div class="tfs">${l.map((x) => tuileF(x.g, x.n)).join('')}</div>`; }).join('')}`;
 }
-/* un studio ou un pays : ses périodes, et leurs pages qui se remplissent */
+/* un studio ou un pays : ses périodes, chacune avec sa rangée de cartes à faire défiler */
 function vFamille(g) {
-  if (!g) return va('album'); const e = D.encres(g.fr), n = trouves(g.l), cl = D.clair(e);
-  $('vue').innerHTML = `<div class="tetec"><p class="doux">${T(g.st ? 'Studio' : 'Pays')}</p><p class="gros">${nf(n)} / ${nf(g.l.length)}</p></div><div class="fil"><i style="width:${(n / g.l.length * 100).toFixed(1)}%"></i></div><p class="sousc">${T('Chaque page terminée rapporte un pack.')}</p><div class="periodes" style="--a:${e[0]};--b:${e[1]};--c:${cl}">${g.f.map((x) => { const m = trouves(x.l), P2 = x.pages; return `<section><button type="button" class="per" data-k="${x.k}${P2.length > 1 ? '.' + (avance(x) + 1) : ''}"><b>${esc(x.lab)}</b><span>${nf(m)} / ${nf(x.l.length)}</span></button>${P2.length > 1 ? `<div class="pgs">${P2.map((l, p) => { const q = trouves(l); return `<button type="button" data-k="${x.k}.${p + 1}" class="${q === l.length ? 'plein' : q ? '' : 'non'}" style="--v:${(q / l.length * 100).toFixed(0)}%" aria-label="${T('Page {0}, {1} sur {2}', p + 1, q, l.length)}">${p + 1}</button>`; }).join('')}</div>` : ''}</section>`; }).join('')}</div>`;
+  if (!g) return va('album'); const e = D.encres(g.fr), n = trouves(g.l);
+  $('vue').innerHTML = `<div class="tetec"><p class="doux">${T(g.st ? 'Studio' : 'Pays')}</p><p class="gros">${nf(n)} / ${nf(g.l.length)}</p></div><div class="fil"><i style="width:${(n / g.l.length * 100).toFixed(1)}%"></i></div><p class="sousc">${T('Réunis toutes les cartes placées avant un pack pour le gagner.')}</p><div class="periodes" style="--a:${e[0]};--b:${e[1]};--c:${D.clair(e)}">${g.f.map((x) => `<section><button type="button" class="per" data-k="${x.k}"><b>${esc(x.lab)}</b><span>${nf(trouves(x.l))} / ${nf(x.l.length)}</span>${FLD}</button>${ruban(collection(x.k))}</section>`).join('')}</div>`;
 }
-/* la page à ouvrir d'abord : la plus avancée qui n'est pas finie */
+/* la série à montrer d'abord : la plus avancée qui n'est pas finie */
 const avance = (x) => { let b = 0, v = -1; x.pages.forEach((l, p) => { const n = trouves(l) / l.length; if (n < 1 && n > v) { v = n; b = p; } }); return b; };
-function vCollection(x) {
-  if (!x) return va('album'); if (grande(x)) return va('famille', x.f.c); const n = trouves(x.l), t = x.l.length, q = x.t === 'q', f = x.f, pg = x.t === 'pg', th = ls('pc-cartes-theme') === x.k, fini = n === t, np = pg ? f.pages.length : 1;
-  const pas = (p, m, d) => p < 0 || p >= np ? '<span></span>' : `<button class="gris" type="button" data-k="${f.k}.${p + 1}">${d < 0 ? FLG : ''}${T(m)}${d > 0 ? FLD : ''}</button>`;
-  $('vue').innerHTML = `<div class="tetec"><p class="doux">${f ? np > 1 ? T('{0}, page {1} sur {2}', f.lab, x.p + 1, np) : f.lab : T(FAM_COL[x.t])}</p><p class="gros">${nf(n)} / ${nf(t)}</p></div><div class="fil"><i style="width:${(n / t * 100).toFixed(1)}%"></i></div><p class="sousc">${t >= 3 ? fini ? T(pg ? 'Page terminée.' : 'Collection complète.') : T(q && !a(x.tete) ? 'Trouve sa carte et tous ses films pour gagner {0}.' : pg ? 'Termine la page pour gagner {0}.' : 'Complète-la pour gagner {0}.', UNPACK(RECOMP(t))) : ''}</p>${q || fini && !th ? '' : `<button class="lien" type="button" id="prends">${T(th ? 'C’est ton thème. Revenir à tout le cinéma' : 'En faire mon thème')}</button>`}<div id="coule" class="grille${f ? ' page' : ''}"></div>${pg ? `<div class="pager">${pas(x.p - 1, 'Page précédente', -1)}${pas(x.p + 1, 'Page suivante', 1)}</div>` : ''}`;
-  coule((q ? [x.tete] : []).concat(x.l), (c) => case_(c, 0, f), 48);
+/* une collection ; une période se déroule d'un seul tenant, série après série */
+function vCollection(x0) {
+  if (!x0) return va('album'); const x = x0.t === 'pg' ? collection(x0.f.k) : x0, n = trouves(x.l), t = x.l.length, q = x.t === 'q', f = x.f, L_ = lots(x), S = L_.length > 1, th = ls('pc-cartes-theme') === x.k, fini = n === t;
+  $('vue').innerHTML = `<div class="tetec"><p class="doux">${f ? f.lab : T(FAM_COL[x.t])}</p><p class="gros">${nf(n)} / ${nf(t)}</p></div><div class="fil"><i style="width:${(n / t * 100).toFixed(1)}%"></i></div><p class="sousc">${t >= 3 ? fini ? T('Collection complète.') : S ? T('Chaque série complète rapporte un pack.') : T(q && !a(x.tete) ? 'Trouve sa carte et tous ses films pour gagner {0}.' : 'Complète-la pour gagner {0}.', UNPACK(RECOMP(t))) : ''}</p>${q || fini && !th ? '' : `<button class="lien" type="button" id="prends">${T(th ? 'C’est ton thème. Revenir à tout le cinéma' : 'En faire mon thème')}</button>`}${S ? L_.map((l, p) => { const m = trouves(l); return `<section class="lot"${x0.p === p && p ? ' id="ici"' : ''}><div class="lott${m === l.length ? ' ok' : ''}"><h2>${T('Cartes {0} à {1}', nf(p * PAGE + 1), nf(p * PAGE + l.length))}</h2><span>${nf(m)} / ${nf(l.length)}</span>${pochette(RECOMP(l.length))}</div><div class="grille page lazy">${l.map((c) => `<button type="button" data-c="${c}"></button>`).join('')}</div></section>`; }).join('') : `<div id="coule" class="grille${f ? ' page' : ''}"></div>`}`;
+  if (!S) coule((q ? [x.tete] : []).concat(x.l), (c) => case_(c, 0, f), 48);
   if ($('prends')) $('prends').onclick = () => { ls('pc-cartes-theme', th ? '' : x.k); avis(T(th ? 'Les films viennent de tout le cinéma.' : 'Un film sur quatre viendra de ce thème.')); montre(); };
 }
 /* tout ce qu'il faut savoir : gagner des points, les chances, les doubles, les collections */
@@ -292,7 +327,7 @@ function vAide() {
 <div class="bloc or"><h3>${T('Une Séance offerte chaque jour')}</h3><p>${T('Les points se gagnent en jouant, jamais avec de l’argent. Ils comptent aussi pour ton niveau, qui ne baisse pas quand tu achètes un pack.')}</p><button class="vert" type="button" data-hub="">${T('Jouer')}</button></div>
 <h2 class="esp">${T('Tes chances')}</h2><table><thead><tr><th class="doux">${T('Chance d’en avoir<br>au moins un')}</th>${K3.map((k) => `<th>${PACKS.PK[k].titre.replace('-', '-<wbr>')}<br>${T('{0} cartes', PACKS.PK[k].n)}</th>`).join('')}</tr></thead><tbody>${['cineaste', 'acteur', 'film'].map((f) => `<tr><td style="color:${MAT[f].c}"><i style="background:${MAT[f].f}"></i>${MAT[f].nom}</td>${K3.map((k) => `<td>${PACKS.pc(PACKS.chance(f, PACKS.PK[k].n))}</td>`).join('')}</tr>`).join('')}</tbody></table>
 <div class="bloc"><h3>${T('Pour chaque carte tirée')}</h3><div class="part" aria-hidden="true">${['film', 'acteur', 'cineaste'].map((f) => `<i style="width:${TX[f] * 100}%;background:${MAT[f].f}"></i>`).join('')}</div><div class="sous">${['film', 'acteur', 'cineaste'].map((f) => `<span style="color:${MAT[f].c}">${MAT[f].nom} ${Math.round(TX[f] * 100)}${W.pct}</span>`).join('')}</div><p>${T('Les chances sont les mêmes dans les trois packs : un pack plus cher contient simplement plus de cartes. Un film sur deux est tiré parmi les {0} plus connus.', nf(PAR.connus.length))}</p></div>
-<div class="bloc"><h3>${T('Les collections')}</h3><p>${T('Un film d’Hollywood se range chez son studio, les autres dans leur pays. Les grandes familles se remplissent par pages d’une vingtaine de cartes.')}</p><p>${T('Il y a aussi les sagas, les genres et les filmographies. Termine une page ou une collection et tu gagnes un pack : une Séance de 3 à 5 cartes, une Avant-première de 6 à 14, un Tapis rouge à partir de 15.')}</p><p>${T('Pour viser juste, choisis un thème, ou une page de ton album : un film sur quatre en viendra, et ce sera toujours une carte qui te manque.')}</p></div>
+<div class="bloc"><h3>${T('Les collections')}</h3><p>${T('Un film d’Hollywood se range chez son studio, les autres dans leur pays. Les grandes familles se remplissent par séries d’une vingtaine de cartes.')}</p><p>${T('Il y a aussi les sagas, les genres et les filmographies. Complète une série ou une collection et tu gagnes un pack : une Séance de 3 à 5 cartes, une Avant-première de 6 à 14, un Tapis rouge à partir de 15.')}</p><p>${T('Pour viser juste, choisis un thème, ou une période de ton album : un film sur quatre en viendra, et ce sera toujours une carte qui te manque.')}</p></div>
 <div class="bloc"><h3>${T('Les doubles')}</h3><p>${T('Un double s’échange avec un ami, un film contre un film, un acteur contre un acteur, un cinéaste contre un cinéaste. Il peut aussi se revendre.')}</p></div>
 ${t ? `<div class="bloc"><h3>${T('Tes tirages jusqu’ici')}</h3><dl><dt>${T('Films')}</dt><dd>${nf(tir[0])} (${pc(tir[0])})</dd><dt>${T('Acteurs')}</dt><dd>${nf(tir[1])} (${pc(tir[1])})</dd><dt>${T('Cinéastes')}</dt><dd>${nf(tir[2])} (${pc(tir[2])})</dd>${K3.map((k, i) => op[i] ? `<dt>${PACKS.PK[k].titre}</dt><dd>${nf(op[i])}</dd>` : '').join('')}<dt>${T('Points dépensés')}</dt><dd>${nf(num('pc-dep'))}</dd></dl></div>` : ''}`;
 }
@@ -315,9 +350,9 @@ function ouvre(c) {
   /* le signalement s'ouvre avec le nom de la carte déjà rempli */
   $('erreur').onclick = () => { try { sessionStorage.setItem('pc-sig-q-cartes', JSON.stringify([{ s: (film ? 'Film' : p0(c) ? 'Acteur' : 'Cinéaste') + ' n° ' + (film ? c + 1 : P[c - nF][12]) + ' : ' + nomDe(c) + (film ? ' (' + F[c][1] + '), ' + famDe(c).nom : ''), t: Date.now(), m: 'Cartes' }])); } catch { /* rien */ } $('fiche').close(); self.PC_SIGNAL?.open(); };
   if ($('vend')) { $('vend').onclick = () => { rend(c, 1); plus('pc-rev', REV[fam(c)]); ecrit(); bourse(true); SON.rare(2); avis(T('+{0} points', REV[fam(c)])); ouvre(c); }; $('troc').onclick = () => echange(c); }
-  if (!$('fiche').open) $('fiche').showModal(); $('fiche').scrollTop = 0;
+  if (!$('fiche').open) { versF = vers; $('fiche').showModal(); } $('fiche').scrollTop = 0;
 }
-$('fiche').addEventListener('close', () => { if (libre() && (vue[0] === 'album' || vue[0] === 'collection' || vue[0] === 'famille')) { const y = scrollY; montre(); scrollTo(0, y); } });
+$('fiche').addEventListener('close', () => { if (vers !== versF && libre() && (vue[0] === 'album' || vue[0] === 'collection' || vue[0] === 'famille')) { const y = scrollY; montre(); scrollTo(0, y); } });
 
 /* ————— les échanges entre amis : un film contre un film, un acteur contre un acteur, un cinéaste contre un cinéaste ————— */
 let ECH = []; const JOURS2 = 2 * 864e5;
@@ -365,13 +400,15 @@ document.addEventListener('click', (e) => {
   if (b = q('[data-ech]')) { const x = ECH.find((y) => y.id === b.dataset.ech); return x && recu(x); }
   if (b = q('[data-onglet]')) { onglet = b.dataset.onglet; return montre(); }
   if (b = q('[data-th]')) { ls('pc-cartes-theme', b.dataset.th); $('theme').close(); return montre(); }
+  if (b = q('[data-fl]')) { const z = b.parentNode.querySelector('.rub'); return z.scrollBy({ left: +b.dataset.fl * z.clientWidth * .8, behavior: calme ? 'auto' : 'smooth' }); }
+  if (b = q('[data-dit]')) return avis(b.dataset.dit);
   if (b = q('[data-k]')) { $('fiche').close(); ferme(); return va('collection', b.dataset.k); }
   if (b = q('[data-g]')) { const g = NOMS.get(b.dataset.g); return g && (seule(g) ? va('collection', g.f[0].k) : va('famille', g.c)); }
   if (b = q('[data-c]')) return ouvre(+b.dataset.c);
 });
 $('retour').onclick = () => PC.back();
 /* bouton Retour d'Android et flèche du haut : on remonte d'un cran */
-PC.esc = () => { const d = document.querySelector('dialog[open]'); if (d) { d.close(); return true; } if (!$('ouv').hidden) { if (O && O.etat === 'fini') contenu(); else if (O && O.etat === 'joue') finOuv(); else if (O) part(O.t.sec); return true; } if (!$('cont').hidden) { ferme(); va('album'); return true; } if (vue[0] === 'collection' || vue[0] === 'famille') { const x = vue[0] === 'collection' && collection(vue[1]), g = x && x.f && NOMS.get(x.f.c); if (g && !seule(g)) va('famille', g.c); else va('album'); return true; } if (vue[0] !== 'packs') { va('packs'); return true; } return false; };
+PC.esc = () => { const d = document.querySelector('dialog[open]'); if (d) { d.close(); return true; } if (!$('ouv').hidden) { if (O && O.etat === 'fini') contenu(); else if (O && O.etat === 'joue') finOuv(); else if (O) part(O.t.sec); return true; } if (!$('cont').hidden) { ferme(); va('album'); return true; } if (vue[0] === 'collection' || vue[0] === 'famille') { const x = vue[0] === 'collection' && collection(vue[1]), g = x && x.f && NOMS.get(x.f.c); if (g && !seule(g)) remonte('famille', g.c); else remonte('album'); return true; } if (vue[0] !== 'packs') { va('packs'); return true; } return false; };
 
 /* page retrouvée par le bouton Retour du navigateur : la cagnotte a pu changer entre-temps */
 addEventListener('pageshow', (e) => { if (!e.persisted || !pret) return; lit(); if (libre()) montre(); else bourse(); });
