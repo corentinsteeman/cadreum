@@ -2,7 +2,7 @@
  "name": "Moteur ! · les jeux de cinéma de cadreum",
  "short_name": "Moteur !",
  "id": "/jeux/",
- "description": "Moteur !, l’appli de jeux de cinéma de cadreum : La frise, Qui a filmé ça ?, Six degrés, Passeport et quatre autres jeux.",
+ "description": "Moteur !, l’appli de jeux de cinéma de cadreum : La frise, Qui a filmé ça ?, Six degrés, Passeport et cinq autres jeux.",
  "lang": "fr",
  "start_url": "./app/index.html",
  "scope": "./",

@@ -239,10 +239,11 @@ function friends(el){style();if(!d.getElementById('am-css')){var s=d.createEleme
     if(W.PC&&PC.ask)PC.ask(row.classList.contains('wait')?'Annuler l’invitation ?':'Retirer '+nm+' ?','Vous ne verrez plus la progression l’un de l’autre.','Retirer','Annuler',go);else go(confirm('Retirer ?'))}})}}
 
 /* ---- défis : « Bats mon score » ---- */
-var GN={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',sixdegres:'Six degrés',passeport:'Passeport'};
+var GN={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',arasbord:'À ras bord',sixdegres:'Six degrés',passeport:'Passeport'};
+var DP=W.PC_LANG&&W.PC_LANG!=='fr'?': ':' : ';
 function page(){return (location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')}
 function nid(){return Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36)}
-function pts(x){var sc=(x&&x.score)||0;return (x&&x.big&&x.big!==String(sc)?x.big+' · ':'')+sc.toLocaleString('fr-FR')+' pt'+(sc>1?'s':'')}
+function pts(x){var sc=(x&&x.score)||0;if(x&&x.big&&String(x.big).indexOf(sc+'/')===0)return String(x.big);return (x&&x.big&&x.big!==String(sc)?x.big+' · ':'')+sc.toLocaleString('fr-FR')+' pt'+(sc>1?'s':'')}
 function lab(D){var g=GN[D.game]||D.game,m=D.mode||'';return m&&m.indexOf(g)===0?m:g+(m?' · '+m:'')}
 function de(n){n=n||'ton ami';return /^[aeiouyhéèêàâîïôœ]/i.test(n)?'d’'+n:'de '+n}
 function sendDefi(u,f,fname){var R=W.PC_RES,id=nid(),now=Date.now();
@@ -305,7 +306,7 @@ function challengeCard(box){if(!box||box.querySelector('.acdf'))return;style3();
 function finishDefi(box){var D=W.PC_DEFI,R=W.PC_RES;if(!D||!D.playing||D.done||!R)return;D.done=true;
  user().then(function(u){var s2={score:+R.score||0,big:String(R.big||''),rank:String(R.rank||''),t:Date.now()};return X.set(X.ref(db,'defis/'+D.id+'/s2'),s2).then(function(){if(D.from)notify('defi-fini',D.from,D.id);track('defi/releve/'+page());return s2})}).then(function(s2){
   var v=s2.score>D.s1.score?'g':s2.score<D.s1.score?'p':'e';style3();var el=d.createElement('div');el.className='ac acof dres '+v;
-  el.innerHTML='<b>'+(v==='g'?'Défi gagné !':v==='p'?'Défi perdu':'Égalité')+'</b><small>Toi : '+esc(pts(s2))+'<br>'+esc(D.fromName)+' : '+esc(pts(D.s1))+'</small>';
+  el.innerHTML='<b>'+(v==='g'?'Défi gagné !':v==='p'?'Défi perdu':'Égalité')+'</b><small>Toi : '+esc(pts(s2))+'<br>'+esc(D.fromName)+DP+esc(pts(D.s1))+'</small>';
   if(box)box.appendChild(el);try{el.scrollIntoView({block:'nearest'})}catch(e){}},function(e){D.done=false})}
 
 function defiBoot(){var m=location.search.match(/[?&]defi=([a-z0-9]+)/i);if(!m)return;var id=m[1],menu=d.getElementById('gmenu')||d.getElementById('fmenu');if(!menu)return;style3();
@@ -313,7 +314,7 @@ function defiBoot(){var m=location.search.match(/[?&]defi=([a-z0-9]+)/i);if(!m)r
  if(!me()){bn.innerHTML='<b>Un ami te <span>défie</span></b><small>Connecte-toi pour relever son défi.</small><div class="acb" style="margin-top:10px"><button type="button" class="acg">'+G+'Continuer avec Google</button></div>';
   if(!NATIVE)load().catch(function(){});bn.querySelector('.acg').onclick=function(){signIn().then(function(){location.reload()},function(e){})};return}
  user().then(function(u){if(!u)throw new Error('compte');return X.get(X.ref(db,'defis/'+id)).then(function(s){var D=s.val();if(!D||D.to!==u.uid)throw new Error('introuvable');D.id=id;return D})}).then(function(D){
-  if(D.s2){bn.innerHTML='<b>Défi <span>déjà relevé</span></b><small>Toi : '+esc(pts(D.s2))+' · '+esc(D.fromName)+' : '+esc(pts(D.s1))+'. Tu peux rejouer librement.</small>';return}
+  if(D.s2){bn.innerHTML='<b>Défi <span>déjà relevé</span></b><small>Toi : '+esc(pts(D.s2))+' · '+esc(D.fromName)+DP+esc(pts(D.s1))+'. Tu peux rejouer librement.</small>';return}
   W.PC_DEFI={id:id,from:D.from,seed:D.seed>>>0,cfg:D.cfg||[],s1:D.s1,fromName:D.fromName||'Ton ami'};if(W.PC&&PC.applyCfg)PC.applyCfg(D.cfg);
   bn.innerHTML='<b>Défi <span>'+esc(de(D.fromName))+'</span></b><small>'+esc(lab(D))+' · score à battre : '+esc(pts(D.s1))+'. Exactement la même partie, une seule tentative.</small>'},
   function(e){bn.innerHTML='<b>Défi <span>introuvable</span></b><small>Ce défi ne t’est pas destiné, ou il a été supprimé.</small>'})}
@@ -406,7 +407,7 @@ function shareLink(R,m){if(!R||!W.PC||PC.seedVal==null)return;var n=pname();
  if(/^joueur$/i.test(n)){var box=m.parentNode;if(box.querySelector('.acnm'))return;var f=d.createElement('div');f.className='acb acnm';
   f.innerHTML='<input maxlength="16" placeholder="Ton prénom (vu par ton ami)" autocomplete="given-name"><button type="button" class="acg" style="background:#c8ff2e;color:#0a0a0a">OK</button>';box.insertBefore(f,m);var inp=f.querySelector('input');inp.focus();
   f.querySelector('button').onclick=function(){var v=inp.value.trim().slice(0,16);if(!v){inp.focus();return}try{localStorage.setItem('cadreum-frise-nom',v)}catch(e){}f.remove();shareLink(R,m)};return}
- var url=linkUrl(R),t=n+' fait '+pts(R)+' à '+lab({game:page(),mode:R.mode})+' sur Moteur !, le jeu de cinéma de cadreum. Bats mon score : même partie, une seule tentative.';
+ var url=linkUrl(R),lb=lab({game:page(),mode:R.mode}),t=n+' fait '+pts(R)+(/^À /.test(lb)?' dans ':' à ')+lb+' sur Moteur !, le jeu de cinéma de cadreum. Bats mon score : même partie, une seule tentative.';
  track('defi-lien/envoye/'+page());
  var done=function(x){if(m)m.textContent=x};
  if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share((W.PC_shareFix||Object)({title:'Bats mon score',text:t,url:url})).catch(function(){});
@@ -417,13 +418,13 @@ function linkBoot(){var mt=location.search.match(/[?&]bat=([A-Za-z0-9_-]{8,2000}
  if(!D){bn.innerHTML='<b>Lien <span>abîmé</span></b><small>Ce défi est illisible. Demande à ton ami de te le renvoyer, ou joue librement.</small>';return}
  var key='pc-bat-'+hkey(mt[1]),old=null;try{old=JSON.parse(ls(key)||'null')}catch(e){}
  track('defi-lien/ouvert/'+D.game);
- if(old){bn.innerHTML='<b>Défi <span>déjà relevé</span></b><small>Toi : '+esc(pts(old))+' · '+esc(D.fromName)+' : '+esc(pts(D.s1))+'. Tu peux rejouer librement.</small>';return}
+ if(old){bn.innerHTML='<b>Défi <span>déjà relevé</span></b><small>Toi : '+esc(pts(old))+' · '+esc(D.fromName)+DP+esc(pts(D.s1))+'. Tu peux rejouer librement.</small>';return}
  D.link=true;D.key=key;W.PC_DEFI=D;if(W.PC&&PC.applyCfg)PC.applyCfg(D.cfg);
  bn.innerHTML='<b>Défi <span>'+esc(de(D.fromName))+'</span></b><small>'+esc(lab(D))+' · score à battre : '+esc(pts(D.s1))+'. Exactement la même partie, une seule tentative. Pas besoin de compte.</small>'}
 function finishLink(box){var D=W.PC_DEFI,R=W.PC_RES;if(!D||!R)return;D.done=true;var s2={score:+R.score||0,big:String(R.big||'')};ls(D.key,JSON.stringify(s2));
  var v=s2.score>D.s1.score?'g':s2.score<D.s1.score?'p':'e';track('defi-lien/joue/'+D.game);style3();
  var el=d.createElement('div');el.className='ac acof dres '+v;
- el.innerHTML='<b>'+(v==='g'?'Défi gagné !':v==='p'?'Défi perdu':'Égalité')+'</b><small>Toi : '+esc(pts(s2))+'<br>'+esc(D.fromName)+' : '+esc(pts(D.s1))+'</small>'
+ el.innerHTML='<b>'+(v==='g'?'Défi gagné !':v==='p'?'Défi perdu':'Égalité')+'</b><small>Toi : '+esc(pts(s2))+'<br>'+esc(D.fromName)+DP+esc(pts(D.s1))+'</small>'
   +'<div class="acb"><button type="button" class="acg acln" style="background:#c8ff2e;color:#0a0a0a">'+(v==='g'?'Le dire à '+esc(D.fromName):'Défier quelqu’un d’autre')+'</button></div>'
   +(!NATIVE&&/\/jeux\/app\//.test(location.pathname)?'<a class="acinst" href="../index.html">Joue tous les jours avec l’appli Moteur ! →</a>':'')+'<p class="acm" aria-live="polite"></p>';
  if(box)box.appendChild(el);var m=el.querySelector('.acm');el.querySelector('.acln').onclick=function(){shareLink(R,m)};

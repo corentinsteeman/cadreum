@@ -65,7 +65,7 @@ W.PC_shareFix=shareFix;
 ['alert','confirm','prompt'].forEach(function(f){var o=W[f];if(o)W[f]=function(m){var a=[].slice.call(arguments);a[0]=T(m);return o.apply(W,a)}});
 /* ---- données des jeux : titres de films traduits à l'arrivée ---- */
 var AND=L==='es'?' y ':' and ';
-function ti(t,y){if(!ready())return t;var k=norm(String(t));var r=(y!=null&&TT[k+'|'+y])||TT[k]||t;NOTR.add(k);NOTR.add(norm(String(r)));return r}
+function ti(t,y){if(!ready())return t;var k=norm(String(t));var r=String((y!=null&&TT[k+'|'+y])||TT[k]||t).replace(/[\s\u00a0\u202f]+([:;!?])/g,'$1');NOTR.add(k);NOTR.add(norm(String(r)));return r}
 function who(s){if(typeof s!=='string')return s;var r=s.replace(/ et /g,AND);NOTR.add(norm(s));NOTR.add(norm(r));return r}
 function clue(s){var r=T(s);return r}
 var FIX={

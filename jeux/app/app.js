@@ -124,7 +124,7 @@ var TITLES=[[1,'Spectateur'],[3,'Habitué des salles'],[5,'Cinéphile'],[8,'Cin�
 function title(L){var t=TITLES[0][1];TITLES.forEach(function(x){if(L>=x[0])t=x[1]});return t}
 function nextTitle(L){for(var i=0;i<TITLES.length;i++)if(TITLES[i][0]>L)return TITLES[i];return null}
 PC.title=title;PC.nextTitle=nextTitle;
-var GAMES={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',sixdegres:'Six degrés',passeport:'Passeport'};
+var GAMES={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',arasbord:'À ras bord',sixdegres:'Six degrés',passeport:'Passeport'};
 PC.GAMES=GAMES;
 function J(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
 function day(o){var t=new Date(Date.now()-(o||0)*864e5);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
@@ -139,10 +139,11 @@ var QP={
  six:{t:'Relie un duo dans Six degrés',n:1,f:function(e){return e.g==='sixdegres'&&e.win?1:0}},
  pass:{t:'Tamponne 7 passeports sur 10',n:1,f:function(e){return e.g==='passeport'&&e.r>=.7?1:0}},
  pm:{t:'Atteins 8 d’affilée à Plus ou moins',n:1,f:function(e){return e.g==='plusmoins'&&e.s>=8?1:0}},
+ ab:{t:'Obtiens 15 étoiles ou plus dans À ras bord',n:1,f:function(e){return e.g==='arasbord'&&e.s>=15?1:0}},
  duel:{t:'Joue 2 parties de Duel',n:2,f:function(e){return e.g==='duel'?1:0}},
  intrus:{t:'Trouve 6 intrus ou plus',n:1,f:function(e){return e.g==='intrus'&&e.r>=.6?1:0}},
  auteur:{t:'Termine une Frise d’un auteur',n:1,f:function(e){return e.g==='auteur'?1:0}}};
-var QG=['frise','quiz','six','pass','pm','duel','intrus','auteur'],QX=['play4','great'],QR=40,QALL=60;
+var QG=['frise','quiz','six','pass','pm','ab','duel','intrus','auteur'],QX=['play4','great'],QR=40,QALL=60;
 function today(){var D=J('pc-day');var d0=day();if(!D||D.d!==d0||!D.q||D.q.some(function(q){return!QP[q.id]})){var h=hash(d0);D={d:d0,games:{},n:0,q:[{id:'vary3',p:0},{id:QG[h%QG.length],p:0},{id:QX[(h>>>5)%QX.length],p:0}],all:false};ls('pc-day',JSON.stringify(D))}return D}
 PC.today=function(){var D=today();return D.q.map(function(q){var Q=QP[q.id];return{t:Q.t,n:Q.n,p:Math.min(q.p,Q.n),done:q.p>=Q.n,xp:QR}})};
 /* joker : une journée manquée par semaine (lundi-dimanche) ne casse pas la série */
@@ -236,7 +237,7 @@ if(!NATIVE&&PAGE!=='hub'&&location.pathname.indexOf('/jeux/app/')>=0){var rf='',
 window.PC_PASS=Math.min(screen.width,screen.height)<700;
 if(JEU){
   var bar=d.createElement('div');bar.className='pcbar';
-  var T={frise:'La <span>frise</span>',quiz:'Qui a filmé <span>ça&nbsp;?</span>',intrus:'L’<span>intrus</span>',auteur:'La frise d’un <span>auteur</span>',duel:'<span>Duel</span>',plusmoins:'Plus ou <span>moins</span>',sixdegres:'Six <span>degrés</span>',passeport:'<span>Passeport</span>'}[PAGE]||'';
+  var T={frise:'La <span>frise</span>',quiz:'Qui a filmé <span>ça&nbsp;?</span>',intrus:'L’<span>intrus</span>',auteur:'La frise d’un <span>auteur</span>',duel:'<span>Duel</span>',plusmoins:'Plus ou <span>moins</span>',arasbord:'À ras <span>bord</span>',sixdegres:'Six <span>degrés</span>',passeport:'<span>Passeport</span>'}[PAGE]||'';
   bar.innerHTML='<button type="button" class="pcbk" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="pc-ch" d="M15 5l-7 7 7 7"/><path class="pc-x" d="M6 6l12 12M18 6L6 18"/></svg></button><h1 class="pct">'+T+'</h1>'+bourse();
   B.insertBefore(bar,B.firstChild);bar.querySelector('.pcbk').addEventListener('click',back);
   bar.querySelector('.pcbo').addEventListener('click',function(){var enJeu=PAGE==='frise'?vis('fplay')||(vis('fon')&&!vis('fonend')):vis('gplay');if(!enJeu)go('cartes.html')});
