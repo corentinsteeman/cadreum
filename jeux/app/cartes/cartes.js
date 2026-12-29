@@ -255,11 +255,11 @@ const FL = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="
 const PQ = ['seance', 'avant', 'tapis'];
 let devant = -1, entre = false;
 /* la largeur d'un paquet : le plus grand qui laisse voir le bouton sans faire défiler */
-const largeurPq = () => { const h = innerHeight - $('vue').getBoundingClientRect().top - scrollY - document.querySelector('.bas').offsetHeight - 188 - ECH.length * 62; return Math.round(Math.min(Math.max(236, Math.min(innerWidth < 620 ? 360 : 440, h)) * .625, innerWidth * .575)); };
+const largeurPq = () => { const h = innerHeight - $('vue').getBoundingClientRect().top - scrollY - document.querySelector('.bas').offsetHeight - 188 - ECH.length * 62; return Math.round(Math.min(Math.max(236, Math.min(innerWidth < 620 ? 410 : 440, h)) * .625, innerWidth * .61)); };
 function vPacks() {
   const jl = jourLibre(), w = largeurPq(), k = w / 300; if (devant < 0) devant = Math.max(0, cadeaux('tapis') ? 2 : cadeaux('avant') ? 1 : 0);
   $('vue').innerHTML = `${ECH.map((e) => `<button type="button" class="avisech" data-ech="${esc(e.id)}"><span><b>${esc(e.fromName || T('Un ami'))}</b> ${T('te propose un échange')}</span><em>${T('Voir')}</em></button>`).join('')}<div class="manege" id="manege" style="--w:${w}px"><div class="feux" aria-hidden="true">${PQ.map((q) => `<i style="--c:${PACKS.PK[q].fond2}"></i>`).join('')}</div><span class="sol" aria-hidden="true"></span>
-${PQ.map((q, i) => `<button type="button" class="pq" data-pq="${i}" aria-label="${esc(PACKS.PK[q].titre)}, ${T('{0} cartes', PACKS.PK[q].n)}. ${T('Chance d’en avoir<br>au moins un').replace('<br>', ' ')} : ${['cineaste', 'acteur'].map((f) => MAT[f].nom + ' ' + PACKS.pc(PACKS.chance(f, PACKS.PK[q].n))).join(', ')}"><span class="flot"><span class="tour3"><span class="dv">${PACKS.pack(q, k, 0, { ombre: 0 })}<i class="eclat"></i><i class="voile"></i></span><span class="ds">${PACKS.dos(q, k)}</span></span></span></button>`).join('')}
+${PQ.map((q, i) => `<button type="button" class="pq" data-pq="${i}" aria-label="${esc(PACKS.PK[q].titre)}, ${T('{0} cartes', PACKS.PK[q].n)}. ${T('Chance d’en avoir<br>au moins un').replace('<br>', ' ')}${PACKS.DP}${['cineaste', 'acteur'].map((f) => MAT[f].nom + ' ' + PACKS.pc(PACKS.chance(f, PACKS.PK[q].n))).join(', ')}"><span class="flot"><span class="tour3"><span class="dv">${PACKS.pack(q, k)}<i class="eclat" style="${PACKS.pochoir(q, 2)}"><b></b><b></b></i><i class="voile" style="${PACKS.pochoir(q, 0)}"></i></span><span class="ds">${PACKS.dos(q, k)}</span></span></span></button>`).join('')}
 <button type="button" class="fl g" id="pqg" aria-label="${T('Paquet précédent')}">${FLG}</button><button type="button" class="fl d" id="pqd" aria-label="${T('Paquet suivant')}">${FLD}</button></div>
 <button type="button" class="retour3" id="tourne"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.4L20.5 9M20.5 4v5h-5M20 13a8 8 0 0 1-14 4.4L3.5 15M3.5 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${T('Retourner le paquet')}</span></button>
 <div class="achats" id="achats">${PQ.map((q) => `<section class="rayon">${boutonPack(q)}${q === 'seance' && !jl ? `<p>${T('Ta prochaine Séance offerte arrive demain.')}</p>` : ''}</section>`).join('')}</div>
@@ -275,7 +275,7 @@ function manege() {
   const ecart = (i) => ((i - pos + N / 2) % N + N) % N - N / 2, pas = () => Math.min(z.clientWidth * .44, 420);
   const pose = () => {
     const R = Math.min(z.clientWidth * .43, 400);
-    B.forEach((b, i) => { const d = ecart(i), t = d * 2 * Math.PI / N, s = Math.sin(t), c = Math.cos(t); b.style.transform = `translate3d(${(s * R).toFixed(1)}px,0,${((c - 1) * 250).toFixed(1)}px) rotateY(${(-s * 20).toFixed(1)}deg)`; b.style.zIndex = 20 + Math.round(c * 10); b.style.setProperty('--o', ((1 - c) / 1.5 * .55).toFixed(3)); H[i].style.opacity = Math.max(0, 1 - Math.abs(d) * 1.2).toFixed(3); });
+    B.forEach((b, i) => { const d = ecart(i), t = d * 2 * Math.PI / N, s = Math.sin(t), c = Math.cos(t); b.style.transform = `translate3d(${(s * R).toFixed(1)}px,0,${((c - 1) * 250).toFixed(1)}px) rotateY(${(-s * 20).toFixed(1)}deg)`; b.style.zIndex = 20 + Math.round(c * 10); b.style.setProperty('--o', ((1 - c) / 1.5 * .55).toFixed(3)); b.style.setProperty('--d', Math.min(1, Math.abs(d)).toFixed(3)); H[i].style.opacity = Math.max(0, 1 - Math.abs(d) * 1.2).toFixed(3); });
     const k = vise >= 0 ? vise : (Math.round(pos) % N + N) % N; if (k === actif) return; actif = devant = k;
     B.forEach((b, i) => { b.classList.toggle('av', i === k); if (i !== k && b.classList.contains('dos')) dos(b, false, 420); }); A.forEach((x, i) => { x.classList.toggle('on', i === k); x.inert = i !== k; }); z.classList.remove('lu');
   };
@@ -306,7 +306,7 @@ const case_ = (c, leg, page) => `<button type="button" data-c="${c}">${dedans(c,
 /* ————— les rangées : les cartes défilent du doigt, avec le pack à gagner au bout de chaque série.
    On ne dessine que ce qui approche de l'écran : la France des années 2000 compte 518 cartes. ————— */
 const lots = (x) => x.f && x.t === 'e' ? x.f.pages : [x.l], PLACES = new Map(), FAITS = new WeakSet();
-const pochette = (k) => `<img src="cartes/pack-${k}-${W.l}.webp" width="204" height="327" alt="" decoding="async">`;
+const pochette = (k) => `<img src="cartes/mini-${k}-${W.l}.webp" width="300" height="480" alt="" decoding="async">`;
 const prime = (l, de, x) => { const n = trouves(l), t = l.length, k = RECOMP(t), ok = n === t && !(x.t === 'q' && !a(x.tete)), dit = ok ? T('Tu as déjà gagné ce pack.') : lots(x).length > 1 ? T('Réunis les cartes {0} à {1} pour gagner {2}.', nf(de), nf(de + t - 1), UNPACK(k)) : T(x.t === 'q' && !a(x.tete) ? 'Trouve sa carte et tous ses films pour gagner {0}.' : 'Réunis toutes ces cartes pour gagner {0}.', UNPACK(k)); return `<button type="button" class="prime${ok ? ' ok' : ''}" data-dit="${esc(dit)}" aria-label="${esc(dit)}" style="--v:${(n / t * 100).toFixed(1)}%">${pochette(k)}<b>${ok ? T('Gagné') : nf(n) + ' / ' + nf(t)}</b></button>`; };
 const ruban = (x) => `<div class="rubb"><button type="button" class="fl g" data-fl="-1" aria-label="${T('Cartes précédentes')}" disabled>${FLG}</button><div class="rub" data-r="${esc(x.k)}"></div><button type="button" class="fl d" data-fl="1" aria-label="${T('Cartes suivantes')}">${FLD}</button></div>`;
 function tend(el) {
@@ -458,15 +458,17 @@ addEventListener('pageshow', (e) => { if (!e.persisted || !pret) return; lit(); 
 let recus = 0; const POIDS = LG_FR ? 4482190 : 4792000, B = 'cartes/';
 async function lire(u) { const r = await fetch(B + u); if (!r.ok) throw new Error(u); if (!r.body) return r.json(); const d = r.body.getReader(), m = []; for (;;) { const { done, value } = await d.read(); if (done) break; m.push(value); recus += value.length; if (!pret) $('charge').textContent = T('Chargement des cartes, {0} %', Math.min(99, Math.round(recus / POIDS * 100))); } return JSON.parse(await new Blob(m).text()); }
 bourse();
-Promise.all(['metriques.json', 'listes.json', 'noms.json', 'personnes.json', 'films.json', 'drapeaux.json'].map(lire).concat(LG_FR ? [null, null] : [lire('listes-' + W.l + '.json'), lire('titres-' + W.l + '.json')])).then(([m, l, g, p, f, dr, l2, ti]) => {
+const FACES = Promise.race([Promise.all(PQ.map((k) => { const i = new Image(); i.src = `cartes/pack-${k}-${W.l}.webp`; return i.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 6000))]);
+Promise.all(['metriques.json', 'listes.json', 'noms.json', 'personnes.json', 'films.json', 'drapeaux.json'].map(lire).concat(LG_FR ? [null, null] : [lire('listes-' + W.l + '.json'), lire('titres-' + W.l + '.json')])).then(async ([m, l, g, p, f, dr, l2, ti]) => {
   C.M(m); LF = l; L = l2 || l; TI = ti; G = g; P = p; F = f; DRAP = dr; nF = F.length; nC = nF + P.length; D.langue(W.dessin);
   familles(); CIN = new Map(); ACT = new Map(); P.forEach((x, i) => (x[0] ? ACT : CIN).set(x[1], nF + i)); COLS = monte();
   PAR = { f: [], a: [], c: [], connus: [] }; for (let i = 0; i < nC; i++) { PAR[fam(i)].push(i); if (i < nF && F[i][8] >= 80) PAR.connus.push(i); }
   const px = (k) => (x) => Math.round(x * k * 100) / 100 + 'px';
-  K = { CT: C, D, T, P: px, F: { t: 'font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase', s: 'font-family:Archivo,Arial,sans-serif', i: 'font-family:Newsreader,Georgia,serif;font-style:italic' }, MAT, mots: W.mots, vir: W.vir, pct: W.pct, ticket: (o, k) => dessine(o, k || 1), dos: (k, o) => D.dos(k || 1, { film: 1, acteur: 2, cineaste: 3 }[o.r]), drapeau: (n) => DRAP[n] };
+  K = { CT: C, D, T, l: W.l, P: px, F: { t: 'font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase', s: 'font-family:Archivo,Arial,sans-serif', i: 'font-family:Newsreader,Georgia,serif;font-style:italic' }, MAT, mots: W.mots, vir: W.vir, pct: W.pct, ticket: (o, k) => dessine(o, k || 1), dos: (k, o) => D.dos(k || 1, { film: 1, acteur: 2, cineaste: 3 }[o.r]), drapeau: (n) => DRAP[n] };
   PACKS = self.PACKS(K); OUV = self.OUVERTURE(K, PACKS); lit();
   document.documentElement.style.setProperty('--m', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440' preserveAspectRatio='none'><path d='${D.ticket(0, 16, 11, 336)}'/></svg>`)}")`);
   let v = null; try { v = JSON.parse(sessionStorage.getItem('pc-cartes-vue')); } catch { /* rien */ } const h = /^#(packs|album|aide)$/.exec(location.hash); if (h) vue = [h[1]]; else if (Array.isArray(v) && /^(packs|album|aide|collection|famille)$/.test(v[0])) vue = v;
+  if (vue[0] === 'packs') await Promise.race([FACES, new Promise((r) => setTimeout(r, 1500))]);
   pret = true; montre(); echanges();
   const ov = /^#ouvrir=(seance|avant|tapis)$/.exec(location.hash); if (ov) { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* rien */ } if (moyen(ov[1])) achete(ov[1]); }
   /* les lettrages arrivent d'avance, pour que les cartes ne clignotent pas */

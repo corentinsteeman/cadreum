@@ -219,7 +219,7 @@ var RP=[[0,0],[100,15],[175,50],[300,85],[450,100]];
 function part(n){for(var i=1;i<RP.length;i++)if(n<=RP[i][0]){var a=RP[i-1],b=RP[i];return a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0])}return 100}
 PC.piste=function(n0,n,o){var G=window.PC_LANG||'fr';o=o||{};
  return '<span class="pc-piste" aria-hidden="true">'+PKS.map(function(k){var q=PK[k],don=k==='seance'&&o.jour||k===o.cad,ok=don||n>=q.prix;
-  return '<img class="'+(ok?'ok':'')+(ok&&!don&&n0<q.prix?' neuf':'')+'" src="cartes/pack-'+k+'-'+G+'.webp" alt="" width="'+q.l+'" height="'+Math.round(q.l*1.6)+'" style="left:'+q.x+'%;margin-left:-'+q.l/2+'px">'}).join('')
+  return '<img class="'+(ok?'ok':'')+(ok&&!don&&n0<q.prix?' neuf':'')+'" src="cartes/mini-'+k+'-'+G+'.webp" alt="" width="'+q.l+'" height="'+Math.round(q.l*1.6)+'" style="left:'+q.x+'%;margin-left:-'+q.l/2+'px">'}).join('')
   +'<span class="pp-f"><i style="width:'+part(n0).toFixed(1)+'%" data-l="'+part(n).toFixed(1)+'%"></i></span>'
   +PKS.map(function(k){var q=PK[k],don=k==='seance'&&o.jour||k===o.cad;return '<span class="pp-p'+(don||n>=q.prix?' ok':'')+'" style="left:'+q.x+'%">'+(don?'<b class="don">'+(k==='tapis'?'offert':'offerte')+'</b>':q.prix+PC.piece(16))+'</span>'}).join('')+'</span>'};
 /* la cagnotte affichée en haut des écrans de jeu */

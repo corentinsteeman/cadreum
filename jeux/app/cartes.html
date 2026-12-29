@@ -63,15 +63,20 @@ main.large{max-width:1180px}
 .feux i{opacity:0;background:radial-gradient(calc(var(--w)*2) calc(var(--w)*1.2) at 50% 50%,var(--c),transparent)}
 .sol{position:absolute;left:50%;bottom:4px;width:calc(var(--w)*1.3);height:34px;margin-left:calc(var(--w)*-.65);background:radial-gradient(closest-side,rgba(0,0,0,.72),transparent)}
 .pq{position:absolute;left:calc(50% - var(--w)/2);top:24px;width:var(--w);height:calc(var(--w)*1.6);border:0;padding:0;background:none;color:inherit;text-align:left;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+/* l'ombre qui détache le paquet de devant de ses voisins */
+.pq::before{content:"";position:absolute;inset:-7% -16%;background:radial-gradient(closest-side,rgba(0,0,0,.85) 55%,transparent);opacity:0;transition:opacity .25s}.pq.av::before{opacity:1}
 .pq:focus-visible{outline:none}.pq:focus-visible .dv,.pq:focus-visible .ds{outline:3px solid #fff;outline-offset:4px}
 .flot,.tour3{position:absolute;inset:0;display:block;transform-style:preserve-3d}
 .dv,.ds{position:absolute;inset:0;display:block;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .ds{transform:rotateY(180deg)}
-.voile{position:absolute;inset:0;background:#060608;opacity:var(--o);transition:opacity .3s}.lu .pq:not(.av) .voile{opacity:.8}
-.eclat{position:absolute;top:-10%;bottom:-10%;left:0;width:46%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-140%) skewX(-16deg)}
-.pq.av .flot{animation:flot 6.5s ease-in-out infinite}.pq.av .eclat{animation:eclat 6.5s ease-in-out infinite}.pq.dos .flot{animation-play-state:paused}
+.voile{position:absolute;inset:0;background:#060608;opacity:var(--o);transition:opacity .3s;will-change:opacity}.lu .pq:not(.av) .voile{opacity:.8}
+/* le reflet ne passe que sur la feuille métallique : une fois de temps en temps, et quand on fait tourner les paquets */
+.eclat{position:absolute;inset:0;overflow:hidden}
+.eclat b{position:absolute;top:-10%;bottom:-10%;left:0;width:50%;background:linear-gradient(90deg,transparent,#fff 45%,#fff 55%,transparent);transform:translateX(-150%) skewX(-16deg);will-change:transform}
+.eclat b+b{transform:translateX(calc(230% - 380%*var(--d))) skewX(-16deg)}
+.pq.av .flot{animation:flot 6.5s ease-in-out infinite}.pq.av .eclat b:first-child{animation:reflet 6.5s ease-in-out infinite}.pq.dos .flot{animation-play-state:paused}
 @keyframes flot{0%,100%{transform:translateY(3px) rotate(-.7deg)}50%{transform:translateY(-6px) rotate(.7deg)}}
-@keyframes eclat{0%,58%{transform:translateX(-140%) skewX(-16deg)}84%,100%{transform:translateX(330%) skewX(-16deg)}}
+@keyframes reflet{0%,58%{transform:translateX(-150%) skewX(-16deg)}84%,100%{transform:translateX(230%) skewX(-16deg)}}
 .manege .fl{top:calc(50% - 22px)}
 .retour3{display:flex;align-items:center;gap:8px;margin:2px auto 12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(255,255,255,.1);font-weight:700;font-size:15px}
 .achats{display:grid;max-width:420px;margin:0 auto 20px}
