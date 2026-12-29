@@ -143,7 +143,7 @@ var QP={
  intrus:{t:'Trouve 6 intrus ou plus',n:1,f:function(e){return e.g==='intrus'&&e.r>=.6?1:0}},
  auteur:{t:'Termine une Frise d’un auteur',n:1,f:function(e){return e.g==='auteur'?1:0}}};
 var QG=['frise','quiz','six','pass','pm','duel','intrus','auteur'],QX=['play4','great'],QR=40,QALL=60;
-function today(){var D=J('pc-day');var d0=day();if(!D||D.d!==d0){var h=hash(d0);D={d:d0,games:{},n:0,q:[{id:'vary3',p:0},{id:QG[h%QG.length],p:0},{id:QX[(h>>5)%QX.length],p:0}],all:false};ls('pc-day',JSON.stringify(D))}return D}
+function today(){var D=J('pc-day');var d0=day();if(!D||D.d!==d0||!D.q||D.q.some(function(q){return!QP[q.id]})){var h=hash(d0);D={d:d0,games:{},n:0,q:[{id:'vary3',p:0},{id:QG[h%QG.length],p:0},{id:QX[(h>>>5)%QX.length],p:0}],all:false};ls('pc-day',JSON.stringify(D))}return D}
 PC.today=function(){var D=today();return D.q.map(function(q){var Q=QP[q.id];return{t:Q.t,n:Q.n,p:Math.min(q.p,Q.n),done:q.p>=Q.n,xp:QR}})};
 /* joker : une journée manquée par semaine (lundi-dimanche) ne casse pas la série */
 function wk(ds){var p=String(ds).split('-'),t=new Date(+p[0],+p[1]-1,+p[2]);t.setDate(t.getDate()-(t.getDay()+6)%7);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
