@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moteur ! · les jeux de cinéma de cadreum</title>
-<meta name="description" content="Moteur !, l’appli de jeux de cinéma de cadreum : La frise, Qui a filmé ça ?, Six degrés, Passeport et quatre autres jeux. Gratuit, sans compte, sans publicité. Sur Android ou dans le navigateur.">
+<meta name="description" content="Moteur !, l’appli de jeux de cinéma de cadreum : La frise, Qui a filmé ça ?, Six degrés, Passeport, quatre autres jeux et des cartes à collectionner. Gratuit, sans compte, sans publicité. Sur Android ou dans le navigateur.">
 <link rel="canonical" href="https://cadreum.fr/jeux/"><link rel="alternate" hreflang="fr" href="https://cadreum.fr/jeux/"><link rel="alternate" hreflang="en" href="https://cadreum.fr/en/jeux/"><link rel="alternate" hreflang="es" href="https://cadreum.fr/es/jeux/"><link rel="alternate" hreflang="x-default" href="https://cadreum.fr/jeux/">
 <meta name="theme-color" content="#15191d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moteur ! · les jeux de cinéma de cadreum">
-<meta property="og:description" content="Huit jeux pour tester ta culture ciné, une nouvelle frise chaque jour. Gratuit, sans compte, sans publicité.">
+<meta property="og:description" content="Huit jeux pour tester ta culture ciné, une nouvelle frise chaque jour, des cartes à collectionner. Gratuit, sans compte, sans publicité.">
 <meta property="og:url" content="https://cadreum.fr/jeux/">
 <meta property="og:image" content="https://cadreum.fr/jeux/og-moteur.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -51,6 +51,11 @@ h1 span{color:var(--lime)}
 .day{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 24px;border-radius:24px;background:linear-gradient(120deg,#25350a,#11160a);box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.25)}
 .day b{display:block;font:400 32px/1 Anton,Impact,sans-serif;text-transform:uppercase}.day b span{color:var(--lime)}
 .day p{color:#b9c0a8;font-size:15px;margin-top:6px}
+.cards{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px 30px;align-items:center;margin-top:14px;padding:26px 24px 26px 30px;border-radius:28px;text-decoration:none;background:radial-gradient(90% 130% at 78% 45%,#7a2230,#3a1130 55%,#1a1030);box-shadow:inset 0 0 0 1.5px rgba(255,214,120,.36);overflow:hidden}
+.cards b{display:block;font:400 clamp(34px,4.6vw,50px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}.cards b span{color:#ffdf73}
+.cards p{margin:14px 0 20px;font-size:16.5px;line-height:1.45;color:#eadfe6;max-width:36ch}.cards small{display:block;margin-top:14px;font-size:14px;color:#cbb7c4}
+.cards img{display:block;width:100%;height:auto}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr);padding:18px 18px 24px;text-align:center}.cards img{order:-1;max-width:430px;margin:0 auto -8px}.cards p{margin-left:auto;margin-right:auto}.cards .b{width:100%}}
 .h{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin:clamp(40px,6vw,64px) 0 16px}
 .h h2{font:700 13px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d92}.h span{font-size:14px;color:#6c6c70}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -95,7 +100,7 @@ button.b{border:0;cursor:pointer}
  <div>
   <span class="k">L’appli de jeux de cadreum</span>
   <h1>Moteur<span>&nbsp;!</span></h1>
-  <p class="lead">Huit jeux pour tester ta culture ciné, une nouvelle frise chaque jour et une seule progression pour tous les jeux.</p>
+  <p class="lead">Huit jeux pour tester ta culture ciné, une nouvelle frise chaque jour et des milliers de cartes à collectionner.</p>
   <div class="cta">
    <a class="b b1" href="moteur.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 19h14"/></svg>Télécharger pour Android</a>
    <button type="button" class="b b2" id="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Installer sur iPhone</button>
@@ -104,6 +109,7 @@ button.b{border:0;cursor:pointer}
  </div>
 </section>
 <a class="day" href="app/frise.html?lang=fr#jour" style="text-decoration:none"><div><b>La frise <span>du jour</span></b><p>Dix films, trois vies. La même frise pour tout le monde, une nouvelle chaque matin.</p></div><span class="b b1" style="height:52px;font-size:20px">Jouer</span></a>
+<a class="cards" id="cartes" href="app/cartes.html?lang=fr"><div><b>23&nbsp;430 <span>cartes à collectionner</span></b><p>Chaque partie rapporte des points. Avec eux, ouvre des packs et réunis les films, les acteurs et les cinéastes de toute l’histoire du cinéma.</p><span class="b b1">Ouvrir un pack</span><small>Une Séance offerte chaque jour. Les points se gagnent en jouant, jamais avec de l’argent.</small></div><img src="cartes-fr.webp" width="1112" height="631" alt="Trois cartes à collectionner : Parasite, Agnès Varda et Audrey Hepburn" loading="lazy" decoding="async"></a>
 <div class="h" id="jeux"><h2>Les huit jeux</h2><span>Jouables ici, sur ordinateur ou téléphone</span></div>
 <div class="grid">
 <a class="g" href="app/frise.html?lang=fr" style="--ac:#c8ff2e;--bg:#2a3d06"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-16 43 70)"><rect x="16" y="16" width="32" height="48" rx="6" fill="#ffd76a"/></g><g transform="rotate(14 43 70)"><rect x="38" y="16" width="32" height="48" rx="6" fill="#8fb8ff"/></g><rect x="27" y="10" width="32" height="50" rx="6" fill="#c8ff2e"/><rect x="30" y="13" width="26" height="44" rx="4" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-dasharray="4 3"/><text x="43" y="44" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="23" fill="#0a0a0a">?</text><g fill="#c8ff2e" fill-opacity=".35"><rect x="8" y="72" width="8" height="4" rx="2"/><rect x="22" y="72" width="8" height="4" rx="2"/><rect x="36" y="72" width="8" height="4" rx="2"/><rect x="50" y="72" width="8" height="4" rx="2"/><rect x="64" y="72" width="8" height="4" rx="2"/></g></svg><div class="gt"><span class="gk">Le jeu star</span><h3>La frise</h3><p>Remets les films dans l’ordre du temps. Seul, à plusieurs ou en ligne.</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
@@ -135,7 +141,7 @@ button.b{border:0;cursor:pointer}
 <p class="fine" style="margin-top:14px"><a href="app/index.html?lang=fr" style="color:#c8ff2e;font-weight:700;text-decoration:none">Tes défis du jour, ton niveau et tes stats →</a></p>
 <p class="fine" style="margin-top:8px">Une date fausse ou une coquille dans une question&nbsp;? <a href="#" data-signal style="color:#fff;text-underline-offset:3px">Signaler une erreur</a></p>
 <div class="h" id="compte"><h2>Ton compte</h2><span>Facultatif et gratuit</span></div>
-<p class="fine" style="margin:0 0 14px;max-width:640px">Joue sans compte si tu veux. Avec un compte Google, ton niveau, tes records et tes séries sont gardés en ligne : tu les retrouves sur cet ordinateur, sur ton téléphone et dans l’appli.</p>
+<p class="fine" style="margin:0 0 14px;max-width:640px">Joue sans compte si tu veux. Avec un compte Google, ton niveau, tes records, tes séries et tes cartes sont gardés en ligne : tu les retrouves sur cet ordinateur, sur ton téléphone et dans l’appli.</p>
 <div id="acct" style="max-width:520px"></div>
 <div class="h"><h2>Installer Moteur&nbsp;! sur Android</h2><span>En attendant le Google Play</span></div>
 <div class="how">

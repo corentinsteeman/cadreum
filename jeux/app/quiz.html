@@ -219,7 +219,7 @@ body.pc-play .wrap,body.pc-end .wrap{padding-bottom:calc(16px + env(safe-area-in
     <h2 id="grank"></h2>
     <b id="gfin">0/10</b>
     <div id="ggrid"></div>
-    <div class="sts"><div><b id="gpts">0</b><span>Points</span></div><div><b id="gser">0</b><span>Meilleure série</span></div><div><b id="gtime">0 s</b><span>Temps moyen</span></div></div>
+    <div class="sts"><div><b id="gpts">0</b><span>Score</span></div><div><b id="gser">0</b><span>Meilleure série</span></div><div><b id="gtime">0 s</b><span>Temps moyen</span></div></div>
     <small id="gbest"></small>
   </div>
   <div class="lk"><button type="button" id="gagain">Rejouer</button><button type="button" id="gmenu2">Changer de jeu</button><button type="button" id="gshare">Partager</button></div>
@@ -319,7 +319,7 @@ function end(){clearInterval(tick);clearInterval(RV);$('gplay').hidden=true;$('g
  if(good===N)confetti(120);recs();
  $('gshare').onclick=function(){var t='Qui a filmé ça ? · '+NM[MODE]+' · '+LVN[LV]+' · '+good+'/'+N+' · '+R+'\n'+grid.map(function(x){return x==='g'?'🟩':'🟥'}).join('')+'\ncadreum.fr/jeux';
   if(window.PCShot){PCShot.open({title:'Qui a filmé ça ?',hi:2,kicker:'Moteur ! · '+NM[MODE]+' · '+LVN[LV],ac:'#ff7ab8',big:good+'/'+N,rank:R,grid:grid,
-   stats:[[sc,'Points'],[bestSt,'Meilleure série'],[$('gtime').textContent,'Par réponse']],text:t,file:'moteur-qui-a-filme-ca'});return}
+   stats:[[sc,'Score'],[bestSt,'Meilleure série'],[$('gtime').textContent,'Par réponse']],text:t,file:'moteur-qui-a-filme-ca'});return}
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('gshare').textContent='Copié !'}).catch(function(){})}}
 $('gstart').onclick=function(){sTap();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};

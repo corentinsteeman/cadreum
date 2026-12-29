@@ -1,7 +1,7 @@
 /* Moteur ! : couche « appli native » commune (retour Android, vibrations, partage, transitions, XP) */
 (function(){
 var C=window.Capacitor,P=(C&&C.Plugins)||{},NATIVE=!!(C&&C.isNativePlatform&&C.isNativePlatform());
-var d=document,B=d.body,PAGE=B.getAttribute('data-pc')||'hub';
+var d=document,B=d.body,PAGE=B.getAttribute('data-pc')||'hub',JEU=PAGE!=='hub'&&PAGE!=='cartes';
 var $=function(i){return d.getElementById(i)};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 window.PC={ls:ls,native:NATIVE};
@@ -43,7 +43,7 @@ if(NATIVE&&P.Preferences){
 var LN=P.LocalNotifications,NID=[];for(var ni=0;ni<14;ni++)NID.push({id:7100+ni});
 function dN(t){return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(2026,11,17))/864e5)+1}
 function doneToday(){var n=dN(new Date());try{var H=JSON.parse(ls('cadreum-frise-hist')||'{}')||{},o=JSON.parse(ls('cadreum-frise-jour')||'null');return!!(H[n]||(o&&o.n===n))}catch(e){return false}}
-var BODY=['Dix films, trois vies. À toi de les remettre dans l’ordre.','La même frise pour tout le monde. Fais mieux que les autres.','Deux minutes, dix films, une seule chance par jour.','Les cartes sont mélangées. Remets le cinéma dans l’ordre.','Nouvelle frise, nouveaux pièges. Prêt pour la séance ?'];
+var BODY=['Dix films, trois vies. À toi de les remettre dans l’ordre.','La même frise pour tout le monde. Fais mieux que les autres.','Deux minutes, dix films, une seule chance par jour.','Les cartes sont mélangées. Remets le cinéma dans l’ordre.','Nouvelle frise, nouveaux pièges. Prêt pour la séance ?','Une frise à remettre dans l’ordre, et un pack de cartes offert.'];
 PC.notif={
  on:function(){return ls('pc-notif')!=='0'},
  hour:function(){var h=+ls('pc-notif-h');return h>=0&&h<24&&ls('pc-notif-h')!==null?h:18},
@@ -106,7 +106,7 @@ PC.go=go;
 d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('download'))return;
   var h=a.getAttribute('href');if(!h||h.charAt(0)==='#')return;
   e.preventDefault();if(/^https?:/.test(h)){location.href=h;return}go(h)});
-window.addEventListener('pageshow',function(){B.classList.remove('pc-out')});
+window.addEventListener('pageshow',function(e){B.classList.remove('pc-out');var b=e.persisted&&d.querySelector('.pcbo b');if(b)b.textContent=nb(PC.pts())});
 
 /* ---------- boîte de dialogue maison ---------- */
 function ask(t,sub,yes,no,cb){var o=d.createElement('div');o.className='pc-dlg';
@@ -156,7 +156,7 @@ PC.byGame=function(){return J('pc-xpg')||{}};PC.plays=function(){return J('pc-gp
 function award(ev){var D=today(),lines=[],base=Math.max(5,Math.round(ev.x||10)),tot=base,first=!D.games[ev.g];
  lines.push([base,GAMES[ev.g]||'Partie']);
  var R=J('pc-run')||{s:0,best:0,last:''},d0=day();
- if(D.n===0){if(R.last===day(1))R.s++;else if(R.last===day(2)&&R.s>0&&jFree(day(1))){var JK=jk();JK.u=JK.u.concat(day(1)).slice(-30);ls('pc-joker',JSON.stringify(JK));R.s++;lines.push([0,'Joker : ta série est sauvée'])}else if(R.last!==d0)R.s=1;R.last=d0;R.best=Math.max(R.best||0,R.s);ls('pc-run',JSON.stringify(R));tot+=20;lines.push([20,'Première séance du jour'])}
+ if(D.n===0){if(R.last===day(1))R.s++;else if(R.last===day(2)&&R.s>0&&jFree(day(1))){var JK=jk();JK.u=JK.u.concat(day(1)).slice(-30);ls('pc-joker',JSON.stringify(JK));R.s++;lines.push([0,'Joker : ta série est sauvée'])}else if(R.last!==d0)R.s=1;R.last=d0;R.best=Math.max(R.best||0,R.s);ls('pc-run',JSON.stringify(R));tot+=20;lines.push([20,'Première partie du jour'])}
  else if(first){tot+=10;lines.push([10,'Nouveau jeu du jour'])}
  if(R.s>1){var m=Math.round(base*Math.min(.3,(R.s-1)*.05));if(m>0){tot+=m;lines.push([m,'Série de '+R.s+' jours'])}}
  D.games[ev.g]=(D.games[ev.g]||0)+1;D.n++;
@@ -168,22 +168,62 @@ function award(ev){var D=today(),lines=[],base=Math.max(5,Math.round(ev.x||10)),
  var GP=J('pc-gpl')||{};GP[ev.g]=(GP[ev.g]||0)+1;ls('pc-gpl',JSON.stringify(GP));
  var HI=J('pc-hist')||{},hd=HI[D.d]||{x:0,n:0};hd.x+=tot;hd.n++;HI[D.d]=hd;var hk=Object.keys(HI).sort();while(hk.length>120)delete HI[hk.shift()];ls('pc-hist',JSON.stringify(HI));
  if(D.all&&!D.allc){D.allc=1;ls('pc-day',JSON.stringify(D));ls('pc-allq',String((+ls('pc-allq')||0)+1))}
- show(tot,lines,xp0,xp,done);setTimeout(refreshChip,900)}
+ show(tot,lines,xp0,xp,done)}
 PC.award=award;
-function lvChip(){var x=+ls('pc-xp')||0,L=lvl(x),f=(x-PC.base(L))/(PC.need(L)-PC.base(L));return '<span class="pclv" aria-label="Niveau '+L+'"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="p" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="'+(94.2*(1-f)).toFixed(1)+'"/></svg><b>'+L+'</b></span>'}
-function refreshChip(){var c=d.querySelector('.pclv');if(c)c.outerHTML=lvChip()}
-function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),b0=PC.base(L),b1=PC.need(L),f0=L>L0?0:(xp0-b0)/(b1-b0),f1=(xp-b0)/(b1-b0);
- var t=d.createElement('div');t.className='pc-gain';
- t.innerHTML='<div class="pc-gh"><b>+'+tot+' XP</b><span>Niveau '+L+' · '+title(L)+'</span></div><div class="pc-gb"><i style="width:'+Math.round(f0*100)+'%"></i></div><ul>'+lines.map(function(l,i){return '<li style="animation-delay:'+(250+i*130)+'ms"><span>'+l[1]+'</span><em>'+(l[0]?'+'+l[0]:'🃏')+'</em></li>'}).join('')+'</ul>';
- B.appendChild(t);requestAnimationFrame(function(){t.classList.add('on');setTimeout(function(){t.querySelector('.pc-gb i').style.width=Math.round(f1*100)+'%'},350)});
- var close=function(){t.classList.remove('on');setTimeout(function(){t.remove()},400)};t.onclick=close;setTimeout(close,2600+lines.length*500);
+/* fin de partie : les points gagnés, d'où ils viennent, et la piste des packs, dans l'écran de fin lui-même */
+function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),o=PC.packs(),n=o.n,n0=Math.max(0,n-tot),calme=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var k=o.jour?'seance':o.cad||o.max,go=k?(o.jour?'Ouvrir ma Séance offerte':({seance:'Ouvrir une Séance',avant:'Ouvrir une Avant-première',tapis:'Ouvrir un Tapis rouge'})[k]):'';
+ [].forEach.call(d.querySelectorAll('.pc-pts'),function(x){x.remove()});
+ var t=d.createElement('section');t.className='pc-pts';
+ t.innerHTML='<div class="pp-h"><span class="pp-c">'+PC.piece(38)+'</span><b>+'+tot+' points</b></div><ul>'+lines.map(function(l,i){return '<li style="animation-delay:'+(1000+i*160)+'ms"><span>'+l[1]+'</span><em>'+(l[0]?'+'+l[0]:'')+'</em></li>'}).join('')+'</ul>'
+  +'<p class="pp-t">'+PC.phrase(o)+'</p>'+PC.piste(n0,n,o)+(go?'<button type="button" class="pp-go">'+go+(!o.jour&&!o.cad?'<span>'+PK[k].prix+PC.piece(20)+'</span>':'')+'</button>':'');
+ var F=PAGE==='frise'?$(vis('fonend')?'fonend':'fend'):$('gend'),av=F&&(F.querySelector('#fsum')||F.querySelector('.lk'));
+ if(av&&av.parentNode)av.parentNode.insertBefore(t,av);else(F||B).appendChild(t);
+ B.classList.toggle('pc-pack',!!go);if(go)t.querySelector('.pp-go').onclick=function(){PC.go('cartes.html#ouvrir='+k)};
+ var bo=d.querySelector('.pcbo b'),arrive=function(){var j=t.querySelector('.pp-f i');j.style.width=j.getAttribute('data-l');setTimeout(function(){t.classList.add('fait')},calme?0:850)};
+ /* la carte de gains passe entière à l'écran, une fois le résultat vu */
+ var montre=function(){var q=t.getBoundingClientRect(),bas=q.bottom-innerHeight+14;if(bas>4&&F&&!F.hidden)window.scrollTo({top:window.scrollY+Math.min(bas,q.top-70),behavior:calme?'auto':'smooth'})};
+ if(calme){if(bo)bo.textContent=nb(n);arrive();montre()}
+ else setTimeout(montre,900),setTimeout(function(){vole(t.querySelector('.pp-c'),d.querySelector('.pcbo svg'));compte(bo,n0,n,700);arrive()},1500+lines.length*160);
  if(done.length)setTimeout(function(){tap('MEDIUM')},700);
- if(L>L0)setTimeout(function(){lvUp(L,title(L)!==title(L0))},1400)}
+ if(L>L0)setTimeout(function(){lvUp(L,title(L)!==title(L0))},calme?300:3300)}
+/* quelques pièces s'envolent vers la cagnotte */
+function vole(a,b){if(!a||!b||!a.animate)return;var r=a.getBoundingClientRect(),q=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ for(var i=0;i<6;i++)(function(i){var e=d.createElement('i');e.className='pc-vol';e.innerHTML=PC.piece(24);e.style.left=r.left+7+'px';e.style.top=r.top+7+'px';B.appendChild(e);
+  var x=q.left-r.left-7,y=q.top-r.top-7;e.animate([{transform:'none',opacity:0},{transform:'translate('+(i%2?-26:26)+'px,'+(i*7-18)+'px) scale(1.15)',opacity:1,offset:.25},{transform:'translate('+x+'px,'+y+'px) scale(.8)',opacity:1,offset:.92},{transform:'translate('+x+'px,'+y+'px) scale(.4)',opacity:0}],{duration:720,delay:i*70,easing:'cubic-bezier(.45,0,.3,1)',fill:'both'}).onfinish=function(){e.remove()}})(i);
+ setTimeout(function(){var c=d.querySelector('.pcbo');if(c&&c.animate)c.animate([{transform:'none'},{transform:'scale(1.16)'},{transform:'none'}],{duration:380,easing:'ease-out'})},620)}
 function lvUp(L,newT){var u=d.createElement('div');u.className='pc-lvup';var nx=nextTitle(L);
  u.innerHTML='<div><small>Niveau supérieur</small><b>'+L+'</b><p>'+(newT?'Nouveau titre : <strong>'+title(L)+'</strong>':title(L))+'</p>'+(nx?'<em>Prochain titre au niveau '+nx[0]+' : '+nx[1]+'</em>':'')+'<button type="button">Continuer</button></div>';
  B.appendChild(u);requestAnimationFrame(function(){u.classList.add('on')});tap('HEAVY');
  u.onclick=function(e){if(e.target===u||e.target.tagName==='BUTTON'){u.classList.remove('on');setTimeout(function(){u.remove()},300)}}}
 function vis(id){var e=$(id);return !!(e&&!e.hidden&&getComputedStyle(e).display!=='none')}
+
+/* ---------- les points et les packs de cartes ---------- */
+/* tout ce qui a été gagné en jouant, plus les doubles revendus, moins les packs achetés : trois compteurs qui ne font que monter */
+PC.pts=function(){return Math.max(0,(+ls('pc-xp')||0)+(+ls('pc-rev')||0)-(+ls('pc-dep')||0))};
+function nb(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+/* la pièce : une bobine de film en or */
+PC.piece=function(s){var t='';for(var i=0;i<5;i++){var a=(-90+72*i)*Math.PI/180;t+='<circle cx="'+(12+5.7*Math.cos(a)).toFixed(2)+'" cy="'+(12+5.7*Math.sin(a)).toFixed(2)+'" r="2.15"/>'}
+ return '<svg class="pc-pi" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.4" fill="#7a4b00"/><circle cx="12" cy="12" r="10.1" fill="#dd9a10"/><circle cx="12" cy="11.4" r="9.4" fill="#ffd247"/><g fill="#7a4b00">'+t+'<circle cx="12" cy="12" r="1.6"/></g></svg>'};
+var PK={seance:{prix:100,un:'une Séance',x:15,l:52},avant:{prix:175,un:'une Avant-première',x:50,l:59},tapis:{prix:300,un:'un Tapis rouge',x:85,l:68}},PKS=['seance','avant','tapis'];
+PC.PK=PK;
+/* où en est le joueur : packs offerts, packs à sa portée, prochain pack à atteindre */
+PC.packs=function(){var n=PC.pts(),o={n:n,jour:ls('pc-cartes-jour')!==day(),cad:null,max:null,suiv:null};
+ PKS.forEach(function(k){if((+ls('pc-cad-'+k)||0)>(+ls('pc-cadu-'+k)||0))o.cad=k;if(n>=PK[k].prix)o.max=k;else if(!o.suiv)o.suiv=k});return o};
+PC.phrase=function(o){var m=o.suiv&&PK[o.suiv].prix-o.n;
+ return o.jour?'Ta Séance du jour est offerte':o.cad?({seance:'Une Séance gagnée t’attend',avant:'Une Avant-première gagnée t’attend',tapis:'Un Tapis rouge gagné t’attend'})[o.cad]
+  :o.suiv?'Encore '+m+(m>1?' points pour ':' point pour ')+PK[o.suiv].un:o.n>=600?'De quoi ouvrir '+Math.floor(o.n/300)+' Tapis rouges':'De quoi ouvrir un Tapis rouge'};
+/* la piste : la cagnotte avance vers les trois packs */
+var RP=[[0,0],[100,15],[175,50],[300,85],[450,100]];
+function part(n){for(var i=1;i<RP.length;i++)if(n<=RP[i][0]){var a=RP[i-1],b=RP[i];return a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0])}return 100}
+PC.piste=function(n0,n,o){var G=window.PC_LANG||'fr';o=o||{};
+ return '<span class="pc-piste" aria-hidden="true">'+PKS.map(function(k){var q=PK[k],don=k==='seance'&&o.jour||k===o.cad,ok=don||n>=q.prix;
+  return '<img class="'+(ok?'ok':'')+(ok&&!don&&n0<q.prix?' neuf':'')+'" src="cartes/pack-'+k+'-'+G+'.webp" alt="" width="'+q.l+'" height="'+Math.round(q.l*1.6)+'" style="left:'+q.x+'%;margin-left:-'+q.l/2+'px">'}).join('')
+  +'<span class="pp-f"><i style="width:'+part(n0).toFixed(1)+'%" data-l="'+part(n).toFixed(1)+'%"></i></span>'
+  +PKS.map(function(k){var q=PK[k],don=k==='seance'&&o.jour||k===o.cad;return '<span class="pp-p'+(don||n>=q.prix?' ok':'')+'" style="left:'+q.x+'%">'+(don?'<b class="don">'+(k==='tapis'?'offert':'offerte')+'</b>':q.prix+PC.piece(16))+'</span>'}).join('')+'</span>'};
+/* la cagnotte affichée en haut des écrans de jeu */
+function bourse(){return '<button type="button" class="pcbo" aria-label="Tes points et tes cartes">'+PC.piece(23)+'<b>'+nb(PC.pts())+'</b></button>'}
+function compte(b,a,z,ms){if(!b)return;var t0=0;requestAnimationFrame(function f(t){t0=t0||t;var x=Math.min(1,(t-t0)/ms);b.textContent=nb(Math.round(a+(z-a)*x));if(x<1)requestAnimationFrame(f)})}
 PC.vis=vis;
 
 /* ---------- barre du haut des écrans de jeu ---------- */
@@ -194,11 +234,15 @@ if(!NATIVE&&PAGE!=='hub'&&location.pathname.indexOf('/jeux/app/')>=0){var rf='',
   m=/\/(?:(en|es)\/)?jeux\/(?:index\.html)?$/.exec(rf);
   try{if(rf&&rf!==location.pathname)sessionStorage.setItem(hk,/\/jeux\/app\/(index\.html)?$/.test(rf)?'index.html':page(m?m[1]:LG));HOME=sessionStorage.getItem(hk)||page(LG)}catch(e){HOME=page(LG)}}
 window.PC_PASS=Math.min(screen.width,screen.height)<700;
-if(PAGE!=='hub'){
+if(JEU){
   var bar=d.createElement('div');bar.className='pcbar';
   var T={frise:'La <span>frise</span>',quiz:'Qui a filmé <span>ça&nbsp;?</span>',intrus:'L’<span>intrus</span>',auteur:'La frise d’un <span>auteur</span>',duel:'<span>Duel</span>',plusmoins:'Plus ou <span>moins</span>',sixdegres:'Six <span>degrés</span>',passeport:'<span>Passeport</span>'}[PAGE]||'';
-  bar.innerHTML='<button type="button" class="pcbk" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="pc-ch" d="M15 5l-7 7 7 7"/><path class="pc-x" d="M6 6l12 12M18 6L6 18"/></svg></button><h1 class="pct">'+T+'</h1>'+lvChip();
+  bar.innerHTML='<button type="button" class="pcbk" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="pc-ch" d="M15 5l-7 7 7 7"/><path class="pc-x" d="M6 6l12 12M18 6L6 18"/></svg></button><h1 class="pct">'+T+'</h1>'+bourse();
   B.insertBefore(bar,B.firstChild);bar.querySelector('.pcbk').addEventListener('click',back);
+  bar.querySelector('.pcbo').addEventListener('click',function(){var enJeu=PAGE==='frise'?vis('fplay')||(vis('fon')&&!vis('fonend')):vis('gplay');if(!enJeu)go('cartes.html')});
+  /* un titre long rétrécit pour tenir à côté de la cagnotte */
+  var cale=function(){var h=bar.querySelector('.pct'),f=26;h.style.setProperty('--ft',f+'px');while(f>15&&h.scrollWidth>h.clientWidth+1)h.style.setProperty('--ft',--f+'px')};
+  requestAnimationFrame(cale);window.addEventListener('resize',cale);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(cale);window.addEventListener('load',cale);
   var played=false,rewarded=false;
   var watch=function(){var play=PAGE==='frise'?(vis('fplay')||(vis('fon')&&!vis('fonend'))):vis('gplay');
     B.classList.toggle('pc-play',play);B.classList.toggle('pc-onl',PAGE==='frise'&&vis('fon'));
@@ -240,7 +284,7 @@ function icons(sel,ic,sub){[].forEach.call(d.querySelectorAll(sel),function(b){v
 function modes(sel,M){[].forEach.call(d.querySelectorAll(sel),function(b){var m=M[b.getAttribute('data-m')];if(!m)return;
   [].forEach.call(b.querySelectorAll('.art,b,.d,.pc-ic'),function(x){x.remove()});
   b.classList.add('pc-mode');b.insertAdjacentHTML('beforeend','<svg class="pc-mi" viewBox="0 0 72 48" aria-hidden="true">'+m[2]+'</svg><b class="pc-mt">'+m[0]+'</b><span class="pc-ms">'+m[1]+'</span><i class="pc-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>')})}
-if(PAGE!=='hub'){var fade=d.createElement('div');fade.className='pc-fade';B.appendChild(fade);
+if(JEU){var fade=d.createElement('div');fade.className='pc-fade';B.appendChild(fade);
   ['fstart','gstart'].forEach(function(id){var s=$(id);if(s)B.appendChild(s)})}
 if(PAGE==='frise'&&$('fmenu')){
   modes('#fmodes button',{

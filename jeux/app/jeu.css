@@ -78,7 +78,7 @@ body.pc-play .wrap,body.pc-end .wrap{padding-bottom:calc(16px + env(safe-area-in
 #gmode{font:700 12px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8d8d92}
 #grank{font:400 40px/1 'Anton',sans-serif;text-transform:uppercase;margin:8px 0 2px}
 #gfin{display:block;font:400 84px/1 'Anton',sans-serif;color:var(--lime);margin:6px 0 0}
-#ggrid{display:grid;grid-template-columns:repeat(var(--n,10),1fr);gap:5px;margin:14px auto 0;max-width:320px}
+#ggrid{display:grid;grid-template-columns:repeat(var(--n,10),minmax(0,40px));justify-content:center;gap:5px;margin:14px auto 0;max-width:320px}
 #ggrid i{aspect-ratio:1;border-radius:6px;background:#2a2a30;animation:lin .3s both}
 #ggrid i.g{background:var(--lime)}#ggrid i.b{background:var(--red)}#ggrid i.h{background:var(--yel)}
 .sts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}

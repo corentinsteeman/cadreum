@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Moteur !</title>
+<link rel="stylesheet" href="points.css">
 <style>
 @font-face{font-family:'Anton';src:url(fonts/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
 @font-face{font-family:'Archivo';src:url(fonts/archivo-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
@@ -43,10 +44,14 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 22px 'Anton',sans-serif}
 .who{flex:1;min-width:0}
 .who b{display:block;font:400 20px/1.05 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who span{font-size:13px;color:#9b9b9f;font-weight:500}
+.who span{display:block;font-size:13px;color:#a9a9af;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:16px}
 .chip svg{width:22px;height:22px}
-.chip.hot{box-shadow:inset 0 0 0 1.5px #5a3410;background:#1d130a}.chip .jkb{display:grid;place-items:center;width:22px;height:22px;margin-left:2px}.chip .jkb svg{width:18px;height:18px;fill:var(--lime);stroke:none}.chip .jkb .st{fill:#0a0a0a}.chip .jkb.off svg{fill:#3a3a40}.chip .jkb.off .st{fill:#1a1a1d}
+.chip.hot{box-shadow:inset 0 0 0 1.5px #5a3410;background:#1d130a}.chip{position:relative;flex:none}.chip .jkb{position:absolute;left:21px;bottom:5px;width:15px;height:15px;transform:rotate(12deg)}.chip .jkb svg{display:block;width:15px;height:15px;fill:var(--lime);stroke:#1d130a;stroke-width:2.6;paint-order:stroke}.chip .jkb .st{fill:#0a0a0a;stroke:none}
+.chip.pts{gap:6px;padding:0 12px 0 8px;background:#241a05;box-shadow:inset 0 0 0 1.5px #6b4c0c;color:#ffdf73}.chip.pts b{font:400 19px/1 'Anton',sans-serif;font-variant-numeric:tabular-nums}.chip.pts svg{width:24px;height:24px}
+/* la piste des packs */
+.bande{display:block;width:100%;margin:0 0 12px;padding:14px 16px 10px;border-radius:24px;text-align:left;background:radial-gradient(110% 120% at 88% 40%,#7a2230,#3a1130 52%,#1a1030);box-shadow:inset 0 0 0 1.5px rgba(255,214,120,.4)}
+.bande>b{display:block;margin-bottom:11px;font:400 21px/1.2 'Anton',sans-serif;text-transform:uppercase;text-wrap:balance}.chip .jkb.off svg{fill:#3a3a40}.chip .jkb.off .st{fill:#1a1a1d}
 /* titres */
 .h{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 12px}
 .h b{font:700 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d92}
@@ -127,6 +132,8 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 .x4{background:linear-gradient(120deg,#6b4a00 0%,#2a1c00 100%);animation-delay:.35s}.x4 .go{background:#ffd23f}
 .x5{background:linear-gradient(120deg,#0e2a6e 0%,#060f2c 100%);animation-delay:.4s}.x5 .go{background:#8fa2ff}
 .x6{background:linear-gradient(120deg,#5c1a1f 0%,#250a0c 100%);animation-delay:.45s}.x6 .go{background:#ff9a9a}
+/* ce que chaque jeu rapporte */
+.tile .tags .gp,.xt .tags .gp{display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.36);color:#ffdf73;letter-spacing:0;text-transform:none;font-size:12px}.gp b{font-weight:700}
 /* stats */
 .title{font:400 40px/.95 'Anton',sans-serif;text-transform:uppercase;margin:8px 2px 4px}
 .title span{color:var(--lime)}
@@ -161,10 +168,13 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 .ver{text-align:center;color:#5f5f63;font-size:12px;margin-top:18px}
 .ver a{color:#8d8d92}
 /* barre d’onglets */
-.tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 12px calc(8px + var(--sab));background:rgba(12,12,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line)}
-.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#77777c}
+.tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(6px,calc((100% - 520px)/2)) calc(8px + var(--sab));background:rgba(12,12,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-size:10.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#8d8d92}
+html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
+@media(max-width:380px){.hero .hart{width:166px;height:180px;top:46px}.top{gap:8px}.who b{font-size:18px}.chip{padding:0 11px 0 8px}}
 .tabs button span.ic{display:grid;place-items:center;width:56px;height:32px;border-radius:99px;transition:background .2s}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs #tcar{position:relative}.tabs #tcar.neuf::after{content:"";position:absolute;top:4px;left:calc(50% + 12px);width:10px;height:10px;border-radius:50%;background:#ffcf3a;box-shadow:0 0 0 2.5px #0c0c0e}
 .tabs button[aria-selected=true]{color:#fff}
 .tabs button[aria-selected=true] span.ic{background:#26310a;color:var(--lime)}
 /* dialogues (partagés avec app.js) */
@@ -199,8 +209,9 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 .qr.done .qt b{color:#8d8d92;text-decoration:line-through}
 .qr .qb{height:5px;border-radius:9px;background:#26262a;margin-top:6px;overflow:hidden}
 .qr .qb i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .8s}
-.qr em{flex:none;font-style:normal;font:700 12px 'Archivo',sans-serif;color:#c9c9ce;background:#222226;border-radius:999px;padding:4px 8px}
-.qr.done em{color:#0a0a0a;background:var(--lime)}
+.qr em{flex:none;display:flex;align-items:center;gap:5px;font-style:normal;font:700 14px/1 'Archivo',sans-serif;color:#ffdf73;background:#2a2208;border-radius:999px;padding:6px 9px 6px 11px}
+.qr.done em{opacity:.5}
+.qr .qp{flex:none;font-size:12.5px;font-weight:700;color:#a9a9af}
 .qf{margin:6px 0 0;font-size:12px;color:#7d7d83}
 .xpg .xr{display:flex;align-items:center;gap:10px;padding:6px 0}
 .xpg .xr span{flex:none;width:44%;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -317,12 +328,15 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 .onb-k{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:99px;background:var(--lime);color:#0a0a0a;font:700 11px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .onb-k:before{content:"";width:6px;height:6px;border-radius:50%;background:#0a0a0a;animation:onbp 1.6s infinite}
 @keyframes onbp{50%{opacity:.25}}
-.onb h2{font:400 clamp(38px,11vw,48px)/.95 'Anton',sans-serif;text-transform:uppercase;margin:14px 0 10px}
+.onb h2{font:400 clamp(38px,11vw,48px)/1.03 'Anton',sans-serif;text-transform:uppercase;margin:14px 0 10px}
 .onb h2 em{font-style:normal;color:var(--lime)}
 .onb-tx p{font-size:16px;line-height:1.45;color:#b9b9be;max-width:30ch}
 .onb-bot{padding:14px 24px 0}
 .onb-go{width:100%;height:60px;border-radius:20px;background:var(--lime);color:#0a0a0a;display:flex;align-items:center;justify-content:center;gap:10px;font:400 24px/1 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 14px 34px -12px rgba(200,255,46,.55);transition:transform .15s}
 .onb-go:active{transform:scale(.97)}.onb-go svg{width:22px;height:22px}
+.onb-pk{position:relative;width:310px;height:250px}.onb-pk span{position:absolute}.onb-pk img{display:block;filter:drop-shadow(0 16px 20px rgba(0,0,0,.6))}
+.onb-pk .ob-f1{left:18px;top:62px}.onb-pk .ob-f1 img{transform:rotate(-13deg)}.onb-pk .ob-f2{right:18px;top:62px}.onb-pk .ob-f2 img{transform:rotate(13deg)}.onb-pk .ob-f3{left:93px;top:34px}
+.onb-pk b{position:absolute;display:flex;align-items:center;gap:5px;height:34px;padding:0 11px 0 13px;border-radius:17px;background:#241a05;box-shadow:inset 0 0 0 1.5px #8a6412;color:#ffdf73;font:400 18px/1 'Anton',sans-serif}.onb-pk b svg{width:18px;height:18px;flex:none}.onb-pk .ob-c1{left:0;top:14px}.onb-pk .ob-c2{right:0;top:2px}.onb-pk .ob-c3{left:-4px;bottom:0}
 /* animations des dessins, jouées quand l'écran est affiché */
 .onb-s .ob-c,.onb-s .ob-x,.onb-s .ob-t{opacity:0}
 .onb-s.on .ob-c{animation:obpop .5s cubic-bezier(.3,1.6,.5,1) both,obfl 3.4s ease-in-out .6s infinite}
@@ -386,7 +400,9 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 54 54"><circle class="tr" cx="27" cy="27" r="23"/><circle class="pr" id="rg1" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="lv1">1</b></div>
     <div class="who"><b id="nm">Joueur</b><span id="xp1">0 XP</span></div>
     <div class="chip" id="streak" aria-label="Jours de jeu d’affilée"><svg viewBox="0 0 24 24" fill="#ff8a1f"><path d="M12 2c1 3.6-1.6 5.2-1.6 7.7 0 1.3.9 2.3 2 2.3 1.6 0 2.4-1.5 2.1-3.6 2.6 1.8 4.5 4.6 4.5 8 0 4-3.3 6.6-7 6.6s-7-2.6-7-6.6c0-5 4.9-7.1 7-14.4z"/></svg><span id="st">0</span></div>
+    <button type="button" class="chip pts" id="bourse" aria-label="Tes points et tes cartes"><span id="bpi"></span><b id="bn">0</b></button>
   </div>
+  <button type="button" class="bande" id="bande"><b id="bt"></b><span id="bp"></span></button>
   <div class="quests" id="quests"><div class="qh"><span class="qk"><i></i>Défis du jour</span><span id="qx"></span></div><div id="ql"></div></div>
 
   <button class="hero" type="button" id="day">
@@ -454,7 +470,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
       <path class="twk d2" d="M30 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c8ff2e"/>
     </svg>
     <div class="bd"><div class="tx"><h3>La frise</h3><p>Remets les films dans l’ordre du temps.</p>
-      <div class="tags"><span>Solo</span><span>2 à 8</span><span>En ligne</span><span class="rk" id="r1" hidden></span></div></div>
+      <div class="tags"><span class="gp" data-p="jusqu’à 104"></span><span>Solo</span><span>2 à 8</span><span>En ligne</span><span class="rk" id="r1" hidden></span></div></div>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
   </button>
 
@@ -496,7 +512,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
       <path class="twk d3" d="M238 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c8ff2e"/>
     </svg>
     <div class="bd"><div class="tx"><h3>Qui a filmé ça&nbsp;?</h3><p>Une filmographie, un style : trouve le cinéaste.</p>
-      <div class="tags"><span>3 niveaux</span><span>2 jeux</span><span class="rk" id="r2" hidden></span></div></div>
+      <div class="tags"><span class="gp" data-p="jusqu’à 78"></span><span>3 niveaux</span><span>2 jeux</span><span class="rk" id="r2" hidden></span></div></div>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
   </button>
   <div class="h"><b>Jeux express</b><span>Une partie en quelques minutes</span></div>
@@ -506,7 +522,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
       <g><rect x="6" y="28" width="24" height="44" rx="5" fill="#fff" fill-opacity=".16"/><circle cx="18" cy="42" r="6" fill="#fff" fill-opacity=".3"/><rect x="11" y="56" width="14" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><rect x="11" y="62" width="9" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></g>
       <g><rect x="33" y="28" width="24" height="44" rx="5" fill="#fff" fill-opacity=".16"/><path d="M39 49l6-10 6 10z" fill="#fff" fill-opacity=".3"/><rect x="38" y="56" width="14" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><rect x="38" y="62" width="9" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></g>
       <g transform="rotate(14 70 40)"><rect x="58" y="12" width="24" height="44" rx="5" fill="#ff4d5e"/><rect x="58" y="12" width="24" height="44" rx="5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="70" y="44" font-family="Anton,Impact,sans-serif" text-anchor="middle" font-size="26" fill="#fff">!</text></g></svg>
-    <div class="tx"><h3>L’intrus</h3><p>Trois films d’un cinéaste, un qui n’a rien à faire là.</p><div class="tags"><span>10 manches</span><span class="rk" id="r3" hidden></span></div></div>
+    <div class="tx"><h3>L’intrus</h3><p>Trois films d’un cinéaste, un qui n’a rien à faire là.</p><div class="tags"><span class="gp" data-p="jusqu’à 91"></span><span>10 manches</span><span class="rk" id="r3" hidden></span></div></div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
   </button>
   <button class="xt x2" type="button" data-go="auteur.html">
@@ -516,14 +532,14 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
       <rect x="32" y="32" width="22" height="42" rx="5" fill="#7af0e3" fill-opacity=".65"/><text x="43" y="60" font-size="16" fill="#06332e">2</text>
       <rect x="58" y="18" width="22" height="56" rx="5" fill="#7af0e3"/><text x="69" y="52" font-size="16" fill="#06332e">3</text>
       <path d="M12 34C22 14 46 6 66 10" fill="none" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M62 5l7 5-7 5" fill="none" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-    <div class="tx"><h3>La frise d’un auteur</h3><p>Remets la carrière d’un cinéaste dans l’ordre.</p><div class="tags"><span>5 cinéastes</span><span class="rk" id="r4" hidden></span></div></div>
+    <div class="tx"><h3>La frise d’un auteur</h3><p>Remets la carrière d’un cinéaste dans l’ordre.</p><div class="tags"><span class="gp" data-p="jusqu’à 91"></span><span>5 cinéastes</span><span class="rk" id="r4" hidden></span></div></div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
   </button>
   <button class="xt x3" type="button" data-go="duel.html">
     <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-12 26 44)"><rect x="8" y="16" width="36" height="52" rx="7" fill="#c9a6ff"/><rect x="14" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".4"/></g>
       <g transform="rotate(12 60 44)"><rect x="42" y="16" width="36" height="52" rx="7" fill="#ffd23f"/><rect x="48" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".45"/></g>
       <circle cx="43" cy="48" r="15" fill="#0a0a0a" stroke="#c8ff2e" stroke-width="3"/><text x="43" y="54" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#c8ff2e">VS</text></svg>
-    <div class="tx"><h3>Duel</h3><p>Lequel est sorti en premier&nbsp;? 60 secondes.</p><div class="tags"><span>Contre la montre</span><span class="rk" id="r5" hidden></span></div></div>
+    <div class="tx"><h3>Duel</h3><p>Lequel est sorti en premier&nbsp;? 60 secondes.</p><div class="tags"><span class="gp" data-p="2 par réponse"></span><span>Contre la montre</span><span class="rk" id="r5" hidden></span></div></div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
   </button>
   <button class="xt x4" type="button" data-go="plusmoins.html">
@@ -532,7 +548,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
       <path d="M8 48h48v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#ffd23f" fill-opacity=".12" stroke="#ffd23f" stroke-width="2" stroke-dasharray="4 3"/><text x="31" y="67" font-size="14" fill="#ffd23f">? M</text>
       <rect x="64" y="20" width="16" height="46" rx="8" fill="#140d00" stroke="#ffd23f" stroke-opacity=".6" stroke-width="1.5"/>
       <path d="M67 36l5-7 5 7z" fill="#c8ff2e"/><path d="M67 50l5 7 5-7z" fill="#7d93ff"/></g></svg>
-    <div class="tx"><h3>Plus ou moins</h3><p>Lequel a fait le plus d’entrées en France&nbsp;?</p><div class="tags"><span>Box-office</span><span class="rk" id="r6" hidden></span></div></div>
+    <div class="tx"><h3>Plus ou moins</h3><p>Lequel a fait le plus d’entrées en France&nbsp;?</p><div class="tags"><span class="gp" data-p="3 par réponse"></span><span>Box-office</span><span class="rk" id="r6" hidden></span></div></div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
   </button>
   <button class="xt x5" type="button" data-go="sixdegres.html">
@@ -540,12 +556,12 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
       <circle cx="22" cy="22" r="17" fill="#c8ff2e"/><circle cx="22" cy="17" r="6" fill="#3d4d00"/><path d="M11 34a11 9 0 0 1 22 0z" fill="#3d4d00"/>
       <circle cx="64" cy="64" r="17" fill="#2b4bff"/><circle cx="64" cy="59" r="6" fill="#cfd8ff"/><path d="M53 76a11 9 0 0 1 22 0z" fill="#cfd8ff"/>
       <g transform="rotate(-10 43 43)"><rect x="29" y="33" width="28" height="20" rx="4" fill="#ffd23f"/><g fill="#6b4a00"><rect x="32" y="36" width="3" height="3" rx="1"/><rect x="32" y="47" width="3" height="3" rx="1"/><rect x="51" y="36" width="3" height="3" rx="1"/><rect x="51" y="47" width="3" height="3" rx="1"/></g><path d="M41 38.5v9l7-4.5z" fill="#6b4a00"/></g></svg>
-    <div class="tx"><h3>Six degrés</h3><p>Relie deux acteurs de film en film.</p><div class="tags"><span>Castings</span><span class="rk" id="r7" hidden></span></div></div>
+    <div class="tx"><h3>Six degrés</h3><p>Relie deux acteurs de film en film.</p><div class="tags"><span class="gp" data-p="jusqu’à 55"></span><span>Castings</span><span class="rk" id="r7" hidden></span></div></div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
   </button>
   <button class="xt x6" type="button" data-go="passeport.html">
     <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><rect x="18" y="8" width="50" height="70" rx="7" fill="#7a1f27"/><rect x="18" y="8" width="50" height="70" rx="7" fill="none" stroke="#ff9a9a" stroke-opacity=".5" stroke-width="1.5"/><circle cx="43" cy="36" r="13" fill="none" stroke="#ffd23f" stroke-width="2.5"/><path d="M30 36h26M43 23c-6 7-6 19 0 26M43 23c6 7 6 19 0 26" fill="none" stroke="#ffd23f" stroke-width="2"/><rect x="28" y="58" width="30" height="4" rx="2" fill="#ffd23f"/><g transform="rotate(-14 62 62)"><rect x="48" y="52" width="30" height="18" rx="4" fill="none" stroke="#c8ff2e" stroke-width="2.5"/><text x="63" y="65" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="10" fill="#c8ff2e">OK</text></g></svg>
-    <div class="tx"><h3>Passeport</h3><p>De quel pays vient ce cinéaste&nbsp;?</p><div class="tags"><span>Carte du monde</span><span class="rk" id="r8" hidden></span></div></div>
+    <div class="tx"><h3>Passeport</h3><p>De quel pays vient ce cinéaste&nbsp;?</p><div class="tags"><span class="gp" data-p="jusqu’à 59"></span><span>Carte du monde</span><span class="rk" id="r8" hidden></span></div></div>
     <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
   </button>
   </div>
@@ -625,26 +641,27 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
   <button class="crb" type="button" id="sigo" data-signal><span class="cri" aria-hidden="true" style="background:rgba(255,77,94,.12);color:#ff8a8a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="crt"><b>Signaler une erreur</b><small>Une date fausse, une coquille, un bug</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="crb" type="button" id="onbre"><span class="cri" aria-hidden="true" style="background:rgba(200,255,46,.12);color:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="crt"><b>Revoir la présentation</b><small>Les trois écrans du premier lancement</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="danger" type="button" id="wipe">Effacer ma progression</button>
-  <p class="ver">Version 1.50 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
+  <p class="ver">Version 1.51 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
 </section>
 <div class="crp" id="cfp" role="dialog" aria-modal="true" aria-labelledby="cfh" hidden>
   <div class="crtop"><button type="button" class="crx" id="cfx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
   <h2 class="title" id="cfh">Confi<span>dentialité</span></h2>
-  <p class="crl">En bref : <b>compte facultatif, pas de publicité, aucun traceur, seulement des statistiques anonymes sans cookie.</b> Sans compte, tes parties restent sur ton téléphone. Seuls le compte Google, si tu le choisis, et le mode En ligne de La frise passent par internet. Mise à jour : 20 décembre 2026.</p>
+  <p class="crl">En bref : <b>compte facultatif, pas de publicité, aucun traceur, seulement des statistiques anonymes sans cookie.</b> Sans compte, tes parties restent sur ton téléphone. Seuls le compte Google, si tu le choisis, et le mode En ligne de La frise passent par internet. Mise à jour : 29 décembre 2026.</p>
   <div class="h"><b>Qui est responsable</b></div>
   <div class="card crs"><div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Corentin Steeman, cadreum</b><p>Moteur ! est une appli gratuite et personnelle de cadreum.fr, éditée en Belgique. Contact : moteur.test.cadreum@gmail.com.</p></div></div></div>
   <div class="h"><b>Sur ton téléphone</b></div>
   <div class="card crs">
-    <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Ta progression</b><p id="cfprog">Niveau, XP, records, séries, réglages et prénom sont enregistrés sur ton téléphone uniquement. Une copie de secours est gardée dans le stockage d’Android, que la sauvegarde Google de ton téléphone peut inclure si tu l’as activée.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Ta progression</b><p id="cfprog">Niveau, XP, records, séries, cartes, réglages et prénom sont enregistrés sur ton téléphone uniquement. Une copie de secours est gardée dans le stockage d’Android, que la sauvegarde Google de ton téléphone peut inclure si tu l’as activée.</p></div></div>
     <div class="cr" id="cfnot"><span class="crd" style="--c:#8fa2ff"></span><div><b>Rappel quotidien</b><p>Les notifications sont programmées sur ton téléphone. Aucune donnée n’est envoyée pour cela. Tu peux les couper dans Réglages.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ff7ab8"></span><div><b>Images partagées</b><p>Elles sont créées sur ton téléphone. C’est toi qui choisis l’appli où les envoyer.</p></div></div>
   </div>
   <div class="h"><b>Ton compte (facultatif)</b></div>
   <div class="card crs">
-    <div class="cr"><span class="crd" style="--c:#4fa3ff"></span><div><b>Ce qui est gardé</b><p>Si tu choisis « Continuer avec Google », on reçoit ton nom, ton adresse e-mail et un identifiant de compte, et une copie de ta progression (niveau, XP, records, séries) est gardée en ligne pour la retrouver sur tes autres appareils. Tu peux jouer sans compte.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Tes amis</b><p>Avec un compte, tu reçois un code ami. Tes amis voient ton prénom, le dessin choisi comme photo de profil, ton niveau, tes XP de la semaine et de la semaine passée, tes XP, ta série, ton nombre de parties et ton résultat à la frise du jour, et rien d’autre (ni ton e-mail ni ton nom complet). Seules les personnes que tu as ajoutées ou acceptées y ont accès ; la personne dont tu entres le code voit ton prénom dans sa demande. Tu peux retirer un ami à tout moment.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#4fa3ff"></span><div><b>Ce qui est gardé</b><p>Si tu choisis « Continuer avec Google », on reçoit ton nom, ton adresse e-mail et un identifiant de compte, et une copie de ta progression (niveau, XP, records, séries, cartes) est gardée en ligne pour la retrouver sur tes autres appareils. Tu peux jouer sans compte.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Tes amis</b><p>Avec un compte, tu reçois un code ami. Tes amis voient ton prénom, le dessin choisi comme photo de profil, ton niveau, tes XP de la semaine et de la semaine passée, tes XP, ta série, ton nombre de parties, ton nombre de cartes, tes cartes en double et ton résultat à la frise du jour, et rien d’autre (ni ton e-mail ni ton nom complet). Seules les personnes que tu as ajoutées ou acceptées y ont accès ; la personne dont tu entres le code voit ton prénom dans sa demande. Tu peux retirer un ami à tout moment.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Les défis</b><p>Quand tu défies un ami, ton prénom, le jeu, ses réglages et ton score lui sont envoyés ; quand tu relèves un défi, ton score est montré à celui qui t’a défié. Quand tu invites un ami à La frise, il reçoit ton prénom et le code de la salle ; l’invitation s’efface quand il la rejoint, sinon elle n’est plus montrée après 30 minutes.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#ff9f43"></span><div><b>Les statistiques</b><p>Pour savoir quels jeux plaisent, l’appli compte, avec GoatCounter, l’ouverture de l’appli, les parties lancées et terminées et les défis envoyés. Rien d’autre : pas de cookie, pas d’identifiant, pas de nom ni de score, rien qui permette de te reconnaître ou de te suivre ailleurs. Ces chiffres ne servent qu’à améliorer les jeux.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ffcf3a"></span><div><b>Les échanges de cartes</b><p>Quand tu proposes un échange à un ami, il reçoit ton prénom et les deux cartes concernées. La proposition est effacée quand elle est terminée. Les points et les cartes n’ont aucune valeur en argent et ne s’achètent jamais.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ff9f43"></span><div><b>Les statistiques</b><p>Pour savoir quels jeux plaisent, l’appli compte, avec GoatCounter, l’ouverture de l’appli, les parties lancées et terminées, les packs ouverts, les échanges et les défis envoyés. Rien d’autre : pas de cookie, pas d’identifiant, pas de nom ni de score, rien qui permette de te reconnaître ou de te suivre ailleurs. Ces chiffres ne servent qu’à améliorer les jeux.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ffb3d1"></span><div><b>Les défis par lien</b><p>Le lien « Bats mon score » contient la partie, ton score et le prénom que tu choisis. Il n’est stocké nulle part : seules les personnes à qui tu l’envoies le voient.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ff8a8a"></span><div><b>Les signalements</b><p>Quand tu signales une erreur, l’appli envoie ce que tu as choisi et écrit, le texte de la question concernée, le jeu, la version de l’appli et ton prénom si tu es connecté. Un identifiant anonyme évite les abus. Le signalement est gardé dans Firebase (en Europe) le temps de corriger l’erreur, puis effacé. Seul cadreum peut le lire.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#7ad7ff"></span><div><b>Les notifications</b><p>Si tu les autorises, l’appli enregistre l’adresse de notification de ton téléphone (un identifiant technique de Google, sans ton nom). Elle sert seulement à te prévenir quand un ami te défie, relève ton défi, t’invite à La frise ou te demande en ami. Un petit serveur de cadreum (Google Apps Script) vérifie que l’envoi vient bien d’un de tes amis avant de te prévenir. Tu peux les couper dans les réglages Android ; l’adresse est effacée quand tu te déconnectes ou supprimes ton compte.</p></div></div>
@@ -669,12 +686,14 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
     <div class="cr"><span class="crd" style="--c:#8fa2ff"></span><div><b>Castings</b><small>Six degrés</small><p>Wikidata, la base de données libre de la fondation Wikimedia (données placées dans le domaine public, licence CC0).</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ff9a9a"></span><div><b>Nationalités des cinéastes</b><small>Passeport</small><p>Wikidata, vérifié à la main. Les doubles nationalités sont acceptées et expliquées dans le jeu.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Réalisateurs et années</b><small>La frise, Duel, Qui a filmé ça ?, L’intrus, La frise d’un auteur</small><p>Choix des films par cadreum. Années et réalisateurs vérifiés sur Wikidata : année de première sortie, année de la cérémonie pour les Oscars, du festival pour les Palmes d’or, date de sortie en France pour le paquet 2026 (AlloCiné).</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ffcf3a"></span><div><b>Films, acteurs et cinéastes</b><small>Les cartes à collectionner</small><p>Wikidata (domaine public, licence CC0) : castings, dates, pays, durées, langues, prix et sagas, relus et corrigés par cadreum. Aucune affiche, photo ni image de film sur les cartes.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#7af0e3"></span><div><b>Carte du monde</b><small>Passeport</small><p>Natural Earth (domaine public), mise en forme par world-atlas (Mike Bostock, licence ISC).</p></div></div>
   </div>
   <div class="h"><b>Dessins, polices et outils</b></div>
   <div class="card crs">
     <div class="cr"><span class="crd" style="--c:#ff7ab8"></span><div><b>Illustrations</b><p>Toutes dessinées pour l’appli. Aucune affiche ni photo de film n’est utilisée.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Polices</b><p>Anton, Archivo et Newsreader, sous licence SIL Open Font License 1.1.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Polices</b><p>Anton, Archivo et Newsreader pour l’appli, une cinquantaine d’autres pour les lettrages des cartes, sous licence SIL Open Font License 1.1 (Ultra : Apache 2.0).</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ff9a9a"></span><div><b>Drapeaux</b><p>country-flag-icons (licence MIT), recadrés pour les cartes.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ffffff"></span><div><b>Outils</b><p>Capacitor (licence MIT) pour l’appli Android, Firebase de Google (licence Apache 2.0) pour les parties en ligne.</p></div></div>
   </div>
   <details class="crlic" id="crlic"><summary>Lire les licences complètes</summary><pre id="crtxt">Chargement…</pre></details>
@@ -685,6 +704,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 </div>
 <nav class="tabs" role="tablist">
   <button type="button" role="tab" aria-selected="true" data-v="v-play"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/></svg></span>Jouer</button>
+  <button type="button" role="tab" aria-selected="false" id="tcar"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="10" height="14" rx="2"/><path d="M9 6V5a1.5 1.5 0 0 1 1.7-1.5l7.6 1a1.5 1.5 0 0 1 1.3 1.7l-1.3 10.6a1.5 1.5 0 0 1-1.7 1.3L14 18"/></svg></span>Cartes</button>
   <button type="button" role="tab" aria-selected="false" data-v="v-stats"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>Stats</button>
   <button type="button" role="tab" aria-selected="false" data-v="v-amis"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.8 6.5-5.8s5.9 2.2 6.5 5.8"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.7.8 2.8 2.7 3 5.4"/></svg></span>Amis</button>
   <button type="button" role="tab" aria-selected="false" data-v="v-set"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>Réglages</button>
@@ -709,20 +729,8 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
       <div class="onb-tx"><span class="onb-k">Bienvenue</span><h2>Le cinéma, <em>en jeux</em></h2><p>Huit jeux courts pour tester ta culture ciné. Et chaque jour, une nouvelle frise à remettre dans l’ordre.</p></div>
     </section>
     <section class="onb-s" aria-label="2 sur 3">
-      <div class="onb-art"><svg viewBox="0 0 320 240" aria-hidden="true">
-        <defs><radialGradient id="og2"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".28"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient></defs>
-        <circle cx="160" cy="124" r="118" fill="url(#og2)"/>
-        <g fill="none" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" stroke-opacity=".7"><path d="M62 52C92 70 108 86 120 100" stroke="#ff8ab3"/><path d="M262 58C232 74 214 88 202 100" stroke="#ffd23f"/><path d="M60 196C88 186 104 176 118 160" stroke="#8fa2ff"/></g>
-        <circle cx="160" cy="124" r="56" fill="#121214"/><circle cx="160" cy="124" r="50" fill="none" stroke="#26262a" stroke-width="10"/>
-        <circle class="ob-ring" cx="160" cy="124" r="50" fill="none" stroke="#c8ff2e" stroke-width="10" stroke-linecap="round" transform="rotate(-90 160 124)" stroke-dasharray="314" stroke-dashoffset="314"/>
-        <text x="160" y="110" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="10" letter-spacing="2" fill="#8d8d92">NIVEAU</text>
-        <text class="ob-lv" x="160" y="150" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="44" fill="#fff">3</text>
-        <g class="ob-x ob-x1"><rect x="18" y="30" width="78" height="30" rx="15" fill="#ff8ab3"/><text x="57" y="51" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="16" fill="#3d0c22">+25 XP</text></g>
-        <g class="ob-x ob-x2"><rect x="226" y="36" width="78" height="30" rx="15" fill="#ffd23f"/><text x="265" y="57" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="16" fill="#2a1c00">+40 XP</text></g>
-        <g class="ob-x ob-x3"><rect x="14" y="186" width="78" height="30" rx="15" fill="#8fa2ff"/><text x="53" y="207" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="16" fill="#0e1a4a">+15 XP</text></g>
-        <g class="ob-t"><rect x="196" y="190" width="112" height="28" rx="14" fill="#1c1c20" stroke="#c8ff2e" stroke-opacity=".5"/><text x="252" y="209" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="11.5" fill="#c8ff2e">Habitué des salles</text></g>
-      </svg></div>
-      <div class="onb-tx"><span class="onb-k">Ta progression</span><h2>Tout te fait <em>monter</em></h2><p>Chaque partie rapporte de l’XP, quel que soit le jeu. Tout s’additionne dans un seul niveau, avec un nouveau titre à la clé.</p></div>
+      <div class="onb-art"><div class="onb-pk"><span class="ob-f1"><img data-pk="seance" alt="" width="104" height="167"></span><span class="ob-f2"><img data-pk="avant" alt="" width="104" height="167"></span><span class="ob-f3"><img data-pk="tapis" alt="" width="124" height="199"></span><b class="ob-c ob-c1" data-pt="+25"></b><b class="ob-c ob-c2" data-pt="+40"></b><b class="ob-c ob-c3" data-pt="+15"></b></div></div>
+      <div class="onb-tx"><span class="onb-k">Tes cartes</span><h2>Joue, gagne, <em>collectionne</em></h2><p>Chaque partie rapporte des points. Ils ouvrent des packs de cartes : films, acteurs, cinéastes. Et une Séance t’est offerte chaque jour.</p></div>
     </section>
     <section class="onb-s" aria-label="3 sur 3">
       <div class="onb-art onb-art3"><div class="onb-card"><div class="onb-ch"><span>Moteur !</span><span>Carte de membre</span></div><b id="onbn">Ton prénom</b><div class="onb-cf"><span>Niveau 1</span><span>Spectateur</span></div></div></div>
@@ -751,7 +759,7 @@ var xp=+ls('pc-xp')||0,L=PC.lvl(xp),b0=PC.base(L),b1=PC.need(L),frac=(xp-b0)/(b1
 $('nm').textContent=ls('cadreum-frise-nom')||'Joueur';
 [1,2].forEach(function(i){$('lv'+i).textContent=L;setTimeout(function(){$('rg'+i).style.strokeDashoffset=String(144.5*(1-frac))},150)});
 $('sname').textContent=ls('cadreum-frise-nom')||'Joueur';$('stitle').textContent=PC.title(L);
-$('xp1').textContent='Niveau '+L+' · '+PC.title(L);
+$('xp1').textContent='Niveau '+L;
 (function(){var nx=PC.nextTitle(L);$('sxpn').textContent=fmt(xp-b0)+' / '+fmt(b1-b0)+' XP';$('snext').textContent='→ niveau '+(L+1);$('sxp').textContent=fmt(xp);$('sgm').textContent=fmt(+ls('pc-games')||0)})();
 setTimeout(function(){$('xpb').style.width=Math.round(frac*100)+'%'},200);
 var seen=+ls('pc-lvseen')||1;if(L>seen){$('lvb').textContent=L;setTimeout(function(){$('lvup').classList.add('on');PC.tap('HEAVY')},500);$('lvup').onclick=function(){this.classList.remove('on')};}
@@ -763,10 +771,13 @@ var st=J('cadreum-frise-serie'),N=dayN(),streak=st&&st.last>=N-1?st.s:0;var RUN=
   var msg=function(){var t=JK.free?'Ton joker de la semaine est prêt.':'Ton joker de cette semaine est utilisé.';PC.ask(t,'Si tu rates un jour, le joker protège ta série tout seul. Un par semaine, du lundi au dimanche. '+(JK.free?'Il servira si tu oublies de jouer.':'Le prochain arrive lundi.'),'Compris','Fermer',function(){})};
   c.onclick=msg;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();msg()}};
   if(RUN.saved&&ls('pc-joker-seen')!==RUN.saved){ls('pc-joker-seen',RUN.saved);setTimeout(function(){PC.ask('Ta série est en sursis','Tu n’as pas joué hier. Joue aujourd’hui : ton joker de la semaine protégera ta série de '+RUN.s+' jours.','Jouer','Plus tard',function(){var b=document.getElementById('dcta');b=b&&b.closest('a,button');if(b)b.click()})},900)}})();
+/* cagnotte et packs */
+(function(){var o=PC.packs();$('bpi').innerHTML=PC.piece(24);$('bn').textContent=fmt(o.n);$('bt').textContent=PC.phrase(o);$('bp').innerHTML=PC.piste(o.n,o.n,o);
+ var f=function(){PC.go('cartes.html#packs')};$('bourse').onclick=f;$('bande').onclick=f;if(o.jour||o.cad)$('tcar').classList.add('neuf')})();
 /* défis du jour */
 (function(){var Q=PC.today(),left=Q.filter(function(q){return!q.done}).length,ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
- $('ql').innerHTML=Q.map(function(q){return '<div class="qr'+(q.done?' done':'')+'"><span class="qc">'+(q.done?ck:'')+'</span><div class="qt"><b>'+q.t+'</b>'+(q.n>1&&!q.done?'<div class="qb"><i style="width:'+Math.round(q.p/q.n*100)+'%"></i></div>':'')+'</div><em>'+(q.n>1&&!q.done?q.p+'/'+q.n+' · ':'')+'+'+q.xp+'</em></div>'}).join('');
- $('qx').textContent=left?'+'+(left*40+60)+' XP à gagner':'Tout est fait';
+ $('ql').innerHTML=Q.map(function(q){return '<div class="qr'+(q.done?' done':'')+'"><span class="qc">'+(q.done?ck:'')+'</span><div class="qt"><b>'+q.t+'</b>'+(q.n>1&&!q.done?'<div class="qb"><i style="width:'+Math.round(q.p/q.n*100)+'%"></i></div>':'')+'</div>'+(q.n>1&&!q.done?'<small class="qp">'+q.p+'/'+q.n+'</small>':'')+'<em>'+q.xp+PC.piece(15)+'</em></div>'}).join('');
+ $('qx').textContent=left?(left*40+60)+' points à gagner':'Tout est fait';
  })();
 /* frise du jour */
 var H=J('cadreum-frise-hist')||{},o=J('cadreum-frise-jour');if(o&&o.n&&!H[o.n])H[o.n]=o;
@@ -777,6 +788,7 @@ if(today){$('dct').textContent='Voir mon résultat';$('dcta').classList.add('don
 function cd(){var t=new Date(),m=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)-t,h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4),s=Math.floor(m%6e4/1e3);
   $('cd').textContent=h+' h '+String(mi).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s'}
 cd();setInterval(cd,1000);
+[].forEach.call(document.querySelectorAll('.gp'),function(e){e.innerHTML='<b>'+e.getAttribute('data-p')+'</b>'+PC.piece(14)});
 $('day').onclick=function(){PC.go('frise.html#jour')};
 [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){PC.go(b.getAttribute('data-go'))}});
 /* défi du mois */
@@ -829,7 +841,10 @@ $('dist').innerHTML=dd.map(function(v,i){return '<div><span>'+lab[i]+'</span><i 
   ['10','Œil de lynx','10/10 à Qui a filmé ça ?',qz>=10,'#ff7ab8'],
   ['6°','Six degrés','Relie un duo au niveau Cinéphile',rv('pc-6d-4')>=1,'#8fa2ff'],
   ['15','Boussole du box-office','15 d’affilée à Plus ou moins',mxk(['pc-pm-1','pc-pm-2','pc-pm-3','pc-pm-4','pc-pm-5','pc-pm-6'])>=15,'#ffd23f'],
-  ['✈','Douanier','9/10 à Passeport',mxk(['pc-pp-1','pc-pp-3','pc-pp-5'])>=9||mxk(['pc-pp-2','pc-pp-4','pc-pp-6'])>=8000,'#ff9a9a']];
+  ['✈','Douanier','9/10 à Passeport',mxk(['pc-pp-1','pc-pp-3','pc-pp-5'])>=9||mxk(['pc-pp-2','pc-pp-4','pc-pp-6'])>=8000,'#ff9a9a'],
+  ['5','Premier pack','Ouvre un pack de cartes',(+ls('pc-cartes-n')||0)>=1,'#ffcf3a'],
+  ['★','Carte en or','Trouve un cinéaste dans un pack',(+ls('pc-cartes-c')||0)>=1,'#ffcf3a'],
+  ['✓','Collection complète','Finis une collection de cartes',(+ls('pc-cartes-f')||0)>=1,'#ffcf3a']];
  var nb=BD.filter(function(b){return b[3]}).length;$('sbdg').textContent=nb+' / '+BD.length;
  $('bdg').innerHTML=BD.map(function(b){return '<div class="bd '+(b[3]?'on':'off')+'"><span class="bi" style="background:'+b[4]+'">'+b[0]+'</span><b>'+b[1]+'</b><small>'+b[2]+'</small></div>'}).join('');
  var GM=[['frise','La frise','F','frise.html','#2f5a00','#0f1d00',fr?[fmt(fr),'pts']:null],
@@ -845,9 +860,13 @@ $('dist').innerHTML=dd.map(function(v,i){return '<div><span>'+lab[i]+'</span><i 
 })();
 /* onglets */
 var order=['v-play','v-stats','v-amis','v-set'];
-[].forEach.call(document.querySelectorAll('.tabs button'),function(t){t.onclick=function(){var v=t.getAttribute('data-v'),ni=order.indexOf(v);
+$('tcar').onclick=function(){PC.go('cartes.html')};
+[].forEach.call(document.querySelectorAll('.tabs [data-v]'),function(t){t.onclick=function(){var v=t.getAttribute('data-v'),ni=order.indexOf(v);
   [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',String(x===t))});
   order.forEach(function(id,i){var el=$(id);el.classList.toggle('on',id===v);el.classList.toggle('left',i<ni)})}});
+window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+/* venu d'un onglet de la page Cartes */
+(function(){var v={'#stats':'v-stats','#amis':'v-amis','#reglages':'v-set'}[location.hash];if(!v)return;document.querySelector('.tabs [data-v="'+v+'"]').click();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return false}if(!$('cfp').hidden){$('cfp').hidden=true;return true}if(!$('crp').hidden){$('crp').hidden=true;return true}if($('lvup').classList.contains('on')){$('lvup').classList.remove('on');return true}
   if(!$('v-play').classList.contains('on')){document.querySelector('.tabs button').click();return true}return false};
 /* réglages */
@@ -871,7 +890,7 @@ sw('snd','cadreum-frise-son',true);sw('vib','pc-vib',true);
  $('pn').addEventListener('input',paint);
 })();
 $('pn').value=ls('cadreum-frise-nom')||'';$('pn').addEventListener('input',function(){var v=this.value.trim();ls('cadreum-frise-nom',v||null);$('nm').textContent=v||'Joueur'});
-$('wipe').onclick=function(){PC.ask('Tout effacer ?','Ton niveau, tes séries et tes records seront supprimés. C’est définitif.','Effacer','Annuler',function(){
+$('wipe').onclick=function(){PC.ask('Tout effacer ?','Ton niveau, tes séries, tes records et tes cartes seront supprimés. C’est définitif.','Effacer','Annuler',function(){
   var del=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(cadreum-frise-|qaf3-|pc-)/.test(k)&&k!=='cadreum-frise-son'&&k!=='pc-vib')del.push(k)}
   del.forEach(function(k){localStorage.removeItem(k)});if(PC.saveNow)PC.saveNow();setTimeout(function(){location.reload()},150)})};
 
@@ -885,6 +904,7 @@ $('crlic').addEventListener('toggle',function(){if(!this.open||this.dataset.ok)r
  var played=+ls('pc-xp')||+ls('pc-games')||ls('cadreum-frise-nom');
  var seen=ls('pc-onb')||played;if(seen)ls('pc-onb','1');
  var T=$('onbt'),S=O.querySelectorAll('.onb-s'),D=$('onbd').children,G=$('onbgt'),I=$('onbi'),N=$('onbn'),idx=0,W=0;
+ [].forEach.call(O.querySelectorAll('[data-pk]'),function(e){e.src='cartes/pack-'+e.getAttribute('data-pk')+'-'+(window.PC_LANG||'fr')+'.webp'});[].forEach.call(O.querySelectorAll('[data-pt]'),function(e){e.innerHTML=e.getAttribute('data-pt')+PC.piece(18)});
  function go(n){idx=Math.max(0,Math.min(2,n));T.style.transform='translateX('+(-idx*100/3)+'%)';
   for(var k=0;k<3;k++){D[k].classList.toggle('on',k===idx);S[k].classList.toggle('on',k===idx)}
   G.textContent=idx<2?'Suivant':'C’est parti';$('onbs').classList.toggle('off',idx===2);if(idx<2&&document.activeElement===I)I.blur()}
@@ -933,7 +953,7 @@ if(location.hash==='#confidentialite')setTimeout(function(){$('cfgo').click()},3
 /* version jouée dans le navigateur (cadreum.fr/jeux/app) */
 (function(){if(PC.native)return;
  var row=$('ntf')&&$('ntf').closest('.row');if(row)row.hidden=true;if($('ntfh'))$('ntfh').hidden=true;
- if($('cfprog'))$('cfprog').textContent='Niveau, XP, records, séries, réglages et prénom sont enregistrés dans ce navigateur uniquement (stockage local), sans cookie ni compte. Vider les données du site dans ton navigateur les efface.';if($('cfnot'))$('cfnot').hidden=true;
+ if($('cfprog'))$('cfprog').textContent='Niveau, XP, records, séries, cartes, réglages et prénom sont enregistrés dans ce navigateur uniquement (stockage local), sans cookie ni compte. Vider les données du site dans ton navigateur les efface.';if($('cfnot'))$('cfnot').hidden=true;
  var sv=$('svst');if(sv)sv.textContent='Ton niveau, tes records et tes séries sont gardés dans ce navigateur. Exporte-les pour ne rien perdre.';
  if(location.pathname.indexOf('/jeux/app/')>=0){var b=document.createElement('a');b.className='bsite';b.href='../index.html';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Retour au site</span><b>CADRE<i>UM</i></b>';

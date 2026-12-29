@@ -1601,7 +1601,7 @@ function finish(){
   var txt=function(v){return fmtPts(v)+' pts'};
   $('frank').innerHTML=r[0];
   $('fmsg').textContent=(won?'':n+' film'+(n>1?'s':'')+' sur '+GOAL+'. ')+r[1];
-  $('fbest').textContent=fmtPts(score)+' points. '+(rec&&best>0?'Nouveau record ! Avant : '+txt(best)+'.':(best>0&&!rec?'Ton record : '+txt(best)+'.':''));
+  $('fbest').textContent=fmtPts(score)+' pts. '+(rec&&best>0?'Nouveau record ! Avant : '+txt(best)+'.':(best>0&&!rec?'Ton record : '+txt(best)+'.':''));
   $('fsum').innerHTML=P[0].line.map(function(i){return card(i)}).join('');
   lastR={kicker:(MD?'Défi du mois · ':'')+DN[dk]+' · solo',title:r[0].replace('&nbsp;',' '),sub:(won?'10 films sur 10 · '+(err?err+' erreur'+(err>1?'s':''):'zéro erreur'):n+' film'+(n>1?'s':'')+' sur 10')+' · '+fmtPts(score)+' pts',line:P[0].line.slice(),cta:won?'Et toi, tu fais mieux ?':'Et toi, tu irais plus loin ?',
    text:(won?'J’ai complété La frise de cadreum ('+DN[dk]+') : 10 films dans l’ordre avec '+err+' erreur'+(err>1?'s':''):'J’ai posé '+n+' films sur 10 dans La frise de cadreum ('+DN[dk]+')')+' ('+fmtPts(score)+' pts). À toi : https://cadreum.fr/frise.html'};
@@ -1627,7 +1627,7 @@ function showDay(r){
  $('fmenu').hidden=true;$('fplay').hidden=true;$('fend').hidden=false;
  var err=LIVES-r.lives;$('frank').innerHTML=r.rank;
  $('fmsg').textContent='';
- $('fbest').textContent=r.score!=null?fmtPts(r.score)+' points.':'';$('fstats').innerHTML=statsHTML(r);$('fstats').hidden=false;
+ $('fbest').textContent=r.score!=null?fmtPts(r.score)+' pts.':'';$('fstats').innerHTML=statsHTML(r);$('fstats').hidden=false;
  $('fgrid').innerHTML=r.g.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('');$('fgrid').hidden=false;$('fgrid').setAttribute('aria-label',r.g.length+' cartes jouées');
  $('fsum').innerHTML=r.line.map(function(i){return card(i)}).join('');
  $('fagain').hidden=true;$('fcopy').hidden=false;$('fmenu2').textContent='Les autres paquets';$('fcopyst').textContent='';

@@ -98,7 +98,7 @@ function check(){var right=films.map(function(f,i){return i}).sort(function(a,b)
 $('skip').onclick=J.next;$('gplay').addEventListener('click',function(e){if(locked&&$('auto').classList.contains('on')&&!e.target.closest('.dirp'))J.next()});
 function end(){var r=placedOk/(R*NF),R2=J.rank(r);
  J.end({ratio:r,mode:'La frise d’un auteur · '+LVN[NF],rank:R2,big:perf+'/'+R,grid:grid,key:'pc-auteur-'+NF,score:sc,save:{p:perf},xp:J.lx(10+placedOk*2,NF-3),
-  stats:[[sc,'Points'],[placedOk+'/'+(R*NF),'Films bien placés'],[perf,'Frises parfaites']],recTxt:function(b){return b.sc+' pts'},share:'La frise d’un auteur · '+LVN[NF]+' · '+perf+'/'+R+' frises parfaites · '+R2});recs()}
+  stats:[[sc,'Score'],[placedOk+'/'+(R*NF),'Films bien placés'],[perf,'Frises parfaites']],recTxt:function(b){return b.sc+' pts'},share:'La frise d’un auteur · '+LVN[NF]+' · '+perf+'/'+R+' frises parfaites · '+R2});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();

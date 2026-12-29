@@ -1,0 +1,38 @@
+/* Moteur ! : la cagnotte, la carte de gains en fin de partie et la piste des trois packs (accueil et écrans de jeu) */
+.pc-pi{flex:none;display:block}
+/* cagnotte en haut des écrans de jeu */
+.pcbo{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;height:44px;padding:0 13px 0 9px;border:0;border-radius:22px;background:#241a05;box-shadow:inset 0 0 0 1.5px #6b4c0c;color:#ffdf73;cursor:pointer}
+.pcbo b{font:400 19px/1 'Anton',Impact,sans-serif;font-variant-numeric:tabular-nums}
+body.pc-play .pcbo{opacity:.55}
+/* la piste */
+.pc-piste{position:relative;display:block;height:150px;text-align:left}
+.pc-piste img{position:absolute;bottom:47px;display:block;filter:grayscale(.55) brightness(.5);-webkit-user-drag:none}
+.pc-piste img.ok{filter:none}
+.pc-piste img.neuf{filter:grayscale(.55) brightness(.5)}
+.fait .pc-piste img.neuf{filter:drop-shadow(0 0 13px rgba(255,205,80,.95));animation:pp-neuf .65s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes pp-neuf{0%{transform:scale(.85)}45%{transform:scale(1.26)}100%{transform:none}}
+.pp-f{position:absolute;left:0;right:0;top:110px;height:12px;border-radius:6px;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
+.pp-f i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffa800,#ffe07a);transition:width .95s cubic-bezier(.4,0,.2,1)}
+.pp-p{position:absolute;top:126px;width:90px;margin-left:-45px;display:flex;align-items:center;justify-content:center;gap:4px;font:400 16px/1.4 'Anton',Impact,sans-serif;color:#c4b88f}
+.pp-p.ok{color:#ffdf73}
+.pp-p .don{font:700 14px/1.5 'Archivo',sans-serif;color:#c8ff2e}
+/* carte de gains */
+.pc-pts{max-width:520px;margin:18px auto 0;padding:13px 18px 14px;border-radius:26px;text-align:left;background:radial-gradient(120% 90% at 0 0,rgba(255,200,50,.2),transparent 60%),#191710;box-shadow:inset 0 0 0 1.5px #5b430f;font-family:'Archivo',sans-serif;animation:pp-monte .5s cubic-bezier(.2,.9,.3,1.15) .15s both}
+@keyframes pp-monte{from{opacity:0;transform:translateY(50px)}}
+.pp-h{display:flex;align-items:center;gap:11px}
+.pp-h b{font:400 34px/1.2 'Anton',Impact,sans-serif;text-transform:uppercase;color:#ffdf73;transform-origin:0 60%;animation:pp-gros .45s cubic-bezier(.2,.9,.3,1.5) .5s both}
+.pp-c{animation:pp-roule .7s cubic-bezier(.2,.9,.3,1.2) .4s both}
+@keyframes pp-gros{from{opacity:0;transform:scale(.3)}}
+@keyframes pp-roule{from{opacity:0;transform:scale(.2) rotate(-300deg)}}
+.pc-pts ul{list-style:none;margin:4px 0 0;padding:0}
+.pc-pts li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0;font-size:14.5px;line-height:1.35;font-weight:500;color:#dcdce2;animation:pp-li .3s ease-out both}
+.pc-pts li::before{display:none!important}
+.pc-pts li em{flex:none;font-style:normal;font-weight:700;color:#ffdf73}
+@keyframes pp-li{from{opacity:0;transform:translateX(-16px)}}
+.pc-pts .pp-t{margin:14px 0 8px;font:400 18px/1.25 'Anton',Impact,sans-serif;letter-spacing:0;text-transform:uppercase;color:#fff;text-align:left;text-wrap:balance}
+.pc-pts .pp-go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;margin-top:14px;padding:8px 16px;border:0;border-radius:18px;background:#c8ff2e;color:#0a0a0a;font:400 21px/1.2 'Anton',Impact,sans-serif;text-transform:uppercase;text-wrap:balance;box-shadow:0 5px 0 #7fa314;cursor:pointer}
+.pp-go span{flex:none;display:inline-flex;align-items:center;gap:5px}
+/* un pack à ouvrir : « Rejouer » laisse la vedette */
+body.pc-pack .lk #gagain,body.pc-pack .gend .lk #fagain{background:#202024!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #2e2e33!important}
+.pc-vol{position:fixed;z-index:2150;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.pc-pts,.pc-pts *{animation:none!important;transition:none!important}.fait .pc-piste img.neuf{filter:none}}

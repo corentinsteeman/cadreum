@@ -137,7 +137,7 @@ function pick(x,b){if(answered)return;answered=true;clearInterval(tick);var dt=(
 $('skip').onclick=J.next;$('gplay').addEventListener('click',function(e){if(answered&&!e.target.closest('#go'))J.next()});
 function end(){clearInterval(tick);var r=good/N,R2=J.rank(r);
  J.end({ratio:r,mode:'L’intrus · '+LVN[LV],rank:R2,big:good+'/'+N,grid:grid,key:'pc-intrus-'+LV,score:sc,save:{g:good},xp:J.lx(10+good*6,LV),
-  stats:[[sc,'Points'],[bestSt,'Meilleure série'],[(times.reduce(function(a,b){return a+b},0)/Math.max(1,times.length)).toFixed(1).replace('.',',')+' s','Temps moyen']],
+  stats:[[sc,'Score'],[bestSt,'Meilleure série'],[(times.reduce(function(a,b){return a+b},0)/Math.max(1,times.length)).toFixed(1).replace('.',',')+' s','Temps moyen']],
   recTxt:function(b){return (b.g||0)+'/10 · '+b.sc+' pts'},share:'L’intrus · '+LVN[LV]+' · '+good+'/'+N+' · '+R2});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
