@@ -124,6 +124,7 @@ const SON = (() => {
   const joue = (f) => (...x) => { if (ok()) try { f(...x); } catch { /* sans son */ } };
   return {
     reveil: joue(() => {}),
+    tourne: joue(() => souffle(0, .2, .15, 620, 2300, .9)),
     dechire: joue((p) => souffle(0, .1, .26 + p * .3, 1400 + p * 2600, 2600 + p * 3200, 1.2)),
     boum: joue(() => { note(120, 0, .55, .8, 'sine', 36); souffle(0, .5, .5, 4200, 260, .5); [1318, 1760, 2349].forEach((f, i) => note(f, .06 + i * .05, .5, .07, 'sine')); }),
     info: joue((i) => { souffle(0, .22, .2, 500, 2800); note([392, 494, 587][i], .05, .36, .24); note([784, 988, 1175][i], .07, .32, .07, 'sine'); }),
@@ -146,15 +147,23 @@ function achete(k) {
   if (m === 'jour') ls('pc-cartes-jour', PC.day()); else if (m === 'cadeau') plus('pc-cadu-' + k, 1); else if (m === 'points') plus('pc-dep', pk.prix);
   l.forEach(prend); PLACES.clear(); plus('pc-packs-' + k, 1); ['f', 'a', 'c'].forEach((x) => { const n = l.filter((c) => fam(c) === x).length; if (n) plus('pc-tir-' + x, n); });
   const gagnes = recompense(l); ecrit(); bourse(true); track('pack-' + k + (m === 'points' ? '' : '-offert'));
+  const vol = !calme && libre() && vue[0] === 'packs' && PQ[devant] === k && document.querySelector('.pq.av:not(.dos)'), v0 = vol && vol.getBoundingClientRect();
   const d = mise(k, l, avant), s = OUV.ouverture(d); SON.reveil();
   document.documentElement.style.overflow = 'hidden'; $('cont').hidden = true;
-  $('ouv').hidden = false; $('ouv').style.backgroundImage = `radial-gradient(ellipse 90% 62% at 50% 52%,${pk.fond2}80,transparent 78%)`;
+  $('ouv').hidden = false; $('nuit').style.backgroundImage = `radial-gradient(ellipse 90% 62% at 50% 52%,${pk.fond2}80,transparent 78%)`;
   const lu = $('lueur'); lu.style.transition = 'none'; lu.style.opacity = 0; lu.style.background = `radial-gradient(ellipse 90% 62% at 50% 52%,${s.fond[0]},${s.fond[1]} 78%)`;
   $('scene').innerHTML = `<style>${s.css}</style>${s.html}<div id="doigt"></div>`; const ech = taille();
   $('suite').hidden = true; $('suite').textContent = T('Voir les {0} cartes', l.length); $('passer').hidden = true;
   $('aide').hidden = false; $('aide').innerHTML = `${T('Déchire le pack')}<small>${T('Glisse le doigt sur le haut du pack, ou touche-le')}</small>`;
   const A = $('scene').getAnimations({ subtree: true }).filter((x) => x.effect.getTiming().iterations === 1), t = s.t;
   O = { d, k, l, avant, gagnes, t, A, ech, etat: 'attente', p: 0, x: null, fait: new Set(), der: 0 }; A.forEach((x) => x.pause()); heure(.25);
+  /* le paquet du manège s'avance jusqu'à la scène d'ouverture */
+  if (!calme) $('nuit').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  if (v0) {
+    const q = $('scene').querySelector('.pk'), v1 = q.getBoundingClientRect(), m = getComputedStyle(q).transform, c = (r) => [(r.left + r.right) / 2, (r.top + r.bottom) / 2], [x0, y0] = c(v0), [x1, y1] = c(v1); vol.style.visibility = 'hidden';
+    q.animate([{ transform: `translate(${((x0 - x1) / ech).toFixed(1)}px,${((y0 - y1) / ech).toFixed(1)}px) ${m === 'none' ? '' : m} scale(${(vol.offsetWidth / v1.width).toFixed(4)})` }, { transform: m }], { duration: 480, easing: 'cubic-bezier(.35,0,.12,1)' }).onfinish = () => { vol.style.visibility = ''; };
+    [$('aide'), $('doigt')].forEach((e) => e && e.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: 720 }));
+  }
   if (calme) finOuv();
 }
 const heure = (x) => { O.h = x; O.A.forEach((b) => { b.currentTime = x * 1000; }); };
@@ -234,7 +243,6 @@ function montre() {
   document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.va === v)));
   $('vue').className = v === 'aide' ? '' : 'large'; lot = null; if (oeil) oeil.disconnect(); oeil = null; bourse(); ({ packs: vPacks, album: vAlbum, collection: () => vCollection(c), famille: () => vFamille(g), aide: vAide }[v] || vPacks)(); veille();
 }
-const jauge = (f, n) => { const v = PACKS.chance(f, n); return `<span class="jauge"><span>${MAT[f].nom}<b>${PACKS.pc(v)}</b></span><i style="--v:${Math.max(2.5, v).toFixed(1)}%;--c:${MAT[f].f}"></i></span>`; };
 function boutonPack(k) {
   const m = moyen(k), p = PACKS.PK[k].prix, pts = PC.pts();
   if (m === 'jour') return `<button class="vert" type="button" data-pack="${k}">${T('Ouvrir, c’est offert')}</button>`;
@@ -242,50 +250,57 @@ function boutonPack(k) {
   if (m) return `<button class="vert" type="button" data-pack="${k}">${T('Acheter')} ${nf(p)} ${piece(21)}</button>`;
   return `<button class="loin" type="button" data-pack="${k}" style="--p:${(pts / p * 100).toFixed(1)}%"><span>${T('Encore {0}', nf(p - pts))} ${piece(18)}</span></button>`;
 }
-/* ————— la vitrine : derrière chaque paquet, des stars de l'album, les acteurs à gauche et les cinéastes à droite.
-   Six et six par jour : une pour la Séance, deux pour l'Avant-première, trois pour le Tapis rouge. Chaque ligne est une journée. ————— */
-const VITRINE = [[
-  'Alain Delon|Meryl Streep|Al Pacino|Audrey Hepburn|Robert De Niro|Marilyn Monroe',
-  'Marlon Brando|Isabelle Huppert|Tom Hanks|Sophia Loren|Brad Pitt|Zendaya',
-  'Jeanne Moreau|Leonardo DiCaprio|Catherine Deneuve|Sean Connery|Scarlett Johansson|Jean Gabin',
-  'Jack Nicholson|Natalie Portman|Toshirō Mifune|Grace Kelly|Louis de Funès|Marion Cotillard',
-  'Romy Schneider|Jean-Paul Belmondo|Kate Winslet|James Dean|Penélope Cruz|Denzel Washington',
-  'Bruce Lee|Elizabeth Taylor|Keanu Reeves|Isabelle Adjani|Timothée Chalamet|Cate Blanchett',
-  'Juliette Binoche|Humphrey Bogart|Emma Stone|Jackie Chan|Ingrid Bergman|Marcello Mastroianni',
-  'Sigourney Weaver|Harrison Ford|Uma Thurman|Greta Garbo|Morgan Freeman|Judy Garland'], [
-  'Charlie Chaplin|Jane Campion|David Lynch|Jacques Tati|Ingmar Bergman|Christopher Nolan',
-  'Hayao Miyazaki|Orson Welles|Pedro Almodóvar|Jean Renoir|Kathryn Bigelow|François Truffaut',
-  'David Fincher|Greta Gerwig|John Ford|Spike Lee|Jacques Demy|Wong Kar-wai',
-  'Jean-Luc Godard|Chantal Akerman|Ridley Scott|Bong Joon-ho|Sofia Coppola|Guillermo del Toro',
-  'Andreï Tarkovski|Fritz Lang|Peter Jackson|Céline Sciamma|James Cameron|Luchino Visconti',
-  'Alfred Hitchcock|Stanley Kubrick|Quentin Tarantino|Sergio Leone|Martin Scorsese|Federico Fellini',
-  'Steven Spielberg|Agnès Varda|Akira Kurosawa|Billy Wilder|Tim Burton|Francis Ford Coppola']];
-const EVENTAIL = { seance: [21], avant: [27, 11], tapis: [34, 22, 9.5] };
-let stars = null, ouverte = false;
-function distribution() {
-  const d = new Date(), j = Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); if (stars && stars.j === j) return stars;
-  const n = new Map(); P.forEach((x, i) => n.set(x[0] + nomDe(nF + i), nF + i));
-  const [a, c] = VITRINE.map((l, q) => l[j % l.length].split('|').map((x) => n.get((q ? 0 : 1) + x))); let i = 0; stars = { j };
-  for (const k in EVENTAIL) { const g = EVENTAIL[k], m = g.length; stars[k] = g.map((r, z) => [a[i + z], -r]).concat(g.map((r, z) => [c[i + z], g[m - 1 - z]])).filter((x) => x[0]); i += m; }
-  return stars;
-}
-const eventail = (k) => `<div class="ev${ouverte ? '' : ' plie'}" aria-hidden="true">${distribution()[k].map(([c, r]) => `<i style="--r:${r}deg">${recto(c)}</i>`).join('')}</div>`;
-/* au premier affichage, l'éventail s'ouvre dès que les lettrages de ces cartes sont là */
-function deploie() {
-  if (ouverte || !document.querySelector('.ev.plie')) return; const va = () => { ouverte = true; document.querySelectorAll('.ev.plie').forEach((e) => e.classList.remove('plie')); };
-  requestAnimationFrame(() => requestAnimationFrame(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(va, va)));
-}
+/* ————— le manège : trois paquets en rond, qu'on fait tourner du doigt. Celui de devant se retourne d'un toucher, ses chances sont imprimées au dos ————— */
+const FL = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`, FLG = FL('M15 5l-7 7 7 7'), FLD = FL('M9 5l7 7-7 7');
+const PQ = ['seance', 'avant', 'tapis'];
+let devant = -1, entre = false;
+/* la largeur d'un paquet : le plus grand qui laisse voir le bouton sans faire défiler */
+const largeurPq = () => { const h = innerHeight - $('vue').getBoundingClientRect().top - scrollY - document.querySelector('.bas').offsetHeight - 188 - ECH.length * 62; return Math.round(Math.min(Math.max(236, Math.min(innerWidth < 620 ? 360 : 440, h)) * .625, innerWidth * .575)); };
 function vPacks() {
-  const jl = jourLibre();
-  $('vue').innerHTML = `${ECH.map((e) => `<button type="button" class="avisech" data-ech="${esc(e.id)}"><span><b>${esc(e.fromName || T('Un ami'))}</b> ${T('te propose un échange')}</span><em>${T('Voir')}</em></button>`).join('')}
-<div class="rayons">${['seance', 'avant', 'tapis'].map((k) => { const p = PACKS.PK[k]; return `<section class="rayon" aria-label="${esc(p.titre)}, ${T('{0} cartes', p.n)}" style="--f1:${p.fond2};--f2:${p.fond};--l:${p.or ? 'rgba(255,214,110,.75)' : 'rgba(255,255,255,.2)'}">${eventail(k)}<div class="p">${PACKS.pack(k, 92 / 300, 0)}</div><div class="ch">${jauge('acteur', p.n)}${jauge('cineaste', p.n)}</div><small>${T('Chance d’en avoir au moins un')}</small>${boutonPack(k)}</section>`; }).join('')}</div>
-<p class="sousp">${jl ? '' : T('Ta prochaine Séance offerte arrive demain.')}</p>
-<button class="ligne" type="button" data-va="aide"><span>${T('Toutes les chances, et comment gagner des points')}</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  const jl = jourLibre(), w = largeurPq(), k = w / 300; if (devant < 0) devant = Math.max(0, cadeaux('tapis') ? 2 : cadeaux('avant') ? 1 : 0);
+  $('vue').innerHTML = `${ECH.map((e) => `<button type="button" class="avisech" data-ech="${esc(e.id)}"><span><b>${esc(e.fromName || T('Un ami'))}</b> ${T('te propose un échange')}</span><em>${T('Voir')}</em></button>`).join('')}<div class="manege" id="manege" style="--w:${w}px"><div class="feux" aria-hidden="true">${PQ.map((q) => `<i style="--c:${PACKS.PK[q].fond2}"></i>`).join('')}</div><span class="sol" aria-hidden="true"></span>
+${PQ.map((q, i) => `<button type="button" class="pq" data-pq="${i}" aria-label="${esc(PACKS.PK[q].titre)}, ${T('{0} cartes', PACKS.PK[q].n)}. ${T('Chance d’en avoir<br>au moins un').replace('<br>', ' ')} : ${['cineaste', 'acteur'].map((f) => MAT[f].nom + ' ' + PACKS.pc(PACKS.chance(f, PACKS.PK[q].n))).join(', ')}"><span class="flot"><span class="tour3"><span class="dv">${PACKS.pack(q, k, 0, { ombre: 0 })}<i class="eclat"></i><i class="voile"></i></span><span class="ds">${PACKS.dos(q, k)}</span></span></span></button>`).join('')}
+<button type="button" class="fl g" id="pqg" aria-label="${T('Paquet précédent')}">${FLG}</button><button type="button" class="fl d" id="pqd" aria-label="${T('Paquet suivant')}">${FLD}</button></div>
+<button type="button" class="retour3" id="tourne"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.4L20.5 9M20.5 4v5h-5M20 13a8 8 0 0 1-14 4.4L3.5 15M3.5 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${T('Retourner le paquet')}</span></button>
+<div class="achats" id="achats">${PQ.map((q) => `<section class="rayon">${boutonPack(q)}${q === 'seance' && !jl ? `<p>${T('Ta prochaine Séance offerte arrive demain.')}</p>` : ''}</section>`).join('')}</div>
+<button class="ligne" type="button" data-va="aide"><span>${T('Comment ça marche')}</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="ligne" type="button" id="vite" role="switch" aria-checked="${vite()}"><span>${T('Ouverture rapide')}<small>${T('La carte sort juste après la déchirure')}</small></span><i class="sw"></i></button>`;
-  deploie(); $('vite').onclick = () => { const v = !vite(); ls('pc-cartes-vite', v ? '1' : '0'); $('vite').setAttribute('aria-checked', String(v)); };
+  manege(); $('vite').onclick = () => { const v = !vite(); ls('pc-cartes-vite', v ? '1' : '0'); $('vite').setAttribute('aria-checked', String(v)); };
+}
+let mesure = [0, 0], endroit = null;
+addEventListener('resize', () => { if (!pret || vue[0] !== 'packs' || !libre() || (innerWidth === mesure[0] && Math.abs(innerHeight - mesure[1]) < 130)) return; montre(); });
+function manege() {
+  mesure = [innerWidth, innerHeight];
+  const z = $('manege'), B = [...z.querySelectorAll('.pq')], H = [...z.querySelectorAll('.feux i')], A = [...$('achats').children], N = 3; let pos = devant, an = 0, x0 = null, p0 = 0, xd = 0, td = 0, vit = 0, bouge = false, actif = -1, vise = -1;
+  const ecart = (i) => ((i - pos + N / 2) % N + N) % N - N / 2, pas = () => Math.min(z.clientWidth * .44, 420);
+  const pose = () => {
+    const R = Math.min(z.clientWidth * .43, 400);
+    B.forEach((b, i) => { const d = ecart(i), t = d * 2 * Math.PI / N, s = Math.sin(t), c = Math.cos(t); b.style.transform = `translate3d(${(s * R).toFixed(1)}px,0,${((c - 1) * 250).toFixed(1)}px) rotateY(${(-s * 20).toFixed(1)}deg)`; b.style.zIndex = 20 + Math.round(c * 10); b.style.setProperty('--o', ((1 - c) / 1.5 * .55).toFixed(3)); H[i].style.opacity = Math.max(0, 1 - Math.abs(d) * 1.2).toFixed(3); });
+    const k = vise >= 0 ? vise : (Math.round(pos) % N + N) % N; if (k === actif) return; actif = devant = k;
+    B.forEach((b, i) => { b.classList.toggle('av', i === k); if (i !== k && b.classList.contains('dos')) dos(b, false, 420); }); A.forEach((x, i) => { x.classList.toggle('on', i === k); x.inert = i !== k; }); z.classList.remove('lu');
+  };
+  const va = (cible, ms) => { cancelAnimationFrame(an); const d = pos, e = cible - d, t0 = performance.now(); if (calme || !e) { pos = cible; return pose(); } const f = (t) => { if (!z.isConnected) return; const x = Math.min(1, Math.max(0, (t - t0) / (ms || 480))); pos = d + e * (1 - Math.pow(1 - x, 3)); pose(); if (x < 1) an = requestAnimationFrame(f); else vise = -1; }; an = requestAnimationFrame(f); };
+  /* le tour d'un paquet sur lui-même : il s'avance un peu, tourne toujours dans le même sens, et finit devant (0) ou sur son dos (180) */
+  const pivote = (b, vers, ms, apres) => {
+    const q = b.querySelector('.tour3'), de = b.a || 0, z0 = b.z || 0, z1 = vers % 360 ? 80 : 0, t0 = performance.now(), met = (g, h) => { b.a = g; b.z = h; q.style.transform = g || h ? `translateZ(${h.toFixed(1)}px) rotateY(${g.toFixed(2)}deg)` : ''; };
+    cancelAnimationFrame(b.r); if (calme) { met(vers % 360, z1); if (apres) apres(); return; }
+    const f = (t) => { if (!z.isConnected) return; const x = Math.min(1, Math.max(0, (t - t0) / ms)), y = Math.pow(x, .74), e = y * y * (3 - 2 * y); if (x < 1) { met(de + (vers - de) * e, z0 + (z1 - z0) * e + 24 * Math.sin(Math.PI * x)); b.r = requestAnimationFrame(f); } else { met(vers % 360, z1); if (apres) apres(); } }; b.r = requestAnimationFrame(f);
+  };
+  const dos = (b, o, ms, apres) => { b.classList.toggle('dos', o); if (b.classList.contains('av')) z.classList.toggle('lu', o); pivote(b, o ? 180 : 360, ms || 720, apres); };
+  const retourne = () => { const b = B[devant]; dos(b, !b.classList.contains('dos')); ls('pc-packs-dos', '9'); SON.tourne(); vibre(8); };
+  endroit = (apres) => { const b = B[devant]; if (b.classList.contains('dos')) dos(b, false, 300, apres); else apres(); };
+  z.onpointerdown = (e) => { if (e.button || e.target.closest('.fl')) return; x0 = xd = e.clientX; p0 = pos; td = e.timeStamp; vit = 0; bouge = false; vise = -1; cancelAnimationFrame(an); };
+  z.onpointermove = (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (!bouge) { if (Math.abs(dx) < 7) return; bouge = true; try { z.setPointerCapture(e.pointerId); } catch { /* sans capture */ } } vit = .7 * (e.clientX - xd) / Math.max(1, e.timeStamp - td) + .3 * vit; xd = e.clientX; td = e.timeStamp; pos = p0 - dx / pas(); pose(); };
+  const lache = () => { if (x0 === null) return; x0 = null; const m = Math.round(p0); va(bouge ? Math.max(m - 1, Math.min(m + 1, Math.round(pos - vit * 170 / pas()))) : Math.round(pos)); if (bouge) SON.tourne(); };
+  z.onpointerup = lache; z.onpointercancel = lache;
+  z.onclick = (e) => { if (bouge) { bouge = false; return; } if (e.target.closest('.fl')) return va(Math.round(pos) + (e.target.closest('.d') ? 1 : -1)); const b = e.target.closest('.pq'); if (!b) return; const i = +b.dataset.pq; if (i === devant) retourne(); else { va(Math.round(pos) + Math.round(ecart(i))); SON.tourne(); } };
+  z.onkeydown = (e) => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); va(Math.round(pos) + s); } };
+  $('tourne').onclick = retourne;
+  if (entre || calme) return pose(); entre = true; const cible = vise = devant; pos = cible - 1.3; pose(); va(cible, 1100);
+  /* les premières fois, le paquet fait un tour sur lui-même pour montrer qu'il a un dos */
+  const vu = num('pc-packs-dos'); if (vu < 3) setTimeout(() => { const b = B[devant], suite = () => z.isConnected && x0 === null && libre() && b.classList.contains('av') && !b.classList.contains('dos'); if (!suite()) return; ls('pc-packs-dos', String(vu + 1)); pivote(b, 180, 900, () => setTimeout(() => { if (suite()) pivote(b, 360, 900); }, 750)); }, 1300);
 }
 /* album */
-const FL = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`, FLG = FL('M15 5l-7 7 7 7'), FLD = FL('M9 5l7 7-7 7');
 const dedans = (c, page) => `${a(c) ? recto(c) : manque(c, page)}${qte(c) > 1 ? `<span class="x2">×${qte(c)}</span>` : ''}`;
 const case_ = (c, leg, page) => `<button type="button" data-c="${c}">${dedans(c, page)}${leg ? `<span class="legende">${esc(nomDe(c))}</span>` : ''}</button>`;
 /* ————— les rangées : les cartes défilent du doigt, avec le pack à gagner au bout de chaque série.
@@ -420,6 +435,7 @@ let tAvis; function avis(t) { const z = document.querySelector('dialog[open]'); 
 document.addEventListener('click', (e) => {
   const q = (s) => e.target.closest(s); let b;
   if (b = q('[data-ferme]')) return b.closest('dialog').close();
+  if ((b = q('[data-pack]')) && endroit && b.closest('.rayon.on')) { const k = b.dataset.pack; return endroit(() => achete(k)); }
   if (b = q('[data-pack]')) return achete(b.dataset.pack);
   if (b = q('[data-va]')) return va(b.dataset.va);
   if (b = q('[data-hub]')) return PC.go('index.html' + b.dataset.hub);
@@ -447,7 +463,7 @@ Promise.all(['metriques.json', 'listes.json', 'noms.json', 'personnes.json', 'fi
   familles(); CIN = new Map(); ACT = new Map(); P.forEach((x, i) => (x[0] ? ACT : CIN).set(x[1], nF + i)); COLS = monte();
   PAR = { f: [], a: [], c: [], connus: [] }; for (let i = 0; i < nC; i++) { PAR[fam(i)].push(i); if (i < nF && F[i][8] >= 80) PAR.connus.push(i); }
   const px = (k) => (x) => Math.round(x * k * 100) / 100 + 'px';
-  K = { CT: C, D, P: px, F: { t: 'font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase', s: 'font-family:Archivo,Arial,sans-serif', i: 'font-family:Newsreader,Georgia,serif;font-style:italic' }, MAT, mots: W.mots, vir: W.vir, pct: W.pct, ticket: (o, k) => dessine(o, k || 1), dos: (k, o) => D.dos(k || 1, { film: 1, acteur: 2, cineaste: 3 }[o.r]), drapeau: (n) => DRAP[n] };
+  K = { CT: C, D, T, P: px, F: { t: 'font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase', s: 'font-family:Archivo,Arial,sans-serif', i: 'font-family:Newsreader,Georgia,serif;font-style:italic' }, MAT, mots: W.mots, vir: W.vir, pct: W.pct, ticket: (o, k) => dessine(o, k || 1), dos: (k, o) => D.dos(k || 1, { film: 1, acteur: 2, cineaste: 3 }[o.r]), drapeau: (n) => DRAP[n] };
   PACKS = self.PACKS(K); OUV = self.OUVERTURE(K, PACKS); lit();
   document.documentElement.style.setProperty('--m', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440' preserveAspectRatio='none'><path d='${D.ticket(0, 16, 11, 336)}'/></svg>`)}")`);
   let v = null; try { v = JSON.parse(sessionStorage.getItem('pc-cartes-vue')); } catch { /* rien */ } const h = /^#(packs|album|aide)$/.exec(location.hash); if (h) vue = [h[1]]; else if (Array.isArray(v) && /^(packs|album|aide|collection|famille)$/.test(v[0])) vue = v;
