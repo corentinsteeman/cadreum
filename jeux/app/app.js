@@ -101,7 +101,7 @@ if(NATIVE&&P.Share){
 }
 
 /* ---------- transitions entre écrans ---------- */
-function go(u,rep){B.classList.add('pc-out');setTimeout(function(){rep?location.replace(u):(location.href=u)},180)}
+function go(u,rep){if(window.PC_lien)u=PC_lien(u);B.classList.add('pc-out');setTimeout(function(){rep?location.replace(u):(location.href=u)},180)}
 PC.go=go;
 d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('download'))return;
   var h=a.getAttribute('href');if(!h||h.charAt(0)==='#')return;
@@ -188,10 +188,11 @@ PC.vis=vis;
 
 /* ---------- barre du haut des écrans de jeu ---------- */
 var ENTRY=window.PCH||'';
-/* sur le site (cadreum.fr/jeux/app) : le retour ramène là d'où l'on vient, la page Moteur ! ou l'accueil des jeux */
+/* sur le site (cadreum.fr/jeux/app) : le retour ramène là d'où l'on vient, la page Moteur ! (dans la même langue) ou l'accueil des jeux */
 var HOME='index.html';
-if(!NATIVE&&PAGE!=='hub'&&location.pathname.indexOf('/jeux/app/')>=0){var rf='',hk='pc-home-'+PAGE;try{rf=new URL(d.referrer).pathname}catch(e){}
-  try{if(rf&&rf!==location.pathname)sessionStorage.setItem(hk,/\/jeux\/app\/(index\.html)?$/.test(rf)?'index.html':'../index.html');HOME=sessionStorage.getItem(hk)||'../index.html'}catch(e){HOME='../index.html'}}
+if(!NATIVE&&PAGE!=='hub'&&location.pathname.indexOf('/jeux/app/')>=0){var rf='',hk='pc-home-'+PAGE,LG=window.PC_LANG,page=function(l){return l==='en'||l==='es'?'../../'+l+'/jeux/index.html':'../index.html'},m=null;try{rf=new URL(d.referrer).pathname}catch(e){}
+  m=/\/(?:(en|es)\/)?jeux\/(?:index\.html)?$/.exec(rf);
+  try{if(rf&&rf!==location.pathname)sessionStorage.setItem(hk,/\/jeux\/app\/(index\.html)?$/.test(rf)?'index.html':page(m?m[1]:LG));HOME=sessionStorage.getItem(hk)||page(LG)}catch(e){HOME=page(LG)}}
 window.PC_PASS=Math.min(screen.width,screen.height)<700;
 if(PAGE!=='hub'){
   var bar=d.createElement('div');bar.className='pcbar';

@@ -1,17 +1,25 @@
 /* Moteur ! : langues (français par défaut, anglais, espagnol).
-   Choix : réglage « pc-lang », sinon ?lang=, sinon la langue du téléphone.
+   Choix : ?lang= (page du site d'où l'on vient), sinon réglage « pc-lang », sinon la langue du téléphone.
    Les textes du jeu restent écrits en français dans le code ; ce script les remplace à l'écran
    d'après le dictionnaire i18n-<langue>.js (clés exactes + motifs à trous), et traduit les titres
    de films directement dans les données. */
 (function(){
 var W=window,d=document;
+/* cookies bloqués : le navigateur refuse la mémoire du site. On garde alors tout le temps de la visite, sinon les jeux ne démarrent pas */
+var VOL=false;['localStorage','sessionStorage'].forEach(function(n){try{W[n].getItem('pc-lang')}catch(e){VOL=true;var M={},has=Object.prototype.hasOwnProperty;try{Object.defineProperty(W,n,{configurable:true,value:{getItem:function(k){return has.call(M,k)?M[k]:null},setItem:function(k,v){M[k]=String(v)},removeItem:function(k){delete M[k]},clear:function(){M={}},key:function(i){var c=Object.keys(M)[i];return c==null?null:c},get length(){return Object.keys(M).length}}})}catch(z){}}});
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
-var q=/[?&]lang=(fr|en|es)\b/.exec(location.search);if(q)ls('pc-lang',q[1]);if(W.PC_FORCE_LANG)ls('pc-lang',W.PC_FORCE_LANG);
-function pick(){var s=ls('pc-lang');if(s==='fr'||s==='en'||s==='es')return s;
+/* la page d'où l'on vient décide (?lang=) ; à défaut le dernier choix, puis la langue du téléphone */
+var q=/[?&]lang=(fr|en|es)\b/.exec(location.search),F=W.PC_FORCE_LANG||(q?q[1]:''),garde=false;
+if(F){ls('pc-lang',F);garde=!VOL&&ls('pc-lang')===F;
+ /* choix retenu : l'adresse redevient propre, sinon un changement de langue dans les réglages serait annulé au rechargement */
+ if(q&&garde)try{history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}}
+function pick(){if(F)return F;var s=ls('pc-lang');if(s==='fr'||s==='en'||s==='es')return s;
  var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase();
  return /^fr/.test(n)?'fr':/^es/.test(n)?'es':'en'}
 var L=pick();W.PC_LANG=L;d.documentElement.lang=L;
-W.PC_setLang=function(l){ls('pc-lang',l);location.reload()};
+W.PC_setLang=function(l){ls('pc-lang',l);if(!VOL&&ls('pc-lang')===l&&!/[?&]lang=/.test(location.search))location.reload();else location.replace(location.pathname+'?lang='+l+location.hash)};
+/* navigateur qui ne garde rien en mémoire : la langue voyage dans l'adresse */
+W.PC_lien=function(u){u=String(u);if(!F||garde||/^[a-z]+:|[?&]lang=/i.test(u)||!/\.html(?=$|[?#])/.test(u))return u;return u.replace(/^([^?#]*)(\?[^#]*)?/,function(_,p,s){return p+(s?s+'&':'?')+'lang='+L})};
 if(L==='fr'){W.PC_T=function(s){return s};return}
 var SRC=(d.currentScript&&d.currentScript.src)||'';var BASE=SRC.replace(/[^\/]*$/,'');
 d.write('<script src="'+BASE+'i18n-'+L+'.js?v=3"><\/script><script src="'+BASE+'i18n-'+L+'-titres.js?v=3"><\/script>');
