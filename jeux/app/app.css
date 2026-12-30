@@ -121,7 +121,7 @@ body.pc-pass #ftable:before,body.pc-pass #ftable:after{display:none!important}
 .ps.nx{background:rgba(255,255,255,.04)}
 .ps .pc-av{width:24px;height:24px;font-size:12px;box-shadow:none}
 .ps .pn{min-width:0}
-.ps .pn b{display:block;font:400 14px/1.05 'Anton',Impact,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.ps .pn b{display:block;margin:-.2em 0;font:400 14px/1.45 'Anton',Impact,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
 .ps .pn span{display:block;font:700 10.5px 'Archivo',sans-serif;color:#8d8d92;margin-top:2px;white-space:nowrap}
 .ps .pk{display:flex;gap:3px;min-width:0;overflow:hidden}
 .ps .pk .mc{flex:none;display:grid!important;place-items:center;width:19px!important;max-width:none!important;height:26px!important;aspect-ratio:auto!important;border-radius:4px!important;font:400 8.5px/1 'Anton',Impact,sans-serif!important;color:#0a0a0a;padding:0!important;box-shadow:none!important;overflow:hidden;letter-spacing:-.02em}
@@ -165,23 +165,6 @@ body.pc-pass #fact .fbonus input{font-size:15px!important}
 body.pc-pass #fplay.multi .hud{display:none!important}
 /* choix de la disposition */
 .pc-lays{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
-/* la table, comme en vrai */
-.tt{background:#0b0806!important}
-.tboard{background:radial-gradient(ellipse at 50% 50%,#2a160c 0%,#140a05 70%,#0b0806 100%)!important}
-.tboard:before{inset:18px!important;border-radius:64px!important;border:12px solid #5a3519!important;
-  background:radial-gradient(ellipse at 50% 45%,#2f6b35 0%,#1d4a25 45%,#123419 80%,#0c2412 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='1.2' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")!important;
-  background-blend-mode:overlay!important;box-shadow:0 0 0 3px #7a4a24,0 0 0 6px #2a160c,inset 0 0 0 2px rgba(255,255,255,.05),inset 0 0 180px rgba(0,0,0,.65),0 30px 80px rgba(0,0,0,.8)!important}
-.tboard:after{content:"LA FRISE";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 min(14vw,14vh)/1 'Anton',Impact,sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.035);pointer-events:none;white-space:nowrap}
-.tseat{--c:#c8ff2e;background:none!important;box-shadow:none!important}
-.tsh{align-items:center!important;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent)}
-.tsh:before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-.tsh b{color:#fff!important}
-.tseat.on .tsh{background:var(--c);box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 34px -4px var(--c);animation:pc-plate 1.8s ease-in-out infinite}
-.tseat.on .tsh b,.tseat.on .tsh span{color:#0a0a0a!important}
-.tseat.on .tsh:before{background:#0a0a0a;box-shadow:none}
-@keyframes pc-plate{50%{box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 54px 2px var(--c)}}
-.tquit{background:rgba(20,12,6,.8)!important;border-color:#5a3519!important}
-
 /* passage de niveau */
 .pc-lvup{position:fixed;inset:0;z-index:2200;display:grid;place-items:center;background:rgba(0,0,0,.78);opacity:0;transition:opacity .25s;padding:24px}
 .pc-lvup.on{opacity:1}
