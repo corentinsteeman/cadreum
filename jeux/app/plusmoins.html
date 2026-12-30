@@ -93,7 +93,7 @@ function KEY(l){return 'pc-pm-'+({'2':1,'2f':2,'1':3,'1f':4,'3':5,'3f':6})[(l||L
 J.levels('glvls',function(l){LV=l;recs()});
 [].forEach.call($('gfr').children,function(b){b.onclick=function(){FR=b.getAttribute('data-f')==='1';[].forEach.call($('gfr').children,function(x){x.setAttribute('aria-pressed',String(x===b))});recs();J.tick()}});
 function recs(){[1,2,3].forEach(function(l){var b=J.get(KEY(l));$('rb'+l).textContent=b?'Record '+b.sc:''})}recs();
-function fmt(n){if(n>=1e6){var m=(n/1e6).toFixed(2).replace('.',',').replace(/,?0+$/,'');return m+' million'+(n>=2e6?'s':'')}return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+function fmt(n){if(n>=1e6){return DEC.nb(n/1e6,{maximumFractionDigits:2})+' million'+(n>=2e6?'s':'')}return DEC.nb(n)}
 function unit(n){return n>=1e6?'d’entrées':'entrées'}
 function pick(){var lo=LV===1?Math.max(1.5,2.6-score*.05):LV===3?Math.max(1.12,1.4-score*.015):Math.max(1.15,1.9-score*.05),hi=LV===1?Math.max(3,9-score*.3):LV===3?Math.max(1.3,2.2-score*.05):Math.max(1.5,7-score*.35),c=P.filter(function(f){if(used[f.t+f.y])return false;var r=Math.max(f.n,A.n)/Math.min(f.n,A.n);return r>=lo&&r<=hi});
  var fl=LV===1?(score<10?2e6:1e6):0,cf=c.filter(function(f){return f.n>=fl});if(cf.length>=5)c=cf;

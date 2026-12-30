@@ -1368,7 +1368,7 @@ function sfx(k,c){if(!SND||!AC)return;try{var t=AC.currentTime+.01,up=Math.pow(2
 }catch(e){}}
 function setSnd(v){SND=v;store('cadreum-frise-son',v?'1':'0');[].forEach.call(document.querySelectorAll('.fsnd'),function(b){b.setAttribute('aria-pressed',String(v))});if(v){acInit();sfx('pick')}}
 function scorePts(p,ok,exact){if(!ok){p.combo=0;return 0}p.combo=(p.combo||0)+1;var dt=(performance.now()-tDraw)/1000,sp=Math.round(50*Math.max(0,Math.min(1,1-(dt-2)/10))),m=Math.min(3,1+(p.combo-1)*.5);var pts=Math.round((100+sp)*m)+(exact?100:0);p.score=(p.score||0)+pts;return pts}
-function popPts(pts,c){var host=$('fverdict').parentNode,e=document.createElement('span');e.className='fpop';e.innerHTML='+'+pts+(c>=2?'<small>Combo ×'+Math.min(3,1+(c-1)*.5).toString().replace('.',',')+'</small>':'');host.appendChild(e);setTimeout(function(){e.remove()},1400)}
+function popPts(pts,c){var host=$('fverdict').parentNode,e=document.createElement('span');e.className='fpop';e.innerHTML='+'+pts+(c>=2?'<small>Combo ×'+DEC.nb(Math.min(3,1+(c-1)*.5))+'</small>':'');host.appendChild(e);setTimeout(function(){e.remove()},1400)}
 function fmtPts(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
 // ----- Frise du jour
 var POOL=(function(){var seen={},o=[];['classiques','d2000','d2010','comedies','horreur','cinephile'].forEach(function(k){DK[k].forEach(function(f){var t=f[0].toLowerCase();if(!seen[t]){seen[t]=1;o.push(f)}})});return o})();
@@ -1552,7 +1552,7 @@ function hud(){
  $('fwho').textContent=mode==='solo'?'Solo':p.name;
  $('fcount').textContent=p.line.length;
  $('ftok').textContent='★ '+p.tok;$('fpts').textContent=fmtPts(p.score||0);
- var cb=$('fcombo'),cc=p.combo||0;cb.textContent=cc>=2?'Combo ×'+String(Math.min(3,1+(cc-1)*.5)).replace('.',','):'';cb.classList.toggle('on',cc>=2);cb.classList.toggle('hot',cc>=5);
+ var cb=$('fcombo'),cc=p.combo||0;cb.textContent=cc>=2?'Combo ×'+DEC.nb(Math.min(3,1+(cc-1)*.5)):'';cb.classList.toggle('on',cc>=2);cb.classList.toggle('hot',cc>=5);
  $('fpass').disabled=p.tok<1||phase!=='place';
  if(mode==='solo'){var h='';for(var i=0;i<LIVES;i++)h+='<i class="'+(i<lives?'':'lost')+'"></i>';$('flives').innerHTML=h;$('flives').setAttribute('aria-label',lives+' vie'+(lives>1?'s':'')+' restante'+(lives>1?'s':''))}
  else if(TT)seatsTT();else table();
@@ -1702,7 +1702,7 @@ function place(s){
  reveal(s);
 }
 function reveal(s){
- clearInterval(CTI);phase='reveal';sel=s;if($('ftrot'))$('ftrot').classList.remove('conph');$('fhc').classList.remove('drg','idle');untilt();
+ clearInterval(CTI);if(!F[cur])return;phase='reveal';sel=s;if($('ftrot'))$('ftrot').classList.remove('conph');$('fhc').classList.remove('drg','idle');untilt();
  var p=P[turn],line=p.line,y=Y(cur),ok=fits(line,s,y),guess=parseInt($('fex').value,10),exact=isD()?monthOf($('fex').value)===mon(y):guess===y;
  var cq=CT&&CT.i>=0&&CT.s>=0?P[CT.i]:null,cok=!!cq&&!ok&&fits(line,CT.s,y);if(!cq)CT=null;
  $('fhb').className='hc-b '+dec(cur);$('fy').innerHTML=labH(cur);$('fy2').innerHTML=labH(cur);$('fbt2').textContent=F[cur][0];$('fbd').textContent=F[cur][1];$('fbt').textContent=F[cur][0];titre($('fbt'),F[cur][0]);$('fhc').classList.add('flip');

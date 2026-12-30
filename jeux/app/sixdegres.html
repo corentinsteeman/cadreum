@@ -106,7 +106,7 @@
 .noms span.in{animation:nomin .5s ease-out both}
 @keyframes nomin{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.ets.e1,.ets.e2,.filante,.puls:before,.cd.a .et:before,.cards.in>*,.cards.in>.cd.a,.stage.in,.cd.a.tgt .et:before{animation:none}}
-body.decor .verdict{top:86%}
+body.decor .verdict{top:89%}
 #ggrid{display:none!important}
 .cred{margin:20px auto 0;max-width:340px;text-align:center}
 .cred>p{margin:0 0 12px;font:700 11px 'Archivo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7c7c84}
@@ -171,7 +171,7 @@ body.decor .verdict{top:86%}
 var $=J.$,C=window.CAST,AN=C.a,FL=C.f,NA=AN.length,NF=FL.length,LV=2,MAX=6,PAGE=40;
 var AF=[];for(var i=0;i<NA;i++)AF.push([]);
 FL.forEach(function(f,fi){f[2].forEach(function(a){AF[a].push(fi)})});
-$('gsrc').textContent='Castings : Wikidata. '+NF.toLocaleString('fr-FR')+' films et '+NA.toLocaleString('fr-FR')+' acteurs et actrices.';
+$('gsrc').textContent='Castings : Wikidata. '+DEC.nb(NF)+' films et '+DEC.nb(NA)+' acteurs et actrices.';
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function hue(s){var h=0;for(var k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))>>>0;return h%360}
 function bfs(src,dst){var pa=new Int32Array(NA).fill(-2),pf=new Int32Array(NA),seenF=new Uint8Array(NF),q=[src],h=0;pa[src]=-1;
@@ -237,7 +237,7 @@ function heat(){var r=remain(),fm=isFilm(),col=r<=1?'var(--lime)':r===2?'var(--g
  G.lastR=score;var st=proj(r>=9?MAX:r),el=$('gstars');el.innerHTML='★★★'.slice(0,st)+'<s>'+'★★★'.slice(0,3-st)+'</s>';if(st<G.lastSt){el.classList.remove('drop');void el.offsetWidth;el.classList.add('drop')}G.lastSt=st}
 function render(fresh,depuis){var p=G.path,c=cur(),st=$('gnow');RY=[];ry=0;
  heat();
- if(isFilm()){var f=FL[c];st.innerHTML='<small>'+f[1]+' · Film '+films()+' sur '+MAX+'</small><h2 class="fi">'+J.esc(f[0])+'</h2><p>Qui joue aussi dans ce film&nbsp;?</p>'}
+ if(isFilm()){var f=FL[c];st.innerHTML='<small>'+f[1]+' · Film '+films()+' sur '+MAX+'</small><h2 class="fi">'+tt(f[0])+'</h2><p>Qui joue aussi dans ce film&nbsp;?</p>'}
  else{st.innerHTML='<small>'+(p.length===1?'Départ':'Après '+films()+' film'+(films()>1?'s':''))+' · '+AF[c].length+' films</small><h2>'+J.esc(AN[c])+'</h2><p>'+(films()>=MAX?'<b>Six films utilisés.</b>':'Choisis un de ses films')+'</p>'}
  st.classList.remove('in');void st.offsetWidth;st.classList.add('in');carte(fresh&&K.length>0,depuis);
  $('gback').disabled=p.length<2;G.show=PAGE;G.hintId=null;$('gq').value='';
@@ -247,9 +247,10 @@ function render(fresh,depuis){var p=G.path,c=cur(),st=$('gnow');RY=[];ry=0;
  else{var used={};for(var j=1;j<p.length;j+=2)used[p[j]]=1;items=AF[c].filter(function(fi){return!used[fi]}).map(function(fi){return{k:'f',i:fi,t:FL[fi][0]}})}
  G.items=items;$('glist').scrollTop=0;list(fresh);if(isFilm())rayons(fresh)}
 var ARR='<span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>';
+function tt(s){return J.esc(s).replace(/ ([:;!?»])/g,'&nbsp;$1')}
 function ind(it){return G.hintId===it.i?' · <em>indice</em>':''}
 function card(it,k,L){if(it.k==='a'){var tg=it.i===G.b,n=AF[it.i].length,h=hue(it.t+k),g=L.length>9?.5:1;return '<button type="button" class="cd a'+(tg?' tgt':'')+(G.hintId===it.i?' hint':'')+'" data-k="a" data-i="'+it.i+'" style="--e:'+Math.round(46+Math.min(46,Math.sqrt(n)*6))+'px;--jx:'+((h%21-10)*g).toFixed(0)+'px;--jy:'+(((h>>2)%15-7)*g).toFixed(0)+'px;--td:-'+(h%23/10)+'s"><i class="et"></i><b>'+J.esc(it.t)+'</b><small>'+(tg?'<span>Ton arrivée</span>':'<span>'+n+' film'+(n>1?'s':'')+'</span>')+ind(it)+'</small></button>'}
- var f=FL[it.i];return '<button type="button" class="cd f'+(G.hintId===it.i?' hint':'')+'" data-k="f" data-i="'+it.i+'"><span class="ann">'+f[1]+'</span><span class="tx"><b>'+J.esc(f[0])+'</b><small><span>'+(f[2].length-1)+' partenaire'+(f[2].length>2?'s':'')+'</span>'+ind(it)+'</small></span>'+ARR+'</button>'}
+ var f=FL[it.i];return '<button type="button" class="cd f'+(G.hintId===it.i?' hint':'')+'" data-k="f" data-i="'+it.i+'"><span class="ann">'+f[1]+'</span><span class="tx"><b>'+tt(f[0])+'</b><small><span>'+(f[2].length-1)+' partenaire'+(f[2].length>2?'s':'')+'</span>'+ind(it)+'</small></span>'+ARR+'</button>'}
 function list(anim){var L=$('glist'),ciel=isFilm();L.classList.toggle('cst',ciel);
  if(!isFilm()&&films()>=MAX){L.innerHTML='<div class="none"><b>Fin de la bobine</b>Tes six films sont utilisés sans atteindre '+J.esc(AN[G.b])+'. Reviens en arrière pour tenter une autre piste.</div>';return}
  var q=norm($('gq').value.trim()),its=G.items.filter(function(it){return!q||norm(it.t).indexOf(q)>=0});
@@ -279,10 +280,10 @@ function credits(p,title){var h='<div class="cred"><p>'+title+'</p><ol>';p.forEa
 /* gagné : la constellation prend tout le ciel, s'allume étoile par étoile, avec les noms et les films */
 function win(dep){busy=true;$('gbar').hidden=true;var n=films(),s=stars(),st=stk(LV)+1;localStorage.setItem('pc-6d-s-'+LV,st);if(stop)stop();RY=[];ry=0;GH=[];if(!Z.m){$('gsearch').setAttribute('aria-pressed','false');$('gsr').classList.remove('on');place()}
  S.classList.add('fin');$('gpt').style.opacity=$('gpc').style.opacity=0;
- var A=[],i,p=G.path;for(i=0;i<p.length;i+=2)A.push(p[i]);var W=Z.W,H=Z.H,e=Math.min(H*.70/n,H*.25),yb=H*.46+e*n/2,B=A.map(function(a,j){return{a:a,x:W/2+(j%2?1:-1)*W*(j===0||j===n?.17:.13+(j%3)*.03),y:yb-j*e}}),B0=B.map(function(q,j){return K[j]?{x:K[j].x,y:K[j].y}:dep||{x:T.x,y:T.y}}),al=0,k0=0;
+ var A=[],i,p=G.path;for(i=0;i<p.length;i+=2)A.push(p[i]);var W=Z.W,H=Z.H,e=Math.min(H*.65/n,H*.24),yb=H*.435+e*n/2,B=A.map(function(a,j){return{a:a,x:W/2+(j%2?1:-1)*W*(j===0||j===n?.17:.13+(j%3)*.03),y:yb-j*e}}),B0=B.map(function(q,j){return K[j]?{x:K[j].x,y:K[j].y}:dep||{x:T.x,y:T.y}}),al=0,k0=0;
  function peint(){x.setTransform(Z.D,0,0,Z.D,0,0);x.clearRect(0,0,W,H);for(var i=1;i<K.length;i++){var d=Math.max(0,Math.min(1,al-i+1));trait(K[i-1],K[i],'#a9c4ff',1.3,.4*(1-d),[2,6]);if(d>0){var m={x:K[i-1].x+(K[i].x-K[i-1].x)*d,y:K[i-1].y+(K[i].y-K[i-1].y)*d};trait(K[i-1],m,'#ffb648',9,.2);trait(K[i-1],m,'#ffe0a4',2.3,1)}}K.forEach(function(q,i){var d=Math.max(0,Math.min(1,(al-i+.25)*4)),f=i===K.length-1;astre(f?'bleue':'or',q,(f?96:80)+(d>0&&d<1?50*Math.sin(d*3.14):0)+k0*26,.45+.55*d)})}
  function noms(j){var q=B[j],o=$('gnoms'),g=q.x<W/2,w=(g?q.x:W-q.x)-26,t=DEC.cale(AN[q.a],w,46,{max:21,lignes:2,lh:1.05}),z=document.createElement('span');z.className='na in';z.style.cssText='font-size:'+t.t+'px;text-align:'+(g?'right':'left')+';'+(g?'right:'+(W-q.x+17):'left:'+(q.x+17))+'px;top:'+(q.y-t.t*1.05*t.l.length/2)+'px';z.innerHTML=t.l.map(J.esc).join('<br>');o.appendChild(z);
-  if(j){var f=FL[p[2*j-1]],u=document.createElement('span'),a=B[j-1];u.className='nf in';u.style.cssText='left:'+(a.x+q.x)/2+'px;top:'+(a.y+q.y)/2+'px';u.textContent=f[0];o.appendChild(u)}}
+  if(j){var f=FL[p[2*j-1]],u=document.createElement('span'),a=B[j-1];u.className='nf in';u.style.cssText='left:'+(a.x+q.x)/2+'px;top:'+(a.y+q.y)/2+'px';u.innerHTML=tt(f[0]);o.appendChild(u)}}
  DEC.anime(620,function(k){var v=DEC.doux?DEC.doux(k):k;K=B.map(function(q,j){return{a:q.a,x:B0[j].x+(q.x-B0[j].x)*v,y:B0[j].y+(q.y-B0[j].y)*v}});peint()},function(){
   noms(0);DEC.sons.etoile(0);var vus=0,D=Math.max(260,Math.min(420,1700/n));DEC.anime(D*n,function(k){al=k*n+.001;while(vus<n&&al>=vus+.98){vus++;noms(vus);DEC.sons.etoile(vus);DEC.vibre(12)}peint()},function(){while(vus<n){vus++;noms(vus)}al=n+1;
    DEC.anime(700,function(k){k0=Math.sin(k*Math.PI);peint()});J.good(4);J.stamp(J.pick(J.GOOD),n+' film'+(n>1?'s':'')+' pour les relier',true);setTimeout(function(){fin(true,s,st)},1900)})})}

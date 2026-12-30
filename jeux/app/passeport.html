@@ -255,17 +255,17 @@ $('gval').onclick=function(){if(!tap||busy)return;busy=true;$('gval').disabled=t
  G.sc+=p;G.pts.push(p);J.count($('gsc'),G.sc);G.grid.push(p>=800?'g':p>=300?'h':'b');G.rows.push({n:d.n,g:p>=800?'g':p>=300?'h':'b',r:P[d.ok[0]].n+' · '+p+' pts'});
  if(p>=800){G.streak++;G.ok++;J.good(Math.min(G.streak,6))}else{G.streak=0;if(p<300)J.bad();else J.tone(660,.15)}
  G.best=Math.max(G.best,G.streak);$('gcombo').classList.toggle('on',G.streak>=3);
- seg();$('gval').hidden=true;$('gmap').classList.add('fini');DEC.sons.encre();show(d,null,p);if(!hit&&best)$('gnote').textContent=(Math.round(best.d/10)*10).toLocaleString('fr-FR')+' km du bon pays.'+(d.note?' '+d.note:'');
+ seg();$('gval').hidden=true;$('gmap').classList.add('fini');DEC.sons.encre();show(d,null,p);if(!hit&&best)$('gnote').textContent=DEC.nb(Math.round(best.d/10)*10)+' km du bon pays.'+(d.note?' '+d.note:'');
  /* on cadre la réponse dans la partie de la carte que la fiche laisse libre */
  var hv=Math.max(.4,Math.min(1,($('gans').offsetTop-$('gmap').offsetTop-6)/ch)),w=Math.max(80,(x1-x0)*1.5,(y1-y0)*1.5*cw/(ch*hv));fly({x:(x0+x1)/2-w/2,y:(y0+y1)/2-w*ch/cw*hv/2,w:w},650);
  J.auto(d.note?4200:3000,next)};
 window.addEventListener('resize',function(){if(LV===2&&!$('gplay').hidden&&vb){place0();size();setVB({x:vb.x,y:vb.y,w:vb.w,h:0})}});
 function end(){var r,R,big,st;
  if(LV===1){r=G.ok/N;R=J.rank(r);big=G.ok+'/10';st=[[G.ok,'Bons pays'],[G.best,'Meilleure série'],[G.sc,'Score']]}
- else{r=G.sc/(N*1000);R=r>=.9?'Palme d’or':r>=.75?'Grand Prix':r>=.6?'Sélection officielle':r>=.45?'Un certain regard':r>=.25?'Séance de minuit':'Sortie avant le générique';big=G.sc.toLocaleString('fr-FR')+' pts';st=[[G.pts.filter(function(x){return x===1000}).length,'Pays exacts'],[Math.max.apply(null,G.pts),'Meilleur coup'],[G.best,'Meilleure série']]}
+ else{r=G.sc/(N*1000);R=r>=.9?'Palme d’or':r>=.75?'Grand Prix':r>=.6?'Sélection officielle':r>=.45?'Un certain regard':r>=.25?'Séance de minuit':'Sortie avant le générique';big=DEC.nb(G.sc)+' pts';st=[[G.pts.filter(function(x){return x===1000}).length,'Pays exacts'],[Math.max.apply(null,G.pts),'Meilleur coup'],[G.best,'Meilleure série']]}
  var mode='Passeport · '+J.LVN[NV]+' · '+(LV===1?'4 drapeaux':'Carte du monde'),score=LV===1?G.ok:G.sc;
  J.end({ratio:r,mode:mode,rank:R,big:big,grid:G.grid,key:PK(),score:score,xp:J.lx(LV===1?5+G.ok*3:5+Math.round(G.sc/250),NV),stats:st,
-  recTxt:function(b){return LV===1?b.sc+'/10':b.sc.toLocaleString('fr-FR')+' pts'},share:mode+' · '+big+' · '+R,
+  recTxt:function(b){return LV===1?b.sc+'/10':DEC.nb(b.sc)+' pts'},share:mode+' · '+big+' · '+R,
   shot:{rows:G.rows,sub:LV===1?G.ok+' cinéastes sur 10 rendus à leur pays.':'Dix cinéastes placés sur la carte du monde.'}});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};

@@ -43,5 +43,7 @@ D.vibre=function(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 /* ——— animation à la main : f(avancement 0→1) pendant ms ——— */
 D.anime=function(ms,f,fin){if(D.calme)ms=Math.min(ms,1);var t0=performance.now(),z=0;(function g(){if(z)return;var k=Math.max(0,Math.min(1,(performance.now()-t0)/ms));f(k);if(k<1)requestAnimationFrame(g);else if(fin)fin()})();return function(){z=1}};
 D.doux=function(k){return k*k*(3-2*k)};D.sort=function(k){return 1-Math.pow(1-k,3)};D.rebond=function(k){var c=1.70158;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+/* un nombre écrit à la façon de la langue */
+D.nb=function(n,o){return n.toLocaleString({en:'en-GB',es:'es-ES'}[W.PC_LANG]||'fr-FR',o)};
 D.hasard=function(a,b){return a+Math.random()*(b-a)};
 })();
