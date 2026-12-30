@@ -1,0 +1,39 @@
+/* Moteur ! : les trois paquets et leurs boutons. L’onglet « Cartes » de l’appli et la page des jeux du site s’en servent (voir MANEGE dans packs.js). */
+.vert,.loin{border:0;border-radius:18px;background:#c8ff2e;color:#0a0a0a;font-family:Anton,Impact,sans-serif;font-size:21px;text-transform:uppercase;line-height:1.3;padding:12px 20px;min-height:56px;width:100%;box-shadow:0 5px 0 #7fa314;display:flex;align-items:center;justify-content:center;gap:9px}
+/* le catalogue arrive : le bouton se remplit */
+.vert.att{font-size:17px;background:linear-gradient(90deg,#c8ff2e var(--p),#8fb723 0)}
+.loin{position:relative;background:rgba(0,0,0,.42);color:#ffe9a8;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);overflow:hidden}
+.loin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,rgba(255,190,40,.55),rgba(255,223,115,.75))}
+.loin span{position:relative;display:flex;align-items:center;gap:7px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.loin svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.px{display:inline-flex;align-items:center;gap:5px}.px.or{color:#ffdf73}
+/* le manège des paquets. Les rotations en 3D se font en JavaScript : une animation CSS les rendrait floues sur un téléphone */
+.manege{position:relative;height:calc(var(--w)*1.6 + 60px);margin:-4px -16px 0;perspective:1300px;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+.feux,.feux i{position:absolute;inset:0}
+.feux{-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.5) 16%,#000 34%,#000 66%,rgba(0,0,0,.5) 84%,transparent);mask:linear-gradient(transparent,rgba(0,0,0,.5) 16%,#000 34%,#000 66%,rgba(0,0,0,.5) 84%,transparent)}
+.feux i{opacity:0;background:radial-gradient(calc(var(--w)*2) calc(var(--w)*1.2) at 50% 50%,var(--c),transparent)}
+.sol{position:absolute;left:50%;bottom:4px;width:calc(var(--w)*1.3);height:34px;margin-left:calc(var(--w)*-.65);background:radial-gradient(closest-side,rgba(0,0,0,.72),transparent)}
+.pq{position:absolute;left:calc(50% - var(--w)/2);top:24px;width:var(--w);height:calc(var(--w)*1.6);border:0;padding:0;background:none;color:inherit;text-align:left;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+/* l'ombre qui détache le paquet de devant de ses voisins */
+.pq::before{content:"";position:absolute;inset:-7% -16%;background:radial-gradient(closest-side,rgba(0,0,0,.85) 55%,transparent);opacity:0;transition:opacity .25s}.pq.av::before{opacity:1}
+.pq:focus-visible{outline:none}.pq:focus-visible .dv,.pq:focus-visible .ds{outline:3px solid #fff;outline-offset:4px}
+.flot,.tour3{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.dv,.ds{position:absolute;inset:0;display:block;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ds{transform:rotateY(180deg)}
+.voile{position:absolute;inset:0;background:#060608;opacity:var(--o,0);transition:opacity .3s;will-change:opacity}.lu .pq:not(.av) .voile{opacity:.8}
+/* le reflet ne passe que sur la feuille métallique : une fois de temps en temps, et quand on fait tourner les paquets */
+.eclat{position:absolute;inset:0;overflow:hidden}
+.eclat b{position:absolute;top:-10%;bottom:-10%;left:0;width:50%;background:linear-gradient(90deg,transparent,#fff 45%,#fff 55%,transparent);transform:translateX(-150%) skewX(-16deg);will-change:transform}
+.eclat b+b{transform:translateX(calc(230% - 380%*var(--d))) skewX(-16deg)}
+.pq.av .flot{animation:flot 6.5s ease-in-out infinite}.pq.av .eclat b:first-child{animation:reflet 6.5s ease-in-out infinite}.pq.dos .flot{animation-play-state:paused}
+@keyframes flot{0%,100%{transform:translateY(3px) rotate(-.7deg)}50%{transform:translateY(-6px) rotate(.7deg)}}
+@keyframes reflet{0%,58%{transform:translateX(-150%) skewX(-16deg)}84%,100%{transform:translateX(230%) skewX(-16deg)}}
+.manege .fl{top:calc(50% - 22px)}
+.retour3{display:flex;align-items:center;gap:8px;margin:2px auto 12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(255,255,255,.1);font-weight:700;font-size:15px}
+.achats{display:grid;max-width:420px;margin:0 auto 20px}
+.rayon{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s;pointer-events:none}.rayon.on{opacity:1;transform:none;pointer-events:auto}
+.rayon p{margin-top:12px;text-align:center;font-size:14.5px;color:#b9b9c2}
+/* les flèches, pour la souris */
+.fl{position:absolute;z-index:2;display:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#0a0a0a;padding:0;box-shadow:0 3px 14px rgba(0,0,0,.65)}
+.fl.gauche{left:6px}.fl.droite{right:6px}.fl:disabled{visibility:hidden}
+@media(hover:hover) and (pointer:fine){.fl{display:grid;place-items:center}}

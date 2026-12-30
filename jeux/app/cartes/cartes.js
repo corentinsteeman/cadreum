@@ -8,7 +8,7 @@ const plat = (s) => s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').no
 const track = (p) => { try { self.PCAcct.track('cartes/' + p); } catch { /* sans statistiques */ } };
 
 /* ————— le catalogue ————— */
-let F, G, P, L, LF, DRAP, TI, COLS, CIN, ACT, PAR, K, PACKS, OUV, nF = 0, nC = 0, pret = false;
+let F, G, P, L, LF, DRAP, TI, COLS, CIN, ACT, PAR, K, PACKS, OUV, nF = 0, nC = 0, pret = false, panne = false, voulu = null;                       // voulu : le paquet qui attend le catalogue pour s'ouvrir
 const noms = (l) => (l || []).map((i) => G[i]), enum_ = (l) => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + W.et + l[l.length - 1];
 const fam = (c) => c < nF ? 'f' : P[c - nF][0] ? 'a' : 'c', FAMILLE = { f: 'film', a: 'acteur', c: 'cineaste' }, rang = (c) => D.FAMILLES[fam(c)].r;
 const p0 = (c) => P[c - nF][0];
@@ -142,12 +142,13 @@ const taille = () => { const e = Math.min(innerWidth / 390, innerHeight / 844); 
 addEventListener('resize', () => { if (!$('ouv').hidden) taille(); });
 let force = null;                                                                     // tirage imposé, pour les essais
 function achete(k) {
+  if (!pret) { voulu = k; if (panne) charge(); return avancee(); }
   const m = moyen(k), pk = PACKS.PK[k]; if (!m && !force) { avis(pl(pk.prix - PC.pts(), 'Encore {0} point pour ce pack.', 'Encore {0} points pour ce pack.')); return; }
   const avant = new Set(Q.keys()), l = force || tire(k); force = null;
   if (m === 'jour') ls('pc-cartes-jour', PC.day()); else if (m === 'cadeau') plus('pc-cadu-' + k, 1); else if (m === 'points') plus('pc-dep', pk.prix);
   l.forEach(prend); PLACES.clear(); plus('pc-packs-' + k, 1); ['f', 'a', 'c'].forEach((x) => { const n = l.filter((c) => fam(c) === x).length; if (n) plus('pc-tir-' + x, n); });
   const gagnes = recompense(l); ecrit(); bourse(true); track('pack-' + k + (m === 'points' ? '' : '-offert'));
-  const vol = !calme && libre() && vue[0] === 'packs' && PQ[devant] === k && document.querySelector('.pq.av:not(.dos)'), v0 = vol && vol.getBoundingClientRect();
+  const vol = !calme && libre() && vue[0] === 'packs' && PQ[MAN.devant] === k && document.querySelector('.pq.av:not(.dos)'), v0 = vol && vol.getBoundingClientRect();
   const d = mise(k, l, avant), s = OUV.ouverture(d); SON.reveil();
   document.documentElement.style.overflow = 'hidden'; $('cont').hidden = true;
   $('ouv').hidden = false; $('nuit').style.backgroundImage = `radial-gradient(ellipse 90% 62% at 50% 52%,${pk.fond2}80,transparent 78%)`;
@@ -238,69 +239,29 @@ function va(...v) { if (pret) HAUT.set(JSON.stringify(vue), scrollY); vue = v; t
 /* revenir en arrière retrouve l'endroit qu'on avait quitté */
 const remonte = (...v) => { const y = HAUT.get(JSON.stringify(v)) || 0; va(...v); while (lot && document.documentElement.scrollHeight < y + innerHeight) if (!lot()) lot = null; scrollTo(0, y); veille(); };
 function montre() {
-  if (!pret) return; const [v, x] = vue, c = v === 'collection' && collection(x), g = v === 'famille' && NOMS.get(x), racine = v === 'packs' || v === 'album';
+  const [v, x] = vue, c = pret && v === 'collection' && collection(x), g = pret && v === 'famille' && NOMS.get(x), racine = v === 'packs' || v === 'album';
   $('seg').hidden = !racine; $('retour').hidden = racine; $('titre').hidden = racine; $('titre').textContent = c ? c.f ? c.f.n : nomCol(c) : g ? g.n : v === 'aide' ? T('Comment ça marche') : '';
   document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.va === v)));
+  if (!pret && v !== 'packs') { $('vue').innerHTML = `<p class="doux" id="charge" style="padding:36vh 0;text-align:center">${T('Chargement des cartes…')}</p>`; if (panne) charge(); return avancee(); }
   $('vue').className = v === 'aide' ? '' : 'large'; lot = null; if (oeil) oeil.disconnect(); oeil = null; bourse(); ({ packs: vPacks, album: vAlbum, collection: () => vCollection(c), famille: () => vFamille(g), aide: vAide }[v] || vPacks)(); veille();
 }
-function boutonPack(k) {
-  const m = moyen(k), p = PACKS.PK[k].prix, pts = PC.pts();
-  if (m === 'jour') return `<button class="vert" type="button" data-pack="${k}">${T('Ouvrir, c’est offert')}</button>`;
-  if (m === 'cadeau') return `<button class="vert" type="button" data-pack="${k}">${T('Ouvrir le pack gagné')}${cadeaux(k) > 1 ? `<span class="px">×${cadeaux(k)}</span>` : ''}</button>`;
-  if (m) return `<button class="vert" type="button" data-pack="${k}">${T('Acheter')} ${nf(p)} ${piece(21)}</button>`;
-  return `<button class="loin" type="button" data-pack="${k}" style="--p:${(pts / p * 100).toFixed(1)}%"><span>${T('Encore {0}', nf(p - pts))} ${piece(18)}</span></button>`;
-}
-/* ————— le manège : trois paquets en rond, qu'on fait tourner du doigt. Celui de devant se retourne d'un toucher, ses chances sont imprimées au dos ————— */
-const FL = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`, FLG = FL('M15 5l-7 7 7 7'), FLD = FL('M9 5l7 7-7 7');
-const PQ = ['seance', 'avant', 'tapis'];
-let devant = -1, entre = false;
+/* ————— les packs : le manège est dans packs.js ; ici, la cagnotte et ce qu'on peut ouvrir ————— */
+const { PQ, FLG, FLD } = self.MANEGE; let MAN = null;
+const boutonPack = (k) => MAN.bouton(k, moyen(k), PC.pts(), cadeaux(k), (cl, h, st) => `<button class="${cl}" type="button" data-pack="${k}"${st || ''}>${h}</button>`);
 /* la largeur d'un paquet : le plus grand qui laisse voir le bouton sans faire défiler */
 const largeurPq = () => { const h = innerHeight - $('vue').getBoundingClientRect().top - scrollY - document.querySelector('.bas').offsetHeight - 188 - ECH.length * 62; return Math.round(Math.min(Math.max(236, Math.min(innerWidth < 620 ? 410 : 440, h)) * .625, innerWidth * .61)); };
+const rayons = () => MAN.achats((q) => boutonPack(q) + (q === 'seance' && !jourLibre() ? `<p>${T('Ta prochaine Séance offerte arrive demain.')}</p>` : ''));
+let mesure = [0, 0], direct = false;                                                    // direct : on vient ouvrir un paquet, il est déjà devant
 function vPacks() {
-  const jl = jourLibre(), w = largeurPq(), k = w / 300; if (devant < 0) devant = Math.max(0, cadeaux('tapis') ? 2 : cadeaux('avant') ? 1 : 0);
-  $('vue').innerHTML = `${ECH.map((e) => `<button type="button" class="avisech" data-ech="${esc(e.id)}"><span><b>${esc(e.fromName || T('Un ami'))}</b> ${T('te propose un échange')}</span><em>${T('Voir')}</em></button>`).join('')}<div class="manege" id="manege" style="--w:${w}px"><div class="feux" aria-hidden="true">${PQ.map((q) => `<i style="--c:${PACKS.PK[q].fond2}"></i>`).join('')}</div><span class="sol" aria-hidden="true"></span>
-${PQ.map((q, i) => `<button type="button" class="pq" data-pq="${i}" aria-label="${esc(PACKS.PK[q].titre)}, ${T('{0} cartes', PACKS.PK[q].n)}. ${T('Chance d’en avoir<br>au moins un').replace('<br>', ' ')}${PACKS.DP}${['cineaste', 'acteur'].map((f) => MAT[f].nom + ' ' + PACKS.pc(PACKS.chance(f, PACKS.PK[q].n))).join(', ')}"><span class="flot"><span class="tour3"><span class="dv">${PACKS.pack(q, k)}<i class="eclat" style="${PACKS.pochoir(q, 2)}"><b></b><b></b></i><i class="voile" style="${PACKS.pochoir(q, 0)}"></i></span><span class="ds">${PACKS.dos(q, k)}</span></span></span></button>`).join('')}
-<button type="button" class="fl g" id="pqg" aria-label="${T('Paquet précédent')}">${FLG}</button><button type="button" class="fl d" id="pqd" aria-label="${T('Paquet suivant')}">${FLD}</button></div>
-<button type="button" class="retour3" id="tourne"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.4L20.5 9M20.5 4v5h-5M20 13a8 8 0 0 1-14 4.4L3.5 15M3.5 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${T('Retourner le paquet')}</span></button>
-<div class="achats" id="achats">${PQ.map((q) => `<section class="rayon">${boutonPack(q)}${q === 'seance' && !jl ? `<p>${T('Ta prochaine Séance offerte arrive demain.')}</p>` : ''}</section>`).join('')}</div>
+  if (MAN.devant < 0) MAN.devant = Math.max(0, cadeaux('tapis') ? 2 : cadeaux('avant') ? 1 : 0);
+  $('vue').innerHTML = `${ECH.map((e) => `<button type="button" class="avisech" data-ech="${esc(e.id)}"><span><b>${esc(e.fromName || T('Un ami'))}</b> ${T('te propose un échange')}</span><em>${T('Voir')}</em></button>`).join('')}${MAN.html(largeurPq())}
+<div class="achats" id="achats">${rayons()}</div>
 <button class="ligne parr" type="button" data-hub="#amis">${piece(34)}<span>${T('Parraine un ami')}<small>${T('{0} points chacun', PC.nf(PC.PAR))}</small></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="ligne" type="button" data-va="aide"><span>${T('Comment ça marche')}</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="ligne" type="button" id="vite" role="switch" aria-checked="${vite()}"><span>${T('Ouverture rapide')}<small>${T('La carte sort juste après la déchirure')}</small></span><i class="sw"></i></button>`;
-  manege(); $('vite').onclick = () => { const v = !vite(); ls('pc-cartes-vite', v ? '1' : '0'); $('vite').setAttribute('aria-checked', String(v)); };
+  mesure = [innerWidth, innerHeight]; MAN.monte(direct ? '' : 'tour'); direct = false; $('vite').onclick = () => { const v = !vite(); ls('pc-cartes-vite', v ? '1' : '0'); $('vite').setAttribute('aria-checked', String(v)); };
 }
-let mesure = [0, 0], endroit = null;
-addEventListener('resize', () => { if (!pret || vue[0] !== 'packs' || !libre() || (innerWidth === mesure[0] && Math.abs(innerHeight - mesure[1]) < 130)) return; montre(); });
-function manege() {
-  mesure = [innerWidth, innerHeight];
-  const z = $('manege'), B = [...z.querySelectorAll('.pq')], H = [...z.querySelectorAll('.feux i')], A = [...$('achats').children], N = 3; let pos = devant, an = 0, x0 = null, p0 = 0, xd = 0, td = 0, vit = 0, bouge = false, actif = -1, vise = -1;
-  const ecart = (i) => ((i - pos + N / 2) % N + N) % N - N / 2, pas = () => Math.min(z.clientWidth * .44, 420);
-  const pose = () => {
-    const R = Math.min(z.clientWidth * .43, 400);
-    B.forEach((b, i) => { const d = ecart(i), t = d * 2 * Math.PI / N, s = Math.sin(t), c = Math.cos(t); b.style.transform = `translate3d(${(s * R).toFixed(1)}px,0,${((c - 1) * 250).toFixed(1)}px) rotateY(${(-s * 20).toFixed(1)}deg)`; b.style.zIndex = 20 + Math.round(c * 10); b.style.setProperty('--o', ((1 - c) / 1.5 * .55).toFixed(3)); b.style.setProperty('--d', Math.min(1, Math.abs(d)).toFixed(3)); H[i].style.opacity = Math.max(0, 1 - Math.abs(d) * 1.2).toFixed(3); });
-    const k = vise >= 0 ? vise : (Math.round(pos) % N + N) % N; if (k === actif) return; actif = devant = k;
-    B.forEach((b, i) => { b.classList.toggle('av', i === k); if (i !== k && b.classList.contains('dos')) dos(b, false, 420); }); A.forEach((x, i) => { x.classList.toggle('on', i === k); x.inert = i !== k; }); z.classList.remove('lu');
-  };
-  const va = (cible, ms) => { cancelAnimationFrame(an); const d = pos, e = cible - d, t0 = performance.now(); if (calme || !e) { pos = cible; return pose(); } const f = (t) => { if (!z.isConnected) return; const x = Math.min(1, Math.max(0, (t - t0) / (ms || 480))); pos = d + e * (1 - Math.pow(1 - x, 3)); pose(); if (x < 1) an = requestAnimationFrame(f); else vise = -1; }; an = requestAnimationFrame(f); };
-  /* le tour d'un paquet sur lui-même : il s'avance un peu, tourne toujours dans le même sens, et finit devant (0) ou sur son dos (180) */
-  const pivote = (b, vers, ms, apres) => {
-    const q = b.querySelector('.tour3'), de = b.a || 0, z0 = b.z || 0, z1 = vers % 360 ? 80 : 0, t0 = performance.now(), met = (g, h) => { b.a = g; b.z = h; q.style.transform = g || h ? `translateZ(${h.toFixed(1)}px) rotateY(${g.toFixed(2)}deg)` : ''; };
-    cancelAnimationFrame(b.r); if (calme) { met(vers % 360, z1); if (apres) apres(); return; }
-    const f = (t) => { if (!z.isConnected) return; const x = Math.min(1, Math.max(0, (t - t0) / ms)), y = Math.pow(x, .74), e = y * y * (3 - 2 * y); if (x < 1) { met(de + (vers - de) * e, z0 + (z1 - z0) * e + 24 * Math.sin(Math.PI * x)); b.r = requestAnimationFrame(f); } else { met(vers % 360, z1); if (apres) apres(); } }; b.r = requestAnimationFrame(f);
-  };
-  const dos = (b, o, ms, apres) => { b.classList.toggle('dos', o); if (b.classList.contains('av')) z.classList.toggle('lu', o); pivote(b, o ? 180 : 360, ms || 720, apres); };
-  const retourne = () => { const b = B[devant]; dos(b, !b.classList.contains('dos')); ls('pc-packs-dos', '9'); SON.tourne(); vibre(8); };
-  endroit = (apres) => { const b = B[devant]; if (b.classList.contains('dos')) dos(b, false, 300, apres); else apres(); };
-  z.onpointerdown = (e) => { if (e.button || e.target.closest('.fl')) return; x0 = xd = e.clientX; p0 = pos; td = e.timeStamp; vit = 0; bouge = false; vise = -1; cancelAnimationFrame(an); };
-  z.onpointermove = (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (!bouge) { if (Math.abs(dx) < 7) return; bouge = true; try { z.setPointerCapture(e.pointerId); } catch { /* sans capture */ } } vit = .7 * (e.clientX - xd) / Math.max(1, e.timeStamp - td) + .3 * vit; xd = e.clientX; td = e.timeStamp; pos = p0 - dx / pas(); pose(); };
-  const lache = () => { if (x0 === null) return; x0 = null; const m = Math.round(p0); va(bouge ? Math.max(m - 1, Math.min(m + 1, Math.round(pos - vit * 170 / pas()))) : Math.round(pos)); if (bouge) SON.tourne(); };
-  z.onpointerup = lache; z.onpointercancel = lache;
-  z.onclick = (e) => { if (bouge) { bouge = false; return; } if (e.target.closest('.fl')) return va(Math.round(pos) + (e.target.closest('.d') ? 1 : -1)); const b = e.target.closest('.pq'); if (!b) return; const i = +b.dataset.pq; if (i === devant) retourne(); else { va(Math.round(pos) + Math.round(ecart(i))); SON.tourne(); } };
-  z.onkeydown = (e) => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); va(Math.round(pos) + s); } };
-  $('tourne').onclick = retourne;
-  if (entre || calme) return pose(); entre = true; const cible = vise = devant; pos = cible - 1.3; pose(); va(cible, 1100);
-  /* les premières fois, le paquet fait un tour sur lui-même pour montrer qu'il a un dos */
-  const vu = num('pc-packs-dos'); if (vu < 3) setTimeout(() => { const b = B[devant], suite = () => z.isConnected && x0 === null && libre() && b.classList.contains('av') && !b.classList.contains('dos'); if (!suite()) return; ls('pc-packs-dos', String(vu + 1)); pivote(b, 180, 900, () => setTimeout(() => { if (suite()) pivote(b, 360, 900); }, 750)); }, 1300);
-}
+addEventListener('resize', () => { if (vue[0] !== 'packs' || !$('manege') || !libre() || (innerWidth === mesure[0] && Math.abs(innerHeight - mesure[1]) < 130)) return; montre(); });
 /* album */
 const dedans = (c, page) => `${a(c) ? recto(c) : manque(c, page)}${qte(c) > 1 ? `<span class="x2">×${qte(c)}</span>` : ''}`;
 const case_ = (c, leg, page) => `<button type="button" data-c="${c}">${dedans(c, page)}${leg ? `<span class="legende">${esc(nomDe(c))}</span>` : ''}</button>`;
@@ -309,7 +270,7 @@ const case_ = (c, leg, page) => `<button type="button" data-c="${c}">${dedans(c,
 const lots = (x) => x.f && x.t === 'e' ? x.f.pages : [x.l], PLACES = new Map(), FAITS = new WeakSet();
 const pochette = (k) => `<img src="cartes/mini-${k}-${W.l}.webp" width="300" height="480" alt="" decoding="async">`;
 const prime = (l, de, x) => { const n = trouves(l), t = l.length, k = RECOMP(t), ok = n === t && !(x.t === 'q' && !a(x.tete)), dit = ok ? T('Tu as déjà gagné ce pack.') : lots(x).length > 1 ? T('Réunis les cartes {0} à {1} pour gagner {2}.', nf(de), nf(de + t - 1), UNPACK(k)) : T(x.t === 'q' && !a(x.tete) ? 'Trouve sa carte et tous ses films pour gagner {0}.' : 'Réunis toutes ces cartes pour gagner {0}.', UNPACK(k)); return `<button type="button" class="prime${ok ? ' ok' : ''}" data-dit="${esc(dit)}" aria-label="${esc(dit)}" style="--v:${(n / t * 100).toFixed(1)}%">${pochette(k)}<b>${ok ? T('Gagné') : nf(n) + ' / ' + nf(t)}</b></button>`; };
-const ruban = (x) => `<div class="rubb"><button type="button" class="fl g" data-fl="-1" aria-label="${T('Cartes précédentes')}" disabled>${FLG}</button><div class="rub" data-r="${esc(x.k)}"></div><button type="button" class="fl d" data-fl="1" aria-label="${T('Cartes suivantes')}">${FLD}</button></div>`;
+const ruban = (x) => `<div class="rubb"><button type="button" class="fl gauche" data-fl="-1" aria-label="${T('Cartes précédentes')}" disabled>${FLG}</button><div class="rub" data-r="${esc(x.k)}"></div><button type="button" class="fl droite" data-fl="1" aria-label="${T('Cartes suivantes')}">${FLD}</button></div>`;
 function tend(el) {
   if (FAITS.has(el)) return; FAITS.add(el); const x = collection(el.dataset.r); if (!x) return;
   const S = x.t === 'q' ? [x.tete] : [], L_ = lots(x), deb = []; let de = 1; L_.forEach((l) => { deb.push(S.length); S.push(...l); if (l.length >= 3) S.push(prime(l, de, x)); de += l.length; });
@@ -436,7 +397,7 @@ let tAvis; function avis(t) { const z = document.querySelector('dialog[open]'); 
 document.addEventListener('click', (e) => {
   const q = (s) => e.target.closest(s); let b;
   if (b = q('[data-ferme]')) return b.closest('dialog').close();
-  if ((b = q('[data-pack]')) && endroit && b.closest('.rayon.on')) { const k = b.dataset.pack; return endroit(() => achete(k)); }
+  if ((b = q('[data-pack]')) && b.closest('.rayon.on')) { const k = b.dataset.pack; return MAN.endroit(() => achete(k)); }
   if (b = q('[data-pack]')) return achete(b.dataset.pack);
   if (b = q('[data-va]')) return va(b.dataset.va);
   if (b = q('[data-hub]')) return PC.go('index.html' + b.dataset.hub);
@@ -455,26 +416,46 @@ PC.esc = () => { const d = document.querySelector('dialog[open]'); if (d) { d.cl
 /* page retrouvée par le bouton Retour du navigateur : la cagnotte a pu changer entre-temps */
 addEventListener('pageshow', (e) => { if (!e.persisted || !pret) return; lit(); if (libre()) montre(); else bourse(); });
 
-/* ————— démarrage : les fichiers, avec la part déjà reçue ————— */
+/* ————— démarrage : les packs se montrent tout de suite, le catalogue arrive derrière. Un paquet ouvert trop tôt attend, et s'ouvre dès que tout est là ————— */
+const px = (k) => (x) => Math.round(x * k * 100) / 100 + 'px';
+K = { CT: C, D, T, l: W.l, P: px, F: { t: 'font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase', s: 'font-family:Archivo,Arial,sans-serif', i: 'font-family:Newsreader,Georgia,serif;font-style:italic' }, MAT, mots: W.mots, vir: W.vir, pct: W.pct, ticket: (o, k) => dessine(o, k || 1), dos: (k, o) => D.dos(k || 1, { film: 1, acteur: 2, cineaste: 3 }[o.r]), drapeau: (n) => DRAP[n] };
+PACKS = self.PACKS(K); MAN = self.MANEGE.cree({ PACKS, T, nf, piece, ls, calme, tourne: () => SON.tourne(), vibre, libre });
+/* ce qu'on vient voir : un paquet à ouvrir, un écran demandé, ou le dernier écran vu */
+{
+  let v = null; try { v = JSON.parse(sessionStorage.getItem('pc-cartes-vue')); } catch { /* rien */ }
+  const h = /^#(packs|album|aide)$/.exec(location.hash), o = /^#ouvrir=(seance|avant|tapis)$/.exec(location.hash);
+  if (o) { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* rien */ } MAN.devant = PQ.indexOf(o[1]); direct = true; if (moyen(o[1])) voulu = o[1]; }
+  else if (h) vue = [h[1]]; else if (Array.isArray(v) && /^(packs|album|aide|collection|famille)$/.test(v[0])) vue = v;
+}
 let recus = 0; const POIDS = LG_FR ? 4482190 : 4792000, B = 'cartes/';
-async function lire(u) { const r = await fetch(B + u); if (!r.ok) throw new Error(u); if (!r.body) return r.json(); const d = r.body.getReader(), m = []; for (;;) { const { done, value } = await d.read(); if (done) break; m.push(value); recus += value.length; if (!pret) $('charge').textContent = T('Chargement des cartes, {0} %', Math.min(99, Math.round(recus / POIDS * 100))); } return JSON.parse(await new Blob(m).text()); }
+/* la part déjà reçue s'écrit à la place de l'écran attendu, ou dans le bouton du paquet qu'on veut ouvrir */
+function avancee() {
+  if (pret) return; const p = Math.min(99, Math.round(recus / POIDS * 100)), t = recus ? T('Chargement des cartes, {0} %', p) : T('Chargement des cartes…'), b = voulu && document.querySelector(`.rayon [data-pack="${voulu}"]`);
+  if ($('charge')) $('charge').textContent = t; if (b) { b.textContent = t; b.classList.add('att'); b.style.setProperty('--p', p + '%'); }
+}
+async function lire(u) { const r = await fetch(B + u); if (!r.ok) throw new Error(u); if (!r.body) return r.json(); const d = r.body.getReader(), m = []; for (;;) { const { done, value } = await d.read(); if (done) break; m.push(value); recus += value.length; avancee(); } return JSON.parse(await new Blob(m).text()); }
 bourse();
-const FACES = Promise.race([Promise.all(PQ.map((k) => { const i = new Image(); i.src = `cartes/pack-${k}-${W.l}.webp`; return i.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 6000))]);
-Promise.all(['metriques.json', 'listes.json', 'noms.json', 'personnes.json', 'films.json', 'drapeaux.json'].map(lire).concat(LG_FR ? [null, null] : [lire('listes-' + W.l + '.json'), lire('titres-' + W.l + '.json')])).then(async ([m, l, g, p, f, dr, l2, ti]) => {
-  C.M(m); LF = l; L = l2 || l; TI = ti; G = g; P = p; F = f; DRAP = dr; nF = F.length; nC = nF + P.length; D.langue(W.dessin);
-  familles(); CIN = new Map(); ACT = new Map(); P.forEach((x, i) => (x[0] ? ACT : CIN).set(x[1], nF + i)); COLS = monte();
-  PAR = { f: [], a: [], c: [], connus: [] }; for (let i = 0; i < nC; i++) { PAR[fam(i)].push(i); if (i < nF && F[i][8] >= 80) PAR.connus.push(i); }
-  const px = (k) => (x) => Math.round(x * k * 100) / 100 + 'px';
-  K = { CT: C, D, T, l: W.l, P: px, F: { t: 'font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase', s: 'font-family:Archivo,Arial,sans-serif', i: 'font-family:Newsreader,Georgia,serif;font-style:italic' }, MAT, mots: W.mots, vir: W.vir, pct: W.pct, ticket: (o, k) => dessine(o, k || 1), dos: (k, o) => D.dos(k || 1, { film: 1, acteur: 2, cineaste: 3 }[o.r]), drapeau: (n) => DRAP[n] };
-  PACKS = self.PACKS(K); OUV = self.OUVERTURE(K, PACKS); lit();
-  document.documentElement.style.setProperty('--m', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440' preserveAspectRatio='none'><path d='${D.ticket(0, 16, 11, 336)}'/></svg>`)}")`);
-  let v = null; try { v = JSON.parse(sessionStorage.getItem('pc-cartes-vue')); } catch { /* rien */ } const h = /^#(packs|album|aide)$/.exec(location.hash); if (h) vue = [h[1]]; else if (Array.isArray(v) && /^(packs|album|aide|collection|famille)$/.test(v[0])) vue = v;
-  if (vue[0] === 'packs') await Promise.race([FACES, new Promise((r) => setTimeout(r, 1500))]);
-  pret = true; montre(); echanges();
-  const ov = /^#ouvrir=(seance|avant|tapis)$/.exec(location.hash); if (ov) { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* rien */ } if (moyen(ov[1])) achete(ov[1]); }
-  /* les lettrages arrivent d'avance, pour que les cartes ne clignotent pas */
-  if (!PC.native && navigator.connection && navigator.connection.saveData) return;
-  const po = [...new Set(Object.values(C.P).map((x) => (x[2] ? 'italic ' : '') + x[1] + " 20px '" + x[0] + "'"))]; const tour = () => { const n = po.splice(0, 5); if (n.length) Promise.all(n.map((x) => document.fonts.load(x).catch(() => {}))).then(() => setTimeout(tour, 60)); }; setTimeout(tour, 400);
-}).catch((e) => { $('charge').textContent = T('Les cartes n’ont pas pu se charger. Vérifie ta connexion et réessaie.'); console.error(e); });
-self.PCCartes = { get Q() { return Q; }, get O() { return O; }, get cols() { return COLS; }, get n() { return [nF, nC]; }, achete, mise, tire, objet, recto, verso, collection, colsDe, get fa() { return FA; }, get noms() { return NOMS; }, trouves, cle, deCle, prend, ecrit, lit, montre, va, SON, recu, impose: (l) => { force = l; }, ouverture: (d) => OUV.ouverture(d) };
+const FACES = Promise.race([Promise.all(PQ.map((k) => { const i = new Image(); i.src = PACKS.fichier(k); return i.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 2500))]);
+if (vue[0] === 'packs') FACES.then(() => { if (!pret && vue[0] === 'packs' && !$('manege')) { montre(); avancee(); } });
+function charge() {
+  panne = false; recus = 0; $('avis').hidden = true;
+  return Promise.all(['metriques.json', 'listes.json', 'noms.json', 'personnes.json', 'films.json', 'drapeaux.json'].map(lire).concat(LG_FR ? [null, null] : [lire('listes-' + W.l + '.json'), lire('titres-' + W.l + '.json')])).then(async ([m, l, g, p, f, dr, l2, ti]) => {
+    C.M(m); LF = l; L = l2 || l; TI = ti; G = g; P = p; F = f; DRAP = dr; nF = F.length; nC = nF + P.length; D.langue(W.dessin);
+    familles(); CIN = new Map(); ACT = new Map(); P.forEach((x, i) => (x[0] ? ACT : CIN).set(x[1], nF + i)); COLS = monte();
+    PAR = { f: [], a: [], c: [], connus: [] }; for (let i = 0; i < nC; i++) { PAR[fam(i)].push(i); if (i < nF && F[i][8] >= 80) PAR.connus.push(i); }
+    OUV = self.OUVERTURE(K, PACKS); lit();
+    document.documentElement.style.setProperty('--m', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440' preserveAspectRatio='none'><path d='${D.ticket(0, 16, 11, 336)}'/></svg>`)}")`);
+    if (vue[0] === 'packs') await FACES;
+    pret = true; if (vue[0] === 'packs' && $('manege')) { $('achats').innerHTML = rayons(); bourse(); } else montre();
+    echanges(); const k = voulu; voulu = null; if (k && vue[0] === 'packs' && PQ[MAN.devant] === k && moyen(k)) MAN.endroit(() => achete(k));
+    /* les lettrages arrivent d'avance, pour que les cartes ne clignotent pas */
+    if (!PC.native && navigator.connection && navigator.connection.saveData) return;
+    const po = [...new Set(Object.values(C.P).map((x) => (x[2] ? 'italic ' : '') + x[1] + " 20px '" + x[0] + "'"))]; const tour = () => { const n = po.splice(0, 5); if (n.length) Promise.all(n.map((x) => document.fonts.load(x).catch(() => {}))).then(() => setTimeout(tour, 60)); }; setTimeout(tour, 400);
+  }).catch((e) => {
+    /* sans connexion : le prochain toucher réessaie */
+    panne = true; voulu = null; const t = T('Les cartes n’ont pas pu se charger. Vérifie ta connexion et réessaie.'); if ($('charge')) $('charge').textContent = t; else { if ($('achats')) $('achats').innerHTML = rayons(); avis(t); } console.error(e);
+  });
+}
+charge();
+self.PCCartes = { get pret() { return pret; }, get Q() { return Q; }, get O() { return O; }, get cols() { return COLS; }, get n() { return [nF, nC]; }, achete, mise, tire, objet, recto, verso, collection, colsDe, get fa() { return FA; }, get noms() { return NOMS; }, trouves, cle, deCle, prend, ecrit, lit, montre, va, SON, recu, impose: (l) => { force = l; }, ouverture: (d) => OUV.ouverture(d) };
 }

@@ -20,6 +20,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/cartes/packs.css">
 <style>
 @font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Archivo;font-weight:400;src:url(../fonts/archivo-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -51,11 +52,22 @@ h1 span{color:var(--lime)}
 .day{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 24px;border-radius:24px;background:linear-gradient(120deg,#25350a,#11160a);box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.25)}
 .day b{display:block;font:400 32px/1 Anton,Impact,sans-serif;text-transform:uppercase}.day b span{color:var(--lime)}
 .day p{color:#b9c0a8;font-size:15px;margin-top:6px}
-.cards{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px 30px;align-items:center;margin-top:14px;padding:26px 24px 26px 30px;border-radius:28px;text-decoration:none;background:radial-gradient(90% 130% at 78% 45%,#7a2230,#3a1130 55%,#1a1030);box-shadow:inset 0 0 0 1.5px rgba(255,214,120,.36);overflow:hidden}
-.cards b{display:block;font:400 clamp(34px,4.6vw,50px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}.cards b span{color:#ffdf73}
-.cards p{margin:14px 0 20px;font-size:16.5px;line-height:1.45;color:#eadfe6;max-width:36ch}.cards small{display:block;margin-top:14px;font-size:14px;color:#cbb7c4}
-.cards img{display:block;width:100%;height:auto}
-@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr);padding:18px 18px 24px;text-align:center}.cards img{order:-1;max-width:430px;margin:0 auto -8px}.cards p{margin-left:auto;margin-right:auto}.cards .b{width:100%}}
+/* les packs, comme dans l'onglet « Cartes » de l'appli : le manège vient de app/cartes/packs.css et packs.js */
+.paquets{position:relative;isolation:isolate;margin-top:14px;padding:12px 16px 24px;border-radius:28px;background:#0a0a0b;overflow:hidden;container-type:inline-size;scroll-margin-top:16px;--w:min(240px,61cqw + 19.5px)}
+.paquets:after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.13);pointer-events:none}
+.paquets .haut{display:flex;align-items:center;gap:4px}
+.paquets .haut>*{height:46px;padding:0 15px;border-radius:14px;font:400 22px/46px Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none}
+.paquets .haut h2{background:#1f1f23}.paquets .haut a{color:#a0a0aa}.paquets .haut a:hover{color:#fff}
+.paquets .haut .bourse{display:flex;align-items:center;gap:7px;height:42px;margin-left:auto;padding:0 14px 0 8px;border-radius:21px;background:#241a05;box-shadow:inset 0 0 0 1.5px #6b4c0c;font-size:21px;line-height:1}.paquets .haut .bourse,.paquets .haut .bourse:hover{color:#ffdf73}.bourse b{min-width:10px;font-weight:400}
+:where(.paquets button){font:inherit;color:inherit;cursor:pointer}
+.paquets .manege>img{position:absolute;left:calc(50% - var(--w)/2);top:24px;width:var(--w);height:auto;transform:translateY(3px) rotate(-.7deg)}
+.paquets .achats{margin-bottom:0}.paquets .achats a{text-decoration:none}.paquets .vert{transition:transform .1s,box-shadow .1s}.paquets .vert:active{transform:translateY(3px);box-shadow:0 2px 0 #7fa314}
+@media(max-width:384px){.paquets .haut>*{padding:0 11px;font-size:20px}.paquets .haut .bourse{gap:6px;padding:0 12px 0 7px;font-size:20px}}
+@media(max-width:340px){.paquets .haut{gap:0}.paquets .haut>*{padding:0 9px;font-size:19px}.paquets .haut .bourse{padding:0 10px 0 6px;font-size:19px}}
+.paquets a:focus-visible,.paquets .retour3:focus-visible{outline:3px solid #c8ff2e;outline-offset:3px}
+.paquets.dort .flot,.paquets.dort .eclat b{animation-play-state:paused!important}
+#jeux{scroll-margin-top:20px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .h{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin:clamp(40px,6vw,64px) 0 16px}
 .h h2{font:700 13px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d92}.h span{font-size:14px;color:#6c6c70}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -106,7 +118,12 @@ button.b{border:0;cursor:pointer}
  </div>
 </section>
 <a class="day" href="app/frise.html?lang=fr#jour" style="text-decoration:none"><div><b>La frise <span>du jour</span></b><p>Dix films, trois vies. La même frise pour tout le monde, une nouvelle chaque matin.</p></div><span class="b b1" style="height:52px;font-size:20px">Jouer</span></a>
-<a class="cards" id="cartes" href="app/cartes.html?lang=fr"><div><b>23&nbsp;430 <span>cartes à collectionner</span></b><p>Chaque partie rapporte des points. Avec eux, ouvre des packs et réunis les films, les acteurs et les cinéastes de toute l’histoire du cinéma, studio par studio et pays par pays.</p><span class="b b1">Ouvrir un pack</span><small>Une Séance offerte chaque jour. Les points se gagnent en jouant, jamais avec de l’argent.</small></div><img src="cartes-fr.webp" width="1112" height="631" alt="Trois cartes à collectionner : La dolce vita, Agnès Varda et Audrey Hepburn" loading="lazy" decoding="async"></a>
+<section class="paquets" id="cartes" data-app="app/" data-notr aria-labelledby="packs">
+<div class="haut"><h2 id="packs">Packs</h2><a href="app/cartes.html?lang=fr#album">Album</a><a class="bourse" href="app/cartes.html?lang=fr#aide" aria-label="Tes points : comment en gagner"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><symbol id="bobine" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.4" fill="#7a4b00"/><circle cx="12" cy="12" r="10.1" fill="#dd9a10"/><circle cx="12" cy="11.4" r="9.4" fill="#ffd247"/><g fill="#7a4b00"><circle cx="12.00" cy="6.30" r="2.15"/><circle cx="17.42" cy="10.24" r="2.15"/><circle cx="15.35" cy="16.61" r="2.15"/><circle cx="8.65" cy="16.61" r="2.15"/><circle cx="6.58" cy="10.24" r="2.15"/><circle cx="12" cy="12" r="1.6"/></g></symbol><use href="#bobine"/></svg><b id="sous"></b></a></div>
+<div id="tourniquet"><div class="manege" id="manege"><img src="app/cartes/mini-seance-fr.webp" width="300" height="480" alt="Séance, un pack de 5 cartes" decoding="async"></div>
+<button type="button" class="retour3"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.4L20.5 9M20.5 4v5h-5M20 13a8 8 0 0 1-14 4.4L3.5 15M3.5 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Retourner le paquet</span></button></div>
+<div class="achats" id="achats"><section class="rayon on"><a class="vert" href="app/cartes.html?lang=fr#ouvrir=seance">Ouvrir, c’est offert</a></section></div>
+</section>
 <div class="h" id="jeux"><h2>Les neuf jeux</h2><span>Jouables ici, sur ordinateur ou téléphone</span></div>
 <div class="grid">
 <a class="g" href="app/frise.html?lang=fr" style="--ac:#c8ff2e;--bg:#2a3d06"><svg class="gi" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-16 43 70)"><rect x="16" y="16" width="32" height="48" rx="6" fill="#ffd76a"/></g><g transform="rotate(14 43 70)"><rect x="38" y="16" width="32" height="48" rx="6" fill="#8fb8ff"/></g><rect x="27" y="10" width="32" height="50" rx="6" fill="#c8ff2e"/><rect x="30" y="13" width="26" height="44" rx="4" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-dasharray="4 3"/><text x="43" y="44" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="23" fill="#0a0a0a">?</text><g fill="#c8ff2e" fill-opacity=".35"><rect x="8" y="72" width="8" height="4" rx="2"/><rect x="22" y="72" width="8" height="4" rx="2"/><rect x="36" y="72" width="8" height="4" rx="2"/><rect x="50" y="72" width="8" height="4" rx="2"/><rect x="64" y="72" width="8" height="4" rx="2"/></g></svg><div class="gt"><span class="gk">Le jeu star</span><h3>La frise</h3><p>Remets les films dans l’ordre du temps. Seul, à plusieurs ou en ligne.</p></div><span class="gp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></a>
@@ -161,5 +178,6 @@ if(location.hash==='#iphone')open()})();</script>
 <script id="gc">if(/(^|\.)cadreum\.fr$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://cadreum.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.body.appendChild(g)}</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){})}</script>
 <script src="app/compte.js" defer></script><script src="app/signal.js" defer></script>
+<script src="app/cartes/langue.js" defer></script><script src="app/cartes/packs.js" defer></script><script src="packs.js" defer></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="cartes/polices.css">
+<link rel="stylesheet" href="cartes/packs.css">
 <title>Cartes · Moteur !</title>
 <style>
 @font-face{font-family:'Archivo';src:url(fonts/archivo-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -18,20 +19,14 @@
 html,body{height:auto;min-height:100%;overflow:visible}
 body{margin:0;background:var(--fond)!important;color:#fff;font:500 16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}
-h1,h2,h3,.vert,.loin,td,#aide,.seg button,.paire b,.complet b{text-transform:uppercase}
+h1,h2,h3,td,#aide,.seg button,.paire b,.complet b{text-transform:uppercase}
 #aide small{text-transform:none}
 h1{font-size:28px}h2{font-size:24px}h3{font-size:19px}
 p{margin:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--vert);outline-offset:3px}
-.vert,.loin{border:0;border-radius:18px;background:var(--vert);color:#0a0a0a;font-family:Anton,Impact,sans-serif;font-size:21px;line-height:1.3;padding:12px 20px;min-height:56px;width:100%;box-shadow:0 5px 0 #7fa314;display:flex;align-items:center;justify-content:center;gap:9px}
-.loin{position:relative;background:rgba(0,0,0,.42);color:#ffe9a8;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);overflow:hidden}
-.loin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:linear-gradient(90deg,rgba(255,190,40,.55),rgba(255,223,115,.75))}
-.loin span{position:relative;display:flex;align-items:center;gap:7px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.loin svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 .gris{border:1.5px solid #38383f;border-radius:16px;background:#1d1d21;font-weight:700;font-size:15.5px;padding:10px 16px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px}
-.px{display:inline-flex;align-items:center;gap:5px}.px.or{color:var(--or)}
 .lien{border:0;background:none;padding:10px 0;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .doux{color:var(--doux)}.lien.doux{justify-self:start;font-weight:500;font-size:14.5px}
 .carte{overflow:visible}
@@ -56,32 +51,6 @@ main.large{max-width:1180px}
 /* packs */
 .ligne,.avisech{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;padding:8px 14px 8px 16px;background:#1b1b1f;box-shadow:inset 0 0 0 1.5px #38383f;text-align:left}
 .avisech{margin-bottom:10px;background:#222c08;box-shadow:inset 0 0 0 1.5px var(--vert)}.avisech span{flex:1;font-size:15px;line-height:1.35}.avisech em{font-style:normal;font-weight:700;background:var(--vert);color:#0a0a0a;border-radius:12px;padding:8px 14px}
-/* le manège des paquets. Les rotations en 3D se font en JavaScript : une animation CSS les rendrait floues sur un téléphone */
-.manege{position:relative;height:calc(var(--w)*1.6 + 60px);margin:-4px -16px 0;perspective:1300px;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
-.feux,.feux i{position:absolute;inset:0}
-.feux{-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.5) 16%,#000 34%,#000 66%,rgba(0,0,0,.5) 84%,transparent);mask:linear-gradient(transparent,rgba(0,0,0,.5) 16%,#000 34%,#000 66%,rgba(0,0,0,.5) 84%,transparent)}
-.feux i{opacity:0;background:radial-gradient(calc(var(--w)*2) calc(var(--w)*1.2) at 50% 50%,var(--c),transparent)}
-.sol{position:absolute;left:50%;bottom:4px;width:calc(var(--w)*1.3);height:34px;margin-left:calc(var(--w)*-.65);background:radial-gradient(closest-side,rgba(0,0,0,.72),transparent)}
-.pq{position:absolute;left:calc(50% - var(--w)/2);top:24px;width:var(--w);height:calc(var(--w)*1.6);border:0;padding:0;background:none;color:inherit;text-align:left;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
-/* l'ombre qui détache le paquet de devant de ses voisins */
-.pq::before{content:"";position:absolute;inset:-7% -16%;background:radial-gradient(closest-side,rgba(0,0,0,.85) 55%,transparent);opacity:0;transition:opacity .25s}.pq.av::before{opacity:1}
-.pq:focus-visible{outline:none}.pq:focus-visible .dv,.pq:focus-visible .ds{outline:3px solid #fff;outline-offset:4px}
-.flot,.tour3{position:absolute;inset:0;display:block;transform-style:preserve-3d}
-.dv,.ds{position:absolute;inset:0;display:block;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.ds{transform:rotateY(180deg)}
-.voile{position:absolute;inset:0;background:#060608;opacity:var(--o);transition:opacity .3s;will-change:opacity}.lu .pq:not(.av) .voile{opacity:.8}
-/* le reflet ne passe que sur la feuille métallique : une fois de temps en temps, et quand on fait tourner les paquets */
-.eclat{position:absolute;inset:0;overflow:hidden}
-.eclat b{position:absolute;top:-10%;bottom:-10%;left:0;width:50%;background:linear-gradient(90deg,transparent,#fff 45%,#fff 55%,transparent);transform:translateX(-150%) skewX(-16deg);will-change:transform}
-.eclat b+b{transform:translateX(calc(230% - 380%*var(--d))) skewX(-16deg)}
-.pq.av .flot{animation:flot 6.5s ease-in-out infinite}.pq.av .eclat b:first-child{animation:reflet 6.5s ease-in-out infinite}.pq.dos .flot{animation-play-state:paused}
-@keyframes flot{0%,100%{transform:translateY(3px) rotate(-.7deg)}50%{transform:translateY(-6px) rotate(.7deg)}}
-@keyframes reflet{0%,58%{transform:translateX(-150%) skewX(-16deg)}84%,100%{transform:translateX(230%) skewX(-16deg)}}
-.manege .fl{top:calc(50% - 22px)}
-.retour3{display:flex;align-items:center;gap:8px;margin:2px auto 12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(255,255,255,.1);font-weight:700;font-size:15px}
-.achats{display:grid;max-width:420px;margin:0 auto 20px}
-.rayon{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s;pointer-events:none}.rayon.on{opacity:1;transform:none;pointer-events:auto}
-.rayon p{margin-top:12px;text-align:center;font-size:14.5px;color:var(--doux)}
 .ligne{margin-top:8px;justify-content:space-between;font-weight:700;font-size:15px;line-height:1.3;background:var(--plan);box-shadow:none}
 .ligne.parr{justify-content:flex-start;gap:13px;color:#ffdf73;background:linear-gradient(100deg,#3a2a08,#1d1a14 70%);box-shadow:inset 0 0 0 1.5px #6b4c0c}.ligne.parr span{flex:1}.ligne.parr small{color:#e0cf9c}
 .ligne small{display:block;font-weight:500;font-size:13.5px;color:var(--doux)}
@@ -131,6 +100,7 @@ input::placeholder{color:#8f8f99}
 :root{--cw:104px}
 .rubb{position:relative;margin:10px -16px 0}
 .rub{display:flex;gap:9px;height:calc(var(--cw)*1.4667 + 6px);padding:0 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}.rub::-webkit-scrollbar{display:none}
+.rubb .fl{top:calc(var(--cw)*.7334 - 22px)}
 .rub>button{flex:none;position:relative;width:var(--cw);height:calc(var(--cw)*1.4667);border:0;background:none;padding:0;border-radius:8px}
 .rub>button>svg{display:block;width:100%;height:auto}
 .rub>.prime{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 8px 8px;border-radius:12px;background:radial-gradient(90% 60% at 50% 36%,#38383f,#17171a);box-shadow:inset 0 0 0 1.5px #44444c}
@@ -138,9 +108,6 @@ input::placeholder{color:#8f8f99}
 .prime b{font-weight:800;font-size:13.5px;line-height:18px;white-space:nowrap}
 .prime::after{content:"";width:100%;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--vert) var(--v),#4a4a52 0)}
 .prime.ok{box-shadow:inset 0 0 0 2px var(--vert)}.prime.ok b{color:var(--vert)}
-.fl{position:absolute;z-index:2;top:calc(var(--cw)*.7334 - 22px);display:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#0a0a0a;padding:0;box-shadow:0 3px 14px rgba(0,0,0,.65)}
-.fl.g{left:6px}.fl.d{right:6px}.fl:disabled{visibility:hidden}
-@media(hover:hover) and (pointer:fine){.fl{display:grid;place-items:center}}
 .lot{margin-top:24px;scroll-margin-top:calc(70px + var(--sat))}
 .lott{display:flex;align-items:center;gap:10px;margin-bottom:10px}.lott h2{flex:1;font-size:20px}.lott span{font-weight:800;font-size:14.5px;color:#c4c4cb}.lott img{width:auto;height:42px;border-radius:3px}.lott.ok span{color:var(--vert)}
 .lazy>button{aspect-ratio:300/440}
