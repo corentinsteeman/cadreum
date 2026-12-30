@@ -1,0 +1,11 @@
+/* lettres accentuées rares (Miloš, Kieślowski, Kōji…) */
+@font-face{font-family:'Anton';src:url(fonts/anton-plus.woff2) format('woff2');font-style:normal;font-weight:400;font-display:block;unicode-range:U+100-151,U+154-24F}
+@font-face{font-family:'Anton';src:url(fonts/anton-plus-vn.woff2) format('woff2');font-style:normal;font-weight:400;font-display:block;unicode-range:U+1EA6-1EA7,U+1EEE-1EEF}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-500-plus.woff2) format('woff2');font-style:normal;font-weight:500;font-display:block;unicode-range:U+100-151,U+154-24F}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-500-plus-vn.woff2) format('woff2');font-style:normal;font-weight:500;font-display:block;unicode-range:U+1EA6-1EA7,U+1EEE-1EEF}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-700-plus.woff2) format('woff2');font-style:normal;font-weight:700;font-display:block;unicode-range:U+100-151,U+154-24F}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-700-plus-vn.woff2) format('woff2');font-style:normal;font-weight:700;font-display:block;unicode-range:U+1EA6-1EA7,U+1EEE-1EEF}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-italique-plus.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap;unicode-range:U+100-151,U+154-24F}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-italique-plus-vn.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap;unicode-range:U+1EA6-1EA7,U+1EEE-1EEF}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-plus.woff2) format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+100-151,U+154-24F}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-plus-vn.woff2) format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+1EA6-1EA7,U+1EEE-1EEF}
