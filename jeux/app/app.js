@@ -124,7 +124,7 @@ var TITLES=[[1,'Spectateur'],[3,'Habitué des salles'],[5,'Cinéphile'],[8,'Cin�
 function title(L){var t=TITLES[0][1];TITLES.forEach(function(x){if(L>=x[0])t=x[1]});return t}
 function nextTitle(L){for(var i=0;i<TITLES.length;i++)if(TITLES[i][0]>L)return TITLES[i];return null}
 PC.title=title;PC.nextTitle=nextTitle;
-var GAMES={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',arasbord:'À ras bord',sixdegres:'Le fil rouge',passeport:'Passeport'};
+var GAMES={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',arasbord:'À ras bord',sixdegres:'Correspondances',passeport:'Passeport'};
 PC.GAMES=GAMES;
 function J(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
 function day(o){var t=new Date(Date.now()-(o||0)*864e5);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
@@ -136,7 +136,7 @@ var QP={
  great:{t:'Réussis une partie à 80 % ou plus',n:1,f:function(e){return e.r>=.8?1:0}},
  frise:{t:'Termine une partie de La frise',n:1,f:function(e){return e.g==='frise'?1:0}},
  quiz:{t:'Fais 6/10 ou plus à Qui a filmé ça ?',n:1,f:function(e){return e.g==='quiz'&&e.r>=.6?1:0}},
- six:{t:'Relie un duo dans Le fil rouge',n:1,f:function(e){return e.g==='sixdegres'&&e.win?1:0}},
+ six:{t:'Relie un duo dans Correspondances',n:1,f:function(e){return e.g==='sixdegres'&&e.win?1:0}},
  pass:{t:'Tamponne 7 passeports sur 10',n:1,f:function(e){return e.g==='passeport'&&e.r>=.7?1:0}},
  pm:{t:'Atteins 8 d’affilée à Plus ou moins',n:1,f:function(e){return e.g==='plusmoins'&&e.s>=8?1:0}},
  ab:{t:'Obtiens 15 étoiles ou plus dans À ras bord',n:1,f:function(e){return e.g==='arasbord'&&e.s>=15?1:0}},
@@ -244,7 +244,7 @@ if(!NATIVE&&PAGE!=='hub'&&location.pathname.indexOf('/jeux/app/')>=0){var rf='',
 window.PC_PASS=Math.min(screen.width,screen.height)<700;
 if(JEU){
   var bar=d.createElement('div');bar.className='pcbar';
-  var T={frise:'La <span>frise</span>',quiz:'Qui a filmé <span>ça&nbsp;?</span>',intrus:'L’<span>intrus</span>',auteur:'La frise d’un <span>auteur</span>',duel:'<span>Duel</span>',plusmoins:'Plus ou <span>moins</span>',arasbord:'À ras <span>bord</span>',sixdegres:'Le fil <span>rouge</span>',passeport:'<span>Passeport</span>'}[PAGE]||'';
+  var T={frise:'La <span>frise</span>',quiz:'Qui a filmé <span>ça&nbsp;?</span>',intrus:'L’<span>intrus</span>',auteur:'La frise d’un <span>auteur</span>',duel:'<span>Duel</span>',plusmoins:'Plus ou <span>moins</span>',arasbord:'À ras <span>bord</span>',sixdegres:'Correspondances',passeport:'<span>Passeport</span>'}[PAGE]||'';
   bar.innerHTML='<button type="button" class="pcbk" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="pc-ch" d="M15 5l-7 7 7 7"/><path class="pc-x" d="M6 6l12 12M18 6L6 18"/></svg></button><h1 class="pct">'+T+'</h1>'+bourse();
   B.insertBefore(bar,B.firstChild);bar.querySelector('.pcbk').addEventListener('click',back);
   bar.querySelector('.pcbo').addEventListener('click',function(){var enJeu=PAGE==='frise'?vis('fplay')||(vis('fon')&&!vis('fonend')):vis('gplay');if(!enJeu)go('cartes.html')});

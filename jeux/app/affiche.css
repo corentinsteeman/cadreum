@@ -5,6 +5,8 @@
 @font-face{font-family:'Jost';src:url(fonts/jost-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:block;unicode-range:U+100-130,U+132-151,U+154-24F,U+1E80-1E85,U+1EF2-1EF9}
 @font-face{font-family:'Jost';src:url(fonts/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:block}
 @font-face{font-family:'Jost';src:url(fonts/jost-latin-ext-500-normal.woff2) format('woff2');font-weight:500;font-display:block;unicode-range:U+100-130,U+132-151,U+154-24F,U+1E80-1E85,U+1EF2-1EF9}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-ext-600-normal.woff2) format('woff2');font-weight:600;font-display:block;unicode-range:U+100-130,U+132-151,U+154-24F,U+1E80-1E85,U+1EF2-1EF9}
 body.affiche{--creme:#fff1d8;--ombre:6,24,34;--dit:#c9e8df}
 /* le haut de l'écran : la croix, la progression, les points de la partie. Rien d'autre */
 body.affiche.pc-play .pcbar{background:none;pointer-events:none}
