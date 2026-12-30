@@ -109,7 +109,7 @@ body.affiche .dsuite .auto{background:rgba(8,14,40,.38)}body.affiche .dsuite .sk
   <div class="plateau" id="scene">
     <canvas id="gter" aria-hidden="true"></canvas><canvas id="gair" aria-hidden="true"></canvas>
     <div class="doigt" id="gmap"></div>
-    <div class="sujet" id="gpass"><p class="quest">De quel pays vient…</p><h2 id="gname" data-notr></h2><ul id="gfilms" data-notr></ul></div>
+    <div class="sujet" id="gpass"><p class="quest" id="gq">De quel pays vient…</p><h2 id="gname" data-notr></h2><ul id="gfilms" data-notr></ul></div>
     <div class="rep" id="gans" aria-live="polite" hidden><b id="gac" data-notr></b><p class="su" id="gsu" data-notr></p><p class="gga" id="gga"></p><p class="no" id="gnote"></p></div>
     <div class="dh"><div class="seg" id="seg"></div><span id="gn" hidden></span><span class="sc"><span class="cmb" id="gcombo"><span id="gcx">×2</span></span><b id="gsc">0</b></span></div>
     <div class="choix" id="gflags"></div>
@@ -261,7 +261,7 @@ var IM=['decors/passeport/drapeaux.webp','decors/passeport/nuage.webp'],tap=null
 /* « de Bong Joon-ho », « d’Agnès Varda » */
 function de(n){return /^[AEIOUÀÂÄÉÈÊËÎÏÔÖÙÛÜŒ]|^Y(?![aeiouóôı])|^H(enr|él|ug|ub)/i.test(n)?'d’':'de '}
 function seg(){var h='';for(var i=0;i<N;i++)h+='<i class="'+(i<G.grid.length?G.grid[i]:i===G.i?'cur':'')+'"></i>';$('seg').innerHTML=h}
-function ecris(){var d=G.list[G.i],m=LV===2,q=DEC.cale(d.n,Z.W-36,Z.k*(m?76:94),{police:SERIF,haut:false,max:Z.k*(m?52:62),lignes:2,lh:.98});$('gname').style.fontSize=q.t+'px';$('gname').innerHTML=q.l.map(J.esc).join('<br>');
+function ecris(){var d=G.list[G.i],m=LV===2,q=DEC.cale(d.n,Z.W-36,Z.k*(m?76:94),{police:SERIF,haut:false,max:Z.k*(m?52:62),lignes:2,lh:.98});$('gname').style.fontSize=q.t+'px';$('gname').innerHTML=q.l.map(J.esc).join('<br>');$('gq').textContent=/ (et|and|y) /.test(d.n)?'De quel pays viennent…':'De quel pays vient…';
  $('gfilms').innerHTML=d.f.map(function(f){var x=/^(.*) \((\d{4})\)$/.exec(f);return'<li>'+J.esc(x[1])+' <b>'+x[2]+'</b></li>'}).join('');
  /* un titre trop long rapetisse, puis passe à la ligne */
  [].forEach.call($('gfilms').children,function(l){var w=l.scrollWidth,c=l.clientWidth;if(w>c+1){l.style.fontSize=parseFloat(getComputedStyle(l).fontSize)*Math.max(.8,c/w*.985)+'px';if(l.scrollWidth>c+1)l.style.whiteSpace='normal'}})}
