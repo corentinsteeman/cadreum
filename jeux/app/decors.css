@@ -1,9 +1,10 @@
 /* Moteur ! : les décors. Pendant la partie, la scène occupe tout l'écran et passe sous la barre du haut. */
 body.decor.pc-play{overflow:hidden}
-body.decor.pc-play .pcbar{position:fixed;left:0;right:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0))}
-body.decor.pc-play .pcbk{background:rgba(14,14,16,.68)}
-body.decor.pc-play .pct{opacity:1;text-shadow:0 2px 12px rgba(0,0,0,.8)}
-body.decor.pc-play .pcbo{background:rgba(14,14,16,.68)}
+body.decor.pc-play .pcbar{position:fixed;left:0;right:0;background:linear-gradient(rgba(0,0,0,.44),rgba(0,0,0,0))}
+body.decor.pc-play .pcbk{background:rgba(14,14,16,.46)}
+body.decor.pc-play .pct{opacity:.92;font:600 16px/1.2 'Archivo',sans-serif;text-transform:none;letter-spacing:0;color:#fff;padding:4px 0}
+body.decor.pc-play .pct span{color:inherit}
+body.decor.pc-play .pcbo{background:rgba(14,14,16,.46);box-shadow:none;color:#fff3d6;opacity:.86}
 body.decor.pc-play .wrap{padding:0;max-width:none}
 body.decor #gplay:not([hidden]){position:fixed;inset:0;height:auto;z-index:5;display:block;overflow:hidden;background:#08080a;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 /* sur un écran large, la scène garde la forme d'un téléphone et le décor se prolonge, flou, sur les côtés */
@@ -33,9 +34,18 @@ p.dit b{font-weight:700}
 .dtemps i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--yel));transform-origin:0 50%}
 .dsuite{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:31;pointer-events:none}
 .dsuite .auto{margin:0;background:rgba(0,0,0,.4)}
-.dsuite .skip{margin:7px auto 0;color:rgba(255,255,255,.82);text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:auto}
+.dsuite .skip{margin:7px auto 0;font:500 14px/1.2 'Archivo',sans-serif;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:auto}
 /* le tampon du verdict, un peu plus petit pour laisser voir la scène */
 body.decor .verdict{font-size:min(35px,8.6vw)}
+/* là où le décor est fait de papier et de cuir, le verdict s'écrit sans plaque */
+body.net .verdict{padding:0;border-radius:0;background:none;box-shadow:none;color:#fff1d8;font:600 min(40px,10vw)/1.05 'Newsreader',Georgia,serif;letter-spacing:-.018em;text-transform:none;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.55),0 4px 26px rgba(0,0,0,.8)}
+body.net .verdict.bad{color:#ffab9d}
+body.net .verdict small{margin-top:9px;font:500 15.5px/1.3 'Archivo',sans-serif;letter-spacing:0;color:#fff}
+body.net .verdict.on{animation:verdit 1.9s cubic-bezier(.2,.8,.3,1) forwards}
+/* la série, sans pastille, à gauche de la question */
+body.net .dh .sc{position:static}
+body.net .dh .cmb{left:0;right:auto;top:calc(50% + 4px);margin-top:-13px;height:26px;padding:0;gap:4px;background:none;color:#ffd58c;font:600 16px/1 'Archivo',sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+@keyframes verdit{0%{opacity:0;transform:translate(-50%,-22%)}18%{opacity:1;transform:translate(-50%,-50%)}80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-58%)}}
 /* compte à rebours commun */
 .go3{position:absolute;inset:0;z-index:45;display:grid;place-items:center;background:rgba(6,6,8,.5);font:400 min(44cqw,170px)/1 'Anton',sans-serif;color:#fff;text-shadow:0 10px 50px rgba(0,0,0,.7)}
 .go3 b{animation:g3 .8s cubic-bezier(.2,1.5,.3,1) both;font-weight:400}

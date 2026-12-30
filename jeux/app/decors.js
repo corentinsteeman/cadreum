@@ -49,4 +49,6 @@ D.doux=function(k){return k*k*(3-2*k)};D.sort=function(k){return 1-Math.pow(1-k,
 /* un nombre écrit à la façon de la langue */
 D.nb=function(n,o){return n.toLocaleString({en:'en-GB',es:'es-ES'}[W.PC_LANG]||'fr-FR',o)};
 D.hasard=function(a,b){return a+Math.random()*(b-a)};
+/* des confettis aux couleurs du décor : or, crème et un peu de rouge */
+if(W.J&&d.body&&d.body.classList.contains('net'))W.J.CONF=['#ffd58c','#fff1d8','#d9a04a','#d8434b','#f6e3b8'];
 })();
