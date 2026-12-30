@@ -1,0 +1,51 @@
+/* Moteur ! : les décors. Pendant la partie, la scène occupe tout l'écran et passe sous la barre du haut. */
+body.decor.pc-play{overflow:hidden}
+body.decor.pc-play .pcbar{position:fixed;left:0;right:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0))}
+body.decor.pc-play .pcbk{background:rgba(14,14,16,.68)}
+body.decor.pc-play .pct{opacity:1;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+body.decor.pc-play .pcbo{background:rgba(14,14,16,.68)}
+body.decor.pc-play .wrap{padding:0;max-width:none}
+body.decor #gplay:not([hidden]){position:fixed;inset:0;height:auto;z-index:5;display:block;overflow:hidden;background:#08080a;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+/* sur un écran large, la scène garde la forme d'un téléphone et le décor se prolonge, flou, sur les côtés */
+#gplay>.halo{position:absolute;inset:-6%;background:center/cover no-repeat;filter:blur(26px) brightness(.5);transform:translateZ(0)}
+@media(max-aspect-ratio:66/100){#gplay>.halo{display:none}}
+.plateau{position:absolute;inset:0;margin:0 auto;width:min(100vw,66vh);width:min(100vw,66dvh);overflow:hidden;container-type:size}
+.plateau img{display:block;-webkit-user-drag:none;pointer-events:none}
+.plateau button{-webkit-tap-highlight-color:transparent}
+.plateau button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* la rangée du haut : où on en est, la série, le score */
+.dh{position:absolute;left:18px;right:18px;top:calc(var(--sat,0px) + 62px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;font:700 12px 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.85);pointer-events:none}
+.dh b{font:400 25px/1 'Anton',sans-serif;letter-spacing:0;color:#fff}
+.dh .sc{display:flex;align-items:baseline;gap:6px;margin-left:auto}
+.dh .sc b{color:var(--lime);display:inline-block;min-width:1.4ch;text-align:right}
+.dh .sc{position:relative}
+.dh .cmb{position:absolute;right:calc(100% + 4px);top:50%;margin-top:-14px;white-space:nowrap;display:flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 8px;border-radius:999px;background:#ffb02e;color:#2a1200;font:700 13px 'Archivo',sans-serif;letter-spacing:0;text-shadow:none;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.6,.3,1)}
+.dh .cmb.on{transform:scale(1)}
+.dh .cmb svg{width:16px;height:16px}
+.dh .seg{position:absolute;left:0;right:0;top:-6px;margin:0;gap:4px}
+.dh .seg i{height:4px;background:rgba(255,255,255,.26)}
+.dh .seg i.g{background:var(--lime)}.dh .seg i.b{background:var(--red)}.dh .seg i.h{background:var(--yel)}.dh .seg i.cur{background:#fff}
+.dh:has(>.seg){padding-top:8px}
+/* la phrase qui dit quoi faire ou ce qui vient de se passer */
+.dit{position:absolute;left:18px;right:18px;z-index:30;text-align:center;font:600 16px/1.3 'Archivo',sans-serif;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6);pointer-events:none}
+.dit b{font-weight:700}
+.dtemps{position:absolute;z-index:30;height:5px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden}
+.dtemps i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--yel));transform-origin:0 50%}
+.dsuite{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:31;pointer-events:none}
+.dsuite .auto{margin:0;background:rgba(0,0,0,.4)}
+.dsuite .skip{margin:7px auto 0;color:rgba(255,255,255,.82);text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:auto}
+/* le tampon du verdict, un peu plus petit pour laisser voir la scène */
+body.decor .verdict{font-size:min(35px,8.6vw)}
+/* compte à rebours commun */
+.go3{position:absolute;inset:0;z-index:45;display:grid;place-items:center;background:rgba(6,6,8,.5);font:400 min(44cqw,170px)/1 'Anton',sans-serif;color:#fff;text-shadow:0 10px 50px rgba(0,0,0,.7)}
+.go3 b{animation:g3 .8s cubic-bezier(.2,1.5,.3,1) both;font-weight:400}
+@keyframes g3{from{transform:scale(2.2);opacity:0}}
+/* écran d'accueil d'un jeu : son décor derrière le titre */
+.ghero.ph{background:#0a0a0c}
+.ghero.ph:after{content:"";position:absolute;inset:0;z-index:0;background:var(--ph) var(--phx,72%) var(--phy,40%)/cover no-repeat}
+.ghero.ph .gh-top{z-index:1;min-height:196px;background:linear-gradient(90deg,rgba(8,8,10,.86) 0%,rgba(8,8,10,.66) 46%,rgba(8,8,10,0) 82%)}
+.ghero.ph .gh-stub{z-index:1;background:rgba(6,6,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ghero.ph h2{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.ghero.ph p{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.ghero.ph .gh-art{display:none}
+@media(prefers-reduced-motion:reduce){.go3 b{animation:none}}
