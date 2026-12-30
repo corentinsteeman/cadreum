@@ -367,8 +367,12 @@ html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
 .onb-in input{width:100%;height:58px;border-radius:18px;background:#141416;box-shadow:inset 0 0 0 2px #2c2c31;padding:0 18px;font:700 19px 'Archivo',sans-serif;color:#fff;transition:box-shadow .2s}
 .onb-in input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--lime)}
 .onb-sm{margin-top:10px;font-size:13px!important;color:#7d7d84!important}
+.onb-pa{margin-top:12px}.onb-pa[hidden]{display:none}.onb-pa button{padding:9px 0;font:700 15px 'Archivo',sans-serif;color:var(--lime)}.onb-pa .onb-in input{height:52px;letter-spacing:.14em;text-transform:uppercase}.onb-pa .onb-in input::placeholder{letter-spacing:0;text-transform:none}
+.onb-pa [hidden]{display:none!important}.onb-pa>p{margin-top:8px;font-size:13.5px!important}.onb-pa>p:empty{display:none}.onb-pa.ok>p{display:flex;align-items:center;gap:11px;max-width:none;margin:0;padding:11px 14px;border-radius:18px;background:#2a2008;box-shadow:inset 0 0 0 1.5px #8a6412}.onb-pa.ok b{display:block;font-size:15.5px;color:#ffdf73}.onb-pa.ok small{display:block;font-size:13.5px;color:#e8dcb8}
 @media (max-height:520px){.onb-art3{display:none}.onb-s .onb-art{flex:0 0 0;overflow:hidden}}
-.onb.kb .onb-art3{flex:0 1 auto}.onb.kb .onb-card{width:min(100%,220px);transform:rotate(-3deg)}
+@media (max-height:720px){.onb-art3 .onb-card{width:min(60vw,206px);padding:14px 16px;border-radius:19px}.onb-art3 .onb-ch span+span{display:none}.onb-art3 .onb-card b{font-size:29px}}
+@media (max-height:520px){.onb.kb .onb-sm,.onb.kb .onb-k{display:none}}
+.onb.kb .onb-ch span+span{display:none}.onb.kb .onb-art3{flex:0 1 auto}.onb.kb .onb-card{width:min(100%,220px);transform:rotate(-3deg)}
 @media (max-height:640px){.onb h2{font-size:34px;margin:10px 0 6px}.onb-tx p{font-size:14.5px}.onb-go{height:54px}}
 @media (prefers-reduced-motion:reduce){.onb *{animation:none!important;transition:none!important}.onb-s .ob-c,.onb-s .ob-x,.onb-s .ob-t{opacity:1}.ob-ring{stroke-dashoffset:96}}
 .ntfh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;padding:0 0 14px;font-weight:600;font-size:14px;color:#8a8a90}
@@ -650,7 +654,7 @@ html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
 <div class="crp" id="cfp" role="dialog" aria-modal="true" aria-labelledby="cfh" hidden>
   <div class="crtop"><button type="button" class="crx" id="cfx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
   <h2 class="title" id="cfh">Confi<span>dentialité</span></h2>
-  <p class="crl">En bref : <b>compte facultatif, pas de publicité, aucun traceur, seulement des statistiques anonymes sans cookie.</b> Sans compte, tes parties restent sur ton téléphone. Seuls le compte Google, si tu le choisis, et le mode En ligne de La frise passent par internet. Mise à jour : 29 décembre 2026.</p>
+  <p class="crl">En bref : <b>compte facultatif, pas de publicité, aucun traceur, seulement des statistiques anonymes sans cookie.</b> Sans compte, tes parties restent sur ton téléphone. Seuls le compte Google, si tu le choisis, et le mode En ligne de La frise passent par internet. Mise à jour : 30 décembre 2026.</p>
   <div class="h"><b>Qui est responsable</b></div>
   <div class="card crs"><div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Corentin Steeman, cadreum</b><p>Moteur ! est une appli gratuite et personnelle de cadreum.fr, éditée en Belgique. Contact : moteur.test.cadreum@gmail.com.</p></div></div></div>
   <div class="h"><b>Sur ton téléphone</b></div>
@@ -663,12 +667,13 @@ html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
   <div class="card crs">
     <div class="cr"><span class="crd" style="--c:#4fa3ff"></span><div><b>Ce qui est gardé</b><p>Si tu choisis « Continuer avec Google », on reçoit ton nom, ton adresse e-mail et un identifiant de compte, et une copie de ta progression (niveau, XP, records, séries, cartes) est gardée en ligne pour la retrouver sur tes autres appareils. Tu peux jouer sans compte.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Tes amis</b><p>Avec un compte, tu reçois un code ami. Tes amis voient ton prénom, le dessin choisi comme photo de profil, ton niveau, tes XP de la semaine et de la semaine passée, tes XP, ta série, ton nombre de parties, ton nombre de cartes, tes cartes en double et ton résultat à la frise du jour, et rien d’autre (ni ton e-mail ni ton nom complet). Seules les personnes que tu as ajoutées ou acceptées y ont accès ; la personne dont tu entres le code voit ton prénom dans sa demande. Tu peux retirer un ami à tout moment.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ffc83a"></span><div><b>Le parrainage</b><p>Quand tu entres le code d’un ami en arrivant, un lien entre vos deux comptes est gardé pour vous donner vos points. L’ami qui t’a invité voit ton prénom quand tu as fini ta première partie, rien d’autre. L’invitation que tu envoies contient ton code et ton prénom. « Supprimer mon compte » efface ces liens.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Les défis</b><p>Quand tu défies un ami, ton prénom, le jeu, ses réglages et ton score lui sont envoyés ; quand tu relèves un défi, ton score est montré à celui qui t’a défié. Quand tu invites un ami à La frise, il reçoit ton prénom et le code de la salle ; l’invitation s’efface quand il la rejoint, sinon elle n’est plus montrée après 30 minutes.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ffcf3a"></span><div><b>Les échanges de cartes</b><p>Quand tu proposes un échange à un ami, il reçoit ton prénom et les deux cartes concernées. La proposition est effacée quand elle est terminée. Les points et les cartes n’ont aucune valeur en argent et ne s’achètent jamais.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#ff9f43"></span><div><b>Les statistiques</b><p>Pour savoir quels jeux plaisent, l’appli compte, avec GoatCounter, l’ouverture de l’appli, les parties lancées et terminées, les packs ouverts, les échanges et les défis envoyés. Rien d’autre : pas de cookie, pas d’identifiant, pas de nom ni de score, rien qui permette de te reconnaître ou de te suivre ailleurs. Ces chiffres ne servent qu’à améliorer les jeux.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ff9f43"></span><div><b>Les statistiques</b><p>Pour savoir quels jeux plaisent, l’appli compte, avec GoatCounter, l’ouverture de l’appli, les parties lancées et terminées, les packs ouverts, les échanges, les parrainages et les défis envoyés. Rien d’autre : pas de cookie, pas d’identifiant, pas de nom ni de score, rien qui permette de te reconnaître ou de te suivre ailleurs. Ces chiffres ne servent qu’à améliorer les jeux.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ffb3d1"></span><div><b>Les défis par lien</b><p>Le lien « Bats mon score » contient la partie, ton score et le prénom que tu choisis. Il n’est stocké nulle part : seules les personnes à qui tu l’envoies le voient.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ff8a8a"></span><div><b>Les signalements</b><p>Quand tu signales une erreur, l’appli envoie ce que tu as choisi et écrit, le texte de la question concernée, le jeu, la version de l’appli et ton prénom si tu es connecté. Un identifiant anonyme évite les abus. Le signalement est gardé dans Firebase (en Europe) le temps de corriger l’erreur, puis effacé. Seul cadreum peut le lire.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#7ad7ff"></span><div><b>Les notifications</b><p>Si tu les autorises, l’appli enregistre l’adresse de notification de ton téléphone (un identifiant technique de Google, sans ton nom). Elle sert seulement à te prévenir quand un ami te défie, relève ton défi, t’invite à La frise ou te demande en ami. Un petit serveur de cadreum (Google Apps Script) vérifie que l’envoi vient bien d’un de tes amis avant de te prévenir. Tu peux les couper dans les réglages Android ; l’adresse est effacée quand tu te déconnectes ou supprimes ton compte.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#7ad7ff"></span><div><b>Les notifications</b><p>Si tu les autorises, l’appli enregistre l’adresse de notification de ton téléphone (un identifiant technique de Google, sans ton nom). Elle sert seulement à te prévenir quand un ami te défie, relève ton défi, t’invite à La frise, te demande en ami ou finit sa première partie grâce à ton invitation. Un petit serveur de cadreum (Google Apps Script) vérifie que l’envoi vient bien d’un de tes amis avant de te prévenir. Tu peux les couper dans les réglages Android ; l’adresse est effacée quand tu te déconnectes ou supprimes ton compte.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#c9a6ff"></span><div><b>Où, pourquoi et combien de temps</b><p>Sur Firebase (Google, sous-traitant), base hébergée en Europe. Uniquement pour sauvegarder ta progression et la montrer à tes amis, jamais pour de la publicité. Tout est gardé tant que ton compte existe : « Supprimer mon compte », dans Réglages, efface définitivement le compte, la sauvegarde en ligne, ta liste d’amis et tes défis. Moins de 13 ans : demande l’accord d’un parent.</p></div></div>
   </div>
   <div class="h"><b>Le mode En ligne de La frise</b></div>
@@ -740,7 +745,8 @@ html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
       <div class="onb-art onb-art3"><div class="onb-card"><div class="onb-ch"><span>Moteur !</span><span>Carte de membre</span></div><b id="onbn">Ton prénom</b><div class="onb-cf"><span>Niveau 1</span><span>Spectateur</span></div></div></div>
       <div class="onb-tx"><span class="onb-k">Dernière étape</span><h2>Comment tu <em>t’appelles</em>&nbsp;?</h2>
         <label class="onb-in"><input id="onbi" maxlength="16" placeholder="Ton prénom" autocomplete="given-name" enterkeyhint="done" aria-label="Ton prénom"></label>
-        <p class="onb-sm">Il s’affiche sur ta carte et dans les parties entre amis. Tu peux le changer dans Réglages.</p></div>
+        <p class="onb-sm">Il s’affiche sur ta carte et dans les parties entre amis. Tu peux le changer dans Réglages.</p>
+        <div class="onb-pa" id="onbpa"><button type="button" id="onbpb">J’ai un code de parrainage</button><label class="onb-in" id="onbpl" hidden><input id="onbpc" maxlength="6" placeholder="Code de parrainage" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Code de parrainage"></label><p id="onbpm" aria-live="polite"></p></div></div>
     </section>
   </div></div>
   <div class="onb-bot"><button type="button" class="onb-go" id="onbg"><span id="onbgt">Suivant</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -776,8 +782,8 @@ var st=J('cadreum-frise-serie'),N=dayN(),streak=st&&st.last>=N-1?st.s:0;var RUN=
   c.onclick=msg;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();msg()}};
   if(RUN.saved&&ls('pc-joker-seen')!==RUN.saved){ls('pc-joker-seen',RUN.saved);setTimeout(function(){PC.ask('Ta série est en sursis','Tu n’as pas joué hier. Joue aujourd’hui : ton joker de la semaine protégera ta série de '+RUN.s+' jours.','Jouer','Plus tard',function(){var b=document.getElementById('dcta');b=b&&b.closest('a,button');if(b)b.click()})},900)}})();
 /* cagnotte et packs */
-(function(){var o=PC.packs();$('bpi').innerHTML=PC.piece(24);$('bn').textContent=fmt(o.n);$('bt').textContent=PC.phrase(o);$('bp').innerHTML=PC.piste(o.n,o.n,o);
- var f=function(){PC.go('cartes.html#packs')};$('bourse').onclick=f;$('bande').onclick=f;if(o.jour||o.cad)$('tcar').classList.add('neuf')})();
+PC.cagnotte=function(){var o=PC.packs();$('bpi').innerHTML=PC.piece(24);$('bn').textContent=fmt(o.n);$('bt').textContent=PC.phrase(o);$('bp').innerHTML=PC.piste(o.n,o.n,o);$('tcar').classList.toggle('neuf',!!(o.jour||o.cad))};PC.cagnotte();
+$('bourse').onclick=$('bande').onclick=function(){PC.go('cartes.html#packs')};
 /* défis du jour */
 (function(){var Q=PC.today(),left=Q.filter(function(q){return!q.done}).length,ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
  $('ql').innerHTML=Q.map(function(q){return '<div class="qr'+(q.done?' done':'')+'"><span class="qc">'+(q.done?ck:'')+'</span><div class="qt"><b>'+q.t+'</b>'+(q.n>1&&!q.done?'<div class="qb"><i style="width:'+Math.round(q.p/q.n*100)+'%"></i></div>':'')+'</div>'+(q.n>1&&!q.done?'<small class="qp">'+q.p+'/'+q.n+'</small>':'')+'<em>'+q.xp+PC.piece(15)+'</em></div>'}).join('');
@@ -914,7 +920,16 @@ $('crlic').addEventListener('toggle',function(){if(!this.open||this.dataset.ok)r
   for(var k=0;k<3;k++){D[k].classList.toggle('on',k===idx);S[k].classList.toggle('on',k===idx)}
   G.textContent=idx<2?'Suivant':'C’est parti';$('onbs').classList.toggle('off',idx===2);if(idx<2&&document.activeElement===I)I.blur()}
  function nm(){var v=I.value.trim();N.textContent=v||'Ton prénom';N.classList.toggle('ph',!v)}
- function done(){var v=I.value.trim();if(v){ls('cadreum-frise-nom',v);$('nm').textContent=v;$('pn').value=v}
+ /* un code de parrainage : arrivé par le lien, il est déjà là ; sinon on peut le taper */
+ var PB=$('onbpb'),PLB=$('onbpl'),PI=$('onbpc'),PM=$('onbpm');
+ function code(){var c=ls('pc-par-code'),de=ls('pc-par-de'),ok=!!c&&PC.parNeuf();$('onbpa').classList.toggle('ok',ok);$('onbpa').hidden=!PC.parNeuf();PB.hidden=ok;PLB.hidden=true;PI.value='';
+  PM.innerHTML=ok?PC.piece(30)+'<span><b></b><small>'+PC.nf(PC.PAR)+' points après ta première partie</small></span>':'';if(ok)PM.querySelector('b').textContent=de?'Invitation de '+de:'Code '+c}
+ PB.onclick=function(){PB.hidden=true;PLB.hidden=false;dit();PI.focus()};
+ var dit=function(){PM.textContent='Il te fait gagner '+PC.nf(PC.PAR)+' points après ta première partie.'};PI.addEventListener('input',dit);
+ PI.addEventListener('focus',function(){O.classList.add('kb')});PI.addEventListener('blur',function(){O.classList.remove('kb')});PI.addEventListener('keydown',function(e){if(e.key==='Enter')done()});
+ function done(){if(!PLB.hidden&&PI.value.trim()&&!PC.parCode(PI.value)){PM.textContent='Un code a 6 caractères.';PI.focus();return}
+  var v=I.value.trim();if(v){ls('cadreum-frise-nom',v);$('nm').textContent=v;$('pn').value=v}
+  if(window.PCAcct&&PCAcct.bandeau)PCAcct.bandeau();
   ls('pc-onb','1');I.blur();O.classList.add('out');setTimeout(function(){O.hidden=true;if(PC.notif&&!ls('pc-notif-asked'))setTimeout(function(){PC.notif.ask().then(function(){return PC.notif.plan()}).then(function(){if(PC.notifUI)PC.notifUI()})},500)},360)}
  I.addEventListener('input',nm);I.addEventListener('focus',function(){O.classList.add('kb')});I.addEventListener('blur',function(){O.classList.remove('kb')});I.addEventListener('keydown',function(e){if(e.key==='Enter')done()});
  $('onbg').onclick=function(){if(idx<2)go(idx+1);else done()};
@@ -929,7 +944,7 @@ $('crlic').addEventListener('toggle',function(){if(!this.open||this.dataset.ok)r
  V.addEventListener('touchend',function(){if(x0===null)return;T.style.transition='';x0=null;
   if(lock===1&&Math.abs(dx)>W*.18)go(idx+(dx<0?1:-1));else go(idx)});
  PC.onb=function(){if(O.hidden)return false;if(idx>0){go(idx-1);return true}return false};
- function show(){I.value=ls('cadreum-frise-nom')||'';nm();O.classList.remove('out');O.hidden=false;go(0)}
+ function show(){I.value=ls('cadreum-frise-nom')||'';nm();code();O.classList.remove('out');O.hidden=false;go(0)}
  $('onbre').onclick=show;
  if(seen)return;
  if(PC.native&&!ls('plein-cadre-ok'))setTimeout(function(){if(!ls('pc-onb')&&!(+ls('pc-xp')))show()},700);else show();

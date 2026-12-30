@@ -33,7 +33,7 @@ var COL={
 W.PCCol=COL;
 
 /* ---- ce qui voyage d'un appareil à l'autre ---- */
-var SKIP=/^(pc-amis-tab|pc-lang|pc-bat-|pc-upd|pc-gc|pc-push|pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
+var SKIP=/^(pc-par-|pc-amis-tab|pc-lang|pc-bat-|pc-upd|pc-gc|pc-push|pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
 function mine(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(/^pc-/.test(k)||/^cadreum-frise/.test(k))&&!SKIP.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
 function num(v){return v!=null&&v!==''&&isFinite(v)?+v:null}
 function obj(v){try{var o=JSON.parse(v);return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
@@ -41,7 +41,7 @@ function merge(a,b){if(!b)return a;
  var W1=(num(b['pc-xp'])||0)>(num(a['pc-xp'])||0)?b:a,O=W1===a?b:a,m={},k;
  for(k in O)m[k]=O[k];for(k in W1)m[k]=W1[k];
  for(k in a)if(k in b&&a[k]!==b[k]){
-  if(k==='pc-cartes'){m[k]=COL.merge(a[k],b[k]);continue}if(k==='pc-cartes-jour'){m[k]=a[k]>b[k]?a[k]:b[k];continue}
+  if(k==='pc-cartes'){m[k]=COL.merge(a[k],b[k]);continue}if(k==='pc-parrain'){m[k]=(a[k]+'.'+b[k]).split('.').filter(function(x,i,l){return x&&l.indexOf(x)===i}).join('.');continue}if(k==='pc-cartes-jour'){m[k]=a[k]>b[k]?a[k]:b[k];continue}
   var na=num(a[k]),nb=num(b[k]);if(na!==null&&nb!==null){m[k]=String(Math.max(na,nb));continue}
   var oa=obj(a[k]),ob=obj(b[k]);if(oa&&ob&&num(oa.sc)!==null&&num(ob.sc)!==null)m[k]=(+ob.sc>+oa.sc)?b[k]:a[k]}
  return m}
@@ -69,12 +69,12 @@ function signIn(){
   p=nativeToken().then(function(t){return load().then(function(){return X.signInWithCredential(auth,X.GoogleAuthProvider.credential(t))})})}
  else if(X)p=X.signInWithPopup(auth,new X.GoogleAuthProvider());  /* appel direct : la fenêtre doit s'ouvrir pendant le clic */
  else p=load().then(function(){return X.signInWithPopup(auth,new X.GoogleAuthProvider())});
- return p.then(function(c){var u=c.user;ls(K,JSON.stringify({uid:u.uid,name:u.displayName||'',email:u.email||''}));ls(ASK,'1');return sync()})}
+ return p.then(function(c){var u=c.user;ls(K,JSON.stringify({uid:u.uid,name:u.displayName||'',email:u.email||''}));ls(ASK,'1');return sync()}).then(function(ch){return parTour().then(function(){return ch},function(){return ch})})}
 function signOut(){return user().then(function(u){return pushDrop(u)},function(){}).then(function(){return X.signOut(auth)}).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
 function reauth(u){if(NATIVE)return nativeToken().then(function(t){return X.reauthenticateWithCredential(u,X.GoogleAuthProvider.credential(t))});
  return X.reauthenticateWithPopup(u,new X.GoogleAuthProvider())}
 function del(){return user().then(function(u){if(!u){ls(K,null);return}
- var c=(me()||{}).code;return X.get(X.ref(db,'mydefis/'+u.uid)).then(function(sn){return Promise.all(Object.keys(sn.val()||{}).map(function(id){return X.remove(X.ref(db,'defis/'+id)).catch(function(){})}))},function(){}).then(function(){return X.get(X.ref(db,'friends/'+u.uid))}).then(function(sn){var fr=Object.keys(sn.val()||{});return Promise.all(fr.map(function(f){return Promise.all([X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){}),X.remove(X.ref(db,'invites/'+f+'/'+u.uid)).catch(function(){})])}))},function(){}).then(function(){return Promise.all([X.remove(X.ref(db,'friends/'+u.uid)),X.remove(X.ref(db,'requests/'+u.uid)),X.remove(X.ref(db,'profiles/'+u.uid)),X.remove(X.ref(db,'mydefis/'+u.uid)),X.remove(X.ref(db,'invites/'+u.uid)),X.remove(X.ref(db,'push/'+u.uid)),c?X.remove(X.ref(db,'codes/'+c)):null].map(function(p){return p&&p.catch(function(){})}))}).then(function(){return X.remove(X.ref(db,'users/'+u.uid))}).then(function(){ls('pc-amis-att',null);ls('pc-push-k',null);return X.deleteUser(u).catch(function(e){if(e&&e.code==='auth/requires-recent-login')return reauth(u).then(function(){return X.deleteUser(u)});throw e})})
+ var c=(me()||{}).code;return X.get(X.ref(db,'filleuls/'+u.uid)).then(function(s){var v=s.val();return Promise.all([v&&v.p?X.remove(X.ref(db,'parrains/'+v.p+'/'+u.uid)):null,X.remove(X.ref(db,'parrains/'+u.uid))]).then(function(){return X.remove(X.ref(db,'filleuls/'+u.uid))})}).catch(function(){}).then(function(){return X.get(X.ref(db,'mydefis/'+u.uid))}).then(function(sn){return Promise.all(Object.keys(sn.val()||{}).map(function(id){return X.remove(X.ref(db,'defis/'+id)).catch(function(){})}))},function(){}).then(function(){return X.get(X.ref(db,'friends/'+u.uid))}).then(function(sn){var fr=Object.keys(sn.val()||{});return Promise.all(fr.map(function(f){return Promise.all([X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){}),X.remove(X.ref(db,'invites/'+f+'/'+u.uid)).catch(function(){})])}))},function(){}).then(function(){return Promise.all([X.remove(X.ref(db,'friends/'+u.uid)),X.remove(X.ref(db,'requests/'+u.uid)),X.remove(X.ref(db,'profiles/'+u.uid)),X.remove(X.ref(db,'mydefis/'+u.uid)),X.remove(X.ref(db,'invites/'+u.uid)),X.remove(X.ref(db,'push/'+u.uid)),c?X.remove(X.ref(db,'codes/'+c)):null].map(function(p){return p&&p.catch(function(){})}))}).then(function(){return X.remove(X.ref(db,'users/'+u.uid))}).then(function(){ls('pc-amis-att',null);ls('pc-push-k',null);return X.deleteUser(u).catch(function(e){if(e&&e.code==='auth/requires-recent-login')return reauth(u).then(function(){return X.deleteUser(u)});throw e})})
  }).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
 function oops(e){var c=e&&(e.code||e.message)||'';
  if(/popup-closed|cancelled-popup|canceled|cancelled|USER_CANCELED|annul/i.test(c))return '';
@@ -84,6 +84,7 @@ function oops(e){var c=e&&(e.code||e.message)||'';
 
 /* ---- interface ---- */
 var G='<svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+var G_=G;
 var css='.acg{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border:0;border-radius:14px;background:#fff;color:#1f1f1f;font:600 15.5px Archivo,system-ui,sans-serif;cursor:pointer}'
 +'.acg .gg{width:20px;height:20px}.acg[disabled]{opacity:.6}'
 +'.ac{padding:16px;border-radius:20px;background:#17191c;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);text-align:left}'
@@ -100,7 +101,7 @@ function card(el){style();var a=me();el.classList.add('ac');
   +'<div class="acb"><button type="button" class="acg">'+G+'Continuer avec Google</button></div><p class="acm" aria-live="polite"></p>';
   if(!NATIVE)load().catch(function(){});
   el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acm');b.disabled=true;m.textContent='';
-   signIn().then(function(ch){pushInit(true);if(ch&&W.PC_HUB){location.reload();return}card(el)},function(e){b.disabled=false;m.textContent=oops(e)})};
+   signIn().then(function(ch){pushInit(true);if(ch&&W.PC_HUB){location.reload();return}card(el);parFin2()},function(e){b.disabled=false;m.textContent=oops(e)})};
   return}
  var t=a.sync?'Progression synchronisée.':'Synchronisation…';
  el.innerHTML='<div class="acu">'+(W.PC_AV&&W.PC_AV.mine()?'<i style="background:none;overflow:hidden">'+W.PC_AV.svg(W.PC_AV.mine(),40)+'</i>':'<i>'+esc((a.name||a.email||'?').trim().charAt(0).toUpperCase())+'</i>')+'<div><b>'+esc(a.name||'Connecté')+'</b><small>'+esc(a.email)+'</small></div></div>'
@@ -113,7 +114,7 @@ function card(el){style();var a=me();el.classList.add('ac');
   if(W.PC&&PC.ask)PC.ask('Supprimer ton compte ?','Ta sauvegarde en ligne et ton compte Moteur ! seront effacés définitivement. Ta progression reste sur cet appareil.','Supprimer','Annuler',go);
   else go(confirm('Supprimer ton compte et ta sauvegarde en ligne ?'))}}
 
-function offer(box){if(me()||ls(ASK)||!box||box.querySelector('.acof'))return;
+function offer(box){if(me()||ls(ASK)||ls('pc-par-code')||!box||box.querySelector('.acof'))return;
  if(!NATIVE&&!navigator.onLine)return;
  style();ls(ASK,'1');var el=d.createElement('div');el.className='ac acof';
  el.innerHTML='<b>Sauvegarde ta progression</b><small>Retrouve ton niveau et tes records sur tous tes appareils. C’est facultatif.</small><div class="acb"><button type="button" class="acg">'+G+'Continuer avec Google</button><button type="button" class="later">Plus tard</button></div><p class="acm" aria-live="polite"></p>';
@@ -124,7 +125,7 @@ function offer(box){if(me()||ls(ASK)||!box||box.querySelector('.acof'))return;
 
 /* fin de partie : sauvegarde si connecté, sinon proposition (une seule fois) */
 var tm=null;
-function ended(box){var D=W.PC_DEFI;track('fin/'+page());
+function ended(box){var D=W.PC_DEFI;track('fin/'+page());setTimeout(function(){parFin(box)},450);
  if(D&&D.link&&D.playing&&!D.done){finishLink(box);if(!me())offer(box);return}
  if(me()){clearTimeout(tm);tm=setTimeout(function(){sync().catch(function(){})},1500);if(D&&D.playing&&!D.done)finishDefi(box);else challengeCard(box)}else{challengeCard(box);offer(box)}}
 function watch(){['gend','fend'].forEach(function(id){var e=d.getElementById(id);if(!e)return;
@@ -181,27 +182,107 @@ var css2='.am .amc{display:flex;align-items:center;justify-content:space-between
 +'.am .amp .x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:none;color:#77777c;font-size:18px;cursor:pointer}'
 +'.am .amp.wait{opacity:.7}.am .ame{padding:18px;border-radius:18px;background:#17191c;color:#a9a9af;font-size:14px;line-height:1.45;text-align:center}';
 
-function share(c){var url='https://cadreum.fr/jeux/app/index.html#ami='+c,t='Ajoute-moi dans Moteur !, le jeu de cinéma de cadreum. Mon code ami : '+c;
+function share(c){var n=pname(),url='https://cadreum.fr/jeux/app/index.html#ami='+c+(/^joueur$/i.test(n)?'':'&de='+encodeURIComponent(n)),t='Rejoins-moi sur Moteur !, le jeu de cinéma de cadreum. Avec mon code de parrainage '+c+', on gagne '+nf(1500)+' points chacun dès que tu as fini ta première partie.';track('parrainage/partage');
  if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share((W.PC_shareFix||Object)({title:'Moteur !',text:t,url:url})).catch(function(){});
  if(navigator.share)return navigator.share({title:'Moteur !',text:t,url:url}).catch(function(){});
- if(navigator.clipboard)return navigator.clipboard.writeText(t+'\n'+url)}
+ if(navigator.clipboard)return navigator.clipboard.writeText(t+'\n'+url).then(function(){return 'copie'})}
 
-function friends(el){style();if(!d.getElementById('am-css')){var s=d.createElement('style');s.id='am-css';s.textContent=css2;d.head.appendChild(s)}
+/* ---- parrainage : 1 500 points chacun, dès que le nouveau a fini sa première partie ----
+   filleuls/<moi> : mon parrain, une seule fois par compte. parrains/<parrain>/<moi> : écrit quand ma première partie est finie.
+   « pc-parrain » garde ce qui a déjà été crédité : « m » pour mon bonus de nouveau joueur, puis un jeton par filleul. */
+var PMAX=10,AMSG='';
+function nf(n){return W.PC&&PC.nf?PC.nf(n):String(n)}
+function pjet(){var s=ls('pc-parrain');return s?s.split('.'):[]}
+function pfil(){return pjet().filter(function(x){return x!=='m'}).length}
+function pcred(l){var s=pjet(),n=s.length;l.forEach(function(x){if(s.indexOf(x)<0)s.push(x)});if(s.length>n)ls('pc-parrain',s.join('.'))}
+function parEtat(u){return Promise.all([X.get(X.ref(db,'filleuls/'+u.uid)),X.get(X.ref(db,'parrains/'+u.uid))]).then(function(r){var e=r[1].val()||{};
+ return{moi:r[0].val(),eux:Object.keys(e).map(function(k){var v=e[k]||{};return{u:k,j:hkey(k),n:String(v.name||'Un ami'),t:+v.t||0}}).sort(function(a,b){return a.t-b.t})}})}
+/* j'entre le code d'un ami : la demande d'ami part toujours ; le parrainage, seulement si je suis nouveau et sans parrain */
+function parrainer(u,c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ return addFriend(u,c).then(function(f){return parEtat(u).then(function(E){
+   if(E.moi)return{deja:1};if(!(W.PC&&PC.parNeuf&&PC.parNeuf())||E.eux.some(function(x){return x.u===f}))return{ancien:1};
+   return X.set(X.ref(db,'filleuls/'+u.uid),{p:f,c:c,t:X.serverTimestamp()}).then(function(){ls('pc-par-code',c);track('parrainage/code');return{ok:1}})},function(){return{}})})}
+/* ma première partie est finie : mon parrain est prévenu et mes points arrivent */
+function parValide(u,E){if(!E.moi||pjet().indexOf('m')>=0||!((num(ls('pc-games'))||0)>0))return Promise.resolve(false);var r=X.ref(db,'parrains/'+E.moi.p+'/'+u.uid);
+ return X.get(r).then(function(s){return s.val()?null:X.set(r,{name:pname(),t:X.serverTimestamp()}).then(function(){notify('parrain',E.moi.p)})})
+  .then(function(){pcred(['m']);ls('pc-par-code',null);ls('pc-par-de',null);track('parrainage/filleul');return true})}
+/* les filleuls arrivés depuis la dernière fois, dix au plus en tout */
+function parRecolte(E){var T=pjet(),l=E.eux.filter(function(x){return T.indexOf(x.j)<0}).slice(0,Math.max(0,PMAX-pfil()));if(l.length){pcred(l.map(function(x){return x.j}));track('parrainage/parrain')}return l.map(function(x){return x.n})}
+/* le tour complet : à l'ouverture, après une connexion, en fin de partie. Ce qui est gagné attend d'être fêté (la page peut se recharger entre-temps) */
+function parTour(){return user().then(function(u){if(!u)return null;return parEtat(u).then(function(E){var c=ls('pc-par-code');
+  if(!c||E.moi)return E;return parrainer(u,c).then(function(r){if(!r.ok){ls('pc-par-code',null);AMSG=parDit(r)}return parEtat(u)},function(e){if(parErr(e)){ls('pc-par-code',null);AMSG=parErr(e);return E}throw e})}).then(function(E){
+   return parValide(u,E).then(function(m){var x=parRecolte(E),o=null;if(!m&&!x.length)return{moi:false,eux:[]};
+    try{o=JSON.parse(sessionStorage.getItem('pc-par-fete')||'null')}catch(e){}o=o||{moi:false,eux:[]};o.moi=o.moi||m;o.eux=o.eux.concat(x);try{sessionStorage.setItem('pc-par-fete',JSON.stringify(o))}catch(e){}
+    sync().catch(function(){});return{moi:m,eux:x}})})})}
+function parErr(e){var c=e&&e.message;return c==='code'?'Un code a 6 caractères.':c==='introuvable'?'Ce code n’existe pas. Vérifie-le avec ton ami.':c==='soi'?'C’est ton propre code !':''}
+function parDit(r){return r.ok?'':r.deja?'Tu as déjà un parrain. Ta demande d’ami est partie.':r.ancien?'Le parrainage est réservé aux nouveaux joueurs. Ta demande d’ami est partie.':'Ta demande d’ami est partie.'}
+/* la fête : le gain qui monte, une pluie de pièces */
+function parFete(apres){var r=null,F=[];try{r=JSON.parse(sessionStorage.getItem('pc-par-fete')||'null');sessionStorage.removeItem('pc-par-fete')}catch(e){}if(!r)return false;
+ if(r.moi)F.push([1,'Parrainage','Bienvenue ! L’ami qui t’a invité gagne autant que toi.']);
+ var x=r.eux||[],n=x.length;if(n)F.push([n,'Parrainage réussi',n===1?esc(x[0])+' a fini sa première partie grâce à ton invitation.':n===2?esc(x[0])+' et '+esc(x[1])+' ont fini leur première partie grâce à ton invitation.':n+' amis ont fini leur première partie grâce à ton invitation.']);
+ (function suite(){var f=F.shift();if(f)fete(f[0],f[1],f[2],suite);else if(apres)apres()})();return true}
+function fete(k,t,p,suite){style4();var G=PC.PAR*k,calme=W.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,e=d.createElement('div');e.className='pfe';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label',t);
+ e.innerHTML='<div class="pfe-c"><small>'+t+'</small><b><span data-notr>+'+(calme?nf(G):'0')+'</span>'+PC.piece(54)+'</b><p>'+p+'</p><button type="button" class="o">Ouvrir un pack</button><button type="button" class="n">Continuer</button></div>';d.body.appendChild(e);
+ var fini=false,ferme=function(){if(fini)return;fini=true;if(PC._dlg===ferme)PC._dlg=null;e.classList.remove('on');setTimeout(function(){e.remove();suite()},220)};PC._dlg=ferme;
+ e.querySelector('.n').onclick=ferme;e.querySelector('.o').onclick=function(){PC.go('cartes.html#packs')};requestAnimationFrame(function(){e.classList.add('on')});try{e.querySelector('.o').focus({preventScroll:true})}catch(z){}
+ if(PC.tap)PC.tap('HEAVY');if(calme)return;
+ var s=e.querySelector('span'),t0=0;requestAnimationFrame(function f(q){t0=t0||q;var x=Math.min(1,Math.max(0,(q-t0-250)/900));s.textContent='+'+nf(G*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(f)});
+ for(var i=0;i<20;i++)(function(){var c=d.createElement('i');c.innerHTML=PC.piece(16+Math.floor(Math.random()*20));e.insertBefore(c,e.firstChild);var a=Math.random()*6.283,l=80+Math.random()*200,x=Math.cos(a)*l,y=Math.sin(a)*l*.8-70,o=Math.random()*720-360;
+  c.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:'translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px)) rotate('+o/2+'deg)',opacity:1,offset:.32,easing:'cubic-bezier(.45,0,.9,.6)'},{transform:'translate(calc(-50% + '+x*1.3+'px),calc(-50% + '+(y+480)+'px)) rotate('+o+'deg)',opacity:0}],{duration:1500+Math.random()*900,delay:150+Math.random()*200,easing:'cubic-bezier(.1,.8,.3,1)',fill:'both'}).onfinish=function(){c.remove()}})()}
+/* fin de partie avec un code en attente : les points tombent, ou attendent la connexion */
+function parFin(box){if(!ls('pc-par-code')||!box||box.querySelector('.pfi')||!W.PC)return;style4();var el=d.createElement('section'),r=box.querySelector('.pc-pts');el.className='pfi';if(r&&r.parentNode)r.parentNode.insertBefore(el,r.nextSibling);else box.appendChild(el);
+ var G=nf(PC.PAR),dit=function(t,p){el.innerHTML='<span>'+PC.piece(40)+'</span><div><b>'+t+'</b><small>'+p+'</small></div>'},
+  bravo=function(){if(pjet().indexOf('m')<0){if(AMSG){dit('Ce code n’a pas marché',AMSG);AMSG=''}else el.remove();return}try{var o=JSON.parse(sessionStorage.getItem('pc-par-fete')||'null');if(o){o.moi=false;if(o.eux.length)sessionStorage.setItem('pc-par-fete',JSON.stringify(o));else sessionStorage.removeItem('pc-par-fete')}}catch(e){}
+   dit('+'+G+' points','Ton parrain gagne la même chose. De quoi ouvrir '+Math.floor(PC.PAR/300)+' Tapis rouges.');el.classList.add('on');var b=d.querySelector('.pcbo b');if(b)b.textContent=nf(PC.pts());if(PC.tap)PC.tap('HEAVY')};
+ if(me()){dit(G+' points de parrainage','Un instant…');parTour().then(bravo,function(){dit(G+' points de parrainage','Ils arriveront dès que tu auras du réseau.')});return}
+ dit(G+' points t’attendent','Connecte-toi pour les recevoir. Ton parrain gagne la même chose.');el.insertAdjacentHTML('beforeend','<button type="button" class="acg">'+G_+'Continuer avec Google</button><p class="acm" aria-live="polite"></p>');if(!NATIVE)load().catch(function(){});
+ el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acm');b.disabled=true;m.textContent='';signIn().then(bravo,function(e){b.disabled=false;m.textContent=oops(e)})}}
+/* accueil : rappel tant qu'un code attend */
+function parBandeau(){var q=d.getElementById('quests'),o=d.getElementById('parb');if(o)o.remove();if(!q||!W.PC||!PC.parNeuf||!ls('pc-par-code')||!PC.parNeuf())return;style4();var fini=(num(ls('pc-games'))||0)>0,b=d.createElement('button');b.type='button';b.id='parb';b.className='pfi on';
+ b.innerHTML='<span>'+PC.piece(40)+'</span><div><b>'+nf(PC.PAR)+' points t’attendent</b><small>'+(fini?'Connecte-toi pour les recevoir.':'Finis ta première partie pour les recevoir.')+'</small></div>';
+ b.onclick=function(){if(fini){var t=d.querySelector('[data-v="v-amis"]');if(t)t.click()}else PC.go('frise.html#jour')};q.parentNode.insertBefore(b,q)}
+/* fêter ce qui vient d'être gagné, puis remettre l'accueil à jour */
+function parFin2(){var f=function(){if(W.PC&&PC.cagnotte)PC.cagnotte();parBandeau();var a=d.getElementById('amis');if(a&&a.closest('.view.on')&&!a.querySelector('input:focus'))friends(a)};parBandeau();if(AMSG){var v=d.getElementById('v-amis');if(v&&!v.classList.contains('on')){banner('Code de parrainage',AMSG);AMSG=''}}if(!parFete(f)&&W.PC&&PC.cagnotte)PC.cagnotte()}
+/* le billet d'invitation, et la rangée de dix fauteuils qui se remplit */
+function billet(c){return '<section class="bil"><div class="bil-a"><h3>Parraine un ami</h3><p><em data-notr>'+nf(1500)+'</em>'+PC.piece(21)+'<span>chacun</span></p><div class="bil-c" data-notr role="img" aria-label="'+(c||'')+'">'+(c||'??????').split('').map(function(x){return '<i>'+x+'</i>'}).join('')+'</div></div>'
+ +'<div class="bil-b">'+(c?'<button type="button" class="sh">Envoyer l’invitation</button><button type="button" class="cp" aria-label="Copier le code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 5.5 15"/></svg></button>':'<button type="button" class="acg">'+G_+'Continuer avec Google</button>')+'</div></section>'}
+function rangee(E){var n=Math.min(PMAX,pfil()),T=pjet(),l=((E||{}).eux||[]).filter(function(x){return T.indexOf(x.j)>=0}),h='';
+ for(var i=0;i<PMAX;i++){var o=i<n,x=l[i]?l[i].n.trim().charAt(0).toUpperCase():'';h+='<svg viewBox="0 0 28 28" class="'+(o?'on':'')+'"><rect x="4" y="1" width="20" height="21" rx="6"/><rect class="b" x="3" y="17" width="22" height="9" rx="4"/><rect class="a" y="12" width="5" height="13" rx="2.5"/><rect class="a" x="23" y="12" width="5" height="13" rx="2.5"/>'+(o?'<text x="14" y="13.5">'+esc(x)+'</text>':'')+'</svg>'}
+ return '<div class="rgf"><div data-notr aria-hidden="true">'+h+'</div><p><span>'+(n?n===1?'1 ami parrainé sur 10':n+' amis parrainés sur 10':'10 fauteuils à remplir')+'</span>'+(n?'<b data-notr>+'+nf(PC.PAR*n)+PC.piece(17)+'</b>':'')+'</p></div>'}
+var css4='.am>:first-child{margin-top:16px}.am .pcc{margin-bottom:12px;background:#2a2008;box-shadow:inset 0 0 0 1.5px #8a6412}.am .pcc b{color:#ffdf73}.am .pcc small{color:#e8dcb8}.bil .cp.ok{background:#2a1a00;color:#c8ff2e}.am .bil+.acm{margin:8px 4px 0;font:600 13px Archivo,sans-serif;color:#ffd23f}.am .bil+.acm:empty{display:none}.bil{position:relative;border-radius:22px;color:#2a1a00;background:linear-gradient(116deg,#ffe391,#ffcd45 30%,#f3ab20 66%,#ffd55c);-webkit-mask:radial-gradient(circle 11px at 0 150px,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 150px,#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 150px,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 150px,#0000 96%,#000) 100% 0/51% 100% no-repeat}'
++'.bil-a{height:150px;padding:16px 18px 0;box-sizing:border-box}.bil h3{margin:0;font:400 28px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap}.bil-a p{display:flex;align-items:center;gap:5px;margin:3px 0 11px;font:700 16px/22px Archivo,system-ui,sans-serif}.bil-a em{font-style:normal}'
++'.bil-c{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:330px}.bil-c i{position:relative;display:grid;place-items:center;height:50px;border-radius:9px;background:#2a1a00;color:#ffd75e;font:400 31px/1 Anton,Impact,sans-serif;font-style:normal;user-select:text;-webkit-user-select:text}.bil-c i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:1.5px;background:#0a0600;opacity:.75}'
++'.bil-b{display:flex;gap:8px;margin:0 15px;padding:15px 2px 16px;border-top:2.5px dotted rgba(42,26,0,.42)}.bil-b button{height:50px;border:0;border-radius:14px;cursor:pointer;font:700 15.5px Archivo,system-ui,sans-serif}.bil-b .sh{flex:1;background:#2a1a00;color:#ffe08a}.bil-b .cp{flex:none;width:52px;display:grid;place-items:center;background:rgba(42,26,0,.16);color:#2a1a00}.bil-b .cp svg{width:23px;height:23px}'
++'.am .bils{margin:11px 4px 0;font-size:13.5px;line-height:1.45;color:#a9a9af}'
++'.rgf{margin:12px 0;padding:14px 14px 12px;border-radius:18px;background:#17191c;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}.rgf>div{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.rgf>div svg{display:block;width:100%}.rgf rect{fill:#2f323a}.rgf .b{fill:#262930}.rgf .a{fill:#1f2228}.rgf .on rect{fill:#ffcf45}.rgf .on .b{fill:#e79a12}.rgf .on .a{fill:#b97508}.rgf text{font:800 11px Archivo,sans-serif;text-anchor:middle;fill:#2a1a00}'
++'.rgf p{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 0;font-size:13.5px;color:#c9c9ce}.rgf p b{display:flex;align-items:center;gap:4px;font:400 17px/1 Anton,sans-serif;color:#ffdf73}'
++'.pfi{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%;box-sizing:border-box;max-width:520px;margin:12px auto;padding:14px 16px;border:0;border-radius:22px;text-align:left;color:#2a1a00;background:linear-gradient(116deg,#ffe391,#ffcd45 36%,#f3ab20)}.pfi>div{flex:1;min-width:0}.pfi b{display:block;font:400 22px/1.12 Anton,Impact,sans-serif;text-transform:uppercase;color:#2a1a00}.pfi small{display:block;margin-top:2px;font:600 14px/1.35 Archivo,system-ui,sans-serif;color:#4d3300}.pfi .acm{flex-basis:100%;margin:0;font:600 13px Archivo,sans-serif;color:#7a1500}.pfi .acm:empty{display:none}.pfi.on svg{animation:pfi .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pfi{from{transform:scale(.4) rotate(-90deg)}}'
++'.pfe{position:fixed;inset:0;z-index:2300;display:grid;place-items:center;padding:24px;overflow:hidden;opacity:0;transition:opacity .22s;background:radial-gradient(70% 50% at 50% 46%,rgba(150,95,0,.6),transparent),rgba(5,5,6,.9)}.pfe.on{opacity:1}.pfe>i{position:absolute;left:50%;top:46%;opacity:0;pointer-events:none}.pfe-c{position:relative;width:min(330px,100%);text-align:center}.pfe small{display:block;font:700 15px Archivo,sans-serif;color:#ffdf73}.pfe b{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 12px;font:400 76px/1 Anton,Impact,sans-serif;color:#fff;font-variant-numeric:tabular-nums}.pfe p{margin:0 0 24px;font:500 17px/1.4 Archivo,sans-serif;color:#e4e4e8;text-wrap:balance}.pfe button{display:block;width:100%;height:54px;border:0;border-radius:16px;cursor:pointer;font:700 16px Archivo,sans-serif}.pfe .o{background:#c8ff2e;color:#0a0a0a}.pfe .n{margin-top:8px;background:none;color:#c9c9ce}'
++'@media(prefers-reduced-motion:reduce){.pfi.on svg{animation:none}.pfe{transition:none}}';
+function style4(){style();if(d.getElementById('pa-css'))return;var s=d.createElement('style');s.id='pa-css';s.textContent=css4;d.head.appendChild(s)}
+
+function friends(el){style();style4();if(!d.getElementById('am-css')){var s=d.createElement('style');s.id='am-css';s.textContent=css2;d.head.appendChild(s)}
  el.className='am';var inv=(location.hash.match(/ami=([A-Za-z0-9]{6})/)||[])[1];if(inv){try{sessionStorage.setItem('pc-ami-inv',inv.toUpperCase())}catch(e){}}
  try{inv=sessionStorage.getItem('pc-ami-inv')}catch(e){}
- if(!me()){el.innerHTML='<div class="ac"><b>Joue avec tes amis</b><small>Ajoute tes amis avec leur code et suis leur niveau, leurs séries et leur frise du jour. Il faut un compte, gratuit et facultatif.</small>'
-  +(inv?'<small style="color:#c8ff2e;margin-top:8px">Un ami t’invite (code '+esc(inv)+'). Connecte-toi pour l’ajouter.</small>':'')
-  +'<div class="acb"><button type="button" class="acg">'+G+'Continuer avec Google</button></div><p class="acm" aria-live="polite"></p></div>';
-  if(!NATIVE)load().catch(function(){});
-  el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acm');b.disabled=true;signIn().then(function(){friends(el);var a=d.getElementById('acct');if(a)card(a)},function(e){b.disabled=false;m.textContent=oops(e)})};return}
+ if(!me()){var att=ls('pc-par-code'),neuf=W.PC&&PC.parNeuf&&PC.parNeuf(),joue=(num(ls('pc-games'))||0)>0;
+  el.innerHTML=(att&&neuf?'<div class="ac pcc"><b>'+(joue?nf(PC.PAR)+' points t’attendent':'Code '+esc(att)+' enregistré')+'</b><small>'+(joue?'Connecte-toi pour les recevoir. Ton parrain gagne la même chose.':'Finis ta première partie, puis connecte-toi : vous gagnez '+nf(PC.PAR)+' points chacun.')+'</small></div>'
+   :inv?'<div class="ac pcc"><b>Un ami t’invite</b><small>Connecte-toi pour l’ajouter (code '+esc(inv)+').</small></div>':'')
+   +billet('')+'<p class="acm" aria-live="polite"></p><p class="bils">Connecte-toi pour recevoir ton code et retrouver tes amis : leur niveau, leurs séries, leur frise du jour. C’est gratuit et facultatif.</p>'
+   +(neuf&&!att?'<div class="ac" style="margin-top:14px"><b>Tu as reçu un code ?</b><small>Il te fait gagner '+nf(PC.PAR)+' points, et autant à l’ami qui t’invite.</small><div class="amf"><input id="amin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code à 6 caractères" aria-label="Code de parrainage"><button type="button" class="ad">Valider</button></div><p class="acm ac2" aria-live="polite"></p></div>':'');
+  if(!NATIVE)load().catch(function(){});var ad=el.querySelector('.ad');
+  if(ad)ad.onclick=function(){if(PC.parCode(el.querySelector('#amin').value)){friends(el);parBandeau()}else el.querySelector('.ac2').textContent='Un code a 6 caractères.'};
+  el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acm');b.disabled=true;signIn().then(function(){friends(el);var a=d.getElementById('acct');if(a)card(a);parFin2()},function(e){b.disabled=false;m.textContent=oops(e)})};return}
  el.innerHTML='<div class="ame">Chargement de tes amis…</div>';
- var U;user().then(function(u){if(!u){ls(K,null);friends(el);return}U=u;return Promise.all([code(u),loadFriends(u),loadDefis(u).catch(function(){return[]}),loadInv(u).catch(function(){return[]})])}).then(function(r){if(!r)return;draw(r[0],r[1],r[2],r[3])},function(e){el.innerHTML='<div class="ame">'+(oops(e)||'Impossible de charger tes amis.')+'<br><button type="button" class="acg" style="margin-top:12px">Réessayer</button></div>';el.querySelector('button').onclick=function(){friends(el)}});
- function draw(c,D,DF,IV){style3();var EX=(DF||[]).filter(function(x){return x.game==='echange'&&x.to===U.uid&&!x.s2&&Date.now()-x.t<ECHD});var EA=(DF||[]).filter(function(x){return x.game==='echange'&&x.from===U.uid&&!x.s2&&Date.now()-x.t<ECHD});DF=(DF||[]).filter(function(x){return x.game!=='echange'});var T=dN(),meP=profile();meP.uid=U.uid;var SEC=defiSection(U,DF||[]);IV=IV||[];DEF_N=SEC.n+EX.length;INV_N=IV.length;nb();
+ var U;user().then(function(u){if(!u){ls(K,null);friends(el);return}U=u;return Promise.all([code(u),loadFriends(u),loadDefis(u).catch(function(){return[]}),loadInv(u).catch(function(){return[]}),parEtat(u).catch(function(){return null})])}).then(function(r){if(!r)return;draw(r[0],r[1],r[2],r[3],r[4])},function(e){el.innerHTML='<div class="ame">'+(oops(e)||'Impossible de charger tes amis.')+'<br><button type="button" class="acg" style="margin-top:12px">Réessayer</button></div>';el.querySelector('button').onclick=function(){friends(el)}});
+ function draw(c,D,DF,IV,PE){style3();var EX=(DF||[]).filter(function(x){return x.game==='echange'&&x.to===U.uid&&!x.s2&&Date.now()-x.t<ECHD});var EA=(DF||[]).filter(function(x){return x.game==='echange'&&x.from===U.uid&&!x.s2&&Date.now()-x.t<ECHD});DF=(DF||[]).filter(function(x){return x.game!=='echange'});var T=dN(),meP=profile();meP.uid=U.uid;var SEC=defiSection(U,DF||[]);IV=IV||[];DEF_N=SEC.n+EX.length;INV_N=IV.length;nb();
   var rows=D.list.filter(function(x){return x.p}).map(function(x){var p=x.p;p.uid=x.uid;return p});rows.push(Object.assign(meP,{me:1}));
   rows.sort(function(a,b){return (b.xp||0)-(a.xp||0)});
   var att=JSON.parse(ls('pc-amis-att')||'{}'),wait=D.list.filter(function(x){return !x.p});
-  var h='<div class="ac"><b>Ton code ami</b><small>Donne-le à tes amis, ou envoie-leur le lien.</small><div class="amc"><b>'+esc(c)+'</b><button type="button" class="sh">Partager</button></div>'
-   +'<div class="amf"><input id="amin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code d’un ami" value="'+esc(inv||'')+'"><button type="button" class="ad">Ajouter</button></div><p class="acm" aria-live="polite"></p></div>';
+  /* le billet, la rangée, puis le code d'un ami : un parrainage pour un nouveau joueur, une simple demande pour les autres */
+  var neuf=W.PC&&PC.parNeuf&&PC.parNeuf(),lie=PE&&PE.moi,joue=(num(ls('pc-games'))||0)>0,h=billet(c)+'<p class="bils">Ton ami entre ce code en arrivant dans l’appli. Dès qu’il a fini sa première partie, vous gagnez '+nf(1500)+' points chacun.</p>'+rangee(PE)
+   +(lie&&neuf&&!joue?'<div class="ac pcc"><b>Code accepté</b><small>Finis ta première partie : '+nf(1500)+' points pour toi, autant pour l’ami qui t’invite.</small></div>':'')
+   +'<div class="ac"><b>'+(neuf&&!lie?'Tu as reçu un code ?':'Ajoute un ami')+'</b><small>'+(neuf&&!lie?'Il te fait gagner '+nf(1500)+' points, et autant à l’ami qui t’invite.':'Entre son code : il reçoit ta demande.')+'</small>'
+   +'<div class="amf"><input id="amin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code à 6 caractères" aria-label="Code d’un ami" value="'+esc(inv||'')+'"><button type="button" class="ad">'+(neuf&&!lie?'Valider':'Ajouter')+'</button></div><p class="acm" aria-live="polite">'+esc(AMSG)+'</p></div>';if(el.closest('.view.on'))AMSG='';
   if(D.req.length){h+='<div class="amh">Demandes reçues</div>';D.req.forEach(function(r){h+='<div class="amr" data-u="'+esc(r.uid)+'"><span><b>'+esc(r.name)+'</b> veut t’ajouter</span><button type="button" class="ok">Accepter</button><button type="button" class="no">Refuser</button></div>'})}
   h+=invSection(IV)+(EX.length||EA.length?'<div class="amh">Échanges</div>'+EX.map(function(x){return '<div class="dfr"><span><b>'+esc(x.fromName)+'</b> te propose un échange<small>Une carte contre une des tiennes</small></span><button type="button" data-x="1">Voir</button></div>'}).join('')+EA.map(function(x){return '<div class="dfr"><span>En attente de <b>'+esc(x.toName||'ton ami')+'</b><small>Échange de cartes proposé</small></span><span class="tg w">…</span></div>'}).join(''):'')+SEC.h;
   if(D.list.some(function(x){return x.p}))h+='<div class="amfr"><div><b>La frise <span>à plusieurs</span></b><small>Crée une salle : tes amis reçoivent l’invitation ici, dans leur onglet Amis, et vous jouez en direct.</small></div><button type="button" class="go">Créer une salle</button></div>';
@@ -220,17 +301,18 @@ function friends(el){style();if(!d.getElementById('am-css')){var s=d.createEleme
   allR.forEach(function(p,i){h+=rowH(p,i,p.xp||0,'XP')});
   h+='</div>';
   if(wait.length){h+='<div class="amh">Invitations envoyées</div><div class="aml">';wait.forEach(function(x){h+='<div class="amp wait" data-u="'+esc(x.uid)+'"><i>?</i><div class="ab"><b>Code '+esc(att[x.uid]||'')+'</b><small>En attente de son accord</small></div><button type="button" class="x" aria-label="Annuler">×</button></div>'});h+='</div>'}
-  if(rows.length<2&&!wait.length)h+='<div class="ame" style="margin-top:12px">Pas encore d’amis. Partage ton code : dès qu’un ami accepte, vous voyez vos niveaux, vos séries et votre frise du jour.</div>';
+  if(rows.length<2&&!wait.length)h+='<div class="ame" style="margin-top:12px">Pas encore d’amis. Envoie ton invitation : dès que vous êtes amis, vous voyez vos niveaux, vos séries et votre frise du jour.</div>';
   el.innerHTML=h;var m=el.querySelector('.acm'),inp=el.querySelector('#amin');
   [].forEach.call(el.querySelectorAll('.amt button'),function(bt){bt.onclick=function(){var t=bt.dataset.t;ls('pc-amis-tab',t);[].forEach.call(el.querySelectorAll('.amt button'),function(x){x.setAttribute('aria-selected',String(x.dataset.t===t))});[].forEach.call(el.querySelectorAll('.aml[data-p]'),function(x){x.hidden=x.dataset.p!==t})}});
-  el.querySelector('.sh').onclick=function(){share(c)};
+  el.querySelector('.sh').onclick=function(){var b=this,t=b.textContent;Promise.resolve(share(c)).then(function(r){if(r==='copie'){b.textContent='Lien copié';setTimeout(function(){b.textContent=t},2200)}})};
+  el.querySelector('.cp').onclick=function(){var b=this;if(!navigator.clipboard)return;navigator.clipboard.writeText(c).then(function(){m.textContent='Code copié.';b.classList.add('ok');setTimeout(function(){b.classList.remove('ok');if(m.textContent)m.textContent=''},2200)},function(){})};
   var fg=el.querySelector('.amfr .go');if(fg)fg.onclick=function(){location.href='frise.html#inviter'};
   [].forEach.call(el.querySelectorAll('.dfr button[data-r]'),function(b){b.onclick=function(){b.disabled=true;joinInv(U,{uid:b.getAttribute('data-f'),room:b.getAttribute('data-r')})}});
   [].forEach.call(el.querySelectorAll('.dfr button[data-x]'),function(b){b.onclick=function(){location.href='cartes.html#echanges'}});
   [].forEach.call(el.querySelectorAll('.dfr button[data-i]'),function(b){b.onclick=function(){location.href=b.getAttribute('data-g')+'.html?defi='+b.getAttribute('data-i')}});
   el.querySelector('.ad').onclick=function(){var b=this;b.disabled=true;m.textContent='';
-   addFriend(U,inp.value).then(function(){try{sessionStorage.removeItem('pc-ami-inv')}catch(e){}if(/ami=/.test(location.hash))history.replaceState(null,'',location.pathname);inv='';friends(el)},function(e){b.disabled=false;var c=e&&e.message;
-    m.textContent=c==='code'?'Un code ami a 6 caractères.':c==='introuvable'?'Ce code n’existe pas. Vérifie-le avec ton ami.':c==='soi'?'C’est ton propre code !':(oops(e)||'L’ajout n’a pas abouti.')})};
+   parrainer(U,inp.value).then(function(r){try{sessionStorage.removeItem('pc-ami-inv')}catch(e){}if(/ami=/.test(location.hash))history.replaceState(null,'',location.pathname);inv='';
+     return (r.ok?parTour():Promise.resolve(null)).catch(function(){}).then(function(){AMSG=parDit(r);friends(el);parFin2()})},function(e){b.disabled=false;m.textContent=parErr(e)||oops(e)||'L’ajout n’a pas abouti.'})};
   [].forEach.call(el.querySelectorAll('.amr'),function(r){var f=r.getAttribute('data-u');
    r.querySelector('.ok').onclick=function(){accept(U,f).then(function(){friends(el)},function(e){m.textContent=oops(e)})};
    r.querySelector('.no').onclick=function(){refuse(U,f).then(function(){friends(el)},function(e){m.textContent=oops(e)})}});
@@ -441,8 +523,8 @@ function verCheck(){if(!NATIVE||W.PC_CANAL==='play'||!d.getElementById('v-play')
   var host=d.getElementById('v-play'),t=host.querySelector('h1,h2,.title');host.insertBefore(el,t&&t.parentNode===host?t.nextSibling:host.firstChild);track('maj/affichee');
   el.querySelector('.later').onclick=function(){ls('pc-upd-skip',String(V.code));ls('pc-upd-until',String(Date.now()+3*864e5));el.remove()};
   el.querySelector('.acg').onclick=function(){track('maj/cliquee');setTimeout(function(){location.href=apk},150)}}).catch(function(){})}
-W.PCAcct={pickFriend:pickFriend,loadDefis:loadDefis,friends:friends,me:me,sync:sync,signIn:signIn,signOut:signOut,del:del,card:card,offer:offer,merge:merge,track:track,ech:ECH};
-function boot(){watch();defiBoot();linkBoot();verCheck();try{var AP=NATIVE&&C.Plugins&&C.Plugins.App;if(AP&&AP.addListener)AP.addListener('resume',function(){verCheck()})}catch(e){}if(d.getElementById('v-play')){var dk=new Date().toDateString();if(ls('pc-gc-day')!==dk){ls('pc-gc-day',dk);track('ouverture')}}if(PN&&me()){pushListen();if(W.PC_HUB!==0&&d.getElementById('acct')&&!ls('pc-push-ask')){ls('pc-push-ask','1');pushInit(true)}else pushInit(false)}var am=d.getElementById('amis');if(am){friends(am);liveInv(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){var t=d.querySelector('.ivt');if(t)t.remove();if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
- if(me())sync().then(function(ch){if(ch)location.reload();else card(el)},function(){card(el)})}}
+W.PCAcct={pickFriend:pickFriend,loadDefis:loadDefis,friends:friends,me:me,sync:sync,signIn:signIn,signOut:signOut,del:del,card:card,offer:offer,merge:merge,track:track,ech:ECH,bandeau:parBandeau,tour:parTour};
+function boot(){watch();defiBoot();linkBoot();verCheck();try{var AP=NATIVE&&C.Plugins&&C.Plugins.App;if(AP&&AP.addListener)AP.addListener('resume',function(){verCheck()})}catch(e){}if(d.getElementById('v-play')){var dk=new Date().toDateString();if(ls('pc-gc-day')!==dk){ls('pc-gc-day',dk);track('ouverture')}}if(PN&&me()){pushListen();if(W.PC_HUB!==0&&d.getElementById('acct')&&!ls('pc-push-ask')){ls('pc-push-ask','1');pushInit(true)}else pushInit(false)}var am=d.getElementById('amis');if(am){friends(am);liveInv(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){var t=d.querySelector('.ivt');if(t)t.remove();if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)&&!(W.PC&&PC.parNeuf&&PC.parNeuf()&&ls('pc-par-code'))){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
+ parBandeau();if(me())sync().then(function(ch){return parTour().catch(function(){}).then(function(){if(ch){location.reload();return}card(el);parFin2()})},function(){card(el)})}}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boot();
 })();

@@ -200,8 +200,15 @@ function lvUp(L,newT){var u=d.createElement('div');u.className='pc-lvup';var nx=
 function vis(id){var e=$(id);return !!(e&&!e.hidden&&getComputedStyle(e).display!=='none')}
 
 /* ---------- les points et les packs de cartes ---------- */
-/* tout ce qui a été gagné en jouant, plus les doubles revendus, moins les packs achetés : trois compteurs qui ne font que monter */
-PC.pts=function(){return Math.max(0,(+ls('pc-xp')||0)+(+ls('pc-rev')||0)-(+ls('pc-dep')||0))};
+/* tout ce qui a été gagné en jouant, plus les doubles revendus et les parrainages, moins les packs achetés : des compteurs qui ne font que monter */
+PC.PAR=1500;PC.parN=function(){var s=ls('pc-parrain');return s?s.split('.').length:0};
+PC.pts=function(){return Math.max(0,(+ls('pc-xp')||0)+(+ls('pc-rev')||0)+PC.PAR*PC.parN()-(+ls('pc-dep')||0))};
+/* un nombre écrit comme dans la langue du joueur */
+PC.nf=function(n){var L=window.PC_LANG||'fr';n=String(Math.round(n));return n.length<5&&L==='es'?n:n.replace(/\B(?=(\d{3})+(?!\d))/g,L==='en'?',':'\u202f')};
+/* un code de parrainage reçu : il ne sert qu'à un nouveau joueur, une seule fois, et attend sa première partie et sa connexion */
+PC.parNeuf=function(){return (+ls('pc-xp')||0)<1000&&('.'+(ls('pc-parrain')||'')+'.').indexOf('.m.')<0};
+PC.parCode=function(c,n){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6||!PC.parNeuf())return null;ls('pc-par-code',c);ls('pc-par-de',String(n||'').replace(/[<>&"]/g,'').trim().slice(0,16)||null);return c};
+if(PAGE==='hub')(function(){var h=/[#&]ami=([A-Za-z0-9]{6})(?:&de=([^&]{1,90}))?/.exec(location.hash),n='';if(!h)return;try{n=decodeURIComponent(h[2]||'')}catch(e){}PC.parCode(h[1],n)})();
 function nb(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
 /* la pièce : une bobine de film en or */
 PC.piece=function(s){var t='';for(var i=0;i<5;i++){var a=(-90+72*i)*Math.PI/180;t+='<circle cx="'+(12+5.7*Math.cos(a)).toFixed(2)+'" cy="'+(12+5.7*Math.sin(a)).toFixed(2)+'" r="2.15"/>'}
