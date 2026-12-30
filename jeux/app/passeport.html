@@ -19,13 +19,13 @@
 /* un drapeau, pris dans la planche */
 .dr{display:inline-block;width:calc(var(--dl)*1px);height:calc(var(--dl)*.75px);border-radius:3px;background:url(decors/passeport/drapeaux.webp) calc(var(--dx)*100%/11) calc(var(--dy)*100%/7)/1200% 800%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(60,30,10,.35)}
 /* le livret : identité en haut, page blanche en bas pour le tampon de la manche */
-.liv{position:absolute;left:50%;top:var(--ly);width:var(--lw);height:calc(var(--lw)*1.285);margin-left:calc(var(--lw)/-2);background:url(decors/passeport/livret.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) drop-shadow(0 18px 22px rgba(0,0,0,.5));transform:perspective(1500px) rotateX(8deg);transform-origin:50% 40%}
+.liv{position:absolute;left:50%;top:var(--ly);width:var(--lw);height:calc(var(--lw)*1.285);margin-left:calc(var(--lw)/-2);background:url(decors/passeport/livret.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) drop-shadow(0 18px 22px rgba(0,0,0,.5));transform-origin:50% 50%}
 .liv.coup{animation:coup .26s cubic-bezier(.3,.6,.4,1)}
-@keyframes coup{25%{transform:perspective(1500px) rotateX(8deg) translateY(5px) scale(.988)}60%{transform:perspective(1500px) rotateX(8deg) translateY(-1px)}}
+@keyframes coup{25%{transform:translateY(4px) scale(.988)}60%{transform:translateY(-1px)}}
 .id{position:absolute;left:8.2%;right:7.6%;top:7.3%;height:38.7%;color:#28242c}
 .id small{display:block;font:500 calc(var(--lw)*.028)/1.2 'Archivo',sans-serif;color:#35607a}
 .id small+small{margin-top:2.4%}
-.id h2{margin:0 0 1.5%;font:600 30px/1.04 'Newsreader',Georgia,serif;letter-spacing:-.012em;white-space:nowrap}
+.id h2{margin:.07em 0 1.3%;font:600 30px/1.04 'Newsreader',Georgia,serif;letter-spacing:-.012em;white-space:nowrap}
 .id ul{list-style:none;margin:0;padding:0}
 .id li{font:italic 400 calc(var(--lw)*.0415)/1.26 'Newsreader',Georgia,serif;color:#28242c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .id li b{font:500 .74em 'Archivo',sans-serif;font-style:normal;color:#35607a;margin-left:.55em}
@@ -153,7 +153,13 @@ CI=window.CINEASTES.split('\n').map(function(l){var p=l.split('|');return{n:p[0]
 var NEAR={weu:['bri','ceu','seu'],bri:['weu','nor'],nor:['ceu','bri'],ceu:['eeu','weu','bal'],seu:['weu','bal'],bal:['ceu','eeu','seu'],eeu:['ceu','bal'],nam:['sam','bri'],sam:['nam','seu'],eas:['sea'],sea:['eas','sas'],sas:['mea','sea'],mea:['mag','sas','eeu'],afw:['mag','afs'],mag:['afw','mea'],afs:['afw','mag'],oce:['sea','bri']};
 var RG=Object.keys(P);function drap(c,l){var i=RG.indexOf(c);return'<i class="dr" style="--dl:'+l+';--dx:'+i%12+';--dy:'+Math.floor(i/12)+'"></i>'}
 /* lettres sans accent, comme dans un vrai passeport : NOM<<PRENOM<<<< */
-function mrz(n){var L=36,z=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'O').replace(/ł/gi,'L').replace(/đ/gi,'D').replace(/ß/g,'SS').toUpperCase().replace(/[^A-Z]+/g,'<')},m=n.trim().split(/\s+/),nom=z(m.pop()),pre=z(m.join(' ')),r=function(t){return(t+'<'.repeat(L)).slice(0,L)},k=0;for(var i=0;i<n.length;i++)k=(k*31+n.charCodeAt(i))%1e9;return r('P<CIN'+nom+'<<'+pre)+'\n'+r(('0'.repeat(9)+k).slice(-9)+'<'+(k%10)+'CIN<'+('0'.repeat(7)+k*7%1e7).slice(-7)+'<<<')}
+function nomPrenom(n){var m=n.trim().split(/\s+/),i=n.indexOf(' et '),a,b;
+ if(/^(Bong|Park|Lee|Hong|Kim|Na|Yeon|Zhang|Chen|Jia|Bi|Wang|Lou|Wong|Hou|Tsai|Trần)$/.test(m[0]))return[m[0],m.slice(1).join(' ')];/* le nom d'abord */
+ if(i>0){a=n.slice(0,i).split(' ');b=n.slice(i+4).split(' ');return[a.slice(1).concat(b.slice(1)).join(' '),a[0]+' '+b[0]]}
+ for(i=1;i<m.length;i++)if(/^(van|von|de|del|du|di|da|el|ben)$/i.test(m[i]))break;
+ if(i>=m.length)i=Math.max(0,m.length-(/(González Iñárritu|Mendonça Filho|Diop Mambéty)$/.test(n)?2:1));
+ return[m.slice(i).join(' '),m.slice(0,i).join(' ')]}
+function mrz(n){var L=36,z=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/gi,'O').replace(/ł/gi,'L').replace(/đ/gi,'D').replace(/ß/g,'SS').toUpperCase().replace(/[^A-Z]+/g,'<')},m=nomPrenom(n),nom=z(m[0]),pre=z(m[1]),r=function(t){return(t+'<'.repeat(L)).slice(0,L)},k=0;for(var i=0;i<n.length;i++)k=(k*31+n.charCodeAt(i))%1e9;return r('P<CIN'+nom+'<<'+pre)+'\n'+r(('0'.repeat(9)+k).slice(-9)+'<'+(k%10)+'CIN<'+('0'.repeat(7)+k*7%1e7).slice(-7)+'<<<')}
 $('gsrc').textContent=CI.length+' cinéastes, des classiques aux habitués des festivals. Nationalités vérifiées sur Wikidata, double nationalité acceptée.';
 function rules(){$('grules').innerHTML=LV===1?'<div><b>10</b><span>cinéastes</span></div><div><b>4</b><span>drapeaux voisins</span></div><div><b>×2</b><span>en série de 3</span></div>':'<div><b>10</b><span>cinéastes</span></div><div><b>1000</b><span>points dans le bon pays</span></div><div><b>−</b><span>de points avec la distance</span></div>'}
 J.levels('glvls',function(l){LV=l;recs();rules()});rules();

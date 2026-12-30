@@ -35,7 +35,7 @@
 .co.g{left:14%}.co.d{left:86%}
 .co.ef:after,.co.eh:before{content:"";position:absolute;left:-4px;width:13px;height:15px;background:url(decors/intrus/bout.webp) center/contain no-repeat}
 .co.ef:after{top:calc(100% - 2px)}.co.eh:before{bottom:calc(100% - 2px);transform:scaleY(-1)}
-.bil{position:absolute;left:0;width:100%;padding:0;display:block;pointer-events:auto;text-align:center;color:#17110c;border-style:solid;border-width:0;border-image:url(decors/intrus/billet.webp) 110 58 69 fill;border-image-width:var(--bt) var(--bl) var(--bb);border-radius:calc(var(--w)*.09);box-shadow:0 12px 24px 2px rgba(34,0,2,.5);transform-origin:50% 6%}
+.bil{position:absolute;left:0;width:100%;padding:0;display:block;pointer-events:auto;text-align:center;color:#17110c;/* le papier dessous : sans lui, un filet apparaît à la jointure des morceaux */background:linear-gradient(#e4cdb3,#e4cdb3) 50% 50%/90% 97% no-repeat,linear-gradient(#e4cdb3,#e4cdb3) 50% 78%/97.2% 60% no-repeat;border-style:solid;border-width:0;border-image:url(decors/intrus/billet.webp) 110 58 69 fill;border-image-width:var(--bt) var(--bl) var(--bb);border-radius:calc(var(--w)*.09);box-shadow:0 12px 24px 2px rgba(34,0,2,.5);transform-origin:50% 6%}
 .bil small{position:absolute;left:0;right:0;top:0;height:var(--ha);display:grid;place-items:center;font:400 calc(var(--w)*.155)/1 'Anton',sans-serif;color:#a3161c;padding-top:3%}
 .bil .ti{position:absolute;left:9%;right:9%;top:var(--ha);bottom:var(--hb);display:grid;place-items:center;font:400 20px/1.06 'Anton',sans-serif}
 .bil:before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .15s;background:rgba(214,20,36,.34);mix-blend-mode:multiply}
