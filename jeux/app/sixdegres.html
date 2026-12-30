@@ -270,7 +270,7 @@ $('glist').addEventListener('click',function(e){if(e.target.id==='gmore'){G.show
 $('gback').onclick=function(){if(G.path.length<2||busy)return;G.path.pop();J.tick();render(true)};
 $('ghint').onclick=function(){if(busy)return;var p=G.path,c=cur(),nx=null;
  if(isFilm()){var best=99;FL[c][2].forEach(function(a){if(a===p[p.length-2]||G.dT[a]<0)return;if(G.dT[a]<best){best=G.dT[a];nx=a}})}
- else if(films()<MAX){var s=bfs(c,G.b);if(s)nx=s[1]}
+ else if(films()<MAX){/* parmi les films encore proposés : celui dont le casting s'approche le plus de l'arrivée */var m=99;G.items.forEach(function(it){FL[it.i][2].forEach(function(a){if(a!==c&&G.dT[a]>=0&&G.dT[a]<m){m=G.dT[a];nx=it.i}})})}
  if(nx==null){J.bad();return}
  G.hints++;J.tone(988,.14);G.hintId=nx;$('gq').value='';list();heat();
  var hb=$('glist').querySelector('.hint');if(hb){var L=$('glist');L.scrollTo({top:hb.offsetTop-L.offsetTop-(L.clientHeight-hb.offsetHeight)/2,behavior:DEC.calme?'auto':'smooth'})}};
