@@ -1,0 +1,28 @@
+/* Moteur ! : le style « affiche ». Des aplats à grain, une couleur par jeu, Instrument Serif pour les titres, Jost pour le reste. */
+@font-face{font-family:'Instrument Serif';src:url(cartes/polices/instrument.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Instrument Serif';src:url(cartes/polices/instrument-x.woff2) format('woff2');font-display:block;unicode-range:U+100-130,U+132-151,U+154-24F,U+1E80-1E85,U+1EF2-1EF9}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:block;unicode-range:U+100-130,U+132-151,U+154-24F,U+1E80-1E85,U+1EF2-1EF9}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-ext-500-normal.woff2) format('woff2');font-weight:500;font-display:block;unicode-range:U+100-130,U+132-151,U+154-24F,U+1E80-1E85,U+1EF2-1EF9}
+body.affiche{--creme:#fff1d8;--ombre:6,24,34;--dit:#c9e8df}
+/* le haut de l'écran : la croix, la progression, les points de la partie. Rien d'autre */
+body.affiche.pc-play .pcbar{background:none;pointer-events:none}
+body.affiche.pc-play .pcbk{background:none;pointer-events:auto;margin-left:-2px}
+body.affiche.pc-play .pcbk svg{stroke:var(--creme);stroke-width:1.9}
+body.affiche.pc-play .pct,body.affiche.pc-play .pcbo{visibility:hidden}
+body.affiche .dh{padding-top:0!important;text-shadow:none}
+body.affiche .dh .seg{left:52px;right:52px;top:-34px;gap:5px}
+body.affiche .dh .seg i{height:4px;border-radius:2px;background:rgba(255,241,216,.22)}
+body.affiche .dh .seg i.g{background:#a9e6c9}body.affiche .dh .seg i.h{background:#efb052}body.affiche .dh .seg i.b{background:#e2695b}body.affiche .dh .seg i.cur{background:var(--creme)}
+body.affiche .dh .sc{position:absolute;right:2px;top:-46px;height:28px;align-items:center}
+body.affiche .dh .sc b{font:500 18px/28px 'Jost',sans-serif;letter-spacing:0;color:var(--creme);min-width:0;font-variant-numeric:tabular-nums}
+body.affiche .dh .cmb{display:none}
+/* les textes */
+body.affiche p.dit{font:400 17.5px/1.3 'Jost',sans-serif;color:var(--dit);text-shadow:0 1px 10px rgba(var(--ombre),.7)}
+body.affiche .dsuite .auto{background:rgba(255,241,216,.18)}body.affiche .dsuite .auto i{background:var(--creme)}
+body.affiche .dsuite .skip{font:400 15px/1.2 'Jost',sans-serif;color:var(--dit);text-shadow:0 1px 8px rgba(var(--ombre),.7)}
+body.affiche .verdict{padding:0;border-radius:0;background:none;box-shadow:none;color:var(--creme);font:400 min(56px,14vw)/.98 'Instrument Serif',Georgia,serif;letter-spacing:-.014em;text-transform:none;text-align:center;text-shadow:0 2px 0 rgba(var(--ombre),.5),0 2px 30px rgba(var(--ombre),.75)}
+body.affiche .verdict.bad{color:#ffc3b0}
+body.affiche .verdict small{margin-top:.1em;font:400 clamp(15px,.33em,18px)/1.3 'Jost',sans-serif;letter-spacing:0;color:var(--creme);text-shadow:0 1px 12px rgba(var(--ombre),.8)}
+body.affiche .verdict.on{animation:verdit 1.9s cubic-bezier(.2,.8,.3,1) forwards}

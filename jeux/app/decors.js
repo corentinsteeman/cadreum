@@ -51,4 +51,5 @@ D.nb=function(n,o){return n.toLocaleString({en:'en-GB',es:'es-ES'}[W.PC_LANG]||'
 D.hasard=function(a,b){return a+Math.random()*(b-a)};
 /* des confettis aux couleurs du décor : or, crème et un peu de rouge */
 if(W.J&&d.body&&d.body.classList.contains('net'))W.J.CONF=['#ffd58c','#fff1d8','#d9a04a','#d8434b','#f6e3b8'];
+if(W.J&&d.body&&d.body.classList.contains('affiche'))W.J.CONF=['#e2695b','#fff1d2','#7fd0b8','#efb052','#e0919f'];
 })();
