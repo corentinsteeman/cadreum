@@ -137,7 +137,7 @@ var QP={
  frise:{t:'Termine une partie de La frise',n:1,f:function(e){return e.g==='frise'?1:0}},
  quiz:{t:'Fais 6/10 ou plus à Qui a filmé ça ?',n:1,f:function(e){return e.g==='quiz'&&e.r>=.6?1:0}},
  six:{t:'Relie un duo dans Correspondances',n:1,f:function(e){return e.g==='sixdegres'&&e.win?1:0}},
- pass:{t:'Tamponne 7 passeports sur 10',n:1,f:function(e){return e.g==='passeport'&&e.r>=.7?1:0}},
+ pass:{t:'Trouve 7 pays sur 10 à Passeport',n:1,f:function(e){return e.g==='passeport'&&e.r>=.7?1:0}},
  pm:{t:'Atteins 8 d’affilée à Plus ou moins',n:1,f:function(e){return e.g==='plusmoins'&&e.s>=8?1:0}},
  ab:{t:'Obtiens 15 étoiles ou plus dans À ras bord',n:1,f:function(e){return e.g==='arasbord'&&e.s>=15?1:0}},
  duel:{t:'Joue 2 parties de Duel',n:2,f:function(e){return e.g==='duel'?1:0}},

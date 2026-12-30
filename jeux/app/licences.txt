@@ -44,9 +44,6 @@ Copyright 2016 Google Inc. All Rights Reserved. : Noto Serif Myanmar
 
 Ultra : Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Licence Apache 2.0, copiée à la fin de ce fichier.
 
-Lettrages des jeux :
-B612 Mono : Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)
-
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
