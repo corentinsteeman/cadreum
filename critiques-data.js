@@ -1,5 +1,6 @@
 // Liste de toutes les critiques du site. Pour en ajouter une : une ligne de plus.
 const CRITIQUES = [
+    { titre: "Le Fils idéal", cineaste: "Hirokazu Kore-eda", sortie: "2027-01-06", accroche: "Un jouet haut de gamme", page: "critiques/le-fils-ideal.html", note: 1, pub: "2026-12-30", likes: 0 },
     { titre: "Les Nouvelles Mésaventures de Cliff Booth", cineaste: "David Fincher", sortie: "2026-12-23", accroche: "Tout se marchande", page: "critiques/cliff-booth.html", note: 4, pub: "2026-12-24", likes: 0 },
     { titre: "Gentle Monster", cineaste: "Marie Kreutzer", sortie: "2027-01-13", accroche: "L’horreur a son étage", page: "critiques/gentle-monster.html", note: 3.5, pub: "2026-12-23", likes: 2 },
     { titre: "Ray Gunn", cineaste: "Brad Bird", sortie: "2026-12-18", accroche: "Un original rétif", page: "critiques/ray-gunn.html", note: 4, pub: "2026-12-22", likes: 16 },
