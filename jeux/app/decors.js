@@ -37,6 +37,9 @@ D.sons={
  feu:function(){bruit({f:420,g:900,d:1.25,v:.12,ty:'lowpass',a:.2});for(var i=0;i<26;i++)bruit({f:1800+Math.random()*4200,d:.012+Math.random()*.02,v:.05+Math.random()*.16,q:2,t:Math.random()*1.15})},
  bravo:function(n,s){n=n||70;s=s||1.5;for(var i=0;i<n;i++){var t=Math.pow(Math.random(),1.3)*s;bruit({f:900+Math.random()*1700,d:.03+Math.random()*.03,v:.035*(1-t/s*.7),q:1.1,t:t})}},
  encre:function(){D.sons.boum(.6);bruit({f:900,g:500,d:.07,v:.2,q:.8});bruit({f:2600,d:.05,v:.05,t:.13})},
+ corde:function(n,v,t){var P=[147,175,196,220,262,294,349,392],f=P[Math.max(0,Math.min(n||0,7))];v=v||.26;note({f:f*1.012,g:f,d:.75,v:v,ty:'triangle',a:.003,t:t});note({f:f*2.01,d:.36,v:v*.42,a:.002,t:t});note({f:f*3.02,d:.16,v:v*.22,a:.002,t:t});bruit({f:1900,d:.022,v:v*.7,q:.9,t:t})},
+ papier:function(v,t){bruit({f:3400,g:1300,d:.075,v:v||.10,q:.7,a:.012,t:t});bruit({f:5600,d:.03,v:(v||.10)*.6,q:.9,t:(t||0)+.03})},
+ punaise:function(v,t){note({f:760,g:240,d:.035,v:(v||.14),t:t});bruit({f:2900,d:.018,v:(v||.14)*.9,q:.8,t:t})},
  grince:function(v,t){note({f:340,g:460,d:.16,v:v||.03,ty:'sawtooth',t:t});note({f:470,g:330,d:.2,v:v||.03,ty:'sawtooth',t:(t||0)+.17})}
 };
 D.vibre=function(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};

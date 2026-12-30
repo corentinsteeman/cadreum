@@ -50,15 +50,18 @@ function tiles(x,o,top,bot,ac){var st=(o.stats||[]).slice(0,3),n=st.length,G0=(o
   var gx=(W-gw)/2;x.textAlign='center';x.fillStyle='#666';x.font='700 19px Archivo, sans-serif';x.fillText('TA PARTIE, MANCHE PAR MANCHE',W/2,top);
   G.forEach(function(v,q){rr(x,gx+q*(gs+gg),top+24,gs,gs,gs/5);x.fillStyle=GC[v]||'#444';x.fill()})}}
 
-/* Six degrés : le chemin d'un acteur à l'autre */
-function chain(x,ch,top,bot,ac){var n=ch.length,step=Math.min(64,(bot-top)/Math.max(1,n-1)),y0=top+Math.max(0,((bot-top)-step*(n-1))/2)-10,fsA=step<50?30:36,fsF=step<50?24:28;
- x.save();x.strokeStyle='#2c2c31';x.lineWidth=4;x.setLineDash([2,10]);x.lineCap='round';x.beginPath();x.moveTo(112,y0);x.lineTo(112,y0+step*(n-1));x.stroke();x.restore();
+/* Le fil rouge : de punaise en punaise, d'un acteur à l'autre */
+function chain(x,ch,top,bot,ac){var n=ch.length,step=Math.min(66,(bot-top)/Math.max(1,n-1)),y0=top+Math.max(0,((bot-top)-step*(n-1))/2)-10,fsA=step<50?30:38,fsF=step<50?24:29,P=[],k,t,X=112;
+ for(k=0;k<=(n-1)*20;k++){t=k/20;P.push([X+Math.sin(t*Math.PI/2)*(step<50?6:10),y0+t*step])}
+ function fil(){x.beginPath();P.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()}
+ x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='#6e080d';x.lineWidth=12;fil();x.strokeStyle='#cb1c24';x.lineWidth=8;fil();x.strokeStyle='rgba(255,160,150,.75)';x.lineWidth=2;x.beginPath();
+ for(k=4;k<(n-1)*step;k+=7){t=k/step;var q=X+Math.sin(t*Math.PI/2)*(step<50?6:10);x.moveTo(q-3.4,y0+k+2.6);x.lineTo(q+3.4,y0+k-2.6)}x.stroke();x.restore();
  ch.forEach(function(it,i){var y=y0+i*step;x.textAlign='left';
-  if(it.a!=null){var end=i===0||i===n-1;x.beginPath();x.arc(112,y,end?24:17,0,7);x.fillStyle=i===0?'#c8ff2e':i===n-1?'#2b4bff':'#fff';x.fill();
-   x.fillStyle='#fff';x.font='400 '+fsA+'px Anton, Impact, sans-serif';x.fillText(fit(x,it.a.toUpperCase(),W-260),160,y+fsA*.36)}
-  else if(it.q){x.fillStyle='#55555c';x.font='italic 400 '+fsF+'px Newsreader, Georgia, serif';x.fillText(it.q,160,y+fsF*.33)}
-  else{rr(x,98,y-13,28,26,5);x.fillStyle='#ffd23f';x.fill();x.fillStyle=ac;x.font='italic 500 '+fsF+'px Newsreader, Georgia, serif';var t=fit(x,it.f,W-330);x.fillText(t,160,y+fsF*.33);
-   if(it.y){var tw=x.measureText(t).width;x.fillStyle='#77777e';x.font='700 '+(fsF-6)+'px Archivo, sans-serif';x.fillText(String(it.y),172+tw,y+fsF*.3)}}})}
+  if(it.a!=null){var end=i===0||i===n-1,r=end?23:17,g=x.createRadialGradient(X-r*.35,y-r*.4,r*.1,X,y,r);g.addColorStop(0,'#ffc4bd');g.addColorStop(.28,'#f0444b');g.addColorStop(1,'#8a0d14');x.beginPath();x.arc(X,y,r,0,7);x.fillStyle=g;x.fill();
+   x.fillStyle=i===n-1?ac:'#fff';x.font='400 '+fsA+'px Anton, Impact, sans-serif';x.fillText(fit(x,it.a.toUpperCase(),W-260),172,y+fsA*.36)}
+  else if(it.q){x.fillStyle='#77777e';x.font='italic 400 '+fsF+'px Newsreader, Georgia, serif';x.fillText(it.q,172,y+fsF*.33)}
+  else{x.save();x.translate(X+(step<50?2:4),y);x.rotate((i%4===1?-1:1)*.05);x.fillStyle='#e6dcc4';x.fillRect(-37,-15,74,30);x.fillStyle='#9a141b';x.textAlign='center';x.font='700 22px "Courier Prime", monospace';x.fillText(String(it.y||''),0,7);x.restore();
+   x.fillStyle='#efe6d2';x.font='italic 500 '+fsF+'px Newsreader, Georgia, serif';x.fillText(fit(x,it.f,W-250),172,y+fsF*.33)}})}
 
 /* Passeport : une ligne par cinéaste */
 function rows(x,R,top,bot,ac){R=R.slice(0,10);var step=Math.min(46,(bot-top)/R.length);

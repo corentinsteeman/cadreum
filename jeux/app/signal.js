@@ -5,7 +5,7 @@
 var d=document,W=window;if(W.PC_SIGNAL)return;
 var SRC=(d.currentScript&&d.currentScript.src)||'';var BASE=SRC.replace(/[^\/]*$/,'');
 var FBC={apiKey:"AIzaSyAe121eIcsEOK50fzHnxGLI53sN_kIVzKo",authDomain:"cadreum.firebaseapp.com",databaseURL:"https://cadreum-default-rtdb.europe-west1.firebasedatabase.app",projectId:"cadreum",appId:"1:940514833641:web:0e1cfdd30a5bd79c0eac78"};
-var GN={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',arasbord:'À ras bord',sixdegres:'Six degrés',passeport:'Passeport',hub:'Moteur !',cartes:'Cartes',site:'Page Jeu'};
+var GN={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',arasbord:'À ras bord',sixdegres:'Le fil rouge',passeport:'Passeport',hub:'Moteur !',cartes:'Cartes',site:'Page Jeu'};
 var C=W.Capacitor,NATIVE=!!(C&&C.isNativePlatform&&C.isNativePlatform());
 var PAGE=(d.body&&d.body.dataset.pc)||'site';
 var KQ='pc-sig-q-'+PAGE,KP='pc-sig-wait';

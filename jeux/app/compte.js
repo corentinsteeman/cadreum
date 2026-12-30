@@ -321,7 +321,7 @@ function friends(el){style();style4();if(!d.getElementById('am-css')){var s=d.cr
     if(W.PC&&PC.ask)PC.ask(row.classList.contains('wait')?'Annuler l’invitation ?':'Retirer '+nm+' ?','Vous ne verrez plus la progression l’un de l’autre.','Retirer','Annuler',go);else go(confirm('Retirer ?'))}})}}
 
 /* ---- défis : « Bats mon score » ---- */
-var GN={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',arasbord:'À ras bord',sixdegres:'Six degrés',passeport:'Passeport'};
+var GN={frise:'La frise',quiz:'Qui a filmé ça ?',intrus:'L’intrus',auteur:'La frise d’un auteur',duel:'Duel',plusmoins:'Plus ou moins',arasbord:'À ras bord',sixdegres:'Le fil rouge',passeport:'Passeport'};
 var DP=W.PC_LANG&&W.PC_LANG!=='fr'?': ':' : ';
 function page(){return (location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')}
 function nid(){return Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36)}
