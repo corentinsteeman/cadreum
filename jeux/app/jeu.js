@@ -29,8 +29,10 @@ J.trophy=function(r){var lvl=r>=1?0:r>=.8?1:r>=.6?2:3,col=['#ffd23f','#c8ff2e','
  +'<g fill="'+col+'"><path d="M48 24h54v20c0 18-12 30-27 30S48 62 48 44z"/><path d="M48 30H34c0 16 8 24 18 24M102 30h14c0 16-8 24-18 24" fill="none" stroke="'+col+'" stroke-width="6"/><rect x="69" y="72" width="12" height="18"/><rect x="54" y="90" width="42" height="10" rx="3"/><rect x="48" y="102" width="54" height="12" rx="3"/></g><text x="75" y="56" text-anchor="middle" font-family="Anton,sans-serif" font-size="26" fill="#0a0a0a">'+(lvl+1)+'</text>'
  +'<g fill="#fff"><path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M124 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>'};
 /* écran de fin commun */
-J.LVN={1:'Novice',2:'Intermédiaire',3:'Cinéphile'};J.lx=function(x,l){return Math.round(x*({1:.8,2:1,3:1.3}[l]||1))};
-J.end=function(o){window.PC_LAST={r:o.ratio||0,s:+o.score||0,win:(o.ratio||0)>0};window.PC_RES={score:+o.score||0,big:String(o.big),rank:o.rank,mode:o.mode};$('gplay').hidden=true;var e=$('gend');e.hidden=false;e.setAttribute('data-xp',String(o.xp||10));window.scrollTo(0,0);
+J.LVN={1:'Novice',2:'Intermédiaire',3:'Cinéphile'};
+/* la note qui fait les points (PC.bareme, dans app.js) : ce que le hasard donne déjà ne compte pas */
+J.note=function(x,hasard,max){return Math.max(0,Math.min(1,(x-hasard)/(max-hasard)))};
+J.end=function(o){window.PC_LAST={r:o.ratio||0,s:+o.score||0,win:(o.ratio||0)>0,note:o.note||0,lv:o.lv};window.PC_RES={score:+o.score||0,big:String(o.big),rank:o.rank,mode:o.mode};$('gplay').hidden=true;var e=$('gend');e.hidden=false;window.scrollTo(0,0);
  $('trophy').innerHTML=J.trophy(o.ratio);$('gmode').textContent=o.mode;$('grank').textContent=o.rank;$('gfin').textContent=o.big;
  var g=$('ggrid');g.style.setProperty('--n',o.grid.length);g.innerHTML=o.grid.map(function(x,i){return '<i class="'+x+'" style="animation-delay:'+(300+i*60)+'ms"></i>'}).join('');
  o.stats.forEach(function(s,i){$('st'+i).textContent=s[0];$('sl'+i).textContent=s[1]});

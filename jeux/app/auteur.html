@@ -146,7 +146,7 @@ function tombe(b,de,fin,ms){var p=b.but||b.p,k=order.indexOf(b.i);b.e.classList.
   B.forEach(function(x){var q=order.indexOf(x.i);if(q>=0&&q<k)x.e.animate([{transform:tr(x.p)},{transform:tr({x:x.p.x,y:x.p.y+2.6*(q+1)/(k+1),r:x.p.r})+' scale(1.004,.975)',offset:.35},{transform:tr(x.p)}],{duration:190})});fin&&fin()}}
 function tap(i,de){if(locked)return;var b=B[i],p=order.indexOf(i);de=de||{x:b.p.x,y:b.p.y,r:b.p.r};
  if(p>=0){order.splice(p,1);J.tick();b.e.classList.add('main');range();setTimeout(function(){b.e.classList.remove('main')},380);DEC.sons.vole(.07);if(p<order.length)DEC.sons.tole(.07,.2,360);hint();return}
- order.push(i);J.tick();if(order.length===NF)locked=true;range(b);hint();tombe(b,de,function(){if(order.length===NF)setTimeout(check,380)})}
+ order.push(i);J.tick();if(order.length===NF)locked=true;range(b);hint();var d=order.length===NF;tombe(b,de,function(){if(d)setTimeout(check,380)})}/* seule la dernière boîte fait vérifier : deux boîtes lâchées coup sur coup comptaient la manche deux fois */
 /* ——— on vérifie de bas en haut : chaque année juste sonne, la première fausse fait tout tomber ——— */
 function check(){var right=films.map(function(f,i){return i}).sort(function(a,b){return films[a][0]-films[b][0]}),ok=0,faux=-1;
  order.forEach(function(i,k){B[i].e.disabled=true;if(right[k]===i)ok++;else if(faux<0)faux=k});
@@ -180,7 +180,7 @@ function ecroule(j,right,choc,fin){var bouge=order.slice(j).map(function(i){retu
 window.addEventListener('resize',function(){if($('gplay').hidden||!B.length)return;mesure();nom();range(null,true);B.forEach(peins)});
 $('skip').onclick=J.next;$('gplay').addEventListener('click',function(e){if(locked&&$('auto').classList.contains('on')&&e.target.id!=='skip')J.next()});
 function end(){var r=placedOk/(R*NF),R2=J.rank(r);
- J.end({ratio:r,mode:'La frise d’un auteur · '+LVN[NF],rank:R2,big:perf+'/'+R,grid:grid,key:'pc-auteur-'+NF,score:sc,save:{p:perf},xp:J.lx(10+placedOk*2,NF-3),
+ J.end({ratio:r,mode:'La frise d’un auteur · '+LVN[NF],rank:R2,big:perf+'/'+R,grid:grid,key:'pc-auteur-'+NF,score:sc,save:{p:perf},note:J.note(placedOk,R,R*NF),lv:NF-3,
   stats:[[sc,'Score'],[placedOk+'/'+(R*NF),'Films bien placés'],[perf,'Frises parfaites']],recTxt:function(b){return b.sc+' pts'},share:'La frise d’un auteur · '+LVN[NF]+' · '+perf+'/'+R+' frises parfaites · '+R2});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};

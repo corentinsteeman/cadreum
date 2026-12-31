@@ -147,7 +147,7 @@ $('btns').addEventListener('click',function(ev){var b=ev.target.closest('button'
    setTimeout(descend,820)}
   else{grid.push('b');e.el.classList.add('ko');J.bad();var t=performance.now();e.P.forEach(function(p){p.a=t+DEC.hasard(0,260);p.v=DEC.hasard(-.62,.62)});if(!DEC.calme)anime(e);J.stamp(J.pick(J.BAD),B.n>A.n?'Il en a fait plus':'Il en a fait moins',false);setTimeout(end,1900)}},d+60)});
 function end(){var R=score>=25?'Palme d’or':score>=18?'Grand Prix':score>=12?'Sélection officielle':score>=8?'Un certain regard':score>=4?'Séance de minuit':'Sortie avant le générique';
- J.end({ratio:Math.min(1,score/25),mode:'Plus ou moins · '+J.LVN[LV]+(FR?' · Cinéma français':''),rank:R,big:String(score),grid:grid.slice(-20),key:KEY(),score:score,xp:J.lx(5+score*3,LV),
+ J.end({ratio:Math.min(1,score/25),mode:'Plus ou moins · '+J.LVN[LV]+(FR?' · Cinéma français':''),rank:R,big:String(score),grid:grid.slice(-20),key:KEY(),score:score,note:J.note(score,2,18),lv:LV,
   stats:[[score,'Bonnes réponses'],[score+1,'Films comparés'],[(J.get(KEY())||{sc:score}).sc,'Record']],recTxt:function(b){return b.sc+' bonnes réponses d’affilée'},
   share:'Plus ou moins · '+(J.LVN[LV]+(FR?' · Cinéma français':''))+' · '+score+' bonnes réponses d’affilée · '+R});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;

@@ -33,10 +33,23 @@ var COL={
 W.PCCol=COL;
 
 /* ---- ce qui voyage d'un appareil à l'autre ---- */
-var SKIP=/^(pc-par-|pc-amis-tab|pc-lang|pc-bat-|pc-upd|pc-gc|pc-push|pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
+var SKIP=/^(pc-par-|pc-amis-tab|pc-lang|pc-bat-|pc-upd|pc-gc|pc-push|pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|pc-dev|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
 function mine(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(/^pc-/.test(k)||/^cadreum-frise/.test(k))&&!SKIP.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
 function num(v){return v!=null&&v!==''&&isFinite(v)?+v:null}
 function obj(v){try{var o=JSON.parse(v);return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
+/* les compteurs qui s'additionnent. Chaque appareil tient le sien dans « pc-cpt » ({appareil:{compteur:n}}, « 0 » pour tout ce qui date d'avant),
+   le total est leur somme : deux appareils qui jouent ou achètent sans réseau ne s'effacent plus, et refaire l'échange ne compte rien deux fois */
+var CPT=/^pc-(xp|rev|dep|games|allq|cadu?-\w+|packs-\w+|tir-\w+)$/;
+function somme(L,k){var s=0,q;for(q in L)s+=+L[q][k]||0;return s}
+function carnet(o,moi){var L=obj(o['pc-cpt']),q=L&&moi||'0',k,x;L=L||{};for(k in o)if(CPT.test(k)&&(x=(num(o[k])||0)-somme(L,k))>0){L[q]=L[q]||{};L[q][k]=(+L[q][k]||0)+x}return L}
+function additionne(m,a,b){var moi=ls('pc-dev'),A=carnet(a,moi),B=carnet(b,null),T={},q,k,x;
+ [A,B].forEach(function(L){for(q in L){T[q]=T[q]||{};for(k in L[q])T[q][k]=Math.max(+T[q][k]||0,+L[q][k]||0)}});
+ if(!moi)ls('pc-dev',moi=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3));
+ /* les deux ont dépensé les mêmes points : on efface la dette, sinon les prochaines parties ne rapporteraient rien */
+ x=somme(T,'pc-dep')-somme(T,'pc-xp')-somme(T,'pc-rev')-(W.PC&&PC.PAR||1500)*(m['pc-parrain']?m['pc-parrain'].split('.').length:0);
+ if(x>0){T[moi]=T[moi]||{};T[moi]['pc-rev']=(+T[moi]['pc-rev']||0)+x}
+ for(q in T)for(k in T[q])m[k]=String(somme(T,k));
+ m['pc-cpt']=JSON.stringify(T);return m}
 function merge(a,b){if(!b)return a;
  var W1=(num(b['pc-xp'])||0)>(num(a['pc-xp'])||0)?b:a,O=W1===a?b:a,m={},k;
  for(k in O)m[k]=O[k];for(k in W1)m[k]=W1[k];
@@ -44,7 +57,7 @@ function merge(a,b){if(!b)return a;
   if(k==='pc-cartes'){m[k]=COL.merge(a[k],b[k]);continue}if(k==='pc-parrain'){m[k]=(a[k]+'.'+b[k]).split('.').filter(function(x,i,l){return x&&l.indexOf(x)===i}).join('.');continue}if(k==='pc-cartes-jour'){m[k]=a[k]>b[k]?a[k]:b[k];continue}
   var na=num(a[k]),nb=num(b[k]);if(na!==null&&nb!==null){m[k]=String(Math.max(na,nb));continue}
   var oa=obj(a[k]),ob=obj(b[k]);if(oa&&ob&&num(oa.sc)!==null&&num(ob.sc)!==null)m[k]=(+ob.sc>+oa.sc)?b[k]:a[k]}
- return m}
+ return additionne(m,a,b)}
 function apply(m,loc){var ch=false;for(var k in m)if(loc[k]!==m[k]){ls(k,m[k]);ch=true}return ch}
 
 var busy=null;

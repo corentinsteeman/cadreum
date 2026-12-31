@@ -1878,9 +1878,9 @@ $('fgo').addEventListener('click',function(){$('fturn').classList.remove('on');d
 function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=['#c8ff2e','#0000ff','#fff','#ff4d5e','#9ab3ff','#ffd23e'];for(var i=0;i<60;i++){var d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(function(n){return function(){n.remove()}}(d),3800)}}
 function finish(){
  clearT();closeTT();$('fplay').hidden=true;pel(false);$('fturn').classList.remove('on');$('fend').hidden=false;
- window.PC_LAST={r:.5,s:0,win:false};
+ /* à plusieurs sur le même téléphone : 30 points au plus, selon les films bien placés */var bons=G.filter(function(x){return x!=='r'}).length;window.PC_LAST={r:.5,s:0,win:false,lv:2,note:.5*Math.min(1,bons/8)*Math.max(0,Math.min(1,(bons/Math.max(1,G.length)-.35)/.4))};
  if(mode==='solo'){
-  var n=P[0].line.length,err=LIVES-lives,won=n>=GOAL,r;window.PC_LAST={r:Math.min(1,n/GOAL),s:n,win:won};
+  var n=P[0].line.length,err=LIVES-lives,won=n>=GOAL,r;window.PC_LAST={r:Math.min(1,n/GOAL),s:n,win:won,lv:dk==='cinephile'||(MD&&mdef.hard)?3:2,note:won?1-err*.1:Math.max(0,n-2)/8*.65};
   if(won)r=err===0?['Palme d’or','Dix films, zéro faute. Rien ne t’échappe.']:err===1?['Tête d’affiche','Frise complète avec une seule erreur.']:['Premier rôle','Frise complète, sur le fil.'];
   else r=n<=3?['Figurant','Tout le monde commence quelque part.']:n<=6?['Second rôle','La frise prend forme.']:['Presque&nbsp;!','Il ne manquait pas grand-chose.'];
   var score=P[0].score||0,pk=rkey()+'-pts',best=parseInt(store(pk)||'0',10),rec=score>best&&!daily;if(rec)store(pk,String(score));window.PC_RES=daily?null:{score:score,big:n+'/'+GOAL,rank:r[0].replace('&nbsp;',' '),mode:(MD?'Défi du mois · ':'')+DN[dk]};

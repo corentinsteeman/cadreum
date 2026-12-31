@@ -436,7 +436,7 @@ var rt=0;function refait(){clearTimeout(rt);rt=setTimeout(function(){if($('gplay
 addEventListener('resize',refait);if(window.ResizeObserver)new ResizeObserver(refait).observe(stall);
 function fin(){run++;var ravis=notes.filter(function(s){return s>=4}).length,deb=notes.filter(function(s){return !s}).length,ra=Math.min(1,score/(LV===3?21:23)),R=J.rank(ra),md='À ras bord · '+J.LVN[LV]+(FR?' · Cinéma français':'');
  $('livre').innerHTML=carnet.map(function(c){return '<div><i class="'+(c.s>=4?'happy':c.s===3?'ok':c.s?'meh':'choc')+'">'+clientSVG(c.c)+'</i><p><b>'+c.c.nom+'</b><span>'+c.q+'</span></p><u>'+c.s+ET+'</u></div>'}).join('');
- J.end({ratio:ra,mode:md,rank:R,big:score+'/25',grid:notes.map(function(s){return s>=4?'g':s?'h':'b'}),key:KEY(),score:score,xp:J.lx(10+score*2,LV),
+ J.end({ratio:ra,mode:md,rank:R,big:score+'/25',grid:notes.map(function(s){return s>=4?'g':s?'h':'b'}),key:KEY(),score:score,note:J.note(score,11,25),lv:LV,
   stats:[[ravis+'/'+N,pl(ravis)?'Clients ravis':'Client ravi'],[meilleur?Math.floor(meilleur*100)+PCT:'–','Meilleur seau'],[deb,pl(deb)?'Débordements':'Débordement']],
   recTxt:function(b){return b.sc+'/25'},share:md+' · '+score+'/25 · '+R});recs()}
 $('gstart').onclick=function(){J.tick();depart()};$('gagain').onclick=depart;

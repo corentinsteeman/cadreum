@@ -362,7 +362,7 @@ function end(){var r,R,big,st;etat='';
  if(LV===1){r=G.ok/N;R=J.rank(r);big=G.ok+'/10';st=[[G.ok,'Bons pays'],[G.best,'Meilleure série'],[G.sc,'Score']]}
  else{r=G.sc/(N*1000);R=r>=.9?'Palme d’or':r>=.75?'Grand Prix':r>=.6?'Sélection officielle':r>=.45?'Un certain regard':r>=.25?'Séance de minuit':'Sortie avant le générique';big=DEC.nb(G.sc)+' pts';st=[[G.pts.filter(function(x){return x===1000}).length,'Pays exacts'],[Math.max.apply(null,G.pts),'Meilleur coup'],[G.best,'Meilleure série']]}
  var mode='Passeport · '+J.LVN[NV]+' · '+(LV===1?'4 drapeaux':'Carte du monde'),score=LV===1?G.ok:G.sc;
- J.end({ratio:r,mode:mode,rank:R,big:big,grid:G.grid,key:PK(),score:score,xp:J.lx(LV===1?5+G.ok*3:5+Math.round(G.sc/250),NV),stats:st,
+ J.end({ratio:r,mode:mode,rank:R,big:big,grid:G.grid,key:PK(),score:score,note:LV===1?J.note(G.ok,3,N):J.note(G.sc,3000,N*1000),lv:NV,stats:st,
   recTxt:function(b){return LV===1?b.sc+'/10':DEC.nb(b.sc)+' pts'},share:mode+' · '+big+' · '+R,
   shot:{rows:G.rows,sub:LV===1?G.ok+' cinéastes sur 10 rendus à leur pays.':'Dix cinéastes placés sur la carte du monde.'}});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;

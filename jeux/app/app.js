@@ -24,7 +24,7 @@ d.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.targe
 
 /* ---------- sauvegarde : copie de la progression dans le stockage natif d'Android ---------- */
 var MK='plein-cadre-ok',SK='pc-save',LSP=Storage.prototype,saveT=0;
-function snap(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k!==MK)o[k]=localStorage.getItem(k)}}catch(e){}return o}
+function snap(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k!==MK&&k!=='pc-dev')o[k]=localStorage.getItem(k)}}catch(e){}return o}
 function saveNow(){clearTimeout(saveT);saveT=0;if(!(NATIVE&&P.Preferences))return;
   try{P.Preferences.set({key:SK,value:JSON.stringify({v:1,t:Date.now(),d:snap()})}).catch(function(){})}catch(e){}}
 function soon(){if(!saveT)saveT=setTimeout(saveNow,700)}
@@ -153,8 +153,13 @@ function jFree(ds){var w=wk(ds);return !jk().u.some(function(x){return wk(x)===w
 PC.joker=function(){var w=wk(day()),u=jk().u.filter(function(x){return wk(x)===w});return{free:!u.length,used:u[0]||null}};
 PC.run=function(){var R=J('pc-run')||{s:0,best:0,last:''};if(R.last!==day()&&R.last!==day(1)){if(R.last===day(2)&&R.s>0&&jFree(day(1)))R.saved=day(1);else R.s=0}return R};
 PC.byGame=function(){return J('pc-xpg')||{}};PC.plays=function(){return J('pc-gpl')||{}};PC.hist=function(){return J('pc-hist')||{}};PC.day=day;
-/* ev = {g: jeu, x: XP de base, r: réussite 0-1, s: score, win} */
-function award(ev){var D=today(),lines=[],base=Math.max(5,Math.round(ev.x||10)),tot=base,first=!D.games[ev.g];
+/* le barème, le même pour tous les jeux. Chaque jeu rend une note de 0 à 1 : 0 = ce que donne le hasard, .5 = une partie moyenne, 1 = un sans-faute.
+   60 points pour un sans-faute, × .8 en novice, × 1.3 en cinéphile ; 5 au moins si la partie a duré 20 secondes ; rien si elle est perdue tout de suite */
+PC.bareme=function(note,lv,duree){var x=Math.round(60*Math.max(0,Math.min(1,note||0))*({1:.8,2:1,3:1.3}[lv]||1));return duree>=20?Math.max(5,x):x};
+/* ev = {g: jeu, x: points de base (PC.bareme), r: réussite 0-1, s: score, win} */
+function award(ev){var D=today(),lines=[],base=Math.max(0,Math.round(ev.x||0)),tot=base,first=!D.games[ev.g];
+ /* perdue tout de suite : ni points, ni bonus, ni défi du jour */
+ if(!base){var x0=+ls('pc-xp')||0;show(0,[[0,'Joue un peu plus longtemps pour en gagner']],x0,x0,[]);return}
  lines.push([base,GAMES[ev.g]||'Partie']);
  var R=J('pc-run')||{s:0,best:0,last:''},d0=day();
  if(D.n===0){if(R.last===day(1))R.s++;else if(R.last===day(2)&&R.s>0&&jFree(day(1))){var JK=jk();JK.u=JK.u.concat(day(1)).slice(-30);ls('pc-joker',JSON.stringify(JK));R.s++;lines.push([0,'Joker : ta série est sauvée'])}else if(R.last!==d0)R.s=1;R.last=d0;R.best=Math.max(R.best||0,R.s);ls('pc-run',JSON.stringify(R));tot+=20;lines.push([20,'Première partie du jour'])}
@@ -176,7 +181,7 @@ function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),o=PC.packs(),n=o.
  var k=o.jour?'seance':o.cad||o.max,go=k?(o.jour?'Ouvrir ma Séance offerte':({seance:'Ouvrir une Séance',avant:'Ouvrir une Avant-première',tapis:'Ouvrir un Tapis rouge'})[k]):'';
  [].forEach.call(d.querySelectorAll('.pc-pts'),function(x){x.remove()});
  var t=d.createElement('section');t.className='pc-pts';
- t.innerHTML='<div class="pp-h"><span class="pp-c">'+PC.piece(38)+'</span><b>+'+tot+' points</b></div><ul>'+lines.map(function(l,i){return '<li style="animation-delay:'+(1000+i*160)+'ms"><span>'+l[1]+'</span><em>'+(l[0]?'+'+l[0]:'')+'</em></li>'}).join('')+'</ul>'
+ t.innerHTML='<div class="pp-h"><span class="pp-c">'+PC.piece(38)+'</span><b>'+(tot?'+'+tot+' points':'0 point')+'</b></div><ul>'+lines.map(function(l,i){return '<li style="animation-delay:'+(1000+i*160)+'ms"><span>'+l[1]+'</span><em>'+(l[0]?'+'+l[0]:'')+'</em></li>'}).join('')+'</ul>'
   +'<p class="pp-t">'+PC.phrase(o)+'</p>'+PC.piste(n0,n,o)+(go?'<button type="button" class="pp-go">'+go+(!o.jour&&!o.cad?'<span>'+PK[k].prix+PC.piece(20)+'</span>':'')+'</button>':'');
  var F=PAGE==='frise'?$(vis('fonend')?'fonend':'fend'):$('gend'),av=F&&(F.querySelector('#fsum')||F.querySelector('.lk'));
  if(av&&av.parentNode)av.parentNode.insertBefore(t,av);else(F||B).appendChild(t);
@@ -185,7 +190,7 @@ function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),o=PC.packs(),n=o.
  /* la carte de gains passe entière à l'écran, une fois le résultat vu */
  var montre=function(){var q=t.getBoundingClientRect(),bas=q.bottom-innerHeight+14;if(bas>4&&F&&!F.hidden)window.scrollTo({top:window.scrollY+Math.min(bas,q.top-70),behavior:calme?'auto':'smooth'})};
  if(calme){if(bo)bo.textContent=nb(n);arrive();montre()}
- else setTimeout(montre,900),setTimeout(function(){vole(t.querySelector('.pp-c'),d.querySelector('.pcbo svg'));compte(bo,n0,n,700);arrive()},1500+lines.length*160);
+ else setTimeout(montre,900),setTimeout(function(){if(tot)vole(t.querySelector('.pp-c'),d.querySelector('.pcbo svg'));compte(bo,n0,n,700);arrive()},1500+lines.length*160);
  if(done.length)setTimeout(function(){tap('MEDIUM')},700);
  if(L>L0)setTimeout(function(){lvUp(L,title(L)!==title(L0))},calme?300:3300)}
 /* quelques pièces s'envolent vers la cagnotte */
@@ -216,7 +221,7 @@ PC.piece=function(s){var t='';for(var i=0;i<5;i++){var a=(-90+72*i)*Math.PI/180;
 var PK={seance:{prix:100,un:'une Séance',x:15,l:52},avant:{prix:175,un:'une Avant-première',x:50,l:59},tapis:{prix:300,un:'un Tapis rouge',x:85,l:68}},PKS=['seance','avant','tapis'];
 PC.PK=PK;
 /* où en est le joueur : packs offerts, packs à sa portée, prochain pack à atteindre */
-PC.packs=function(){var n=PC.pts(),o={n:n,jour:ls('pc-cartes-jour')!==day(),cad:null,max:null,suiv:null};
+PC.packs=function(){var n=PC.pts(),o={n:n,jour:(ls('pc-cartes-jour')||'')<day(),cad:null,max:null,suiv:null};
  PKS.forEach(function(k){if((+ls('pc-cad-'+k)||0)>(+ls('pc-cadu-'+k)||0))o.cad=k;if(n>=PK[k].prix)o.max=k;else if(!o.suiv)o.suiv=k});return o};
 PC.phrase=function(o){var m=o.suiv&&PK[o.suiv].prix-o.n;
  return o.jour?'Ta Séance du jour est offerte':o.cad?({seance:'Une Séance gagnée t’attend',avant:'Une Avant-première gagnée t’attend',tapis:'Un Tapis rouge gagné t’attend'})[o.cad]
@@ -251,15 +256,14 @@ if(JEU){
   /* un titre long rétrécit pour tenir à côté de la cagnotte */
   var cale=function(){var h=bar.querySelector('.pct'),f=26;h.style.setProperty('--ft',f+'px');while(f>15&&h.scrollWidth>h.clientWidth+1)h.style.setProperty('--ft',--f+'px')};
   requestAnimationFrame(cale);window.addEventListener('resize',cale);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(cale);window.addEventListener('load',cale);
-  var played=false,rewarded=false;
+  var played=false,rewarded=false,enCours=false,t0=0;
   var watch=function(){var play=PAGE==='frise'?(vis('fplay')||(vis('fon')&&!vis('fonend'))):vis('gplay');
     B.classList.toggle('pc-play',play);B.classList.toggle('pc-onl',PAGE==='frise'&&vis('fon'));
     var end=PAGE==='frise'?(vis('fend')||vis('fonend')):vis('gend');B.classList.toggle('pc-end',end);
+    if(play&&!enCours)t0=Date.now();enCours=play;
     if(play){played=true;rewarded=false;window.PC_LAST=null}
     if(end&&played&&!rewarded){rewarded=true;played=false;var L=window.PC_LAST||{},ev={g:PAGE,r:L.r!=null?L.r:.5,s:L.s||0,win:!!L.win};
-      if(PAGE==='frise'){var p=parseInt(($('fpts')||{}).textContent||'0',10)||0;ev.x=vis('fonend')?30:Math.min(80,15+Math.round(p/40))*({1:.8,2:1,3:1.3}[L.lv]||1)}
-      else if(PAGE==='quiz'){var g=parseInt((($('gfin')||{}).textContent||'0').split('/')[0],10)||0;ev.x=(10+g*5)*({1:.8,2:1,3:1.3}[L.lv]||1);ev.r=g/10;ev.s=g;ev.win=g>=5}
-      else ev.x=+($('gend').getAttribute('data-xp')||10);
+      ev.x=PC.bareme(PAGE==='frise'&&vis('fonend')?.5:L.note,L.lv,(Date.now()-t0)/1000);
       award(ev);if(PAGE==='frise'&&PC.notif)setTimeout(function(){PC.notif.plan()},800)}};
   new MutationObserver(watch).observe(B,{attributes:true,subtree:true,attributeFilter:['hidden','class']});
   watch();
