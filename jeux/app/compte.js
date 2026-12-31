@@ -46,7 +46,7 @@ function additionne(m,a,b){var moi=ls('pc-dev'),A=carnet(a,moi),B=carnet(b,null)
  [A,B].forEach(function(L){for(q in L){T[q]=T[q]||{};for(k in L[q])T[q][k]=Math.max(+T[q][k]||0,+L[q][k]||0)}});
  if(!moi)ls('pc-dev',moi=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3));
  /* les deux ont dépensé les mêmes points : on efface la dette, sinon les prochaines parties ne rapporteraient rien */
- x=somme(T,'pc-dep')-somme(T,'pc-xp')-somme(T,'pc-rev')-(W.PC&&PC.PAR||1500)*(m['pc-parrain']?m['pc-parrain'].split('.').length:0);
+ x=somme(T,'pc-dep')-somme(T,'pc-xp')-somme(T,'pc-rev')-(W.PC&&PC.PAR||1000)*(m['pc-parrain']?m['pc-parrain'].split('.').length:0);
  if(x>0){T[moi]=T[moi]||{};T[moi]['pc-rev']=(+T[moi]['pc-rev']||0)+x}
  for(q in T)for(k in T[q])m[k]=String(somme(T,k));
  m['pc-cpt']=JSON.stringify(T);return m}
@@ -195,12 +195,12 @@ var css2='.am .amc{display:flex;align-items:center;justify-content:space-between
 +'.am .amp .x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:none;color:#77777c;font-size:18px;cursor:pointer}'
 +'.am .amp.wait{opacity:.7}.am .ame{padding:18px;border-radius:18px;background:#17191c;color:#a9a9af;font-size:14px;line-height:1.45;text-align:center}';
 
-function share(c){var n=pname(),url='https://cadreum.fr/jeux/app/index.html#ami='+c+(/^joueur$/i.test(n)?'':'&de='+encodeURIComponent(n)),t='Rejoins-moi sur Moteur !, le jeu de cinéma de cadreum. Avec mon code de parrainage '+c+', on gagne '+nf(1500)+' points chacun dès que tu as fini ta première partie.';track('parrainage/partage');
+function share(c){var n=pname(),url='https://cadreum.fr/jeux/app/index.html#ami='+c+(/^joueur$/i.test(n)?'':'&de='+encodeURIComponent(n)),t='Rejoins-moi sur Moteur !, le jeu de cinéma de cadreum. Avec mon code de parrainage '+c+', on gagne '+nf(PC.PAR)+' points chacun dès que tu as fini ta première partie.';track('parrainage/partage');
  if(NATIVE&&C.Plugins&&C.Plugins.Share)return C.Plugins.Share.share((W.PC_shareFix||Object)({title:'Moteur !',text:t,url:url})).catch(function(){});
  if(navigator.share)return navigator.share({title:'Moteur !',text:t,url:url}).catch(function(){});
  if(navigator.clipboard)return navigator.clipboard.writeText(t+'\n'+url).then(function(){return 'copie'})}
 
-/* ---- parrainage : 1 500 points chacun, dès que le nouveau a fini sa première partie ----
+/* ---- parrainage : 1 000 points chacun, dès que le nouveau a fini sa première partie ----
    filleuls/<moi> : mon parrain, une seule fois par compte. parrains/<parrain>/<moi> : écrit quand ma première partie est finie.
    « pc-parrain » garde ce qui a déjà été crédité : « m » pour mon bonus de nouveau joueur, puis un jeton par filleul. */
 var PMAX=10,AMSG='';
@@ -257,7 +257,7 @@ function parBandeau(){var q=d.getElementById('quests'),o=d.getElementById('parb'
 /* fêter ce qui vient d'être gagné, puis remettre l'accueil à jour */
 function parFin2(){var f=function(){if(W.PC&&PC.cagnotte)PC.cagnotte();parBandeau();var a=d.getElementById('amis');if(a&&a.closest('.view.on')&&!a.querySelector('input:focus'))friends(a)};parBandeau();if(AMSG){var v=d.getElementById('v-amis');if(v&&!v.classList.contains('on')){banner('Code de parrainage',AMSG);AMSG=''}}if(!parFete(f)&&W.PC&&PC.cagnotte)PC.cagnotte()}
 /* le billet d'invitation, et la rangée de dix fauteuils qui se remplit */
-function billet(c){return '<section class="bil"><div class="bil-a"><h3>Parraine un ami</h3><p><em data-notr>'+nf(1500)+'</em>'+PC.piece(21)+'<span>chacun</span></p><div class="bil-c" data-notr role="img" aria-label="'+(c||'')+'">'+(c||'??????').split('').map(function(x){return '<i>'+x+'</i>'}).join('')+'</div></div>'
+function billet(c){return '<section class="bil"><div class="bil-a"><h3>Parraine un ami</h3><p><em data-notr>'+nf(PC.PAR)+'</em>'+PC.piece(21)+'<span>chacun</span></p><div class="bil-c" data-notr role="img" aria-label="'+(c||'')+'">'+(c||'??????').split('').map(function(x){return '<i>'+x+'</i>'}).join('')+'</div></div>'
  +'<div class="bil-b">'+(c?'<button type="button" class="sh">Envoyer l’invitation</button><button type="button" class="cp" aria-label="Copier le code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 5.5 15"/></svg></button>':'<button type="button" class="acg">'+G_+'Continuer avec Google</button>')+'</div></section>'}
 function rangee(E){var n=Math.min(PMAX,pfil()),T=pjet(),l=((E||{}).eux||[]).filter(function(x){return T.indexOf(x.j)>=0}),h='';
  for(var i=0;i<PMAX;i++){var o=i<n,x=l[i]?l[i].n.trim().charAt(0).toUpperCase():'';h+='<svg viewBox="0 0 28 28" class="'+(o?'on':'')+'"><rect x="4" y="1" width="20" height="21" rx="6"/><rect class="b" x="3" y="17" width="22" height="9" rx="4"/><rect class="a" y="12" width="5" height="13" rx="2.5"/><rect class="a" x="23" y="12" width="5" height="13" rx="2.5"/>'+(o?'<text x="14" y="13.5">'+esc(x)+'</text>':'')+'</svg>'}
@@ -292,9 +292,9 @@ function friends(el){style();style4();if(!d.getElementById('am-css')){var s=d.cr
   rows.sort(function(a,b){return (b.xp||0)-(a.xp||0)});
   var att=JSON.parse(ls('pc-amis-att')||'{}'),wait=D.list.filter(function(x){return !x.p});
   /* le billet, la rangée, puis le code d'un ami : un parrainage pour un nouveau joueur, une simple demande pour les autres */
-  var neuf=W.PC&&PC.parNeuf&&PC.parNeuf(),lie=PE&&PE.moi,joue=(num(ls('pc-games'))||0)>0,h=billet(c)+'<p class="bils">Ton ami entre ce code en arrivant dans l’appli. Dès qu’il a fini sa première partie, vous gagnez '+nf(1500)+' points chacun.</p>'+rangee(PE)
-   +(lie&&neuf&&!joue?'<div class="ac pcc"><b>Code accepté</b><small>Finis ta première partie : '+nf(1500)+' points pour toi, autant pour l’ami qui t’invite.</small></div>':'')
-   +'<div class="ac"><b>'+(neuf&&!lie?'Tu as reçu un code ?':'Ajoute un ami')+'</b><small>'+(neuf&&!lie?'Il te fait gagner '+nf(1500)+' points, et autant à l’ami qui t’invite.':'Entre son code : il reçoit ta demande.')+'</small>'
+  var neuf=W.PC&&PC.parNeuf&&PC.parNeuf(),lie=PE&&PE.moi,joue=(num(ls('pc-games'))||0)>0,h=billet(c)+'<p class="bils">Ton ami entre ce code en arrivant dans l’appli. Dès qu’il a fini sa première partie, vous gagnez '+nf(PC.PAR)+' points chacun.</p>'+rangee(PE)
+   +(lie&&neuf&&!joue?'<div class="ac pcc"><b>Code accepté</b><small>Finis ta première partie : '+nf(PC.PAR)+' points pour toi, autant pour l’ami qui t’invite.</small></div>':'')
+   +'<div class="ac"><b>'+(neuf&&!lie?'Tu as reçu un code ?':'Ajoute un ami')+'</b><small>'+(neuf&&!lie?'Il te fait gagner '+nf(PC.PAR)+' points, et autant à l’ami qui t’invite.':'Entre son code : il reçoit ta demande.')+'</small>'
    +'<div class="amf"><input id="amin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code à 6 caractères" aria-label="Code d’un ami" value="'+esc(inv||'')+'"><button type="button" class="ad">'+(neuf&&!lie?'Valider':'Ajouter')+'</button></div><p class="acm" aria-live="polite">'+esc(AMSG)+'</p></div>';if(el.closest('.view.on'))AMSG='';
   if(D.req.length){h+='<div class="amh">Demandes reçues</div>';D.req.forEach(function(r){h+='<div class="amr" data-u="'+esc(r.uid)+'"><span><b>'+esc(r.name)+'</b> veut t’ajouter</span><button type="button" class="ok">Accepter</button><button type="button" class="no">Refuser</button></div>'})}
   h+=invSection(IV)+(EX.length||EA.length?'<div class="amh">Échanges</div>'+EX.map(function(x){return '<div class="dfr"><span><b>'+esc(x.fromName)+'</b> te propose un échange<small>Une carte contre une des tiennes</small></span><button type="button" data-x="1">Voir</button></div>'}).join('')+EA.map(function(x){return '<div class="dfr"><span>En attente de <b>'+esc(x.toName||'ton ami')+'</b><small>Échange de cartes proposé</small></span><span class="tg w">…</span></div>'}).join(''):'')+SEC.h;

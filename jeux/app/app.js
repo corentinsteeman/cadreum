@@ -206,7 +206,7 @@ function vis(id){var e=$(id);return !!(e&&!e.hidden&&getComputedStyle(e).display
 
 /* ---------- les points et les packs de cartes ---------- */
 /* tout ce qui a été gagné en jouant, plus les doubles revendus et les parrainages, moins les packs achetés : des compteurs qui ne font que monter */
-PC.PAR=1500;PC.parN=function(){var s=ls('pc-parrain');return s?s.split('.').length:0};
+PC.PAR=1000;PC.parN=function(){var s=ls('pc-parrain');return s?s.split('.').length:0};
 PC.pts=function(){return Math.max(0,(+ls('pc-xp')||0)+(+ls('pc-rev')||0)+PC.PAR*PC.parN()-(+ls('pc-dep')||0))};
 /* un nombre écrit comme dans la langue du joueur */
 PC.nf=function(n){var L=window.PC_LANG||'fr';n=String(Math.round(n));return n.length<5&&L==='es'?n:n.replace(/\B(?=(\d{3})+(?!\d))/g,L==='en'?',':'\u202f')};

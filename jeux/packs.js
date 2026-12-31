@@ -6,7 +6,7 @@ const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k)
 const nf = (n) => n.toLocaleString(W.nl), piece = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><use href="#bobine"/></svg>`;
 
 /* ————— la cagnotte, comptée comme dans l'appli : PC.pts et PC.day (app.js), moyen (cartes.js) ————— */
-const points = () => { const p = ls('pc-parrain'); return Math.max(0, num('pc-xp') + num('pc-rev') + 1500 * (p ? p.split('.').length : 0) - num('pc-dep')); };
+const points = () => { const p = ls('pc-parrain'); return Math.max(0, num('pc-xp') + num('pc-rev') + 1000 * (p ? p.split('.').length : 0) - num('pc-dep')); };
 const jour = () => { const d = new Date(), z = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
 const offerte = () => ls('pc-cartes-jour') !== jour(), cadeaux = (k) => Math.max(0, num('pc-cad-' + k) - num('pc-cadu-' + k));
 const moyen = (k) => k === 'seance' && offerte() ? 'jour' : cadeaux(k) ? 'cadeau' : points() >= PACKS.PK[k].prix ? 'points' : '';
