@@ -39,7 +39,7 @@ J.end=function(o){window.PC_LAST={r:o.ratio||0,s:+o.score||0,win:(o.ratio||0)>0,
  else{gb.textContent=b.sc?'Ton record : '+o.recTxt(b):'';gb.className=''}
  if(o.ratio>=1)J.confetti(120);
  $('gshare').onclick=function(){var t=o.share+'\n'+o.grid.map(function(x){return x==='g'?'🟩':x==='h'?'🟨':'🟥'}).join('')+'\ncadreum.fr/jeux';
-  if(window.PCShot){var pr=o.mode.split(' · '),gh=document.querySelector('.ghero'),ac=gh?(gh.style.getPropertyValue('--ac')||getComputedStyle(gh).getPropertyValue('--ac')).trim():'';
+  if(window.PCShot){var pr=o.mode.split(' · '),gh=document.querySelector('.maff'),ac=gh?(gh.style.getPropertyValue('--ac')||getComputedStyle(gh).getPropertyValue('--ac')).trim():'';
    PCShot.open(Object.assign({title:pr[0],kicker:'Moteur ! · '+pr.slice(1).join(' · '),ac:ac||'#c8ff2e',big:o.big,rank:o.rank,grid:o.grid,stats:o.stats,text:t,
     file:'moteur-'+pr[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')},o.shot||{}));return}
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('gshare').textContent='Copié !'}).catch(function(){})}};

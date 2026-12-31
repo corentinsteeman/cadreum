@@ -133,6 +133,11 @@ body.pc-play #gplay:not([hidden]){height:calc(100dvh - 60px - var(--sat))}
 @media(max-height:620px){.bag .et{top:23px;bottom:7px;padding:2px 6px}.store{display:none}.tete{height:40px}.servir{height:50px;font-size:22px;margin-top:10px}.bas{padding:17px 12px calc(12px + var(--sab))}.ask{margin-bottom:5px}.bulle{padding:6px 10px 7px}.bulle b{font-size:20px}.bulle span{font-size:11.5px;line-height:1.17}.bulle b+span{margin-top:3px}.res b{font-size:27px}.res small{font-size:11px}.bulle.dit span{font-size:12.5px}}
 @media(min-width:660px){body.pc-play #gplay:not([hidden]){height:calc(100dvh - 78px)}.stall{border-radius:26px;max-height:860px}}
 @media(prefers-reduced-motion:reduce){.stall.secoue,.cl.saute,.cl.tremble,.cl-b,.doigt,.servir.chaud,.neon{animation:none}}
+:root{--mf:#210609;--mc:#fff1d8;--mi:#6a1215;--mdit:#ffd9b8}
+#gmenu .mtit{top:calc(var(--sat) + var(--ut)*136)}
+.mgu{left:0;right:0;top:calc(var(--sat) + var(--ut)*46);aspect-ratio:760/167;background:url(decors/arasbord/guirlande.webp) 50%/100% 100% no-repeat}
+.mco{left:0;right:0;bottom:calc(var(--bas) - var(--u)*330);aspect-ratio:1;background:url(decors/arasbord/comptoir.webp) 50% 0/100% auto no-repeat}
+.mse{--lo:max(calc(var(--u)*170),min(calc(var(--u)*280),calc((var(--li) - var(--u)*30)*.848)));left:50%;top:max(calc(var(--tb) + 14px),calc(100dvh - var(--bas) - var(--lo)*1.179 - var(--u)*10));width:var(--lo);aspect-ratio:599/706;transform:translateX(-50%);background:url(decors/menus/seau.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 14px 14px rgba(40,0,0,.45))}
 </style>
 <link rel="stylesheet" href="decors.css">
 <style>
@@ -161,21 +166,21 @@ body.decor #gplay:not([hidden]){height:auto!important}
 <link rel="stylesheet" href="affiche.css"><link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
-<body data-pc="arasbord" class="hashero decor">
+<body data-pc="arasbord" class="maf hashero decor">
 <main class="wrap">
 <div id="gmenu">
-  <div class="ghero" style="--ac:#ffb35c;--b1:#7a1d22;--b2:#24070a;--gl:rgba(255,179,92,.34)"><div class="gh-top"><span class="gh-k"><i></i>Box-office</span><h2>À ras <span>bord</span></h2><p>Chaque film verse ses entrées dans le seau. Remplis-le sans que ça déborde.</p><div class="gh-duo" aria-hidden="true"><div class="cli happy" id="hcl"></div><svg class="sx" viewBox="0 0 86 86"><g id="hpc"></g><path d="M12 32h62l-9 50H21z" fill="#fff3e0"/><path d="M12 32h11l5 50h-7zM34 32h9v50h-6zM54 32h10l-8 50h-7z" fill="#e5333f"/><rect x="21" y="47" width="44" height="22" rx="6" fill="#fffaf0" stroke="#e5333f" stroke-width="2"/><text x="43" y="64" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="16" fill="#1a0d06">14 M</text></svg></div></div><div class="gh-stub"><div><b>5</b><span>clients à servir</span></div><div><b>5 étoiles</b><span>pour un seau plein</span></div><div><b>0</b><span>si ça déborde</span></div></div></div>
+  <div class="maff" style="--ac:#ffb35c"><div class="mdec" aria-hidden="true"><i class="mimg" style="background-image:url(decors/arasbord/mur.webp);background-size:cover"></i><i class="mgu"></i><i class="mco"></i><i class="mse"></i></div><div class="mtit"><h2>À ras bord</h2><p>Chaque film verse ses entrées dans le seau. Remplis-le sans que ça déborde.</p></div></div>
   <p class="lab">Le niveau</p>
-  <div class="choice" id="glvls">
+  <div class="choice mrow mniv" id="glvls">
     <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">La taille des cornets t’aide</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Des cornets tous pareils</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Seau opaque&nbsp;: lis sur les visages</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
   <p class="lab">Les films</p>
-  <div class="flt" id="gfr"><button type="button" data-f="0" aria-pressed="true">Tous les films</button><button type="button" data-f="1" aria-pressed="false">Cinéma français</button></div>
+  <div class="flt mrow mmod" id="gfr"><button type="button" data-f="0" aria-pressed="true">Tous les films</button><button type="button" data-f="1" aria-pressed="false">Cinéma français</button></div>
   <p class="src">Un grain de pop-corn vaut 100 000 spectateurs. Chiffres&nbsp;: entrées en salles en France selon le CNC (données ouvertes), films de plus d’un million d’entrées sortis de 2003 à 2024.</p>
 </div>
-<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+<button class="gstart" type="button" id="gstart">Jouer</button>
 
 <div id="gplay" hidden>
   <i class="halo"></i>
@@ -465,7 +470,7 @@ function fin(){run++;var ravis=notes.filter(function(s){return s>=4}).length,deb
 $('gstart').onclick=function(){J.tick();depart()};$('gagain').onclick=depart;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 /* l'affiche du menu : un client au hasard, son seau qui déborde un peu */
-(function(){var c=CLIENTS[Math.floor(Math.random()*CLIENTS.length)];$('hcl').innerHTML=clientSVG(c);var s='',p=PF[0];[[16,28],[27,24],[39,27],[50,23],[62,27],[70,30],[22,17],[34,15],[46,13],[57,16],[40,6]].forEach(function(a,i){var o='';FORMES[i%4].forEach(function(f){o+='<circle cx="'+f[0]*8+'" cy="'+(f[1]*8+.5)+'" r="'+f[2]*9.3+'" fill="'+p[1]+'"/>'});FORMES[i%4].forEach(function(f){o+='<circle cx="'+f[0]*8+'" cy="'+f[1]*8+'" r="'+f[2]*8+'" fill="'+p[0]+'"/>'});FORMES[i%4].forEach(function(f){o+='<circle cx="'+(f[0]*8-.8)+'" cy="'+(f[1]*8-1.1)+'" r="'+f[2]*4.8+'" fill="'+p[2]+'"/>'});s+='<g transform="translate('+a[0]+' '+a[1]+')">'+o+'</g>'});$('hpc').innerHTML=s})();
+(function(){if(!$('hcl'))return;var c=CLIENTS[Math.floor(Math.random()*CLIENTS.length)];$('hcl').innerHTML=clientSVG(c);var s='',p=PF[0];[[16,28],[27,24],[39,27],[50,23],[62,27],[70,30],[22,17],[34,15],[46,13],[57,16],[40,6]].forEach(function(a,i){var o='';FORMES[i%4].forEach(function(f){o+='<circle cx="'+f[0]*8+'" cy="'+(f[1]*8+.5)+'" r="'+f[2]*9.3+'" fill="'+p[1]+'"/>'});FORMES[i%4].forEach(function(f){o+='<circle cx="'+f[0]*8+'" cy="'+f[1]*8+'" r="'+f[2]*8+'" fill="'+p[0]+'"/>'});FORMES[i%4].forEach(function(f){o+='<circle cx="'+(f[0]*8-.8)+'" cy="'+(f[1]*8-1.1)+'" r="'+f[2]*4.8+'" fill="'+p[2]+'"/>'});s+='<g transform="translate('+a[0]+' '+a[1]+')">'+o+'</g>'});$('hpc').innerHTML=s})();
 window.__AB=function(){__AB.place=placer;return{t:cible,s:total,b:board,busy:busy,n:no,p:picks,notes:notes,verse:!!verse,B:B&&{h:B.h,wt:B.wt,d:B.d,l:B.l.length,y:B.y,x:B.x},libres:libres.length,raf:raf,score:score}};
 })();
 </script>

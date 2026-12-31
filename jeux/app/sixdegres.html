@@ -207,23 +207,36 @@ body.affiche.pc-play .pcbk svg{stroke:var(--enc)}
 .cred li.f{font:400 16.5px/1.25 'Jost','Archivo',sans-serif;color:#d3d6dd}
 .cred li.f:before{content:"";position:absolute;left:12px;width:8px;top:-22px;bottom:-22px;background:var(--c)}
 .cred li.f em{font-style:normal;color:#8b8f9a;margin-left:8px}
+:root{--mf:#fff7e4;--mc:#1c2a4a;--mi:#fff7e4;--mbt:#1c2a4a;--mbar:#1c2a4a;--mbx:#1c2a4a;--mbd:transparent}
+.maff{container-type:size;--s:max(100cqw,90.7cqh)}
+.mst{left:50%;bottom:-1px;width:var(--s);height:calc(var(--s)*1.1028);margin-left:calc(var(--s)*-.5);background:url(decors/metro/station.webp) 50%/100% 100% no-repeat}
+.mra{left:50%;width:calc(var(--s)*.42);height:calc(var(--s)*.452);margin-left:calc(var(--s)*-.21);bottom:calc(var(--s)*.123);background:url(decors/metro/rame.webp) 50% 0/100% auto no-repeat}
+#gmenu .mdec{position:absolute;left:0;background:#f3e6c6}#gmenu .mdec:after{display:none}#gmenu .maff{overflow:hidden;margin-bottom:-22px;min-height:calc(var(--u)*250)}
+.mpl{position:absolute;left:0;right:0;top:calc(var(--sat) + max(66px,var(--u)*88));margin:0;text-align:center;font:500 calc(var(--u)*31)/calc(var(--u)*62) 'Jost',sans-serif;color:#fff8ea}
+.mpl span{position:relative;display:inline-block;padding:0 calc(var(--u)*24);border-radius:9px;background:linear-gradient(#3a63c0,#2a4da3);box-shadow:0 0 0 2px #fff1d8 inset,0 0 0 3.5px #1c2a55,5px 7px 0 rgba(28,42,74,.22)}
+.mpl span:before,.mpl span:after{content:"";position:absolute;bottom:100%;height:200px;width:2px;background:#1c2a4a}.mpl span:before{left:16%}.mpl span:after{right:16%}
+.mpan{position:relative;order:3;flex:none;padding-top:calc(var(--u)*34);background:#fff7e4;border-radius:22px 22px 0 0}
+.mgr{margin:0 auto;max-width:7.4em;font:400 calc(var(--u)*42)/1.08 'Instrument Serif',Georgia,serif;color:#1c2a4a;text-align:center;text-wrap:balance}
+.mli{display:block;width:calc(var(--u)*302);margin:calc(var(--u)*26) auto calc(var(--u)*22)}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:100/190){.mgr{font-size:calc(var(--u)*31)}.mli{margin:calc(var(--u)*14) auto calc(var(--u)*10)}.mpan{padding-top:calc(var(--u)*22)}}
 </style>
 <link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
-<body data-pc="sixdegres" class="hashero decor affiche">
+<body data-pc="sixdegres" class="maf hashero decor affiche">
 <main class="wrap">
 <div id="gmenu">
-  <div class="ghero" style="--ac:#ff8a7d;--b1:#2c51a4;--b2:#0f1a33;--gl:rgba(120,160,250,.26)"><div class="gh-top"><span class="gh-k"><i></i>Castings</span><h2>Correspondances</h2><p>Chaque acteur est une station, chaque film une ligne. Rejoins le terminus en six films au plus.</p><svg class="gh-art" viewBox="0 0 86 86" aria-hidden="true"><g fill="none" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 27h17l31 31v21" stroke="#f0b04e"/><path d="M27 79V58l30-30h22" stroke="#7fd0b8"/><path d="M41 7v36" stroke="#ff8a7d"/></g><g fill="#fffaf0" stroke="#14234a" stroke-width="2.6"><circle cx="14" cy="27" r="4.6"/><circle cx="27" cy="71" r="4.6"/><circle cx="55" cy="71" r="4.6"/><circle cx="41" cy="14" r="4.6"/><circle cx="41" cy="43" r="8.2"/><circle cx="72" cy="28" r="6.2" stroke="#d6453f"/></g><circle cx="41" cy="43" r="3.3" fill="#14234a"/><circle cx="72" cy="28" r="2.3" fill="#d6453f"/></svg></div><div class="gh-stub"><div><b>6</b><span>films au maximum</span></div><div><b>★★★</b><span>au plus court</span></div><div><b>−1★</b><span>par indice</span></div></div></div>
-  <p class="lab">Le niveau</p>
-  <div class="choice" id="glvls">
+  <div class="maff" style="--ac:#ff8a7d"><div class="mdec" aria-hidden="true"><i class="mst"></i><i class="mra"></i></div><h2 class="mpl"><span>Correspondances</span></h2></div>
+  <div class="mpan"><p class="mgr">Deux acteurs, six films au plus pour les relier.</p><svg class="mli" viewBox="0 0 302 24" aria-hidden="true"><path d="M12 12H290" stroke="#c9c2b2" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="#fff7e4" stroke="#1c2a4a" stroke-width="5"/><circle cx="290" cy="12" r="9" fill="#fff7e4" stroke="#d64a4a" stroke-width="5"/><circle cx="105" cy="12" r="6" fill="#fff7e4" stroke="#a9a496" stroke-width="2.5"/><circle cx="198" cy="12" r="6" fill="#fff7e4" stroke="#a9a496" stroke-width="2.5"/></svg>
+  <div class="choice mrow mniv" id="glvls">
     <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Deux stars du grand écran</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Des visages connus, des seconds rôles</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="4" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Des acteurs de festivals</span><em id="rb4"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
+  </div>
   <p class="src" id="gsrc"></p>
 </div>
-<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+<button class="gstart" type="button" id="gstart">Jouer</button>
 
 <div id="gplay" hidden>
   <i class="halo"></i>

@@ -116,6 +116,32 @@ html[lang=en] .ftable:before{content:"The table"}html[lang=es] .ftable:before{co
 #fend .fstats{max-width:none;margin:24px 0 4px}#fend .fsd{margin:20px 0 10px}#fend .fsx{display:none}
 #fend .fsn div{padding:12px 4px;border-radius:16px;background:#141416;box-shadow:inset 0 0 0 1.5px #232326}#fend .fsn b{font-size:26px}
 body.pc-ref #fend .lk{grid-template-columns:1fr 1fr}body.pc-ref #fend .lk .gn:first-of-type:not([hidden]){grid-column:auto}
+:root{--mf:#0b1408;--mc:#f4f8dc;--mi:#1c2c0a;--mdit:#d5e2b4}
+.mban{position:absolute;z-index:1;left:0;right:0;top:calc(var(--tb) + 6px);height:calc(var(--li) - 6px);--lf:min(calc(var(--u)*262),calc(var(--li)*.92));--pas:calc(var(--lf)*.5);overflow-y:scroll;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pan-y;-webkit-mask:linear-gradient(transparent,#000 13% 88%,transparent);mask:linear-gradient(transparent,#000 13% 88%,transparent);outline:0}
+.mban::-webkit-scrollbar{display:none}
+.mdec:before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(var(--tb) + var(--u)*60);background:linear-gradient(rgba(11,20,8,.5),rgba(11,20,8,.82) calc(100% - var(--u)*66),transparent)}
+body.pc-menu .mrow#fmodes button{font-size:clamp(12px,calc(var(--u)*16),19px)!important;letter-spacing:.005em!important;padding:0 2px!important}
+.mru{width:var(--lf);margin:0 auto;padding:calc((var(--li) - 6px - var(--pas))/2) 0;background:url(decors/frise/film.webp) 50% 0/100% auto repeat-y}
+.mth{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--lf)*.012);width:73.6%;height:calc(var(--pas) - var(--lf)*.022);margin:0 auto calc(var(--lf)*.022);padding:0 calc(var(--lf)*.035);overflow:hidden;border-radius:calc(var(--lf)*.026);background:50%/cover;color:var(--ec,#fff);text-align:center;cursor:pointer;scroll-snap-align:center;scroll-snap-stop:normal;-webkit-tap-highlight-color:transparent;transition:filter .25s,box-shadow .25s;filter:brightness(.46) saturate(.8)}
+.mth:last-child{margin-bottom:0}
+.mth[aria-checked=true]{filter:none;box-shadow:0 0 0 2.5px #c8ff2e,0 0 26px 2px rgba(200,255,46,.4)}
+.mth:focus-visible{box-shadow:0 0 0 4px #fff}
+.mth b{display:block;max-width:100%;font-family:var(--po),'Anton',Impact,sans-serif;font-weight:var(--pw,400);font-size:calc(var(--lf)*var(--ta,.13)*var(--re,1));line-height:var(--il,1);text-wrap:balance;text-shadow:var(--om,none)}
+.mth small{font:600 max(10.5px,calc(var(--lf)*.046))/1.2 'Jost',sans-serif;text-shadow:var(--om,none);opacity:.95}
+.mth.defi small{margin-top:.2em;padding:.12em .8em .16em;border-radius:1em;background:#d8202c;color:#fff;text-shadow:none;opacity:1}
+.t-noel{background-image:url(decors/frise/th-noel.webp);--po:'Yesteryear';--ec:#fff6dc;--om:0 2px 0 rgba(4,30,40,.6),0 3px 12px rgba(4,30,40,.8);--ta:.142}
+.t-hiver{background-image:url(decors/frise/th-hiver.webp);--po:'Yesteryear';--ec:#fff;--om:0 2px 0 rgba(20,50,90,.6),0 3px 12px rgba(20,50,90,.85);--ta:.142}
+.t-a2026{background-image:url(decors/frise/ere-2020.webp);--po:'Bodoni Moda';--pw:800;--ec:#11150a;--ta:.115}
+.t-classiques{background-image:url(decors/frise/ere-1950.webp);--po:'Yesteryear';--ec:#fff3cf;--om:.03em .03em 0 #05444a,0 3px 10px rgba(0,30,34,.55);--ta:.142}
+.t-horreur{background-image:url(decors/frise/th-horreur.webp);--po:'Grenze Gotisch';--pw:800;--ec:#fff0dc;--om:0 2px 0 rgba(40,2,8,.7),0 3px 14px rgba(40,2,8,.95);--ta:.17;--il:.9}
+.t-comedies{background-image:url(decors/frise/th-comedies.webp);--po:'Caprasimo';--ec:#1d2f6e;--om:0 1px 0 rgba(255,246,214,.7);--ta:.108}.t-comedies{padding-top:calc(var(--lf)*.1)}
+.t-cinephile{background-image:url(decors/frise/ere-1920.webp);--po:'Limelight';--ec:#f5e9cb;--om:0 0 12px rgba(255,226,160,.3);--ta:.118}
+.t-d2000{background-image:url(decors/frise/ere-2000.webp);--po:'Cinzel';--pw:900;--ec:#f4fffb;--om:0 0 14px rgba(120,255,215,.55),0 2px 5px rgba(0,20,16,.95);--ta:.095}
+.t-d2010{background-image:url(decors/frise/ere-2010.webp);--po:'Jost';--pw:800;--ec:#fff;--om:0 2px 9px rgba(3,20,28,.6);--ta:.112}
+.t-palmes{background-image:url(decors/frise/th-palmes.webp);--po:'Josefin Sans';--pw:700;--ec:#fff7e0;--om:0 2px 0 rgba(48,20,80,.75),0 3px 14px rgba(48,20,80,.95);--ta:.128}
+.t-oscars{background-image:url(decors/frise/th-oscars.webp);--po:'Limelight';--ec:#ffe6a3;--om:0 2px 0 #2c0509,0 3px 12px rgba(20,0,5,.95);--ta:.115}
+.t-anim{background-image:url(decors/frise/th-anim.webp);--po:'Caprasimo';--ec:#fff;--om:0 2px 0 #1a5fa0,0 3px 10px rgba(10,60,110,.7);--ta:.125}
+body.pc-menu #fdecks{display:none!important}
 </style>
 <style>
   :root{--blue:#0000ff;--blue-l:#5c5cff;--black:#0a0a0a;--ink:#202020;--muted:#9e9e9e;--grey:#ededed;--white:#fff}
@@ -1062,7 +1088,7 @@ body:not(.tton) #fline:before,body:not(.tton) #fline:after{width:12px}
  .fonbox .fopts{flex-direction:column;align-items:stretch;gap:8px;margin:12px 0 0}
  .fonlobby .fonbig{font-size:18px;padding:12px 20px}
 }
-.fopt{justify-content:space-between}.fopt>span{white-space:nowrap}.seg button{white-space:nowrap}
+.fopt{justify-content:space-between;flex-wrap:wrap}.fopt>span{white-space:nowrap}.seg button{white-space:nowrap}
 @media (max-width:720px){.fopt>span{font-size:11px}.seg button{font-size:12px;padding:6px 9px}}
 @media (max-width:720px){.fon .fline.fon-act,.fon .fline.fon-mine{padding:12px 8px}.fon-bar>b{font-size:19px}.fon .fbonus span{display:none}.fon .fbonus:before{content:"★ année ?"}}
 body.fonon{overflow:hidden}
@@ -1385,11 +1411,11 @@ body .oc.oc.up .ht{position:absolute;left:4%;right:4%;top:61%;bottom:7%;display:
 <link rel="stylesheet" href="affiche.css"><link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
-<body data-pc="frise" class="hashero">
+<body data-pc="frise" class="maf hashero">
 <main class="at"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">La frise : remets les films dans l'ordre</h1>
 <div class="wrap gz"><div class="gc" id="qfc" aria-live="polite">
 <div id="fmenu">
-<div class="ghero" style="--ac:#c8ff2e;--b1:#1f2a07;--b2:#0e0f0b;--gl:rgba(200,255,46,.28)"><div class="gh-top"><span class="gh-k"><i></i>Le jeu star</span><h2>La <span>frise</span></h2><p>Remets les films dans l’ordre du temps. Pas besoin de l’année exacte&nbsp;: avant ou après suffit.</p><svg class="gh-art" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-16 43 70)"><rect x="16" y="14" width="34" height="50" rx="6" fill="#ffd76a"/></g><g transform="rotate(14 43 70)"><rect x="38" y="14" width="34" height="50" rx="6" fill="#8fb8ff"/></g><rect x="26" y="8" width="34" height="52" rx="6" fill="#c8ff2e"/><rect x="29" y="11" width="28" height="46" rx="4" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-dasharray="4 3"/><text x="43" y="43" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#0a0a0a">?</text></svg></div><div class="gh-stub"><div><b>10</b><span>films à placer</span></div><div><b>3</b><span>vies</span></div><div><b>×2</b><span>en série</span></div></div></div>
+<div class="maff" style="--ac:#c8ff2e"><div class="mdec" aria-hidden="true"><i class="mimg" style="background-image:url(decors/frise/fond.webp);background-size:cover;background-position:50% 40%"></i></div><div class="mtit"><h2>La frise</h2><p>Remets les films dans l’ordre du temps.</p></div></div>
 <div class="fhead"><span class="fk">Nouveau jeu</span><h2>La <span>frise</span></h2><p>Dix paquets et un défi chaque mois, à remettre dans l’ordre du temps. Inutile de connaître l’année&nbsp;: il suffit de savoir si c’est avant ou après.</p></div>
 <div class="fday" id="fday"><div><h3 class="fdt">La frise <span>du jour</span></h3><p class="fdx"><button type="button" id="fdstat">Statistiques</button><button type="button" id="fdarch">Archives</button></p></div><button class="gn" type="button" id="fdgo">Jouer</button></div>
 <div class="gstep"><span>1</span>Le paquet</div>
@@ -1411,7 +1437,7 @@ body .oc.oc.up .ht{position:absolute;left:4%;right:4%;top:61%;bottom:7%;display:
 </div>
 </div>
 <div class="gstep"><span>2</span>Le mode</div>
-<div class="modes" id="fmodes">
+<div class="modes mrow mniv" id="fmodes">
 <button type="button" data-m="solo" aria-pressed="true"><span class="art ftl" aria-hidden="true"><i data-y="1960"></i><s></s><i data-y="1985"></i><s class="on"></s><i data-y="2003"></i><s></s></span><b>Solo</b><span class="d">Pose 10 films sur ta frise avant ta troisième erreur.</span></button>
 <button type="button" data-m="multi" aria-pressed="false"><span class="art fpl" aria-hidden="true"><i><u><b></b><b></b><b></b><b></b></u></i><i><u><b></b><b></b></u></i><i><u><b></b><b></b><b></b></u></i></span><b>À plusieurs</b><span class="d">De 2 à 8 joueurs autour d’une tablette posée sur la table. Le premier qui complète sa frise gagne.</span></button>
 <button type="button" data-m="online" aria-pressed="false"><span class="art fonart" aria-hidden="true"><s></s><i><u></u></i><i><u></u></i><i><u></u></i></span><b>En ligne</b><span class="d">Chacun sur son téléphone, où qu’il soit. Crée une salle et partage son code.</span></button>
@@ -1443,7 +1469,7 @@ body .oc.oc.up .ht{position:absolute;left:4%;right:4%;top:61%;bottom:7%;display:
 <button type="button" class="fonleave" id="fonleave">Quitter la salle</button>
 </div>
 </div>
-<button class="gstart" type="button" id="fstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+<button class="gstart" type="button" id="fstart">Jouer</button>
 </div>
 <div id="fplay" hidden><i class="halo" aria-hidden="true"></i><div id="fplat"><i class="pd tete"></i><i class="pd bob h" id="bobh"></i><i class="pd bob b" id="bobb"></i><i class="pd lum"></i><i class="pd voie"></i><i class="pd omb"></i>
 <div class="hud"><span class="who" id="fwho">Solo</span><span class="pos"><span class="pl">Frise </span><b id="fcount">1</b><em id="fgoal"></em></span><span class="pts"><b id="fpts">0</b> pts</span><span class="cmb" id="fcombo" aria-live="polite"></span><span class="lives" id="flives"></span><span class="tok" id="ftok">★ 1</span><button type="button" class="fsnd" id="fsnd" aria-pressed="true" aria-label="Son et vibrations"></button></div>

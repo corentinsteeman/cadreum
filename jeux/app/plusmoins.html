@@ -67,27 +67,27 @@ pose();f.src=location.href;
 .btns .up{background:var(--lime);color:#0a0a0a}
 .btns .dn{background:#2b4bff;color:#fff}
 .verdict{top:50%}
+:root{--mf:#120a06;--mc:#ffe9c2;--mi:#3a2205;--mdit:#e9cfa0}
+.msa{-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%);left:-46%;right:-46%;bottom:calc(var(--bas) - var(--u)*10);height:min(calc(var(--u)*374),calc(var(--li) + var(--u)*4));background:url(decors/plusmoins/salle.webp) 50% 100%/100% auto no-repeat}
 </style>
 <link rel="stylesheet" href="affiche.css"><link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
-<body data-pc="plusmoins" class="hashero decor">
+<body data-pc="plusmoins" class="maf hashero decor">
 <main class="wrap">
 <div id="gmenu">
-  <div class="ghero" style="--ac:#ffd23f;--b1:#6b4a00;--b2:#1d1300;--gl:rgba(255,210,63,.3)"><div class="gh-top"><span class="gh-k"><i></i>Box-office</span><h2>Plus ou <span>moins</span></h2><p>Le second film a-t-il fait plus ou moins d’entrées en France&nbsp;? Une erreur et c’est fini.</p><svg class="gh-art" viewBox="0 0 86 86" aria-hidden="true"><rect x="10" y="8" width="66" height="30" rx="8" fill="#ffd23f"/><rect x="10" y="48" width="66" height="30" rx="8" fill="#ffd23f" fill-opacity=".25" stroke="#ffd23f" stroke-width="2" stroke-dasharray="5 4"/>
-      <g fill="#2a1c00"><rect x="17" y="16" width="16" height="5" rx="2.5"/><rect x="17" y="25" width="11" height="5" rx="2.5"/></g><text x="70" y="31" text-anchor="end" font-family="Anton,Impact,sans-serif" font-size="15" fill="#2a1c00">17 M</text>
-      <path d="M50 54l7-8 7 8z" fill="#c8ff2e"/><path d="M50 70l7 8 7-8z" fill="#5b7bff"/><text x="28" y="70" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="18" fill="#ffd23f">?</text></svg></div><div class="gh-stub"><div><b>+1</b><span>par bonne réponse</span></div><div><b>0</b><span>erreur permise</span></div><div><b>∞</b><span>de plus en plus serré</span></div></div></div>
+  <div class="maff" style="--ac:#ffd23f"><div class="mdec" aria-hidden="true"><i class="msa"></i></div><div class="mtit"><h2>Plus ou moins</h2><p>Le second film a-t-il fait plus ou moins d’entrées en France&nbsp;? Une erreur et c’est fini.</p></div></div>
   <p class="lab">Le niveau</p>
-  <div class="choice" id="glvls">
+  <div class="choice mrow mniv" id="glvls">
     <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Des succès connus, des écarts nets</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Tout le box-office, de plus en plus serré</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Des écarts minces dès le départ</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
   <p class="lab">Les films</p>
-  <div class="flt" id="gfr"><button type="button" data-f="0" aria-pressed="true">Tous les films</button><button type="button" data-f="1" aria-pressed="false">Cinéma français</button></div>
+  <div class="flt mrow mmod" id="gfr"><button type="button" data-f="0" aria-pressed="true">Tous les films</button><button type="button" data-f="1" aria-pressed="false">Cinéma français</button></div>
   <p class="src">Chiffres&nbsp;: entrées en salles en France selon le CNC (données ouvertes «&nbsp;Films ayant réalisé plus d’un million d’entrées&nbsp;»). 685 films sortis de 2003 à 2024. Deux films proposés ont toujours au moins 12&nbsp;% d’écart.</p>
 </div>
-<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+<button class="gstart" type="button" id="gstart">Jouer</button>
 
 <div id="gplay" hidden>
   <i class="halo"></i>

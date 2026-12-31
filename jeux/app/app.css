@@ -52,7 +52,7 @@ body.pc-play main.at .wrap.gz,body.pc-end main.at .wrap.gz{padding-bottom:calc(2
 .pc-mode[aria-pressed=true] .pc-mt{color:#fff}
 .pc-mode[aria-pressed=true] .pc-ms{color:#b9c78f}
 .pc-mode[aria-pressed=true] .pc-ck{transform:scale(1)}
-#gmodes .pc-mt{font-size:18px!important}
+body:not(.pc-menu) #gmodes .pc-mt{font-size:18px!important}
 @media (max-width:360px){.pc-mode .pc-mt{font-size:15px!important}}
 
 /* niveaux du quiz */

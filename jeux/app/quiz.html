@@ -200,6 +200,9 @@ body.pc-play .wrap,body.pc-end .wrap{padding-bottom:calc(16px + var(--sab,0px))}
 .choice .pw s{display:block;flex:1;height:6px;border-radius:3px;background:#2e2e33}
 .choice button[aria-pressed=true] .pw s.on{background:var(--lime)}
 .choice button[aria-pressed=false] .pw s.on{background:#6d6d74}
+:root{--mf:#2a0619;--mc:#ffeedd;--mi:#4d0d33;--mdit:#f7c9dd}
+#gmenu .mtit h2{max-width:4.6em;margin-inline:auto}
+.mfau{--lo:max(calc(var(--u)*150),min(calc(var(--u)*270),calc((var(--li) - var(--u)*12)*.862)));left:50%;top:max(calc(var(--tb) + 14px),calc(100dvh - var(--bas) - var(--lo)*1.16 - var(--u)*-6));width:var(--lo);aspect-ratio:640/742;transform:translateX(-50%);background:url(decors/quiz/fauteuil.webp) 50% 100%/100% auto no-repeat;filter:drop-shadow(0 18px 14px rgba(20,0,12,.55))}
 </style>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="decors.css">
@@ -259,23 +262,23 @@ body.pc-play .wrap,body.pc-end .wrap{padding-bottom:calc(16px + var(--sab,0px))}
 <link rel="stylesheet" href="affiche.css"><link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
-<body data-pc="quiz" class="hashero decor">
+<body data-pc="quiz" class="maf hashero decor">
 <main class="wrap">
 <div id="gmenu">
-  <div class="ghero" style="--ac:#ff7ab8;--b1:#5a1440;--b2:#1c0812;--gl:rgba(255,122,184,.32)"><div class="gh-top"><span class="gh-k"><i></i>Le grand jeu</span><h2>Qui a filmé <span>ça&nbsp;?</span></h2><p>Une filmographie, un portrait-robot&nbsp;: trouve le cinéaste.</p><svg class="gh-art" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-8 43 43)"><rect x="12" y="30" width="62" height="44" rx="6" fill="#ff7ab8"/><path d="M12 22h62v10H12z" fill="#fff"/><g fill="#1c0812"><path d="M20 22l8 10h8l-8-10zM38 22l8 10h8l-8-10zM56 22l8 10h8l-8-10z"/></g><text x="43" y="64" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="30" fill="#1c0812">?</text></g></svg></div><div class="gh-stub"><div><b>10</b><span>plans à deviner</span></div><div><b>×2</b><span>dès 3 bonnes réponses</span></div><div><b>+10</b><span>si tu réponds vite</span></div></div></div>
+  <div class="maff" style="--ac:#ff7ab8"><div class="mdec" aria-hidden="true"><i class="mimg" style="background-image:url(decors/quiz/fond.webp);background-size:cover;background-position:50% 50%"></i><i class="mfau"></i></div><div class="mtit"><h2>Qui a filmé ça&nbsp;?</h2><p>Une filmographie, un cinéaste à trouver.</p></div></div>
   <p class="lab">Le jeu</p>
-  <div id="gmodes">
+  <div class="mrow mmod" id="gmodes">
     <button type="button" data-m="filmo" aria-pressed="true"></button>
     <button type="button" data-m="robot" aria-pressed="false"></button>
   </div>
   <p class="lab">Le niveau</p>
-  <div class="choice" id="glvls">
+  <div class="choice mrow mniv" id="glvls">
     <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Deux noms au choix</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Quatre noms</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Le nom à écrire</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
 </div>
-<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+<button class="gstart" type="button" id="gstart">Jouer</button>
 
 <div id="gplay" hidden>
   <i class="halo"></i>

@@ -74,24 +74,26 @@ pose();f.src=location.href;
 @keyframes choc{20%{transform:translate(-6px,4px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
 p.dit#hint,p.dit#gfb{bottom:calc(var(--sab,0px) + 40px)}
 @media(prefers-reduced-motion:reduce){.bt.gl{transition:none}.bt.air .fl,.socle,.cin.in,.bt.vu .an,.plateau.choc,.rai{animation:none}.socle{opacity:.7}}
+:root{--mf:#06222c;--mc:#fff1d8;--mi:#0a3a48;--mdit:#c9e8df}
+#gmenu .mtit h2{font-size:calc(var(--ut)*70);max-width:5.2em;margin-inline:auto}
+.mpile{--lo:max(calc(var(--u)*150),min(calc(var(--u)*260),calc((var(--li) - var(--u)*44)*.884)));position:absolute;left:50%;top:max(calc(var(--tb) + 14px),calc(100dvh - var(--bas) - var(--lo)*1.131 - var(--u)*22));width:var(--lo);aspect-ratio:260/294;transform:translateX(-50%)}
+.mpile i{position:absolute;left:calc(var(--d)*.4%);width:100%;aspect-ratio:900/378;bottom:calc(var(--k)*15.7%);background:50%/100% 100% no-repeat}
 </style>
 <link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
-<body data-pc="auteur" class="hashero decor affiche">
+<body data-pc="auteur" class="maf hashero decor affiche">
 <main class="wrap">
 <div id="gmenu">
-  <div class="ghero" style="--ac:#7af0e3;--b1:#0b4a44;--b2:#061a18;--gl:rgba(122,240,227,.28)"><div class="gh-top"><span class="gh-k"><i></i>Jeu express</span><h2>La frise d’un <span>auteur</span></h2><p>Un cinéaste, ses films en vrac&nbsp;: remets sa carrière dans l’ordre.</p><svg class="gh-art" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" font-size="14" text-anchor="middle" fill="#0a0a0a">
-      <rect x="4" y="50" width="14" height="30" rx="4" fill="#7af0e3" fill-opacity=".45"/><rect x="20" y="40" width="14" height="40" rx="4" fill="#7af0e3" fill-opacity=".6"/><rect x="36" y="30" width="14" height="50" rx="4" fill="#7af0e3" fill-opacity=".75"/><rect x="52" y="20" width="14" height="60" rx="4" fill="#7af0e3" fill-opacity=".9"/><rect x="68" y="8" width="14" height="72" rx="4" fill="#7af0e3"/>
-      <text x="11" y="76">1</text><text x="27" y="76">2</text><text x="43" y="76">3</text><text x="59" y="76">4</text><text x="75" y="76">5</text></g></svg></div><div class="gh-stub"><div><b>5</b><span>cinéastes</span></div><div><b>1, 2, 3…</b><span>touche les films du plus ancien au plus récent</span></div><div><b>+20</b><span>pour une frise parfaite</span></div></div></div>
+  <div class="maff" style="--ac:#7af0e3"><div class="mdec" aria-hidden="true"><i class="mimg" style="background-image:url(decors/auteur/fond.webp);background-size:cover;background-position:50% 100%"></i><div class="mpile"><i style="--k:0;--d:0;background-image:url(decors/auteur/boite-5.webp)"></i><i style="--k:1;--d:6;background-image:url(decors/auteur/boite-4.webp)"></i><i style="--k:2;--d:-5;background-image:url(decors/auteur/boite-3.webp)"></i><i style="--k:3;--d:3;background-image:url(decors/auteur/boite-2.webp)"></i><i style="--k:4;--d:-2;background-image:url(decors/auteur/boite-0.webp)"></i></div></div><div class="mtit"><h2>La frise d’un auteur</h2><p>Remets sa carrière dans l’ordre.</p></div></div>
   <p class="lab">Le niveau</p>
-  <div class="choice" id="glvls">
+  <div class="choice mrow mniv" id="glvls">
     <button type="button" class="pc-mode" data-l="4" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">4 films par cinéaste</span><em id="rb4"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="5" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">5 films par cinéaste</span><em id="rb5"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="6" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">6 films par cinéaste</span><em id="rb6"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
 </div>
-<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+<button class="gstart" type="button" id="gstart">Jouer</button>
 
 <div id="gplay" hidden>
   <i class="halo"></i>

@@ -79,25 +79,28 @@ pose();f.src=location.href;
 @keyframes tb{0%,36%{transform:none;opacity:1}72%{transform:translateY(12px);opacity:0}73%,99%{opacity:0;transform:none}}
 .verdict{top:38%}
 @media(prefers-reduced-motion:reduce){.pend .va,.titre.neuf h2,.dit .cx .l,.dit .cx .b2{animation:none}.dit .cx .l{stroke-dashoffset:0}}
+:root{--mf:#23060a;--mc:#fff1d8;--mi:#6a0d14;--mdit:#ffd9c9}
+.mlam{left:0;right:0;top:0;height:calc(var(--u)*150 + var(--sat));background:url(decors/intrus/lambrequin.webp) 50% 100%/100% auto no-repeat;display:none}
+#gmenu .mtit{top:calc(var(--sat) + var(--ut)*160)}
+.mbil{--b:max(calc(var(--u)*.62),min(var(--u),calc((var(--li) - 20px)/318)));position:absolute;left:0;right:0;top:calc(var(--tb) + 14px);bottom:0}
+.mbil svg{position:absolute;left:0;top:0;width:100%;height:calc(var(--b)*60)}
+.mbi{left:calc(50% + var(--x)*var(--b));top:calc(var(--y)*var(--b));width:calc(var(--b)*105);aspect-ratio:365/494;transform:rotate(var(--r));transform-origin:50% 0;background:url(decors/intrus/billet.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 8px 8px rgba(30,0,4,.45))}
 </style>
 <link rel="stylesheet" href="affiche.css"><link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
-<body data-pc="intrus" class="hashero decor">
+<body data-pc="intrus" class="maf hashero decor">
 <main class="wrap">
 <div id="gmenu">
-  <div class="ghero" style="--ac:#ff8a8a;--b1:#5a1414;--b2:#1a0707;--gl:rgba(255,138,138,.3)"><div class="gh-top"><span class="gh-k"><i></i>Jeu express</span><h2>L’<span>intrus</span></h2><p>Trois films du même cinéaste, un quatrième qui n’a rien à faire là.</p><svg class="gh-art" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" text-anchor="middle">
-      <rect x="6" y="6" width="34" height="34" rx="7" fill="#fff" fill-opacity=".14"/><rect x="46" y="6" width="34" height="34" rx="7" fill="#fff" fill-opacity=".14"/><rect x="6" y="46" width="34" height="34" rx="7" fill="#fff" fill-opacity=".14"/>
-      <g transform="rotate(10 63 63)"><rect x="46" y="46" width="34" height="34" rx="7" fill="#ff4d5e"/><text x="63" y="72" font-size="26" fill="#0a0a0a">!</text></g>
-      <g fill="#fff" fill-opacity=".55"><rect x="12" y="28" width="20" height="4" rx="2"/><rect x="52" y="28" width="20" height="4" rx="2"/><rect x="12" y="68" width="20" height="4" rx="2"/></g></g></svg></div><div class="gh-stub"><div><b>10</b><span>manches</span></div><div><b>×2</b><span>dès 3 bonnes réponses</span></div><div><b>+10</b><span>si tu réponds vite</span></div></div></div>
+  <div class="maff" style="--ac:#ff8a8a"><div class="mdec" aria-hidden="true"><i class="mimg" style="background-image:url(decors/intrus/scene.webp);background-size:cover;background-position:50% 100%"></i><div class="mbil"><svg viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-4 6C90 34 300 34 394 6" fill="none" stroke="#5a3a18" stroke-width="5"/><path d="M-4 5C90 33 300 33 394 5" fill="none" stroke="#d9b777" stroke-width="3"/></svg><i class="mbi" style="--x:-168;--y:12;--r:-3deg"></i><i class="mbi" style="--x:-52;--y:17;--r:1deg"></i><i class="mbi" style="--x:63;--y:12;--r:3deg"></i><i class="mbi" style="--x:-22;--y:134;--r:19deg"></i></div><i class="mlam"></i></div><div class="mtit"><h2>L’intrus</h2><p>Trois films du même cinéaste, un quatrième qui n’a rien à faire là.</p></div></div>
   <p class="lab">Le niveau</p>
-  <div class="choice" id="glvls">
+  <div class="choice mrow mniv" id="glvls">
     <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Un intrus d’une autre époque</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Un intrus de la même époque</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Un cousin, sans les années</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
 </div>
-<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+<button class="gstart" type="button" id="gstart">Jouer</button>
 
 <div id="gplay" hidden>
   <i class="halo"></i>

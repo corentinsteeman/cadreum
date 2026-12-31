@@ -88,24 +88,28 @@ body.affiche .dh .cmb.on{opacity:1;transform:none}.dh .cmb svg{display:none}
 @keyframes tube{0%{opacity:1}14%{opacity:.15}24%{opacity:.9}38%{opacity:.05}50%{opacity:.6}64%,100%{opacity:0}}
 .plateau .ti:focus-visible{outline:none}.ti:focus-visible .pan{box-shadow:inset 0 0 0 3px #c23a3c}
 @media(prefers-reduced-motion:reduce){.nb.low span,.rv .ti.ko .pan:after,.allume .pan:after{animation:none}.penal{animation-duration:.01s}.pan:before,.pan:after,.ti em,.ti .an{transition:none}}
+:root{--mf:#180e30;--mc:#fff1d8;--mi:#33192f}
+#gmenu .mtit{top:var(--y0);height:calc(var(--y1) - var(--y0));padding:calc(var(--u)*22) 0;display:grid;grid-template-rows:1fr 1fr}
+#gmenu .mtit h2{align-self:center;font:400 min(calc(var(--u)*178),calc(var(--hp)*.94))/1 'League Gothic',Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#33192f;margin:.05em 0 0}
+#gmenu .mtit p{align-self:center;margin:0;padding:0 calc(var(--u)*62);font:400 min(calc(var(--u)*36),calc(var(--hp)*.27))/1.1 'Instrument Serif',Georgia,serif;color:#33192f}
+#gmenu .mtit h2,#gmenu .mtit p{text-shadow:none}#gmenu .mdec:after{height:calc(var(--bas) + 26px)}
+#mscene{position:absolute;inset:0;width:100%;height:100%}
 </style>
 <link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
-<body data-pc="duel" class="hashero decor affiche">
+<body data-pc="duel" class="maf hashero decor affiche">
 <main class="wrap">
 <div id="gmenu">
-  <div class="ghero" style="--ac:#c9a6ff;--b1:#3a1a6e;--b2:#120822;--gl:rgba(201,166,255,.3)"><div class="gh-top"><span class="gh-k"><i></i>Contre la montre</span><h2><span>Duel</span></h2><p>Deux films, une question&nbsp;: lequel est sorti en premier&nbsp;?</p><svg class="gh-art" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-12 26 44)"><rect x="8" y="16" width="36" height="52" rx="7" fill="#c9a6ff"/><rect x="14" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".4"/></g>
-      <g transform="rotate(12 60 44)"><rect x="42" y="16" width="36" height="52" rx="7" fill="#ffd23f"/><rect x="48" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".45"/></g>
-      <circle cx="43" cy="48" r="15" fill="#0a0a0a" stroke="#c8ff2e" stroke-width="3"/><text x="43" y="54" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#c8ff2e">VS</text></svg></div><div class="gh-stub"><div><b>60 s</b><span>chrono</span></div><div><b>+1</b><span>par bonne réponse, +2 en série</span></div><div><b>−3 s</b><span>à chaque erreur</span></div></div></div>
+  <div class="maff" style="--ac:#c9a6ff"><div class="mdec" aria-hidden="true"><canvas id="mscene"></canvas></div><div class="mtit"><h2>Duel</h2><p>Lequel est sorti en premier&nbsp;?</p></div></div>
   <p class="lab">Le niveau</p>
-  <div class="choice" id="glvls">
+  <div class="choice mrow mniv" id="glvls">
     <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Grand public, des années bien écartées</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Grand public, de plus en plus serré</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
     <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Les grands auteurs, de Méliès à nos jours</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
 </div>
-<button class="gstart" type="button" id="gstart"><s aria-hidden="true"></s>Moteur&nbsp;!</button>
+<button class="gstart" type="button" id="gstart">Jouer</button>
 
 <div id="gplay" hidden>
   <i class="halo"></i>
@@ -223,6 +227,16 @@ function start(){P=pool();sc=0;good=0;bad=0;st=0;bestSt=0;grid=[];EC=[];onde=0;t
   busy=false;$('c0').disabled=$('c1').disabled=false;tEnd=performance.now()+T*1000;loop();J.tone(988,.25,'square',.08)})()})}
 function rang(g){return g>=30?'Palme d’or':g>=24?'Grand Prix':g>=18?'Sélection officielle':g>=12?'Un certain regard':g>=6?'Séance de minuit':'Sortie avant le générique'}
 /* l'image à partager : le même cinéma, avec le résultat à l'affiche */
+/* le menu : le même fronton, toutes ampoules allumées, entre le ciel et les réglages */
+function menu(){var c=$('mscene'),M=$('gmenu');if(M.hidden||!c.clientWidth)return;var W=c.clientWidth,H=c.clientHeight,u=W/390,bas=[].filter.call(M.querySelectorAll('.dbn,.mrow'),function(x){return x.offsetParent})[0].getBoundingClientRect().top-c.getBoundingClientRect().top,oy=-62*u,y1=bas-34*u,y0=oy+255*u,q=Math.max(0,250*u-(y1-y0));oy-=q;y0-=q;y1=Math.min(y1,y0+450*u);
+ var d=Math.min(2.4,window.devicePixelRatio||1),G0=G,A0=AM,v0=veut;G={W:W,H:H,u:u,y0:Math.round(y0),y1:Math.round(y1),hp:(y1-y0-44.4*u)/2};
+ M.style.setProperty('--y0',G.y0+'px');M.style.setProperty('--y1',G.y1+'px');M.style.setProperty('--hp',G.hp+'px');
+ AM=[];veut=function(){return 1};caisson();ampoules();feux(true);
+ var a=$('cais'),f=$('feux'),g=G,ca=document.createElement('canvas'),fe=document.createElement('canvas');[[a,ca],[f,fe]].forEach(function(z){z[1].width=z[0].width;z[1].height=z[0].height;z[1].getContext('2d').drawImage(z[0],0,0)});G=G0;G.peint=0;AM=A0;veut=v0;
+ DEC.charge(IM).then(function(){return Promise.all(IM.map(function(k){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=k})}))}).then(function(I){c.width=Math.round(W*d);c.height=Math.round(H*d);var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.fillStyle='#1a2148';x.fillRect(0,0,W,H);
+  if(I[0])x.drawImage(I[0],0,oy,W,W*I[0].height/I[0].width);if(I[1])x.drawImage(I[1],0,g.y1,W,W*I[1].height/I[1].width);
+  x.drawImage(ca,20*u,g.y0,350*u,g.y1-g.y0);x.drawImage(fe,20*u-g.mg,g.y0-g.mg,350*u+2*g.mg,g.y1-g.y0+2*g.mg)})}
+menu();window.addEventListener('resize',menu);window.addEventListener('pc-menu',menu);
 function affiche(x,K){var y0=250,y1=640,G0=G,A0=AM,rg=rang(good),n=good,d=1080/390;return Promise.all(IM.map(K.image)).then(function(I){
  x.fillStyle='#1a2148';x.fillRect(0,0,K.L,K.H);if(I[0])x.drawImage(I[0],0,y0-262,390,960);if(I[1])x.drawImage(I[1],0,y1,390,250);
  G={W:390,H:K.H,u:1,y0:y0,y1:y1,hp:(y1-y0-44.4)/2,d:d};caisson();ampoules();
