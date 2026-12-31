@@ -334,7 +334,7 @@ button:active{transform:scale(.97);transition:transform .07s}
 /* ---------- l'accueil : tous les jeux côte à côte ---------- */
 #v-play{display:flex;flex-direction:column;padding-bottom:4px}
 #v-play>*{flex:none}#v-play>.top{margin:0}
-.gr{flex:1 0 auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(146px,1.06fr) repeat(3,minmax(132px,1fr));gap:9px;margin-top:14px;max-height:860px}
+.gr{flex:1 0 auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(146px,1.06fr) auto repeat(3,minmax(130px,1fr));gap:9px;margin:12px 0 9px;max-height:930px}
 .cs{position:relative;overflow:hidden;min-width:0;padding:0;border-radius:18px;text-align:left;color:#fff;background:var(--fd,#0d160a);container-type:inline-size;isolation:isolate}
 .cs>i{position:absolute;z-index:-2;inset:0;background:50% 20%/cover no-repeat}
 .cs:before{content:"";position:absolute;z-index:-1;inset:24% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--fd) 55%,transparent) 34%,color-mix(in srgb,var(--fd) 92%,transparent) 66%,var(--fd))}
@@ -348,9 +348,9 @@ button:active{transform:scale(.97);transition:transform .07s}
 .c-jour{grid-column:span 2;background:linear-gradient(100deg,#1c2a0d,#2c3d18)}.c-jour:before{display:none}.c-jour:after{box-shadow:inset 0 0 0 2px rgba(200,255,46,.55)}
 .c-jour>i{left:auto;width:60%;background-position:50% 40%;-webkit-mask:linear-gradient(90deg,transparent,rgba(0,0,0,.25) 18%,#000 46%);mask:linear-gradient(90deg,transparent,rgba(0,0,0,.25) 18%,#000 46%)}
 .c-jour .tj{position:absolute;inset:0 44% 0 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 0 0 14px}
-.c-jour b{font-size:min(27px,11.4cqw);line-height:1.12}.c-jour small{color:#d5e0b6;font-weight:500;margin-top:5px}.c-jour small em{font-style:normal;font-weight:700;color:#fff;white-space:nowrap}
+.c-jour b{font-size:min(25px,10.6cqw);line-height:1.1}.c-jour small{color:#d5e0b6;font-weight:500;margin-top:5px}.c-jour small em{font-style:normal;font-weight:700;color:#fff;white-space:nowrap}
 .pj{display:inline-flex;align-items:center;height:32px;margin-top:9px;padding:0 16px;border-radius:16px;background:var(--lime);color:#0a0a0a;font:400 16px/1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}.pj.done{padding:0 11px;font-size:13px;background:rgba(10,12,8,.75);color:#fff;box-shadow:inset 0 0 0 2px var(--lime)}
-.c-jour.fait b{font-size:min(22px,9.4cqw)}.c-jour.fait small{margin-top:4px}.c-jour.fait .pj{height:28px;margin-top:7px}.cs .tx small{white-space:nowrap;font-size:clamp(11px,10.2cqw,14px)}.c-mois .tx small{white-space:normal}
+.c-jour.fait b{font-size:min(20px,8.6cqw)}.c-jour.fait small{margin-top:3px}.c-jour.fait .pj{height:27px;margin-top:5px}.cs .tx small{white-space:nowrap;font-size:clamp(11px,10.2cqw,14px)}.c-mois .tx small{white-space:normal}
 /* sous chaque nom, ce qu'on fait dans le jeu */
 .cs .tx{padding-left:5px;padding-right:5px}.cs .tx small.d{white-space:normal;margin-top:2px;letter-spacing:-.012em;font:500 min(12.5px,11.4cqw)/1.22 'Archivo',sans-serif;color:#eceaf0;text-shadow:0 1px 5px var(--fd)}
 html[lang=en] .cs .tx b,html[lang=es] .cs .tx b{font-size:min(18px,14.6cqw)}html[lang=en] .cs .tx b.l,html[lang=es] .cs .tx b.l{font-size:min(16px,11.6cqw)}
@@ -359,7 +359,14 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
 @media(max-width:375px){.pj{height:28px;margin-top:6px;font-size:14px}.c-jour .tj{padding-left:11px}.c-jour small{margin-top:3px}}
 @media(min-width:700px) and (min-height:900px){html .cs .tx b,html .cs .tx b.l{font-size:23px}html .c-jour b,html .c-jour.fait b{font-size:34px}.cs .tx{padding-bottom:14px}html .cs .tx small.d{font-size:15px;margin-top:4px}html .cs .tx small{font-size:15px}.c-jour .tj{padding-left:22px}.c-jour small{font-size:14px}.pj{height:38px;padding:0 20px;font-size:18px}}
 .c-jour .res{display:flex;gap:5px;margin-top:5px}.c-jour .res[hidden]{display:none}.c-jour .res i{width:14px;height:14px;border-radius:4.5px}.res i.g{background:var(--lime)}.res i.r{background:var(--red)}
-.dj{display:flex;align-items:center;gap:10px;height:44px;margin:4px auto 0;padding:0 14px;color:#e9e9ec;font:500 14px/1 'Archivo',sans-serif}.dj b{font-weight:700}.dj em{font-style:normal;color:#ffdf73}.dj span{display:flex;gap:5px}.dj i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}.dj i.on{background:var(--lime);box-shadow:none}
+/* les défis du jour : un bandeau doré, avec l'anneau des trois défis, celui qui reste à faire et ce qu'il y a à gagner */
+.dj{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 14px 8px 11px;border-radius:18px;text-align:left;color:#fff;background:radial-gradient(90% 180% at 100% 50%,rgba(255,200,64,.36),transparent 62%),linear-gradient(100deg,#4d3407,#2b1d05);box-shadow:inset 0 0 0 2px #ffc93f}
+.djr{position:relative;flex:none;width:48px;height:48px;display:grid;place-items:center;font:400 18px/1 'Anton',Impact,sans-serif}.djr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.djr circle{fill:none;stroke:rgba(255,226,150,.26);stroke-width:5.5;stroke-linecap:round}.djr circle.on{stroke:var(--lime)}
+.djt{flex:1;min-width:0}.djt b{display:block;font:400 20px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase;color:#ffdf73}.djt small{display:block;margin-top:2px;font:500 13.5px/1.25 'Archivo',sans-serif;color:#fff;text-wrap:pretty}
+.djg{flex:none;display:flex;flex-direction:column;align-items:flex-end}.djg b{display:flex;align-items:center;gap:4px;font:400 23px/1 'Anton',Impact,sans-serif;color:#ffdf73}.djg small{margin-top:3px;font:600 12px/1 'Archivo',sans-serif;color:#f1dfb0}
+.dj.fait{background:linear-gradient(100deg,#22300f,#141c0a);box-shadow:inset 0 0 0 2px rgba(200,255,46,.5)}.dj.fait .djt b{color:var(--lime)}.dj.fait .djr>svg:last-child{transform:none;inset:13px;width:22px;height:22px;fill:none;stroke:var(--lime);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:345px){.dj{gap:9px;padding:8px 10px 8px 8px}.djr{width:42px;height:42px;font-size:16px}.djt b{font-size:18px}.djt small{font-size:12.5px}.djg b{font-size:20px}}
+@media(min-width:700px) and (min-height:900px){.dj{min-height:88px;gap:18px;padding:10px 24px 10px 18px}.djr{width:62px;height:62px;font-size:24px}.djt b{font-size:27px}.djt small{font-size:16px}.djg b{font-size:30px}.djg small{font-size:14px}}
 .fdj{position:fixed;inset:0;z-index:60;background:rgba(5,5,8,.62);animation:fv .2s}.fdj[hidden]{display:none}
 .fdj>div{position:absolute;left:0;right:0;bottom:0;max-width:560px;max-height:86%;margin:0 auto;padding:0 16px calc(20px + var(--sab));overflow-y:auto;background:#16161a;border-radius:26px 26px 0 0;animation:fm .3s cubic-bezier(.2,.9,.3,1)}
 .fdj header{display:flex;align-items:center;justify-content:space-between;padding:18px 4px 12px}.fdj h3{font:400 28px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase}.fdj header button{height:44px;padding:0 18px;border-radius:15px;background:rgba(255,255,255,.09);font:700 15px 'Archivo',sans-serif}.fdj .quests{margin:0}
@@ -385,6 +392,7 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
   <div class="gr" id="gr">
     <button type="button" class="cs c-jour" id="day" data-go="frise.html#jour"><i style="background-image:url(decors/accueil/v-jour.webp)"></i><span class="tj"><b>La frise du jour</b><span class="res" id="dres" hidden></span><small id="dtm">Nouvelle frise dans <em id="cd">--</em></small><span class="pj" id="dcta"><span id="dct">Jouer</span></span></span></button>
     <button type="button" class="cs c-mois" data-go="frise.html#mois" style="--fd:#10131c"><i id="mim"></i><span class="tx"><b>Défi du mois</b><small id="mt"></small></span></button>
+    <button type="button" class="dj" id="dj"><span class="djr" id="djr" aria-hidden="true"></span><span class="djt"><b>Défis du jour</b><small id="djq"></small></span><span class="djg" id="djg"></span></button>
     <button type="button" class="cs c-frise" data-go="frise.html" style="--fd:#0d160a"><i style="background-image:url(decors/accueil/v-frise.webp)"></i><span class="tx"><b>La frise</b><small class="d">Remets les films dans l’ordre</small></span></button>
     <button type="button" class="cs c-duel" data-go="duel.html" style="--fd:#1b1036"><i style="background-image:url(decors/accueil/v-duel.webp)"><u aria-hidden="true">VS</u></i><span class="tx"><b>Duel</b><small class="d">Lequel est sorti en premier&nbsp;?</small></span></button>
     <button type="button" class="cs c-sixdegres" data-go="sixdegres.html" style="--fd:#16223c"><i style="background-image:url(decors/accueil/v-sixdegres.webp)"></i><span class="tx"><b>Correspondances</b><small class="d">Relie deux acteurs par leurs films</small></span></button>
@@ -395,7 +403,6 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
     <button type="button" class="cs c-plusmoins" data-go="plusmoins.html" style="--fd:#140b06"><i style="background-image:url(decors/accueil/v-plusmoins.webp)"></i><span class="tx"><b>Plus ou moins</b><small class="d">Lequel a fait le plus d’entrées&nbsp;?</small></span></button>
     <button type="button" class="cs c-arasbord" data-go="arasbord.html" style="--fd:#2a080b"><i style="background-image:url(decors/accueil/v-arasbord.webp)"></i><span class="tx"><b>À ras bord</b><small class="d">Remplis le seau sans dépasser</small></span></button>
   </div>
-  <button type="button" class="dj" id="dj"><b>Défis du jour</b><span id="djp" aria-hidden="true"></span><em id="qx"></em></button>
 </section>
 
 <section class="view" id="v-stats">
@@ -591,7 +598,10 @@ $('bourse').onclick=function(){PC.go('cartes.html#packs')};
 /* défis du jour */
 (function(){var Q=PC.today(),left=Q.filter(function(q){return!q.done}).length,ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
  $('ql').innerHTML=Q.map(function(q){return '<div class="qr'+(q.done?' done':'')+'"><span class="qc">'+(q.done?ck:'')+'</span><div class="qt"><b>'+q.t+'</b>'+(q.n>1&&!q.done?'<div class="qb"><i style="width:'+Math.round(q.p/q.n*100)+'%"></i></div>':'')+'</div>'+(q.n>1&&!q.done?'<small class="qp">'+q.p+'/'+q.n+'</small>':'')+'<em>'+q.xp+PC.piece(15)+'</em></div>'}).join('');
- $('qx').textContent=left?(left*40+60)+' points à gagner':'Tout est fait';$('djp').innerHTML=Q.map(function(q){return '<i'+(q.done?' class="on"':'')+'></i>'}).join('');
+ /* le bandeau de l'accueil : le défi le plus avancé parmi ceux qui restent */
+ var P=2*Math.PI*21,seg=P/3,f=Q.length-left,m=Q.filter(function(q){return!q.done}).sort(function(a,b){return b.p/b.n-a.p/a.n})[0];
+ $('djr').innerHTML='<svg viewBox="0 0 48 48">'+Q.map(function(q,i){return '<circle cx="24" cy="24" r="21"'+(i<f?' class="on"':'')+' stroke-dasharray="'+(seg-10).toFixed(1)+' '+(P-seg+10).toFixed(1)+'" stroke-dashoffset="'+(-i*seg-5).toFixed(1)+'"/>'}).join('')+'</svg>'+(left?'<span data-notr>'+f+'/'+Q.length+'</span>':ck);
+ $('djq').textContent=m?m.t:'Tout est fait. Trois nouveaux demain.';$('djg').innerHTML=left?'<b data-notr>+'+fmt(left*40+60)+PC.piece(20)+'</b><small>à gagner</small>':'';$('dj').classList.toggle('fait',!left);
  $('dj').onclick=function(){$('fdj').hidden=false};$('fdjx').onclick=function(){$('fdj').hidden=true};$('fdj').onclick=function(e){if(e.target===this)this.hidden=true};
  })();
 /* frise du jour */

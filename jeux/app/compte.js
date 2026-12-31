@@ -264,7 +264,7 @@ function parFin(box){if(!ls('pc-par-code')||!box||box.querySelector('.pfi')||!W.
 /* accueil : rappel tant qu'un code attend */
 function parBandeau(){var q=d.getElementById('quests'),o=d.getElementById('parb');if(o)o.remove();if(!q||!W.PC||!PC.parNeuf||!ls('pc-par-code')||!PC.parNeuf())return;style4();var fini=(num(ls('pc-games'))||0)>0,b=d.createElement('button');b.type='button';b.id='parb';b.className='pfi on';
  b.innerHTML='<span>'+PC.piece(40)+'</span><div><b>'+nf(PC.PAR)+' points t’attendent</b><small>'+(fini?'Connecte-toi pour les recevoir.':'Finis ta première partie pour les recevoir.')+'</small></div>';
- b.onclick=function(){if(fini){var t=d.querySelector('[data-v="v-amis"]');if(t)t.click()}else PC.go('frise.html#jour')};q.parentNode.insertBefore(b,q)}
+ b.onclick=function(){if(fini){var t=d.querySelector('[data-v="v-amis"]');if(t)t.click()}else PC.go('frise.html#jour')};q=d.getElementById('gr')||q;q.parentNode.insertBefore(b,q)}
 /* fêter ce qui vient d'être gagné, puis remettre l'accueil à jour */
 function parFin2(){var f=function(){if(W.PC&&PC.cagnotte)PC.cagnotte();parBandeau();var a=d.getElementById('amis');if(a&&a.closest('.view.on')&&!a.querySelector('input:focus'))friends(a)};parBandeau();if(AMSG){var v=d.getElementById('v-amis');if(v&&!v.classList.contains('on')){banner('Code d’un ami',AMSG);AMSG=''}}if(!parFete(f)&&W.PC&&PC.cagnotte)PC.cagnotte()}
 /* le billet d'invitation, et la rangée de dix fauteuils qui se remplit */
