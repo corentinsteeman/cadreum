@@ -1,8 +1,8 @@
 {
-  "code": 55,
-  "version": "1.54",
+  "code": 56,
+  "version": "1.55",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "18,2 Mo",
-  "play": { "code": 54, "version": "1.53" },
-  "notes": "Tous les jeux côte à côte sur l'accueil, des menus dans le même style et le défi de janvier : cent premiers films."
+  "play": { "code": 55, "version": "1.54" },
+  "notes": "Entre le code d'un ami quand tu veux : 1 000 points chacun. Offre tes cartes en double, et retrouve de vraies stars dans Correspondances."
 }
