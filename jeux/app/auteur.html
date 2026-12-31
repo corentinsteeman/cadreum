@@ -181,7 +181,7 @@ function ecroule(j,right,choc,fin){var bouge=order.slice(j).map(function(i){retu
 window.addEventListener('resize',function(){if($('gplay').hidden||!B.length)return;mesure();nom();range(null,true);B.forEach(peins)});
 $('skip').onclick=J.next;$('gplay').addEventListener('click',function(e){if(locked&&$('auto').classList.contains('on')&&e.target.id!=='skip')J.next()});
 /* l'image à partager : la meilleure pile de la partie, dans l'ordre où elle a été montée ; les années fausses en rouge */
-function affiche(x,K){var P=belle,n=P.L.length,tt=placedOk+'/'+R*NF,W=Math.min(304,372/(TETE+PIED+(n-1)*PAS)),base=596;return Promise.all([K.image('decors/auteur/fond.webp')].concat(SRC.map(image))).then(function(I){
+function affiche(x,K){var P=belle,n=P.L.length,W=Math.min(304,372/(TETE+PIED+(n-1)*PAS)),base=596;return Promise.all([K.image('decors/auteur/fond.webp')].concat(SRC.map(image))).then(function(I){
  x.fillStyle='#0f2f3b';x.fillRect(0,0,K.L,K.H);K.couvre(x,I[0],1);
  var y=K.txt(x,K.T('La frise d’un auteur'),195,52,340,{p:K.JO5,max:16,c:'#9fd8cd'}).b+3;y=K.txt(x,P.nom,195,y,354,{max:50}).b+3;
  K.txt(x,K.T(P.ok===n?(n===4?'Quatre films dans l’ordre, sans une erreur.':n===6?'Six films dans l’ordre, sans une erreur.':'Cinq films dans l’ordre, sans une erreur.'):P.ok?P.ok+(P.ok>1?' films sur ':' film sur ')+n+' à sa place.'.replace('sa place',P.ok>1?'leur place':'sa place'):'Pas un film à sa place.'),195,y,330,{p:K.JOST,max:18.5,c:'#c9e8df',n:1});
@@ -190,7 +190,7 @@ function affiche(x,K){var P=belle,n=P.L.length,tt=placedOk+'/'+R*NF,W=Math.min(3
   if(k){x.save();x.globalAlpha=.6;x.translate(0,W*(.170+.137)-h/2);x.scale(1,.274/.952);var o=OMB[P.L[k-1].t],q=x.createRadialGradient(0,0,0,0,0,W*.476);q.addColorStop(0,o);q.addColorStop(.84,o);q.addColorStop(1,o+'00');x.fillStyle=q;x.beginPath();x.arc(0,0,W*.476,0,7);x.fill();x.restore()}
   x.drawImage(c,-W/2,-h/2,W,h);x.restore()});
  P.L.forEach(function(b,k){var cy=base-W*(PIED+RH/2)-k*PAS*W,l=W*.185,h=W*.096;x.save();x.translate(195+b.dx*W+W*.50,cy+W*RH*.52);x.rotate((b.bon?3:-4)*Math.PI/180);x.fillStyle='rgba(6,24,34,.42)';K.rr(x,-l/2+3,-h/2+5,l,h,W*.022);x.fill();x.fillStyle=b.bon?K.CREME:'#d6453f';K.rr(x,-l/2,-h/2,l,h,W*.022);x.fill();K.txt(x,b.f[0],0,.5,l,{p:K.JO5,max:W*.057,c:b.bon?'#123845':K.CREME,mil:1});x.restore()});
- K.pied(x,K.H-49,'#fff1d8','#c9e8df',tt+' · cadreum.fr/jeux')})}
+ K.pied(x,K.H-49,'#fff1d8','#c9e8df')})}
 function end(){var r=placedOk/(R*NF),R2=J.rank(r);
  J.end({ratio:r,mode:'La frise d’un auteur · '+LVN[NF],rank:R2,big:perf+'/'+R,grid:grid,key:'pc-auteur-'+NF,score:sc,save:{p:perf},note:J.note(placedOk,R,R*NF),lv:NF-3,
   stats:[[sc,'Score'],[placedOk+'/'+(R*NF),'Films bien placés'],[perf,'Frises parfaites']],recTxt:function(b){return b.sc+' pts'},share:'La frise d’un auteur · '+LVN[NF]+' · '+perf+'/'+R+' frises parfaites · '+R2,shot:{peint:affiche}});recs()}
