@@ -1,7 +1,7 @@
 {
-  "code": 52,
-  "version": "1.51",
+  "code": 53,
+  "version": "1.52",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "18,4 Mo",
-  "notes": "Des cartes à collectionner, un nouveau jeu (À ras bord), un nouvel accueil et de nouveaux décors. À installer avant le 10 janvier : l'ancienne version se bloquera."
+  "notes": "Corrige la page « Alarmes et rappels » qui s'ouvrait sans cesse. À installer avant le 10 janvier : les versions d'avant la 1.51 se bloqueront."
 }

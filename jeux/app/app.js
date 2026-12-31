@@ -56,7 +56,7 @@ PC.notif={
     var H=PC.notif.hour(),now=new Date(),run=PC.run?PC.run():{s:0},L=[],first=true;
     for(var d=0;d<14;d++){var t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,H,0,0);if(t<=now||(d===0&&doneToday()))continue;var n=dN(t);
      var body=first&&run.s>=2&&d<=1?'Ta série de '+run.s+' jours est en jeu. Dix films, trois vies.':BODY[n%BODY.length];first=false;
-     L.push({id:7100+d,channelId:'quotidien',title:'La frise n°'+n+' est arrivée',body:body,schedule:{at:t,allowWhileIdle:true},smallIcon:'ic_stat_pleincadre',iconColor:'#C8FF2E',extra:{go:'frise.html#jour'}})}
+     L.push({id:7100+d,channelId:'quotidien',title:'La frise n°'+n+' est arrivée',body:body,schedule:{at:t,allowWhileIdle:true},/* sans cela, Android ouvre la page « Alarmes et rappels » a chaque programmation */isExactNotification:false,smallIcon:'ic_stat_pleincadre',iconColor:'#C8FF2E',extra:{go:'frise.html#jour'}})}
     return LN.schedule({notifications:window.PC_shareFix?L.map(window.PC_shareFix):L}).then(function(){return 'ok'})})}).catch(function(){return 'err'})}};
 if(NATIVE&&LN){
  try{LN.createChannel({id:'quotidien',name:'La frise du jour',description:'Un rappel par jour quand la nouvelle frise arrive',importance:4,visibility:1,vibration:true}).catch(function(){})}catch(e){}
