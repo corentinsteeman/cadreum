@@ -224,7 +224,7 @@ body.affiche.pc-play .pcbk svg{stroke:var(--enc)}
 </div>
 </main>
 <div class="verdict" id="gverdict"></div>
-<script src="data-casting.js"></script>
+<script>if(window.PC_LANG&&PC_LANG!=="fr")document.write('<script src="data-casting-titres.js"><\/script>')</script><script src="data-casting.js"></script>
 <script src="app.js"></script>
 <script src="partage.js"></script><script src="compte.js" defer></script><script src="signal.js" defer></script>
 <script src="jeu.js"></script><script src="decors.js"></script>
@@ -232,9 +232,12 @@ body.affiche.pc-play .pcbk svg{stroke:var(--enc)}
 (function(){
 var $=J.$,C=window.CAST,AN=C.a,FL=C.f,NA=AN.length,NF=FL.length,LV=2,MAX=6,PAGE=40;
 var AF=[];for(var i=0;i<NA;i++)AF.push([]);
+/* hors du français, les titres que le dictionnaire commun n'a pas */
+var TI=(window.CASTT||{})[window.PC_LANG];if(TI)FL.forEach(function(f,i){if(TI[i])f[0]=TI[i]});
 FL.forEach(function(f,fi){f[2].forEach(function(a){AF[a].push(fi)})});
 $('gsrc').textContent='Castings : Wikidata. '+DEC.nb(NF)+' films et '+DEC.nb(NA)+' acteurs et actrices.';
-function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+/* la recherche ne regarde que les lettres et les chiffres : ni accents, ni apostrophes, ni tirets */
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^a-z0-9\u0370-\uffff]+/g,'')}
 function hue(s){var h=0;for(var k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))>>>0;return h%360}
 function bfs(src,dst){var pa=new Int32Array(NA).fill(-2),pf=new Int32Array(NA),seenF=new Uint8Array(NF),q=[src],h=0;pa[src]=-1;
  while(h<q.length){var a=q[h++];if(a===dst)break;var fs=AF[a];for(var k=0;k<fs.length;k++){var fi=fs[k];if(seenF[fi])continue;seenF[fi]=1;var cs=FL[fi][2];for(var m=0;m<cs.length;m++){var b=cs[m];if(pa[b]===-2){pa[b]=a;pf[b]=fi;q.push(b)}}}}
@@ -355,7 +358,7 @@ function card(it,k,L){var ind=G.hintId===it.i,ic=ind?' <em class="in">indice</em
 function list(anim){var L=$('glist'),cast=isFilm();
  if(cur()===G.b){L.innerHTML='';return}
  if(!cast&&films()>=MAX){L.innerHTML='<div class="avis"><b>Fin de la ligne</b>Tes six films sont utilisés sans atteindre '+J.esc(AN[G.b])+'. Reviens en arrière pour tenter une autre piste.</div>';return}
- var q=norm($('gq').value.trim()),its=G.items.filter(function(it){return!q||norm(it.t).indexOf(q)>=0});
+ var q=norm($('gq').value.trim()),its=G.items.filter(function(it){return!q||norm(it.t).indexOf(q)>=0||(it.k!=='a'&&FL[it.i][3]&&norm(FL[it.i][3]).indexOf(q)>=0)});
  if(!its.length){L.innerHTML='<div class="avis">'+(q?'Aucun résultat pour cette recherche.':cast?'<b>Voie sans issue</b>Personne d’autre dans ce casting. Reviens en arrière.':'<b>Voie sans issue</b>Aucune autre ligne ne passe ici. Reviens en arrière.')+'</div>';return}
  if(G.hintId!=null){var hi=its.findIndex(function(x){return x.i===G.hintId});if(hi>=G.show)G.show=hi+1}
  var v=its.slice(0,G.show),h=cast&&!q?'<div class="cd a ici"><i></i><b><span data-notr>'+J.esc(AN[G.path[G.path.length-2]])+'</span></b><small>tu es ici</small></div>':'';h+=v.map(card).join('');if(its.length>G.show)h+='<button type="button" class="more" id="gmore">Voir les '+(its.length-G.show)+' autres</button>';
