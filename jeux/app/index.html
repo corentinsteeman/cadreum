@@ -44,7 +44,7 @@ body.pc-out{opacity:0;transform:scale(.985);transition:opacity .18s,transform .1
 @keyframes pc-in{from{opacity:0}}
 input{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
-button:active,.tile:active,.hero:active{transform:scale(.97);transition:transform .07s}
+button:active{transform:scale(.97);transition:transform .07s}
 .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .bgfx i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.33;animation:drift 18s ease-in-out infinite alternate}
 .bgfx i:nth-child(1){width:340px;height:340px;background:var(--lime);left:-140px;top:-120px;opacity:.16}
@@ -72,90 +72,16 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .chip svg{width:22px;height:22px}
 .chip.hot{box-shadow:inset 0 0 0 1.5px #5a3410;background:#1d130a}.chip{position:relative;flex:none}.chip .jkb{position:absolute;left:21px;bottom:5px;width:15px;height:15px;transform:rotate(12deg)}.chip .jkb svg{display:block;width:15px;height:15px;fill:var(--lime);stroke:#1d130a;stroke-width:2.6;paint-order:stroke}.chip .jkb .st{fill:#0a0a0a;stroke:none}
 .chip.pts{gap:6px;padding:0 12px 0 8px;background:#241a05;box-shadow:inset 0 0 0 1.5px #6b4c0c;color:#ffdf73}.chip.pts b{font:400 19px/1 'Anton',sans-serif;font-variant-numeric:tabular-nums}.chip.pts svg{width:24px;height:24px}
-/* la piste des packs */
-.bande{display:block;width:100%;margin:0 0 12px;padding:14px 16px 10px;border-radius:24px;text-align:left;background:radial-gradient(85% 105% at 50% 38%,#3b3a48,#201f27 58%,#141418);box-shadow:inset 0 0 0 1.5px rgba(255,214,120,.4)}
-.bande>b{display:block;margin-bottom:11px;font:400 21px/1.2 'Anton',sans-serif;text-transform:uppercase;text-wrap:balance}.chip .jkb.off svg{fill:#3a3a40}.chip .jkb.off .st{fill:#1a1a1d}
+.chip .jkb.off svg{fill:#3a3a40}.chip .jkb.off .st{fill:#1a1a1d}
 /* titres */
 .h{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 12px}
 .h b{font:700 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d92}
 .h span{font-size:13px;color:#6c6c70;font-weight:500}
-/* défi du jour : un ticket de cinéma */
-.hero{position:relative;display:block;width:100%;text-align:left;border-radius:26px;overflow:hidden;
-  background:linear-gradient(160deg,#1f2a07 0%,#121608 46%,#0e0f0b 100%);
-  -webkit-mask:radial-gradient(13px at 0 calc(100% - 104px),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(13px at 100% calc(100% - 104px),#0000 97%,#000) right/51% 100% no-repeat;
-  mask:radial-gradient(13px at 0 calc(100% - 104px),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(13px at 100% calc(100% - 104px),#0000 97%,#000) right/51% 100% no-repeat;
-  animation:rise .5s .05s cubic-bezier(.2,.8,.2,1) both}
-.hero:before{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.28),inset 0 1px 0 rgba(255,255,255,.08);pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.hero .top-s{position:relative;padding:20px 20px 18px;min-height:206px}
-.hero .hart{position:absolute;right:-2px;top:30px;width:190px;height:206px;pointer-events:none}
-.hero .k{position:relative;display:inline-flex;align-items:center;gap:6px;font:700 11px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--lime);border-radius:999px;padding:5px 10px}
-.hero .k i{width:7px;height:7px;border-radius:50%;background:#0a0a0a;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.25}}
-.hero h2{position:relative;font:400 44px/1.1 'Anton',sans-serif;text-transform:uppercase;margin:14px 0 8px;max-width:52%}
-.hero h2 span{color:var(--lime)}
-html[lang="es"] .hero h2{font-size:33px;line-height:.98}
-.hero .s{position:relative;font-size:14px;line-height:1.35;color:#c4cfa3;font-weight:500;max-width:48%}
-.hero .res{position:relative;display:flex;gap:6px;margin-top:12px}
-.hero .res i{width:22px;height:22px;border-radius:7px;background:#2b2b2e}
-.hero .res i.g{background:var(--lime)}.hero .res i.r{background:var(--red)}
-.hero .stub{position:relative;padding:18px 20px 16px;background:rgba(0,0,0,.28)}
-.hero .stub:before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:2px dashed rgba(200,255,46,.25)}
-.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:16px;background:var(--lime);color:#0a0a0a;font:700 18px 'Archivo',sans-serif;overflow:hidden;box-shadow:0 12px 26px -12px rgba(200,255,46,.8),inset 0 -3px 0 rgba(0,0,0,.18)}
-.cta svg{width:20px;height:20px}
-.cta:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.4s ease-in-out 1.2s infinite}
 @keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-.cta.done{background:#24242a;color:#fff;box-shadow:inset 0 0 0 1.5px #34343a}.cta.done:after{display:none}
-.timer{display:flex;justify-content:center;gap:6px;margin-top:10px;font-size:13px;color:#a9b58a;font-weight:500}
-.timer b{color:#fff;font-variant-numeric:tabular-nums}
-.float{animation:float 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes float{50%{transform:translateY(-6px)}}
-.twk{animation:twk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.twk.d2{animation-delay:.8s}.twk.d3{animation-delay:1.6s}
 @keyframes twk{50%{opacity:.25;transform:scale(.6)}}
-/* cartes de jeu : illustration en haut, texte en bas */
-.tile{position:relative;display:block;width:100%;padding:0;text-align:left;border-radius:26px;overflow:hidden;margin-bottom:14px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both;background:#121214}
-.tile:after{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12);pointer-events:none}
-.tile .art{display:block;width:100%;height:auto;aspect-ratio:360/152}
-.tile .bd{position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px 16px}
-.tile .tx{flex:1;min-width:0}
-.tile h3{font:400 30px/1.16 'Anton',sans-serif;text-transform:uppercase}
-.tile p{font-size:14px;line-height:1.35;font-weight:500;margin-top:6px;color:rgba(255,255,255,.72)}
-.tile .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tile .tags span{font:700 11px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.1)}
-.tile .tags span.rk{background:rgba(200,255,46,.16);color:var(--lime)}
-.tile .go{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a;box-shadow:0 10px 22px -10px rgba(0,0,0,.8)}
-.tile .go svg{width:22px;height:22px;margin-left:2px}
-.t1{background:linear-gradient(180deg,#141a4a 0%,#0f1230 100%);animation-delay:.12s}
-.t2{background:linear-gradient(180deg,#3d0c22 0%,#1c0812 100%);animation-delay:.18s}
-.t1 .go{background:#8fa2ff}.t2 .go{background:#ff8ab3}
-/* défi du mois : carte horizontale */
-.t3{display:flex;align-items:center;gap:4px;background:linear-gradient(120deg,#ffd23f 0%,#ffae2b 55%,#f07c13 100%);animation-delay:.24s;padding:0}
-.t3 .art{flex:none;width:128px;height:150px}
-.t3 .bd{flex:1;padding:16px 16px 16px 0;align-items:center}
-.t3 h3{font-size:28px;color:#1b1100}.t3 p{color:rgba(27,17,0,.72)}
-.t3 .tags span{background:rgba(27,17,0,.14);color:#1b1100}
-.t3 .go{width:46px;height:46px;background:#1b1100;color:var(--yel)}
-.t3:after{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.5)}
-.xg{display:grid;gap:10px}
-.xt{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px 12px 12px;border-radius:22px;overflow:hidden;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-.xt:after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none}
-.xt svg.xa{flex:none;width:86px;height:86px}
-.xt .tx{flex:1;min-width:0}
-.xt h3{font:400 24px/1.12 'Anton',sans-serif;text-transform:uppercase}
-.xt p{font-size:13px;line-height:1.3;font-weight:500;margin-top:4px;color:rgba(255,255,255,.75)}
-.xt .tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.xt .tags span{font:700 10.5px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.28)}
-.xt .tags span.rk{background:rgba(200,255,46,.18);color:var(--lime)}
-.xt .go{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a}
-.xt .go svg{width:18px;height:18px;margin-left:2px}
-.x1{background:linear-gradient(120deg,#5a1414 0%,#2a0b0b 100%);animation-delay:.2s}.x1 .go{background:#ff8a8a}
-.x2{background:linear-gradient(120deg,#0b4a44 0%,#082522 100%);animation-delay:.25s}.x2 .go{background:#7af0e3}
-.x3{background:linear-gradient(120deg,#3a1a6e 0%,#170b30 100%);animation-delay:.3s}.x3 .go{background:#c9a6ff}
-.x4{background:linear-gradient(120deg,#6b4a00 0%,#2a1c00 100%);animation-delay:.35s}.x4 .go{background:#ffd23f}
-.x5{background:linear-gradient(120deg,#2c51a4 0%,#0f1a33 100%);animation-delay:.4s}.x5 .go{background:#ff8a7d}.x5 h3{font-size:min(24px,calc((100vw - 216px)/7.4))}
-.x7{background:linear-gradient(120deg,#7a1d22 0%,#2a080b 100%);animation-delay:.38s}.x7 .go{background:#ffb35c}
-.x6{background:linear-gradient(120deg,#1c6480 0%,#0b1433 100%);animation-delay:.45s}.x6 .go{background:#ffb98a}
 /* stats */
 .title{font:400 40px/.95 'Anton',sans-serif;text-transform:uppercase;margin:8px 2px 4px}
 .title span{color:var(--lime)}
@@ -192,8 +118,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 /* barre d’onglets */
 .tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(6px,calc((100% - 520px)/2)) calc(8px + var(--sab));background:rgba(12,12,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line)}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-size:10.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#8d8d92}
-html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
-@media(max-width:380px){.hero .hart{width:166px;height:180px;top:46px}.top{gap:8px}.who b{font-size:18px}.chip{padding:0 11px 0 8px}}
+@media(max-width:380px){.top{gap:8px}.who b{font-size:18px}.chip{padding:0 11px 0 8px}}
 .tabs button span.ic{display:grid;place-items:center;width:56px;height:32px;border-radius:99px;transition:background .2s}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs #tcar{position:relative}.tabs #tcar.neuf::after{content:"";position:absolute;top:4px;left:calc(50% + 12px);width:10px;height:10px;border-radius:50%;background:#ffcf3a;box-shadow:0 0 0 2.5px #0c0c0e}
@@ -413,8 +338,57 @@ html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
 }
 .bsite{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 14px 8px 10px;width:max-content;max-width:100%;border-radius:999px;text-decoration:none;color:#d6d6da;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);font:700 14px 'Archivo',sans-serif}
 .bsite svg{width:18px;height:18px}.bsite b{font:400 16px/1 'Anton',sans-serif;letter-spacing:.02em;color:#fff;margin-left:4px}.bsite b i{font-style:normal;color:#2b4bff}
-html[lang=es] .hero h2{font-size:37px}
-@media(max-width:345px){.who b{font-size:16px}html[lang=es] .hero h2{font-size:31px}}
+@media(max-width:345px){.who b{font-size:16px}}
+
+/* ---------- l'accueil : le défilé ---------- */
+#v-play{display:flex;flex-direction:column;padding-left:0;padding-right:0;padding-bottom:6px;isolation:isolate}
+#v-play>*{flex:none}
+#v-play>.top{margin:0;padding:0 16px;position:relative;z-index:3}
+#v-play>:not(.top):not(.def):not(.ro):not(.dj):not(.fdc){margin-left:16px;margin-right:16px}
+.fdc{position:absolute;z-index:-1;inset:0;background-color:#22330f;transition:background-color .5s}
+.fdc:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,6,10,.62),rgba(6,6,10,.2) 34%,rgba(6,6,10,.35) 62%,rgba(8,8,10,.92))}
+.def{position:relative;flex:1 1 0!important;min-height:300px;margin-top:14px;overflow:hidden;touch-action:pan-y;cursor:grab;outline:0}.def.gl{cursor:grabbing}
+.ca{position:absolute;top:0;bottom:0;left:50%;width:var(--cw,300px);margin-left:calc(var(--cw,300px)/-2);border-radius:28px;overflow:hidden;background:var(--fd);color:var(--en);will-change:transform;-webkit-user-drag:none}
+.ca .im{position:absolute;inset:0;background:var(--fd) 50% 88%/cover no-repeat;pointer-events:none}
+.ca:before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,var(--fd) 82%);opacity:.92;pointer-events:none}
+.ca:after{content:"";position:absolute;z-index:4;inset:0;border-radius:28px;background:rgba(5,5,9,var(--vo,0));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.13);pointer-events:none}
+.tc{position:absolute;z-index:2;left:0;right:0;top:0;padding:calc(var(--ch)*.042) calc(var(--cw)*.07) 0;text-align:center}
+.tc h2{margin:0;font:400 calc(min(var(--cw)*.172,var(--ch)*.105)*var(--re,1))/1.14 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;text-wrap:balance;color:var(--en);text-shadow:0 3px 18px var(--fd)}
+.tc p{margin:calc(var(--ch)*.012) auto 0;max-width:17.5em;font:500 max(14px,calc(var(--cw)*.05))/1.34 'Archivo',sans-serif;text-wrap:balance;color:var(--en);opacity:.9;text-shadow:0 1px 10px var(--fd),0 0 3px var(--fd)}
+.tc p[hidden]{display:none}.tc .timer{display:block}.tc .timer b{font-weight:700;color:inherit}
+.tc .rk{display:inline-block;margin-top:calc(var(--ch)*.015);padding:5px 12px;border-radius:99px;background:rgba(8,8,12,.6);color:var(--lime);font:700 13px/1.2 'Archivo',sans-serif}.tc .rk[hidden]{display:none}
+.ja{position:absolute;z-index:3;left:calc(var(--cw)*.062);right:calc(var(--cw)*.062);bottom:calc(var(--cw)*.062);height:clamp(48px,calc(var(--ch)*.1),58px);border-radius:30px;background:var(--en);color:var(--ib);font:400 21px/1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 14px 26px -14px rgba(0,0,0,.7)}
+.ja.done{background:rgba(12,12,14,.8);color:#fff;box-shadow:inset 0 0 0 2.5px var(--lime)}
+.c-jour .res{display:flex;justify-content:center;gap:6px;margin-top:9px}.c-jour .res i{width:20px;height:20px;border-radius:7px}.c-jour .res i.g{background:var(--lime)}.c-jour .res i.r{background:var(--red)}
+.c-jour .im,.c-frise .im{-webkit-mask:linear-gradient(rgba(0,0,0,.35) 24%,#000 36%);mask:linear-gradient(rgba(0,0,0,.35) 24%,#000 36%)}
+/* Duel : le titre est sur le fronton, il suit l'image */
+.c-duel .tc{top:calc(var(--ay) + var(--as)*183px);height:calc(var(--as)*402px);padding:0 calc(var(--cw)*.13);display:grid;grid-template:1fr 1fr/minmax(0,1fr);align-items:center}
+.c-duel h2{font-size:calc(var(--as)*148px*var(--re,1));line-height:1.1;color:#33192f;text-shadow:none}.c-duel .tc p{margin:calc(var(--as)*-26px) auto 0;font-weight:700;font-size:max(14px,calc(var(--as)*24px));color:#33192f;opacity:1;text-shadow:none}
+.c-duel .rk{position:absolute;left:50%;bottom:calc(var(--as)*26px);transform:translateX(-50%);white-space:nowrap;background:#33192f;color:#ffd98f}
+/* Correspondances : la plaque de la station */
+.c-sixdegres h2{position:relative;display:inline-block;margin-top:calc(var(--ch)*.035);padding:.2em .62em .24em;border-radius:9px;background:linear-gradient(#3a63c0,#2a4da3);box-shadow:0 0 0 2px #fff1d8 inset,0 0 0 3.5px #1c2a55,4px 7px 0 rgba(28,42,74,.25);font-size:calc(var(--cw)*.094*var(--re,1));color:#fff8ea;text-shadow:none;white-space:nowrap}
+.c-sixdegres h2:before,.c-sixdegres h2:after{content:"";position:absolute;bottom:calc(100% + 3px);height:120px;width:2px;background:#1c2a4a}.c-sixdegres h2:before{left:16%}.c-sixdegres h2:after{right:16%}
+.c-sixdegres .tc p{margin-top:calc(var(--ch)*.03);font-weight:700;color:#1c2a4a;opacity:1;text-shadow:0 0 8px #fff7e4,0 0 8px #fff7e4,0 0 3px #fff7e4}.c-sixdegres .rk{background:#1c2a4a}
+/* Défi du mois : la thématique sur la pellicule */
+.c-mois .im{inset:-12%;filter:blur(16px) brightness(.42) saturate(1.1)}
+.c-mois .kk{display:inline-block;margin-bottom:.5em;padding:5px 13px;border-radius:99px;background:#d8202c;color:#fff;font:700 13px/1.2 'Archivo',sans-serif}
+.c-mois .tags{display:flex;justify-content:center;gap:6px;margin-top:calc(var(--ch)*.015)}.c-mois .tags span{padding:5px 11px;border-radius:99px;background:rgba(8,8,12,.55);font:700 12.5px/1.2 'Archivo',sans-serif}
+.mfm{position:absolute;left:50%;top:calc(var(--ch)*.41);bottom:0;width:calc(min(var(--cw)*.86,var(--ch)*.52));transform:translateX(-50%);background:url(decors/frise/film.webp) 50% 0/100% auto repeat-y;border-radius:4px 4px 0 0;-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
+.mfm i{display:block;width:73.6%;aspect-ratio:600/394;margin:0 auto 1.6%;border-radius:6px;background:50%/cover}.mfm i:first-child{margin-top:-30%}.mfm i:first-child,.mfm i:last-child{filter:brightness(.4)}#mif{box-shadow:0 0 0 2.5px var(--lime),0 0 22px rgba(200,255,46,.35)}
+.c-intrus .tc{padding-top:calc(var(--ay) + var(--as)*116px)}.c-arasbord .tc{padding-top:calc(var(--ay) + var(--as)*88px)}
+@media(max-height:640px){.c-intrus .tc,.c-arasbord .tc{padding-top:calc(var(--ch)*.05)}}
+/* les ronds, et les défis du jour */
+.ro{position:relative;display:flex;gap:9px;margin-top:12px;padding:4px 16px;overflow-x:auto;scrollbar-width:none}.ro::-webkit-scrollbar{display:none}
+.ro button{flex:none;width:42px;height:42px;padding:0;border-radius:50%;background:#222 url(decors/accueil/ronds.webp) 0 0/1000% 100%;opacity:.72;transition:opacity .2s,box-shadow .2s}.ro button:first-child{margin-left:auto}.ro button:last-child{margin-right:auto}.ro .m{background-size:cover;background-position:50%}
+.ro button[aria-selected=true]{opacity:1;box-shadow:0 0 0 2.5px var(--lime),0 0 14px rgba(200,255,46,.5)}
+.dj{display:flex;align-items:center;gap:10px;height:44px;margin:4px auto 0;padding:0 14px;color:#e9e9ec;font:500 14px/1 'Archivo',sans-serif}.dj b{font-weight:700}.dj em{font-style:normal;color:#ffdf73}.dj span{display:flex;gap:5px}.dj i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}.dj i.on{background:var(--lime);box-shadow:none}
+.fdj{position:fixed;inset:0;z-index:60;background:rgba(5,5,8,.62);animation:fv .2s}.fdj[hidden]{display:none}
+.fdj>div{position:absolute;left:0;right:0;bottom:0;max-width:560px;max-height:86%;margin:0 auto;padding:0 16px calc(20px + var(--sab));overflow-y:auto;background:#16161a;border-radius:26px 26px 0 0;animation:fm .3s cubic-bezier(.2,.9,.3,1)}
+.fdj header{display:flex;align-items:center;justify-content:space-between;padding:18px 4px 12px}.fdj h3{font:400 28px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase}.fdj header button{height:44px;padding:0 18px;border-radius:15px;background:rgba(255,255,255,.09);font:700 15px 'Archivo',sans-serif}.fdj .quests{margin:0}
+@keyframes fv{from{opacity:0}}@keyframes fm{from{transform:translateY(60%)}}
+@media(max-height:640px){.def{margin-top:10px}.ro{margin-top:8px}.ro button{width:36px;height:36px}.dj{height:38px;margin-top:0}}
+/* la barre d'onglets : l'onglet ouvert est encadré */
+.tabs button{border-radius:15px;padding:7px 0 8px}.tabs button[aria-selected=true]{background:rgba(200,255,46,.1);box-shadow:inset 0 0 0 2.5px var(--lime),0 0 16px -4px rgba(200,255,46,.5)}.tabs button span.ic{height:26px}.tabs button[aria-selected=true] span.ic{background:none;color:#fff}
 </style>
 <link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
@@ -431,192 +405,44 @@ html[lang=es] .hero h2{font-size:37px}
     <div class="chip" id="streak" aria-label="Jours de jeu d’affilée"><svg viewBox="0 0 24 24" fill="#ff8a1f"><path d="M12 2c1 3.6-1.6 5.2-1.6 7.7 0 1.3.9 2.3 2 2.3 1.6 0 2.4-1.5 2.1-3.6 2.6 1.8 4.5 4.6 4.5 8 0 4-3.3 6.6-7 6.6s-7-2.6-7-6.6c0-5 4.9-7.1 7-14.4z"/></svg><span id="st">0</span></div>
     <button type="button" class="chip pts" id="bourse" aria-label="Tes points et tes cartes"><span id="bpi"></span><b id="bn">0</b></button>
   </div>
-  <button type="button" class="bande" id="bande"><b id="bt"></b><span id="bp"></span></button>
-  <div class="quests" id="quests"><div class="qh"><span class="qk"><i></i>Défis du jour</span><span id="qx"></span></div><div id="ql"></div></div>
-
-  <button class="hero" type="button" id="day">
-    <div class="top-s">
-    <svg class="hart" viewBox="0 0 200 206" aria-hidden="true">
-      <defs>
-        <linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9bcff"/><stop offset="1" stop-color="#2b4bff"/></linearGradient>
-        <linearGradient id="hp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb0cf"/><stop offset="1" stop-color="#ff2f73"/></linearGradient>
-        <linearGradient id="hy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
-        <linearGradient id="hbeam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".35"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></linearGradient>
-        <radialGradient id="hsh"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-        <g id="holes" fill="#fff" fill-opacity=".45"><rect x="7" y="5" width="6" height="5" rx="1.5"/><rect x="19" y="5" width="6" height="5" rx="1.5"/><rect x="31" y="5" width="6" height="5" rx="1.5"/><rect x="43" y="5" width="6" height="5" rx="1.5"/><rect x="7" y="84" width="6" height="5" rx="1.5"/><rect x="19" y="84" width="6" height="5" rx="1.5"/><rect x="31" y="84" width="6" height="5" rx="1.5"/><rect x="43" y="84" width="6" height="5" rx="1.5"/></g>
-      </defs>
-      <radialGradient id="hglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".32"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
-      <circle cx="116" cy="92" r="92" fill="url(#hglow)"/>
-      <ellipse cx="104" cy="182" rx="62" ry="9" fill="url(#hsh)"/>
-      <g class="float"><g transform="translate(14 22) scale(.84)">
-        <g transform="rotate(26 112 196)"><g transform="translate(84 34)"><rect width="56" height="94" rx="9" fill="url(#hb)"/><use href="#holes"/><rect x="8" y="18" width="40" height="44" rx="4" fill="#fff" fill-opacity=".22"/><circle cx="20" cy="32" r="6" fill="#fff" fill-opacity=".6"/><path d="M8 62l14-16 10 10 7-7 9 13z" fill="#0b1a6e" fill-opacity=".55"/><text x="28" y="79" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="13" fill="#fff">2019</text></g></g>
-        <g transform="rotate(11 112 196)"><g transform="translate(84 30)"><rect width="56" height="94" rx="9" fill="url(#hp)"/><use href="#holes"/><rect x="8" y="18" width="40" height="44" rx="4" fill="#fff" fill-opacity=".22"/><circle cx="32" cy="36" r="9" fill="#fff" fill-opacity=".5"/><text x="28" y="79" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="13" fill="#fff">1994</text></g></g>
-        <g transform="rotate(-4 112 196)"><g transform="translate(84 30)"><rect width="56" height="94" rx="9" fill="url(#hy)"/><use href="#holes"/><rect x="8" y="18" width="40" height="44" rx="4" fill="#fff" fill-opacity=".25"/><path d="M8 62l18-22 22 22z" fill="#a34d00" fill-opacity=".45"/><text x="28" y="79" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="13" fill="#5a2a00">1972</text></g></g>
-        <g transform="rotate(-24 112 196)"><g transform="translate(80 24)"><rect width="64" height="102" rx="10" fill="#0d0d0d" stroke="#c8ff2e" stroke-width="3.5"/><g transform="translate(4 2)"><use href="#holes" fill="#c8ff2e" fill-opacity=".55"/></g><text x="32" y="72" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="54" fill="#c8ff2e">?</text></g></g>
-      </g></g>
-      <path class="twk" d="M170 46l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8ff2e"/>
-      <path class="twk d2" d="M40 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>
-      <path class="twk d3" d="M178 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/>
-    </svg>
-    <span class="k"><i></i><span id="dk">Défi du jour</span></span>
-    <h2>La frise <span>du jour</span></h2>
-    <p class="s" id="ds">Dix films, trois vies. La même frise pour tout le monde.</p>
-    <div class="res" id="dres" hidden></div>
-    </div>
-    <div class="stub">
-      <span class="cta" id="dcta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg><span id="dct">Jouer</span></span>
-      <p class="timer" id="dtm">Nouvelle frise dans <b id="cd">--</b></p>
-    </div>
-  </button>
-
-  <div class="h"><b>Les jeux</b></div>
-  <button class="tile t1" type="button" data-go="frise.html">
-    <svg class="art" viewBox="0 6 360 152" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3550ff"/><stop offset="1" stop-color="#141a4a"/></linearGradient>
-        <linearGradient id="fp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#e8571f"/></linearGradient>
-        <linearGradient id="fp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7af0e3"/><stop offset="1" stop-color="#139c90"/></linearGradient>
-        <linearGradient id="fp3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a6ff"/><stop offset="1" stop-color="#7d2ee6"/></linearGradient>
-        <linearGradient id="fp4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa6"/><stop offset="1" stop-color="#e8202e"/></linearGradient>
-        <radialGradient id="fgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".45"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="360" height="168" fill="url(#fbg)"/>
-      <g fill="#fff" fill-opacity=".05"><polygon points="180,-10 120,168 150,168"/><polygon points="180,-10 205,168 240,168"/><polygon points="180,-10 50,168 80,168"/><polygon points="180,-10 290,168 330,168"/></g>
-      <ellipse cx="180" cy="120" rx="80" ry="50" fill="url(#fgl)"/>
-      <rect x="-10" y="118" width="380" height="42" fill="#0a0c26"/>
-      <g fill="#2c3480"><rect x="4" y="122" width="9" height="6" rx="2"/><rect x="24" y="122" width="9" height="6" rx="2"/><rect x="44" y="122" width="9" height="6" rx="2"/><rect x="64" y="122" width="9" height="6" rx="2"/><rect x="84" y="122" width="9" height="6" rx="2"/><rect x="104" y="122" width="9" height="6" rx="2"/><rect x="124" y="122" width="9" height="6" rx="2"/><rect x="144" y="122" width="9" height="6" rx="2"/><rect x="164" y="122" width="9" height="6" rx="2"/><rect x="184" y="122" width="9" height="6" rx="2"/><rect x="204" y="122" width="9" height="6" rx="2"/><rect x="224" y="122" width="9" height="6" rx="2"/><rect x="244" y="122" width="9" height="6" rx="2"/><rect x="264" y="122" width="9" height="6" rx="2"/><rect x="284" y="122" width="9" height="6" rx="2"/><rect x="304" y="122" width="9" height="6" rx="2"/><rect x="324" y="122" width="9" height="6" rx="2"/><rect x="344" y="122" width="9" height="6" rx="2"/></g>
-      <g fill="#2c3480"><rect x="4" y="150" width="9" height="6" rx="2"/><rect x="24" y="150" width="9" height="6" rx="2"/><rect x="44" y="150" width="9" height="6" rx="2"/><rect x="64" y="150" width="9" height="6" rx="2"/><rect x="84" y="150" width="9" height="6" rx="2"/><rect x="104" y="150" width="9" height="6" rx="2"/><rect x="124" y="150" width="9" height="6" rx="2"/><rect x="144" y="150" width="9" height="6" rx="2"/><rect x="164" y="150" width="9" height="6" rx="2"/><rect x="184" y="150" width="9" height="6" rx="2"/><rect x="204" y="150" width="9" height="6" rx="2"/><rect x="224" y="150" width="9" height="6" rx="2"/><rect x="244" y="150" width="9" height="6" rx="2"/><rect x="264" y="150" width="9" height="6" rx="2"/><rect x="284" y="150" width="9" height="6" rx="2"/><rect x="304" y="150" width="9" height="6" rx="2"/><rect x="324" y="150" width="9" height="6" rx="2"/><rect x="344" y="150" width="9" height="6" rx="2"/></g>
-      <g font-family="Anton,Impact,sans-serif" font-size="15" text-anchor="middle" fill="#fff">
-        <g transform="translate(42 108) rotate(-4)"><rect x="-25" y="-66" width="50" height="72" rx="7" fill="url(#fp1)"/><circle cx="8" cy="-48" r="9" fill="#fff" fill-opacity=".55"/><path d="M-19-20l14-18 10 10 6-6 14 14z" fill="#7a2400" fill-opacity=".5"/><rect x="-19" y="-16" width="38" height="17" rx="3" fill="#000" fill-opacity=".3"/><text y="-2">1962</text></g>
-        <g transform="translate(106 110) rotate(3)"><rect x="-25" y="-66" width="50" height="72" rx="7" fill="url(#fp2)"/><rect x="-14" y="-56" width="28" height="28" rx="14" fill="#fff" fill-opacity=".35"/><rect x="-19" y="-16" width="38" height="17" rx="3" fill="#000" fill-opacity=".3"/><text y="-2">1984</text></g>
-        <g transform="translate(254 110) rotate(-3)"><rect x="-25" y="-66" width="50" height="72" rx="7" fill="url(#fp3)"/><path d="M-12-30l12-26 12 26z" fill="#fff" fill-opacity=".4"/><rect x="-19" y="-16" width="38" height="17" rx="3" fill="#000" fill-opacity=".3"/><text y="-2">2003</text></g>
-        <g transform="translate(318 108) rotate(5)"><rect x="-25" y="-66" width="50" height="72" rx="7" fill="url(#fp4)"/><circle cx="-6" cy="-42" r="12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/><rect x="-19" y="-16" width="38" height="17" rx="3" fill="#000" fill-opacity=".3"/><text y="-2">2019</text></g>
-      </g>
-      <rect x="152" y="44" width="56" height="74" rx="8" fill="#c8ff2e" fill-opacity=".08" stroke="#c8ff2e" stroke-width="2" stroke-dasharray="6 5"/>
-      <g stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-opacity=".7"><path d="M166 10v8M180 4v10M194 10v8"/></g>
-      <g class="float"><g transform="translate(180 54) rotate(-9)"><rect x="-27" y="-37" width="54" height="76" rx="8" fill="#c8ff2e"/><rect x="-27" y="-37" width="54" height="76" rx="8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><text y="20" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="50" fill="#0a0a0a">?</text></g></g>
-      <path class="twk" d="M330 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
-      <path class="twk d2" d="M30 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c8ff2e"/>
-    </svg>
-    <div class="bd"><div class="tx"><h3>La frise</h3><p>Remets les films dans l’ordre du temps.</p>
-      <div class="tags"><span>Solo</span><span>2 à 8</span><span>En ligne</span><span class="rk" id="r1" hidden></span></div></div>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
-  </button>
-
-  <button class="tile t2" type="button" data-go="quiz.html">
-    <svg class="art" viewBox="0 16 360 152" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="qbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#3d0c22"/></linearGradient>
-        <linearGradient id="qsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <radialGradient id="qsh"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-        <pattern id="zz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#111"/><rect width="8" height="16" fill="#fff"/></pattern>
-      </defs>
-      <rect width="360" height="168" fill="url(#qbg)"/>
-      <polygon points="138,-10 172,-10 250,168 70,168" fill="url(#qsp)"/>
-      <ellipse cx="160" cy="156" rx="78" ry="10" fill="url(#qsh)"/>
-      <ellipse cx="292" cy="156" rx="48" ry="8" fill="url(#qsh)"/>
-      <g stroke="#1a0610" stroke-linecap="round">
-        <path d="M124 112L196 156M196 112L124 156" stroke-width="7"/>
-        <path d="M122 34v80M198 34v80" stroke-width="7"/>
-      </g>
-      <rect x="114" y="104" width="92" height="12" rx="4" fill="#1a0610"/>
-      <rect x="104" y="84" width="34" height="8" rx="4" fill="#1a0610"/><rect x="182" y="84" width="34" height="8" rx="4" fill="#1a0610"/>
-      <rect x="116" y="36" width="88" height="40" rx="5" fill="#c8ff2e"/>
-      <rect x="116" y="36" width="88" height="8" rx="3" fill="#a6d61f"/>
-      <text x="160" y="72" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="30" fill="#0a0a0a">?</text>
-      <g transform="translate(252 98)">
-        <rect x="0" y="0" width="80" height="56" rx="7" fill="#141414"/>
-        <rect x="0" y="-14" width="80" height="14" rx="3" fill="url(#zz)"/>
-        <g transform="rotate(-20)"><rect x="0" y="-30" width="80" height="14" rx="3" fill="url(#zz)"/></g>
-        <circle cx="4" cy="-8" r="4" fill="#555"/>
-        <g stroke="#fff" stroke-opacity=".5" stroke-width="1.5"><path d="M8 20h64M40 8v40M8 34h64"/></g>
-        <text x="12" y="17" font-family="Archivo,sans-serif" font-weight="700" font-size="7" fill="#fff" fill-opacity=".75">SCÈNE</text>
-        <text x="46" y="17" font-family="Archivo,sans-serif" font-weight="700" font-size="7" fill="#fff" fill-opacity=".75">PRISE</text>
-        <text x="20" y="31" font-family="Anton,Impact,sans-serif" font-size="11" fill="#c8ff2e">12</text>
-        <text x="55" y="31" font-family="Anton,Impact,sans-serif" font-size="11" fill="#c8ff2e">3</text>
-      </g>
-      <g transform="translate(46 118) rotate(-16)"><path d="M0 0l42-16v40L0 8z" fill="#ffd23f"/><rect x="-10" y="-3" width="12" height="14" rx="3" fill="#ffd23f"/><ellipse cx="42" cy="4" rx="5" ry="20" fill="#e0a400"/><path d="M14 8l2 16h8l-2-14z" fill="#1a0610"/></g>
-      <path class="twk" d="M318 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
-      <path class="twk d2" d="M60 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd23f"/>
-      <path class="twk d3" d="M238 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c8ff2e"/>
-    </svg>
-    <div class="bd"><div class="tx"><h3>Qui a filmé ça&nbsp;?</h3><p>Une filmographie, un style : trouve le cinéaste.</p>
-      <div class="tags"><span>3 niveaux</span><span>2 jeux</span><span class="rk" id="r2" hidden></span></div></div>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
-  </button>
-  <div class="h"><b>Jeux express</b><span>Une partie en quelques minutes</span></div>
-  <div class="xg">
-  <button class="xt x1" type="button" data-go="intrus.html">
-    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><ellipse cx="43" cy="76" rx="34" ry="4" fill="#000" fill-opacity=".35"/>
-      <g><rect x="6" y="28" width="24" height="44" rx="5" fill="#fff" fill-opacity=".16"/><circle cx="18" cy="42" r="6" fill="#fff" fill-opacity=".3"/><rect x="11" y="56" width="14" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><rect x="11" y="62" width="9" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></g>
-      <g><rect x="33" y="28" width="24" height="44" rx="5" fill="#fff" fill-opacity=".16"/><path d="M39 49l6-10 6 10z" fill="#fff" fill-opacity=".3"/><rect x="38" y="56" width="14" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><rect x="38" y="62" width="9" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></g>
-      <g transform="rotate(14 70 40)"><rect x="58" y="12" width="24" height="44" rx="5" fill="#ff4d5e"/><rect x="58" y="12" width="24" height="44" rx="5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="70" y="44" font-family="Anton,Impact,sans-serif" text-anchor="middle" font-size="26" fill="#fff">!</text></g></svg>
-    <div class="tx"><h3>L’intrus</h3><p>Trois films d’un cinéaste, un qui n’a rien à faire là.</p><div class="tags"><span>10 manches</span><span class="rk" id="r3" hidden></span></div></div>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-  </button>
-  <button class="xt x2" type="button" data-go="auteur.html">
-    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" text-anchor="middle">
-      <path d="M4 74h78" stroke="#7af0e3" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-      <rect x="6" y="44" width="22" height="30" rx="5" fill="#7af0e3" fill-opacity=".35"/><text x="17" y="66" font-size="16" fill="#e6fffb">1</text>
-      <rect x="32" y="32" width="22" height="42" rx="5" fill="#7af0e3" fill-opacity=".65"/><text x="43" y="60" font-size="16" fill="#06332e">2</text>
-      <rect x="58" y="18" width="22" height="56" rx="5" fill="#7af0e3"/><text x="69" y="52" font-size="16" fill="#06332e">3</text>
-      <path d="M12 34C22 14 46 6 66 10" fill="none" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M62 5l7 5-7 5" fill="none" stroke="#c8ff2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-    <div class="tx"><h3>La frise d’un auteur</h3><p>Remets la carrière d’un cinéaste dans l’ordre.</p><div class="tags"><span>5 cinéastes</span><span class="rk" id="r4" hidden></span></div></div>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-  </button>
-  <button class="xt x3" type="button" data-go="duel.html">
-    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g transform="rotate(-12 26 44)"><rect x="8" y="16" width="36" height="52" rx="7" fill="#c9a6ff"/><rect x="14" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".4"/></g>
-      <g transform="rotate(12 60 44)"><rect x="42" y="16" width="36" height="52" rx="7" fill="#ffd23f"/><rect x="48" y="22" width="24" height="18" rx="3" fill="#fff" fill-opacity=".45"/></g>
-      <circle cx="43" cy="48" r="15" fill="#0a0a0a" stroke="#c8ff2e" stroke-width="3"/><text x="43" y="54" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#c8ff2e">VS</text></svg>
-    <div class="tx"><h3>Duel</h3><p>Lequel est sorti en premier&nbsp;? 60 secondes.</p><div class="tags"><span>Contre la montre</span><span class="rk" id="r5" hidden></span></div></div>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-  </button>
-  <button class="xt x4" type="button" data-go="plusmoins.html">
-    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g font-family="Anton,Impact,sans-serif" text-anchor="middle">
-      <path d="M8 14h48a0 0 0 0 1 0 0v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#ffd23f"/><text x="31" y="33" font-size="14" fill="#2a1c00">17 M</text>
-      <path d="M8 48h48v8a4 4 0 0 0 0 8v8H8v-8a4 4 0 0 0 0-8z" fill="#ffd23f" fill-opacity=".12" stroke="#ffd23f" stroke-width="2" stroke-dasharray="4 3"/><text x="31" y="67" font-size="14" fill="#ffd23f">? M</text>
-      <rect x="64" y="20" width="16" height="46" rx="8" fill="#140d00" stroke="#ffd23f" stroke-opacity=".6" stroke-width="1.5"/>
-      <path d="M67 36l5-7 5 7z" fill="#c8ff2e"/><path d="M67 50l5 7 5-7z" fill="#7d93ff"/></g></svg>
-    <div class="tx"><h3>Plus ou moins</h3><p>Lequel a fait le plus d’entrées en France&nbsp;?</p><div class="tags"><span>Box-office</span><span class="rk" id="r6" hidden></span></div></div>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-  </button>
-  <button class="xt x7" type="button" data-go="arasbord.html">
-    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g transform="translate(18 30)"><g fill="#cf8f22"><circle cx="-3.8" cy="1.7" r="5.3"/><circle cx="4" cy="2" r="5.3"/><circle cx="0" cy="-3" r="5.9"/><circle cx="0.4" cy="4.4" r="4.4"/></g><g fill="#ffe09a"><circle cx="-3.8" cy="1.1" r="4.5"/><circle cx="4" cy="1.4" r="4.5"/><circle cx="0" cy="-3.6" r="5"/><circle cx="0.4" cy="3.8" r="3.8"/></g><g fill="#fffaf0"><circle cx="-4.7" cy="-0.1" r="2.7"/><circle cx="3.1" cy="0.2" r="2.7"/><circle cx="-0.9" cy="-4.8" r="3"/><circle cx="-0.5" cy="2.6" r="2.3"/></g></g><g transform="translate(30 26)"><g fill="#cf8f22"><circle cx="-3.4" cy="-1.2" r="5.5"/><circle cx="3.2" cy="-1.7" r="5.3"/><circle cx="-0.9" cy="3.8" r="5.8"/><circle cx="4.1" cy="3.1" r="3.8"/></g><g fill="#ffe09a"><circle cx="-3.4" cy="-1.8" r="4.7"/><circle cx="3.2" cy="-2.3" r="4.5"/><circle cx="-0.9" cy="3.2" r="5"/><circle cx="4.1" cy="2.5" r="3.2"/></g><g fill="#fffaf0"><circle cx="-4.3" cy="-3" r="2.8"/><circle cx="2.3" cy="-3.5" r="2.7"/><circle cx="-1.8" cy="2" r="3"/><circle cx="3.2" cy="1.3" r="1.9"/></g></g><g transform="translate(43 29)"><g fill="#cf8f22"><circle cx="0" cy="-2.6" r="6.3"/><circle cx="-4.1" cy="2.8" r="4.8"/><circle cx="3.8" cy="3.3" r="5.1"/></g><g fill="#ffe09a"><circle cx="0" cy="-3.2" r="5.4"/><circle cx="-4.1" cy="2.2" r="4.1"/><circle cx="3.8" cy="2.7" r="4.3"/></g><g fill="#fffaf0"><circle cx="-0.9" cy="-4.4" r="3.2"/><circle cx="-5" cy="1" r="2.5"/><circle cx="2.9" cy="1.5" r="2.6"/></g></g><g transform="translate(55 25)"><g fill="#cf8f22"><circle cx="-3.8" cy="1.7" r="5.3"/><circle cx="4" cy="2" r="5.3"/><circle cx="0" cy="-3" r="5.9"/><circle cx="0.4" cy="4.4" r="4.4"/></g><g fill="#ffe09a"><circle cx="-3.8" cy="1.1" r="4.5"/><circle cx="4" cy="1.4" r="4.5"/><circle cx="0" cy="-3.6" r="5"/><circle cx="0.4" cy="3.8" r="3.8"/></g><g fill="#fffaf0"><circle cx="-4.7" cy="-0.1" r="2.7"/><circle cx="3.1" cy="0.2" r="2.7"/><circle cx="-0.9" cy="-4.8" r="3"/><circle cx="-0.5" cy="2.6" r="2.3"/></g></g><g transform="translate(67 30)"><g fill="#cf8f22"><circle cx="-3.4" cy="-1.2" r="5.5"/><circle cx="3.2" cy="-1.7" r="5.3"/><circle cx="-0.9" cy="3.8" r="5.8"/><circle cx="4.1" cy="3.1" r="3.8"/></g><g fill="#ffe09a"><circle cx="-3.4" cy="-1.8" r="4.7"/><circle cx="3.2" cy="-2.3" r="4.5"/><circle cx="-0.9" cy="3.2" r="5"/><circle cx="4.1" cy="2.5" r="3.2"/></g><g fill="#fffaf0"><circle cx="-4.3" cy="-3" r="2.8"/><circle cx="2.3" cy="-3.5" r="2.7"/><circle cx="-1.8" cy="2" r="3"/><circle cx="3.2" cy="1.3" r="1.9"/></g></g><g transform="translate(24 18)"><g fill="#cf8f22"><circle cx="0" cy="-2.6" r="6.3"/><circle cx="-4.1" cy="2.8" r="4.8"/><circle cx="3.8" cy="3.3" r="5.1"/></g><g fill="#ffe09a"><circle cx="0" cy="-3.2" r="5.4"/><circle cx="-4.1" cy="2.2" r="4.1"/><circle cx="3.8" cy="2.7" r="4.3"/></g><g fill="#fffaf0"><circle cx="-0.9" cy="-4.4" r="3.2"/><circle cx="-5" cy="1" r="2.5"/><circle cx="2.9" cy="1.5" r="2.6"/></g></g><g transform="translate(37 15)"><g fill="#cf8f22"><circle cx="-3.8" cy="1.7" r="5.3"/><circle cx="4" cy="2" r="5.3"/><circle cx="0" cy="-3" r="5.9"/><circle cx="0.4" cy="4.4" r="4.4"/></g><g fill="#ffe09a"><circle cx="-3.8" cy="1.1" r="4.5"/><circle cx="4" cy="1.4" r="4.5"/><circle cx="0" cy="-3.6" r="5"/><circle cx="0.4" cy="3.8" r="3.8"/></g><g fill="#fffaf0"><circle cx="-4.7" cy="-0.1" r="2.7"/><circle cx="3.1" cy="0.2" r="2.7"/><circle cx="-0.9" cy="-4.8" r="3"/><circle cx="-0.5" cy="2.6" r="2.3"/></g></g><g transform="translate(50 16)"><g fill="#cf8f22"><circle cx="-3.4" cy="-1.2" r="5.5"/><circle cx="3.2" cy="-1.7" r="5.3"/><circle cx="-0.9" cy="3.8" r="5.8"/><circle cx="4.1" cy="3.1" r="3.8"/></g><g fill="#ffe09a"><circle cx="-3.4" cy="-1.8" r="4.7"/><circle cx="3.2" cy="-2.3" r="4.5"/><circle cx="-0.9" cy="3.2" r="5"/><circle cx="4.1" cy="2.5" r="3.2"/></g><g fill="#fffaf0"><circle cx="-4.3" cy="-3" r="2.8"/><circle cx="2.3" cy="-3.5" r="2.7"/><circle cx="-1.8" cy="2" r="3"/><circle cx="3.2" cy="1.3" r="1.9"/></g></g><g transform="translate(61 17)"><g fill="#cf8f22"><circle cx="0" cy="-2.6" r="6.3"/><circle cx="-4.1" cy="2.8" r="4.8"/><circle cx="3.8" cy="3.3" r="5.1"/></g><g fill="#ffe09a"><circle cx="0" cy="-3.2" r="5.4"/><circle cx="-4.1" cy="2.2" r="4.1"/><circle cx="3.8" cy="2.7" r="4.3"/></g><g fill="#fffaf0"><circle cx="-0.9" cy="-4.4" r="3.2"/><circle cx="-5" cy="1" r="2.5"/><circle cx="2.9" cy="1.5" r="2.6"/></g></g><g transform="translate(43 7)"><g fill="#cf8f22"><circle cx="-3.8" cy="1.7" r="5.3"/><circle cx="4" cy="2" r="5.3"/><circle cx="0" cy="-3" r="5.9"/><circle cx="0.4" cy="4.4" r="4.4"/></g><g fill="#ffe09a"><circle cx="-3.8" cy="1.1" r="4.5"/><circle cx="4" cy="1.4" r="4.5"/><circle cx="0" cy="-3.6" r="5"/><circle cx="0.4" cy="3.8" r="3.8"/></g><g fill="#fffaf0"><circle cx="-4.7" cy="-0.1" r="2.7"/><circle cx="3.1" cy="0.2" r="2.7"/><circle cx="-0.9" cy="-4.8" r="3"/><circle cx="-0.5" cy="2.6" r="2.3"/></g></g><path d="M12 33h62l-9 49H21z" fill="#fff3e0"/><path d="M12 33h11l5 49h-7zM34 33h9v49h-6zM54 33h10l-8 49h-7z" fill="#e5333f"/><rect x="21" y="47" width="44" height="22" rx="6" fill="#fffaf0" stroke="#e5333f" stroke-width="2"/><text x="43" y="64" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="16" fill="#1a0d06">14 M</text></svg>
-    <div class="tx"><h3>À ras bord</h3><p>Remplis le seau film après film, sans déborder.</p><div class="tags"><span>Nouveau</span><span class="rk" id="r9" hidden></span></div></div>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-  </button>
-  <button class="xt x5" type="button" data-go="sixdegres.html">
-    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><g fill="none" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 27h17l31 31v21" stroke="#f0b04e"/><path d="M27 79V58l30-30h22" stroke="#7fd0b8"/><path d="M41 7v36" stroke="#ff8a7d"/></g><g fill="#fffaf0" stroke="#14234a" stroke-width="2.6"><circle cx="14" cy="27" r="4.6"/><circle cx="27" cy="71" r="4.6"/><circle cx="55" cy="71" r="4.6"/><circle cx="41" cy="14" r="4.6"/><circle cx="41" cy="43" r="8.2"/><circle cx="72" cy="28" r="6.2" stroke="#d6453f"/></g><circle cx="41" cy="43" r="3.3" fill="#14234a"/><circle cx="72" cy="28" r="2.3" fill="#d6453f"/></svg>
-    <div class="tx"><h3>Correspondances</h3><p>Relie deux acteurs de film en film.</p><div class="tags"><span>Castings</span><span class="rk" id="r7" hidden></span></div></div>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-  </button>
-  <button class="xt x6" type="button" data-go="passeport.html">
-    <svg class="xa" viewBox="0 0 86 86" aria-hidden="true"><defs><clipPath id="glp"><circle cx="40" cy="47" r="34"/></clipPath></defs><circle cx="40" cy="47" r="37.4" fill="#79c9d2" fill-opacity=".28"/><g clip-path="url(#glp)"><circle cx="40" cy="47" r="34" fill="#2f8a9b"/><path d="M40 47a34 34 0 0 0 0 68 z" fill="none"/><path d="M58 64.8L55.5 70.3L54 70.6L54.1 69.1L55 66.7L57.7 64.1ZM19.4 25L18.4 26.4L17.7 25.8ZM33.9 26.3L33.5 27.6L34.3 30.1L31.6 30.3L33.2 28.5L32.7 27ZM43.6 13.2L50.3 14.6L56.7 17.4L65.4 24.4L71.2 33.6L73.3 40.1L73.9 47.1L72.2 40.3L71.9 41L70.2 38L69.3 48.8L66.1 42.2L65.5 42.8L63.3 41L61.6 41.9L58 41.9L55.5 40.4L55.9 41.9L57.7 43.7L59.3 41.8L61.4 43.7L59.9 47.4L54.8 51.2L54.1 48.9L49.1 42L48.8 43.2L47.8 42L51.3 48.2L54.4 51.8L55.5 52.4L58.6 50.7L58.7 51.6L57.3 55.6L52.5 62L53.1 66.6L49.8 69.1L49.9 70.7L47.8 72.9L44.3 75L40.7 75.2L39.1 72.7L37 68.2L38 66L37.8 64.3L35.1 60.2L35.7 57.9L34.2 57.1L32.6 55.9L25.7 56.1L23.2 53.7L21.3 49.1L23.1 44.1L29.3 38.1L30.9 38.7L37.2 38.1L36.7 40L41.1 42.1L42.3 40.6L46 41.5L48.6 41.1L49 37.8L45 38.2L44.2 36.7L47.2 35L50.6 34.8L48.1 33.1L48.7 31.9L47.2 32.6L47.9 33.1L47.1 33.7L45.6 32.6L44.6 34.9L45.2 35.7L42.5 36.3L42.9 38.5L41.1 35.5L38.4 33.3L38.1 34.2L40.7 36.4L39.9 36.2L39.6 37.6L36.6 34L34 34.5L31.1 37.8L28.1 37.3L29 33.8L32.3 33.8L31.7 31.1L32.8 31.3L36.9 29.1L38 27.1L37.9 28.9L40.9 28.8L41.5 27.3L42.3 27.4L41.9 26.4L43.6 25.9L41.3 25.7L41.7 23.3L40.2 24.8L39.6 27.9L38.6 28.3L38 26.3L36.5 26.6L36.7 25L40.4 21.8L42.1 21.2L45.1 22.2L45.4 22.9L43.8 22.9L45.1 24L46.3 22.8L45.5 21.8L46.6 22.5L47.3 21.3L48.6 21.2L48.1 20.6L49.9 20.7L47.9 19.1L51.3 21.1L48.5 18.9L49.6 18.8L47.2 16.3L49.3 16.5L49 15.5L50.2 15.5ZM53.6 34.3L54.4 36.3L55.7 36.5L56.3 36.1L55.1 34.2L55.7 33.9L55.1 33.4L55 34L53.3 32.4L53.9 31.3L53 31.1L52 32.7ZM28.6 16.1L22.6 18.2L18.9 21.5L24.4 18.6L20.6 24L18.8 24.6L17.8 23.8L16.7 24.3L18 24.3L16.7 25.5L17 26.4L15.6 26.5L16.3 25.9L15.4 25.7L13 27.4L13.7 26.5L9.5 32.1L12.3 27.3L9.1 32.8L7 38.7L6.4 42.3L6.8 41L8.5 51.7L13.2 57.8L12.6 61.4L13.3 65L12.2 65.5L15.1 70.1L19.1 73.8L11.7 65.8L7.2 55.8L6 47.3L7 38.7L11.7 28.1L19.7 19.7L30 14.5L41.2 13L34.5 13.5L29.4 15L27.9 16L30.2 15.5ZM30.4 16L26.9 19L24.1 19.9L25.5 18ZM37.3 16.7L36.5 17L37.5 17.5L32.7 20.7L28.2 21.2L25.3 22.8L25.2 22.3L27 19.9L32.4 16.4Z" fill="#fbcf8c" stroke="#8fd0bd" stroke-opacity=".5" stroke-width="1.6" paint-order="stroke"/><path d="M54.28 16.162A34 34 0 0 1 18.92 73.69A51 51 0 0 0 54.28 16.162" fill="#0b1433" fill-opacity=".34"/></g><path d="M9 33C18 9 45 1 63 13" fill="none" stroke="#fff6e0" stroke-width="2.2" stroke-linecap="round" stroke-dasharray=".1 5.2"/><g transform="translate(71 20) rotate(36) scale(.36)"><path d="M-30-13 34 2-15 4.5z" fill="#fffaf0"/><path d="M-15 4.5 34 2-24 20z" fill="#f3dcb4"/><path d="M-15 4.5 34 2-13 12z" fill="#cf9d78"/></g></svg>
-    <div class="tx"><h3>Passeport</h3><p>De quel pays vient ce cinéaste&nbsp;?</p><div class="tags"><span>Carte du monde</span><span class="rk" id="r8" hidden></span></div></div>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-  </button>
+  <i class="fdc" id="fdc" aria-hidden="true"></i>
+  <div class="def" id="def" role="group" aria-roledescription="carrousel" aria-label="Les jeux">
+    <article class="ca c-jour" id="day" data-go2="frise.html#jour" style="--fd:#0b1408;--fo:#22330f;--en:#f4f8dc;--ib:#1c2c0a"><i class="im" style="background-image:url(decors/accueil/jour.webp)"></i>
+      <div class="tc"><h2>La frise du jour</h2><p id="ds" hidden></p><div class="res" id="dres" hidden></div><p class="timer" id="dtm">Nouvelle frise dans <b id="cd">--</b></p></div>
+      <button type="button" class="ja" id="dcta"><span id="dct">Jouer</span></button></article>
+    <article class="ca c-frise" data-go2="frise.html" style="--fd:#0b1408;--fo:#22330f;--en:#f4f8dc;--ib:#1c2c0a"><i class="im" style="background-image:url(decors/accueil/frise.webp)"></i>
+      <div class="tc"><h2><span>La frise</span></h2><p>Remets les films dans l’ordre du temps.</p><span class="rk" id="r1" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-mois" data-go2="frise.html#mois" style="--fd:#0e1420;--fo:#1b2c4a;--en:#fff1d8;--ib:#14204a"><i class="im" id="mim"></i><i class="mfm" aria-hidden="true"><i></i><i id="mif"></i><i></i></i>
+      <div class="tc"><small class="kk">Défi du mois</small><h2 id="mt">Le défi du mois</h2><p id="ms"></p><div class="tags"><span id="mn"></span><span id="mh"></span></div></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-duel" data-go2="duel.html" style="--fd:#180e30;--fo:#36215f;--en:#fff1d8;--ib:#33192f"><i class="im" style="background-image:url(decors/accueil/duel.webp)"></i>
+      <div class="tc"><h2><span>Duel</span></h2><p>Lequel est sorti en premier&nbsp;?</p><span class="rk" id="r5" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-sixdegres" data-go2="sixdegres.html" style="--fd:#16223c;--fo:#3c556f;--en:#fff7e4;--ib:#1c2a4a"><i class="im" style="background-image:url(decors/accueil/sixdegres.webp)"></i>
+      <div class="tc"><h2><span>Correspondances</span></h2><p>Relie deux acteurs de film en film.</p><span class="rk" id="r7" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-passeport" data-go2="passeport.html" style="--fd:#0a1434;--fo:#1a2d68;--en:#fff1d8;--ib:#14204a"><i class="im" style="background-image:url(decors/accueil/passeport.webp)"></i>
+      <div class="tc"><h2><span>Passeport</span></h2><p>De quel pays vient ce cinéaste&nbsp;?</p><span class="rk" id="r8" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-auteur" data-go2="auteur.html" style="--fd:#06222c;--fo:#0f4b58;--en:#fff1d8;--ib:#0a3a48"><i class="im" style="background-image:url(decors/accueil/auteur.webp)"></i>
+      <div class="tc"><h2><span>La frise d’un auteur</span></h2><p>Remets la carrière d’un cinéaste dans l’ordre.</p><span class="rk" id="r4" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-quiz" data-go2="quiz.html" style="--fd:#2a0619;--fo:#5c113d;--en:#ffeedd;--ib:#4d0d33"><i class="im" style="background-image:url(decors/accueil/quiz.webp)"></i>
+      <div class="tc"><h2><span>Qui a filmé ça&nbsp;?</span></h2><p>Une filmographie, un style : trouve le cinéaste.</p><span class="rk" id="r2" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-intrus" data-go2="intrus.html" style="--fd:#23060a;--fo:#5f121b;--en:#fff1d8;--ib:#6a0d14"><i class="im" style="background-image:url(decors/accueil/intrus.webp)"></i>
+      <div class="tc"><h2><span>L’intrus</span></h2><p>Trois films d’un cinéaste, un qui n’a rien à faire là.</p><span class="rk" id="r3" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-plusmoins" data-go2="plusmoins.html" style="--fd:#120a06;--fo:#402613;--en:#ffe9c2;--ib:#3a2205"><i class="im" style="background-image:url(decors/accueil/plusmoins.webp)"></i>
+      <div class="tc"><h2><span>Plus ou moins</span></h2><p>Lequel a fait le plus d’entrées en France&nbsp;?</p><span class="rk" id="r6" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
+    <article class="ca c-arasbord" data-go2="arasbord.html" style="--fd:#210609;--fo:#63161a;--en:#fff1d8;--ib:#6a1215"><i class="im" style="background-image:url(decors/accueil/arasbord.webp)"></i>
+      <div class="tc"><h2><span>À ras bord</span></h2><p>Remplis le seau film après film, sans déborder.</p><span class="rk" id="r9" hidden></span></div>
+      <button type="button" class="ja"><span>Jouer</span></button></article>
   </div>
-  <div class="h"><b>Défi du mois</b><span id="mm"></span></div>
-  <button class="tile t3" type="button" data-go="frise.html#mois">
-    <svg class="art" viewBox="0 0 128 150" aria-hidden="true">
-      <radialGradient id="msh"><stop offset="0" stop-color="#5a2a00" stop-opacity=".45"/><stop offset="1" stop-color="#5a2a00" stop-opacity="0"/></radialGradient>
-      <ellipse cx="66" cy="132" rx="44" ry="8" fill="url(#msh)"/>
-      <g transform="translate(64 76) rotate(-7) translate(-42 -48)">
-        <rect width="84" height="96" rx="12" fill="#fff"/>
-        <path d="M0 12a12 12 0 0 1 12-12h60a12 12 0 0 1 12 12v18H0z" fill="#e8202e"/>
-        <rect x="20" y="-7" width="8" height="16" rx="4" fill="#1b1100"/><rect x="56" y="-7" width="8" height="16" rx="4" fill="#1b1100"/>
-        <text id="mab" x="42" y="24" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="17" fill="#fff">DÉC</text>
-        <g id="mico" transform="translate(42 63)" stroke="#2b4bff" stroke-width="4" stroke-linecap="round" fill="none">
-          <path d="M0-22V22M-19-11L19 11M-19 11L19-11"/>
-          <path d="M-6-16L0-10 6-16M-6 16L0 10 6 16M-17-1l7-4-1-7M17 1l-7 4 1 7M-17 1l7 4-1 7M17-1l-7-4 1-7" stroke-width="3"/>
-        </g>
-      </g>
-      <g fill="#fff"><path class="twk" d="M14 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="twk d2" d="M112 30l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path class="twk d3" d="M108 112l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
-    </svg>
-    <div class="bd"><div class="tx"><h3 id="mt">Le défi du mois</h3><p id="ms"></p>
-      <div class="tags"><span id="mn"></span><span id="mh"></span></div></div>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div>
-  </button>
+  <div class="ro" id="ro" role="tablist" aria-label="Les jeux"></div>
+  <button type="button" class="dj" id="dj"><b>Défis du jour</b><span id="djp" aria-hidden="true"></span><em id="qx"></em></button>
 </section>
 
 <section class="view" id="v-stats">
@@ -774,6 +600,7 @@ html[lang=es] .hero h2{font-size:37px}
   </div></div>
   <div class="onb-bot"><button type="button" class="onb-go" id="onbg"><span id="onbgt">Suivant</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </div>
+<div class="fdj" id="fdj" role="dialog" aria-modal="true" aria-label="Défis du jour" hidden><div><header><h3>Défis du jour</h3><button type="button" id="fdjx">Fermer</button></header><div class="quests" id="quests"><div id="ql"></div></div></div></div>
 <div class="lvup" id="lvup"><div><small>Niveau supérieur</small><b id="lvb">2</b><p>Continue comme ça.</p></div></div>
 <script>
 var MOIS={1:['hiver','Films d’hiver','La neige, le froid et la glace, de Chaplin à Tarantino',0],2:['oscars','Spécial Oscars','Les Oscars, sans droit à l’erreur',1],3:['d2000','Mars 2000','Depuis 2000, sans droit à l’erreur',1],4:['anim','Avril animé','L’animation, sans droit à l’erreur',1],5:['palmes','Mois de Cannes','Les Palmes d’or, sans droit à l’erreur',1],6:['cinephile','Défi cinéphile','Les grands auteurs, sans droit à l’erreur',1],7:['classiques','Été blockbuster','Les classiques, sans droit à l’erreur',1],8:['horreur','Août d’épouvante','L’horreur, sans droit à l’erreur',1],9:['a2026','La rentrée 2026','Les sorties 2026 au jour près, sans droit à l’erreur',1],10:['horreur','Halloween','L’horreur, sans droit à l’erreur',1],11:['d2010','Novembre 2010','Depuis 2010, sans droit à l’erreur',1],12:['noel','Noël au cinéma','Cent films de Noël, de Lubitsch à Red One',0]};var DN={a2026:'Les sorties 2026',classiques:'Les classiques',horreur:'L’horreur',comedies:'Comédies françaises',cinephile:'Cinéphile',d2000:'Depuis 2000',d2010:'Depuis 2010',palmes:'Palmes d’or',oscars:'Les Oscars',anim:'Animation',noel:'Noël au cinéma',hiver:'Films d’hiver'};var SIZE={"classiques": 400, "horreur": 200, "comedies": 200, "cinephile": 400, "d2000": 200, "d2010": 200, "a2026": 200, "palmes": 91, "oscars": 98, "anim": 200, "noel": 100, "hiver": 32};
@@ -805,29 +632,29 @@ var st=J('cadreum-frise-serie'),N=dayN(),streak=st&&st.last>=N-1?st.s:0;var RUN=
   c.onclick=msg;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();msg()}};
   if(RUN.saved&&ls('pc-joker-seen')!==RUN.saved){ls('pc-joker-seen',RUN.saved);setTimeout(function(){PC.ask('Ta série est en sursis','Tu n’as pas joué hier. Joue aujourd’hui : ton joker de la semaine protégera ta série de '+RUN.s+' jours.','Jouer','Plus tard',function(){var b=document.getElementById('dcta');b=b&&b.closest('a,button');if(b)b.click()})},900)}})();
 /* cagnotte et packs */
-PC.cagnotte=function(){var o=PC.packs();$('bpi').innerHTML=PC.piece(24);$('bn').textContent=fmt(o.n);$('bt').textContent=PC.phrase(o);$('bp').innerHTML=PC.piste(o.n,o.n,o);$('tcar').classList.toggle('neuf',!!(o.jour||o.cad))};PC.cagnotte();
-$('bourse').onclick=$('bande').onclick=function(){PC.go('cartes.html#packs')};
+PC.cagnotte=function(){var o=PC.packs();$('bpi').innerHTML=PC.piece(24);$('bn').textContent=fmt(o.n);$('tcar').classList.toggle('neuf',!!(o.jour||o.cad))};PC.cagnotte();
+$('bourse').onclick=function(){PC.go('cartes.html#packs')};
 /* défis du jour */
 (function(){var Q=PC.today(),left=Q.filter(function(q){return!q.done}).length,ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
  $('ql').innerHTML=Q.map(function(q){return '<div class="qr'+(q.done?' done':'')+'"><span class="qc">'+(q.done?ck:'')+'</span><div class="qt"><b>'+q.t+'</b>'+(q.n>1&&!q.done?'<div class="qb"><i style="width:'+Math.round(q.p/q.n*100)+'%"></i></div>':'')+'</div>'+(q.n>1&&!q.done?'<small class="qp">'+q.p+'/'+q.n+'</small>':'')+'<em>'+q.xp+PC.piece(15)+'</em></div>'}).join('');
- $('qx').textContent=left?(left*40+60)+' points à gagner':'Tout est fait';
+ $('qx').textContent=left?(left*40+60)+' points à gagner':'Tout est fait';$('djp').innerHTML=Q.map(function(q){return '<i'+(q.done?' class="on"':'')+'></i>'}).join('');
+ $('dj').onclick=function(){$('fdj').hidden=false};$('fdjx').onclick=function(){$('fdj').hidden=true};$('fdj').onclick=function(e){if(e.target===this)this.hidden=true};
  })();
 /* frise du jour */
 var H=J('cadreum-frise-hist')||{},o=J('cadreum-frise-jour');if(o&&o.n&&!H[o.n])H[o.n]=o;
 var today=H[N];
-if(today){$('dct').textContent='Voir mon résultat';$('dcta').classList.add('done');
+if(today){$('ds').hidden=false;$('dct').textContent='Voir mon résultat';$('dcta').classList.add('done');
   $('ds').textContent=today.won?(today.lives===3?'Sans faute. Rien à redire.':'Réussie, avec '+(3-today.lives)+(3-today.lives>1?' erreurs':' erreur')+'.'):'Ratée de peu. Revanche demain.';
   var r='';for(var k=0;k<3;k++)r+='<i class="'+(k<today.lives?'g':'r')+'"></i>';$('dres').innerHTML=r;$('dres').hidden=false}
 function cd(){var t=new Date(),m=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)-t,h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4),s=Math.floor(m%6e4/1e3);
   $('cd').textContent=h+' h '+String(mi).padStart(2,'0')+' min '+String(s).padStart(2,'0')+' s'}
 cd();setInterval(cd,1000);
-$('day').onclick=function(){PC.go('frise.html#jour')};
 [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){PC.go(b.getAttribute('data-go'))}});
 /* défi du mois */
 var MN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],mo=new Date().getMonth()+1,e=MOIS[mo];
-$('mab').textContent=MN[mo-1].slice(0,mo===6||mo===7?4:3).replace('é','É').toUpperCase();
-if(mo!==12&&mo!==1)$('mico').innerHTML='<path d="M0-20l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd23f" stroke="#c26b00" stroke-width="2.5" stroke-linejoin="round"/>';
-if(e){$('mt').textContent=e[1];$('ms').textContent=e[2];$('mm').textContent=MN[mo-1];$('mn').textContent=(SIZE[e[0]]||'')+' films';$('mh').textContent=e[3]?'Une seule vie':'Trois vies'}
+var TH={noel:'decors/frise/th-noel.webp',hiver:'decors/frise/th-hiver.webp',oscars:'decors/frise/th-oscars.webp',anim:'decors/frise/th-anim.webp',palmes:'decors/frise/th-palmes.webp',horreur:'decors/frise/th-horreur.webp',d2000:'decors/frise/ere-2000.webp',d2010:'decors/frise/ere-2010.webp',cinephile:'decors/frise/ere-1920.webp',classiques:'decors/frise/ere-1950.webp',a2026:'decors/frise/ere-2020.webp'};
+if(e)[].forEach.call([$('mim')].concat([].slice.call(document.querySelectorAll('.mfm>i'))),function(x){x.style.backgroundImage='url('+TH[e[0]]+')'});
+if(e){$('mt').textContent=e[1];$('ms').textContent=e[2];$('mn').textContent=(SIZE[e[0]]||'')+' films';$('mh').textContent=e[3]?'Une seule vie':'Trois vies'}
 /* records */
 var recs=[];for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i),m;
   if((m=/^cadreum-frise-rec(.*)-pts$/.exec(key))){var rest=m[1],lvs='';if(/-(nov|cin)$/.test(rest)){lvs=/-nov$/.test(rest)?' · Novice':' · Cinéphile';rest=rest.slice(0,-4)}var dk=rest.replace(/^-/,'')||'classiques',nm=/^m(\d{4})(\d\d)$/.exec(dk);recs.push([nm?'Défi '+MN[+nm[2]-1]+' '+nm[1]:'La frise · '+(DN[dk]||dk)+lvs,+ls(key)||0,'pts'])}
@@ -892,6 +719,28 @@ $('dist').innerHTML=dd.map(function(v,i){return '<div><span>'+lab[i]+'</span><i 
  $('gms').innerHTML=GM.map(function(g){var xp=G[g[0]]||0,np=GP[g[0]]||0;return '<button type="button" class="gm'+(g[6]?'':' nv')+'" data-go="'+g[3]+'" style="background:linear-gradient(150deg,'+g[4]+','+g[5]+')"><i>'+g[2]+'</i><b>'+g[1]+'</b><span class="mt">'+(xp?fmt(xp)+' XP':'0 XP')+(np?' · '+np+' partie'+(np>1?'s':''):'')+'</span><span class="rc">'+(g[6]?g[6][0]+'<small>'+g[6][1]+'</small>':'Pas encore de record')+'</span></button>'}).join('');
  [].forEach.call(document.querySelectorAll('#gms [data-go]'),function(b){b.onclick=function(){PC.go(b.getAttribute('data-go'))}});
 })();
+/* le défilé : une carte par jeu, on glisse de l'une à l'autre, sans fin */
+(function(){var D=$('def'),C=[].slice.call(D.querySelectorAll('.ca')),n=C.length,R=$('ro'),pos=0,but=0,cur=-1,cw=300,raf=0,t0=0,G=null,mu=0,calme=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,SP=['jour','frise','duel','sixdegres','passeport','auteur','quiz','intrus','plusmoins','arasbord'];
+ var K=C.map(function(c){return /c-(\w+)/.exec(c.className)[1]}),mod=function(x){return((x%n)+n)%n},vers=function(i){var d=mod(i-Math.round(but));if(d>n/2)d-=n;return Math.round(but)+d};
+ C.forEach(function(c,i){var b=document.createElement('button'),t=c.querySelector('h2').textContent,q=SP.indexOf(K[i]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',t);if(q<0){b.className='m';b.style.backgroundImage='url('+(e?TH[e[0]]:TH.classiques)+')'}else b.style.backgroundPosition=(q/(SP.length-1)*100)+'% 0';b.onclick=function(){va(vers(i))};R.appendChild(b)});
+ var peint=function(){C.forEach(function(c,i){var x=mod(i-pos);if(x>n/2)x-=n;var a=Math.abs(x);if(a>2.6){c.style.visibility='hidden';return}c.style.visibility='';c.style.zIndex=a<.5?2:1;c.style.transform='translate3d('+(x*(cw+13)).toFixed(1)+'px,0,0) scale('+(1-Math.min(a,1)*.055).toFixed(4)+')';c.style.setProperty('--vo',(Math.min(a,1)*.24).toFixed(2))});
+  var k=mod(Math.round(pos));if(k===cur)return;if(cur>=0)PC.tap();cur=k;C.forEach(function(c,i){c.setAttribute('aria-hidden',String(i!==k));c.querySelector('.ja').tabIndex=i===k?0:-1});$('fdc').style.backgroundColor=C[k].style.getPropertyValue('--fo');
+  [].forEach.call(R.children,function(b,i){b.setAttribute('aria-selected',String(i===k))});var b=R.children[k];R.scrollTo({left:b.offsetLeft-R.clientWidth/2+b.offsetWidth/2,behavior:calme||!t0?'auto':'smooth'});try{sessionStorage.setItem('pc-acc',K[k])}catch(e){}},
+  pas=function(t){var dt=Math.min(.05,(t-t0)/1000||.016);t0=t;pos+=(but-pos)*(1-Math.exp(-dt*12));if(Math.abs(but-pos)<.001){pos=but;raf=0;peint();return}peint();raf=requestAnimationFrame(pas)},
+  va=function(x){but=x;if(calme){pos=x;t0=1;peint();return}if(!raf){t0=performance.now();raf=requestAnimationFrame(pas)}},
+  mesure=function(){var W=D.clientWidth,H=D.clientHeight;if(!W||!H)return;cw=Math.round(Math.min(W-2*Math.max(30,W*.108),H*.66,430));D.style.setProperty('--cw',cw+'px');D.style.setProperty('--ch',H+'px');
+   C.forEach(function(c){var ih=/six/.test(c.className)?636:700,s=Math.max(cw/390,H/ih);c.style.setProperty('--as',s);c.style.setProperty('--ay',((H-ih*s)*.88)+'px');var h=c.querySelector('h2'),p=c.querySelector('.tc'),du=/duel/.test(c.className),k=/c-(\w+)/.exec(c.className)[1],lim=k==='mois'?H*.42:Math.max(H*.2,(H-ih*s)*.88+s*({jour:226,frise:226,sixdegres:300,passeport:290,auteur:328,quiz:300,intrus:292,plusmoins:375,arasbord:300}[k]||300));h.style.removeProperty('--re');
+    for(var r=1;r>.5&&(h.scrollWidth>h.clientWidth+1||(!du&&p.offsetHeight>lim));){r-=.04;h.style.setProperty('--re',r.toFixed(2))}});peint()};
+ D.addEventListener('pointerdown',function(e){if(e.button)return;G={x:e.clientX,y:e.clientY,p:pos,l:0,vx:0,lx:e.clientX,lt:e.timeStamp,id:e.pointerId};mu=0});
+ D.addEventListener('pointermove',function(e){if(!G||e.pointerId!==G.id)return;var dx=e.clientX-G.x,dy=e.clientY-G.y;if(!G.l){if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(dy))return;G.l=1;G.x=e.clientX;dx=0;G.p=pos;if(raf){cancelAnimationFrame(raf);raf=0}try{D.setPointerCapture(e.pointerId)}catch(x){}D.classList.add('gl')}
+  var dt=e.timeStamp-G.lt;if(dt>0){G.vx=.6*G.vx+.4*(e.clientX-G.lx)/dt;G.lx=e.clientX;G.lt=e.timeStamp}mu=1;t0=1;pos=but=G.p-dx/(cw+13);peint()});
+ var lache=function(e){if(!G||e.pointerId!==G.id)return;var g=G;G=null;D.classList.remove('gl');if(!g.l)return;var v=e.timeStamp-g.lt>90?0:g.vx,b=Math.round(pos);if(Math.abs(v)>.28){b=v<0?Math.ceil(pos-.08):Math.floor(pos+.08);if(Math.abs(b-g.p)<.5)b=Math.round(g.p)+(v<0?1:-1)}va(b)};
+ D.addEventListener('pointerup',lache);D.addEventListener('pointercancel',lache);
+ D.addEventListener('click',function(e){if(mu){mu=0;e.preventDefault();e.stopPropagation();return}var c=e.target.closest('.ca'),i=C.indexOf(c);if(i<0)return;if(i!==cur){va(vers(i));return}PC.go(c.getAttribute('data-go2'))},true);
+ var rw=0,rt=0;D.addEventListener('wheel',function(e){var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,t=Date.now();if(t-rt>400)rw=0;if(t-rt<0)return;rw+=d;if(Math.abs(rw)>40){va(Math.round(but)+(rw>0?1:-1));rw=0;rt=t+320}else rt=t},{passive:true});
+ document.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k||!$('v-play').classList.contains('on')||!$('onb').hidden||!$('fdj').hidden||/INPUT/.test((e.target||{}).tagName))return;va(Math.round(but)+k)});
+ var dep='';try{dep=sessionStorage.getItem('pc-acc')||''}catch(e){}pos=but=Math.max(0,K.indexOf(dep));
+ mesure();window.addEventListener('resize',mesure);if(window.ResizeObserver)new ResizeObserver(mesure).observe(D);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mesure);t0=1})();
 /* onglets */
 var order=['v-play','v-stats','v-amis','v-set'];
 $('tcar').onclick=function(){PC.go('cartes.html')};
@@ -901,7 +750,7 @@ $('tcar').onclick=function(){PC.go('cartes.html')};
 window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 /* venu d'un onglet de la page Cartes */
 (function(){var v={'#stats':'v-stats','#amis':'v-amis','#reglages':'v-set'}[location.hash];if(!v)return;document.querySelector('.tabs [data-v="'+v+'"]').click();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
-PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return false}if(!$('cfp').hidden){$('cfp').hidden=true;return true}if(!$('crp').hidden){$('crp').hidden=true;return true}if($('lvup').classList.contains('on')){$('lvup').classList.remove('on');return true}
+PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return false}if(!$('cfp').hidden){$('cfp').hidden=true;return true}if(!$('crp').hidden){$('crp').hidden=true;return true}if($('lvup').classList.contains('on')){$('lvup').classList.remove('on');return true}if(!$('fdj').hidden){$('fdj').hidden=true;return true}
   if(!$('v-play').classList.contains('on')){document.querySelector('.tabs button').click();return true}return false};
 /* réglages */
 function sw(id,key,def){var b=$(id),get=function(){var v=ls(key);return v===null?def:v!=='0'};b.setAttribute('aria-checked',String(get()));
