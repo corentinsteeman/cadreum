@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>(function(){
+var W=window,D=document,s=W.screen;
+try{if(W.top!==W||!W.matchMedia('(pointer:coarse)').matches||Math.min(s.width,s.height)>=500)return}catch(e){return}
+D.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0a0a0a;overscroll-behavior:none}#pc-cadre{position:fixed;border:0;left:0;top:0;width:100%;height:100%;transform-origin:0 0;background:#0a0a0a}#pc-bords{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}<\/style><\/head><body><div id="pc-bords"><\/div><iframe id="pc-cadre" title="Moteur !" allow="autoplay; fullscreen; clipboard-write; web-share; gyroscope; accelerometer; screen-wake-lock" allowfullscreen><\/iframe><plaintext style="display:none">');
+var f=D.getElementById('pc-cadre'),b=D.getElementById('pc-bords'),vu=null;
+function angle(){var a=W.orientation;if(typeof a!=='number'){a=s.orientation?s.orientation.angle:0;if(s.orientation&&!/^landscape/.test(s.orientation.type))a=0}return a===-90?270:((a%360)+360)%360}
+function table(){try{return f.contentDocument.body.classList.contains('tton')}catch(e){return false}}
+function pose(){var a=angle(),c=(a===90||a===270)&&!table(),w=W.innerWidth,h=W.innerHeight,S=f.style;
+ if(c&&w>h){S.width=h+'px';S.height=w+'px';S.transform=a===90?'translate(0,'+h+'px) rotate(-90deg)':'translate('+w+'px,0) rotate(90deg)'}
+ else{S.width=S.height='100%';S.transform='none'}
+ bords(c?a:0)}
+function bords(a){try{var q=getComputedStyle(b),e=[q.paddingTop,q.paddingRight,q.paddingBottom,q.paddingLeft],r=f.contentDocument.documentElement.style,h=a===90?e[3]:a===270?e[1]:e[0],l=a===90?e[1]:a===270?e[3]:e[2];
+ if(parseFloat(h)>0||parseFloat(l)>0||vu){vu=1;r.setProperty('--sat',h);r.setProperty('--sab',l)}}catch(x){}}
+f.addEventListener('load',function(){var w=f.contentWindow,u;try{u=w.location;if(u.protocol==='about:')return}catch(e){return}
+ if(u.origin!==location.origin||u.pathname.indexOf('/app/')<0){location.replace(u.href);return}
+ try{history.replaceState(history.state,'',u.href);D.title=w.document.title}catch(e){}
+ w.document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(l&&!l.target&&!l.hasAttribute('download')&&/^https?:/.test(l.href)&&(l.origin!==location.origin||l.pathname.indexOf('/app/')<0))l.target='_top'},true);
+ new w.MutationObserver(pose).observe(w.document.body,{attributes:true,attributeFilter:['class']});pose()});
+['resize','orientationchange','pageshow'].forEach(function(n){W.addEventListener(n,function(){pose();setTimeout(pose,250)})});
+if(s.orientation&&s.orientation.addEventListener)s.orientation.addEventListener('change',pose);
+pose();f.src=location.href;
+})();</script>
 <script src="i18n.js"></script>
 <script>window.PCH=location.hash</script>
 <meta charset="utf-8">
@@ -74,6 +97,25 @@ html[lang=en] .ftable:before{content:"The table"}html[lang=es] .ftable:before{co
 /* les petits textes sans police propre retombaient en Times */
 #fmenu,#fon,#fend{font-family:'Archivo',system-ui,sans-serif}
 #fonl>.gstep,#flay>.gstep,#fmulti>.gstep{margin-top:26px!important}
+/* fin de partie : la même que dans les autres jeux */
+#fend .fres{text-align:center}
+#fend .trophy{width:150px;height:130px;margin:0 auto -4px;display:block;animation:tro .7s cubic-bezier(.2,1.5,.3,1) both}
+@keyframes tro{from{opacity:0;transform:scale(.4) rotate(-10deg)}}
+#fend #fmo{margin:0;font:700 12px/1.4 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8d8d92}
+#fend .gend h3{margin:8px 0 2px;font-size:40px;line-height:1.16;letter-spacing:0;text-shadow:none;animation:none}
+#fend #ffin{display:block;margin:6px 0 0;font:400 84px/1 'Anton',Impact,sans-serif;color:#c8ff2e}#fend #ffin:empty{display:none}
+#fend .fgrid{display:grid;grid-template-columns:repeat(var(--n,10),minmax(0,40px));gap:5px;max-width:320px;margin:14px auto 0}#fend .fgrid[hidden]{display:none}
+#fend .fgrid i{width:auto;height:auto;aspect-ratio:1;border-radius:6px;background:#2a2a30}#fend .fgrid i.g{background:#c8ff2e}#fend .fgrid i.r{background:#ff4d5e}#fend .fgrid i.s{background:#ffd23f;box-shadow:none}
+#fend #fmsg{margin:12px 0 0;font:500 14.5px/1.4 'Archivo',sans-serif;font-style:normal;color:#c9c9cf}#fend #fmsg:empty{display:none}
+#fend .sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0}#fend .sts:empty{display:none}
+#fend .sts div{background:#141416;border-radius:16px;padding:12px 8px;box-shadow:inset 0 0 0 1.5px #232326;text-align:center}
+#fend .sts b{display:block;font:400 26px/1 'Anton',Impact,sans-serif;color:#fff}
+#fend .sts span{display:block;margin-top:4px;font:600 11px/1.25 'Archivo',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#85858b}
+#fend #fbest{display:block;width:max-content;max-width:100%;margin:14px auto 0;font:600 14px/1.35 'Archivo',sans-serif;color:#b9c78f}#fend #fbest:empty{display:none}
+#fend #fbest.rec{color:#0a0a0a;background:#c8ff2e;border-radius:999px;padding:8px 14px}
+#fend .fstats{max-width:none;margin:24px 0 4px}#fend .fsd{margin:20px 0 10px}#fend .fsx{display:none}
+#fend .fsn div{padding:12px 4px;border-radius:16px;background:#141416;box-shadow:inset 0 0 0 1.5px #232326}#fend .fsn b{font-size:26px}
+body.pc-ref #fend .lk{grid-template-columns:1fr 1fr}body.pc-ref #fend .lk .gn:first-of-type:not([hidden]){grid-column:auto}
 </style>
 <style>
   :root{--blue:#0000ff;--blue-l:#5c5cff;--black:#0a0a0a;--ink:#202020;--muted:#9e9e9e;--grey:#ededed;--white:#fff}
@@ -1033,7 +1075,7 @@ body.fonon{overflow:hidden}
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Moteur !">
 <meta name="robots" content="noindex">
-<style id="app-css">.appk{font:700 11px "Archivo",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c8ff2e;margin-left:8px;vertical-align:middle}nav .links a.nl.ext{color:#9e9e9e}.appinst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1400;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:10px 10px 10px 14px;border-radius:16px;background:rgba(20,20,20,.94);border:1px solid #2a2a2a;box-shadow:0 20px 40px -20px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 14px "Archivo",sans-serif;color:#ddd}.appinst[hidden]{display:none}.appinst img{width:40px;height:40px;border-radius:10px;flex:none}.appinst span{flex:1;line-height:1.3}.appinst b{color:#fff}.appinst button{font:700 14px "Archivo",sans-serif;border-radius:999px;cursor:pointer}#appbtn{color:#0a0a0a;background:#c8ff2e;border:0;padding:9px 16px}#appx{color:#9e9e9e;background:none;border:0;padding:6px 8px;font-size:16px}@media (display-mode:standalone){.appinst{display:none!important}}body.appidx .a-back{display:none!important}.fsapp{display:none!important}</style>
+<style id="app-css">.appk{font:700 11px "Archivo",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c8ff2e;margin-left:8px;vertical-align:middle}nav .links a.nl.ext{color:#9e9e9e}.appinst{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--sab,0px));z-index:1400;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:10px 10px 10px 14px;border-radius:16px;background:rgba(20,20,20,.94);border:1px solid #2a2a2a;box-shadow:0 20px 40px -20px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 14px "Archivo",sans-serif;color:#ddd}.appinst[hidden]{display:none}.appinst img{width:40px;height:40px;border-radius:10px;flex:none}.appinst span{flex:1;line-height:1.3}.appinst b{color:#fff}.appinst button{font:700 14px "Archivo",sans-serif;border-radius:999px;cursor:pointer}#appbtn{color:#0a0a0a;background:#c8ff2e;border:0;padding:9px 16px}#appx{color:#9e9e9e;background:none;border:0;padding:6px 8px;font-size:16px}@media (display-mode:standalone){.appinst{display:none!important}}body.appidx .a-back{display:none!important}.fsapp{display:none!important}</style>
 <style id="mcompact">
 @media(max-width:760px){
   .row{padding:12px 0;gap:2px 12px;align-items:center}
@@ -1422,7 +1464,7 @@ body .oc.oc.up .ht{position:absolute;left:4%;right:4%;top:61%;bottom:7%;display:
 <p id="flive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 </div></div>
 <div class="lvup" id="fturn" aria-live="assertive"><div><small id="fturnk">Au tour de</small><b id="fturnn"></b><p id="fturnp"></p><button class="gn" type="button" id="fgo" style="margin-top:20px">C’est parti</button></div></div>
-<div id="fend" hidden><div class="gend"><h3 id="frank"></h3><p id="fmsg"></p><small id="fbest"></small><div class="fgrid" id="fgrid" hidden></div><div class="fstats" id="fstats" hidden></div><ol class="fline fsum" id="fsum"></ol><div class="lk"><button class="gn" type="button" id="fcopy" hidden>Copier le résultat</button><button class="gn" type="button" id="fagain">Rejouer</button><button class="gn o" type="button" id="fmenu2">Changer de paquet</button><button class="gn o" type="button" id="fshare">Partager</button><a class="gn o" href="index.html">Les autres jeux</a></div><small id="fcopyst" aria-live="polite"></small></div></div>
+<div id="fend" hidden><div class="gend"><div class="fres"><svg class="trophy" viewBox="0 0 150 130" aria-hidden="true" id="ftro"></svg><p id="fmo"></p><h3 id="frank"></h3><b id="ffin"></b><div class="fgrid" id="fgrid" hidden></div><p id="fmsg"></p><div class="sts" id="fsts"></div><small id="fbest"></small></div><ol class="fline fsum" id="fsum"></ol><div class="fstats" id="fstats" hidden></div><div class="lk"><button class="gn" type="button" id="fcopy" hidden>Copier le résultat</button><button class="gn" type="button" id="fagain">Rejouer</button><button class="gn o" type="button" id="fmenu2">Changer de paquet</button><button class="gn o" type="button" id="fshare">Partager</button><a class="gn o" href="index.html">Les autres jeux</a></div><small id="fcopyst" aria-live="polite"></small></div></div>
 </div></div>
 <div class="fshot fmod" id="fmod" hidden role="dialog" aria-modal="true" aria-labelledby="fmodt"><div><h3 class="fmt" id="fmodt"></h3><div id="fmodb"></div><div class="lk"><button class="gn o" type="button" id="fmodx">Fermer</button></div></div></div>
 <div class="fshot" id="fshot" hidden role="dialog" aria-modal="true" aria-label="Image de ta partie"><div><p id="fshst"></p><img id="fshimg" alt="Image de ta partie de La frise"><div class="lk"><button class="gn" type="button" id="fshare2" hidden>Partager l’image</button><a class="gn o" id="fdl" download="cadreum-la-frise.png" hidden>Télécharger</a><button class="gn o" type="button" id="fshx">Fermer</button></div></div></div>
@@ -1884,6 +1926,11 @@ function showTurn(first){
 }
 $('fgo').addEventListener('click',function(){$('fturn').classList.remove('on');draw()});
 function confetti(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=['#c8ff2e','#0000ff','#fff','#ff4d5e','#9ab3ff','#ffd23e'];for(var i=0;i<60;i++){var d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(function(n){return function(){n.remove()}}(d),3800)}}
+/* l'écran de fin de La frise suit celui des autres jeux : coupe, titre, résultat, carrés, trois chiffres */
+function bilan(o){$('ftro').innerHTML=PC.trophee(o.ratio);$('fmo').innerHTML='<span>'+o.k[0]+'</span> · <span>'+esc(o.k[1])+'</span>';$('ffin').textContent=o.big||'';
+ var g=o.g||'';$('fgrid').hidden=!g;$('fgrid').style.setProperty('--n',Math.max(1,g.length));$('fgrid').innerHTML=g.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('');$('fgrid').setAttribute('aria-label',g.length+' cartes jouées');
+ var m=0,c=0,x=0;g.split('').forEach(function(q){if(q==='r'){c=0;x++}else m=Math.max(m,++c)});
+ $('fsts').innerHTML=g?[[o.pts!=null?fmtPts(o.pts):'–','Score'],[m,'Meilleure série'],[x,x>1?'Erreurs':'Erreur']].map(function(q){return '<div><b>'+q[0]+'</b><span>'+q[1]+'</span></div>'}).join(''):''}
 function finish(){
  clearT();closeTT();$('fplay').hidden=true;pel(false);$('fturn').classList.remove('on');$('fend').hidden=false;
  /* à plusieurs sur le même téléphone : 30 points au plus, selon les films bien placés */var bons=G.filter(function(x){return x!=='r'}).length;window.PC_LAST={r:.5,s:0,win:false,lv:2,note:.5*Math.min(1,bons/8)*Math.max(0,Math.min(1,(bons/Math.max(1,G.length)-.35)/.4))};
@@ -1894,8 +1941,8 @@ function finish(){
   var score=P[0].score||0,pk=rkey()+'-pts',best=parseInt(store(pk)||'0',10),rec=score>best&&!daily;if(rec)store(pk,String(score));window.PC_RES=daily?null:{score:score,big:n+'/'+GOAL,rank:r[0].replace('&nbsp;',' '),mode:(MD?'Défi du mois · ':'')+DN[dk]};
   var txt=function(v){return fmtPts(v)+' pts'};
   $('frank').innerHTML=r[0];
-  $('fmsg').textContent=(won?'':n+' film'+(n>1?'s':'')+' sur '+GOAL+'. ')+r[1];
-  $('fbest').textContent=fmtPts(score)+' pts. '+(rec&&best>0?'Nouveau record ! Avant : '+txt(best)+'.':(best>0&&!rec?'Ton record : '+txt(best)+'.':''));
+  $('fmsg').textContent=r[1];
+  $('fbest').textContent=rec?'Nouveau record !':best>0?'Ton record : '+txt(best):'';$('fbest').className=rec?'rec':'';if(!daily)bilan({ratio:Math.min(1,won?1-err*.1:n/GOAL*.75),k:[MD?'Défi du mois':'La frise',DN[dk]],big:n+'/'+GOAL,g:G.join(''),pts:score});
   $('fsum').innerHTML=P[0].line.map(function(i){return card(i)}).join('');resume();
   lastR={kicker:(MD?'Défi du mois · ':'')+DN[dk]+' · solo',title:r[0].replace('&nbsp;',' '),sub:(won?'10 films sur 10 · '+(err?err+' erreur'+(err>1?'s':''):'zéro erreur'):n+' film'+(n>1?'s':'')+' sur 10')+' · '+fmtPts(score)+' pts',line:P[0].line.slice(),cta:won?'Et toi, tu fais mieux ?':'Et toi, tu irais plus loin ?',
    text:(won?'J’ai complété La frise de cadreum ('+DN[dk]+') : 10 films dans l’ordre avec '+err+' erreur'+(err>1?'s':''):'J’ai posé '+n+' films sur 10 dans La frise de cadreum ('+DN[dk]+')')+' ('+fmtPts(score)+' pts). À toi : https://cadreum.fr/frise.html'};
@@ -1908,7 +1955,7 @@ function finish(){
   var wn=W.map(function(q){return q.name}),wt=wn.length>1?wn.slice(0,-1).join(', ')+' et '+wn[wn.length-1]+' gagnent':wn[0]+' gagne';sfx('win');buzz([30,40,30,40,90]);
   $('frank').textContent=wt;
   $('fmsg').textContent=order.map(function(q){return (1+order.filter(function(o){return o.line.length>q.line.length}).length)+'. '+q.name+' ('+q.line.length+' film'+(q.line.length>1?'s':'')+')'}).join(' · ');
-  $('fbest').textContent='';
+  $('fbest').textContent='';bilan({ratio:1,k:['La frise',P.length+' joueurs']});
   $('fsum').innerHTML=w.line.map(function(i){return card(i)}).join('');resume();
   lastR={kicker:DN[dk]+' · '+P.length+' joueurs',title:wt,sub:order.map(function(q){return q.name+' '+q.line.length}).join(' · '),line:w.line.slice(),cta:'Une revanche ?',
    text:wt+' à La frise de cadreum ('+DN[dk]+'), avec '+w.line.length+' films dans l’ordre. À vous : https://cadreum.fr/frise.html'};
@@ -1921,8 +1968,7 @@ function showDay(r){
  $('fmenu').hidden=true;$('fplay').hidden=true;$('fend').hidden=false;
  var err=LIVES-r.lives;$('frank').innerHTML=r.rank;
  $('fmsg').textContent='';
- $('fbest').textContent=r.score!=null?fmtPts(r.score)+' pts.':'';$('fstats').innerHTML=statsHTML(r);$('fstats').hidden=false;
- $('fgrid').innerHTML=r.g.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('');$('fgrid').hidden=false;$('fgrid').setAttribute('aria-label',r.g.length+' cartes jouées');
+ $('fbest').textContent='Prochaine frise dans '+untilTomorrow()+'.';$('fbest').className='';bilan({ratio:Math.min(1,r.won?1-err*.1:r.placed/10*.75),k:['Frise du jour','n°'+r.n],big:r.placed+'/10',g:r.g,pts:r.score});$('fstats').innerHTML=statsHTML(r);$('fstats').hidden=false;
  $('fsum').innerHTML=r.line.map(function(i){return card(i)}).join('');resume();
  $('fagain').hidden=true;$('fcopy').hidden=false;$('fmenu2').textContent='Les autres paquets';$('fcopyst').textContent='';
  lastR={kicker:'Frise du jour n°'+r.n+(r.arch?' · archive':''),title:r.rank.replace('&nbsp;',' '),sub:(r.won?'10 films sur 10 · '+(err?err+' erreur'+(err>1?'s':''):'zéro erreur'):r.placed+' film'+(r.placed>1?'s':'')+' sur 10')+(r.score!=null?' · '+fmtPts(r.score)+' pts':''),line:r.line.slice(),grid:r.g,cta:'Sans spoiler : la même frise t’attend.',text:dayText(r)};

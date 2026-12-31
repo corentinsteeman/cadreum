@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>(function(){
+var W=window,D=document,s=W.screen;
+try{if(W.top!==W||!W.matchMedia('(pointer:coarse)').matches||Math.min(s.width,s.height)>=500)return}catch(e){return}
+D.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0a0a0a;overscroll-behavior:none}#pc-cadre{position:fixed;border:0;left:0;top:0;width:100%;height:100%;transform-origin:0 0;background:#0a0a0a}#pc-bords{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}<\/style><\/head><body><div id="pc-bords"><\/div><iframe id="pc-cadre" title="Moteur !" allow="autoplay; fullscreen; clipboard-write; web-share; gyroscope; accelerometer; screen-wake-lock" allowfullscreen><\/iframe><plaintext style="display:none">');
+var f=D.getElementById('pc-cadre'),b=D.getElementById('pc-bords'),vu=null;
+function angle(){var a=W.orientation;if(typeof a!=='number'){a=s.orientation?s.orientation.angle:0;if(s.orientation&&!/^landscape/.test(s.orientation.type))a=0}return a===-90?270:((a%360)+360)%360}
+function table(){try{return f.contentDocument.body.classList.contains('tton')}catch(e){return false}}
+function pose(){var a=angle(),c=(a===90||a===270)&&!table(),w=W.innerWidth,h=W.innerHeight,S=f.style;
+ if(c&&w>h){S.width=h+'px';S.height=w+'px';S.transform=a===90?'translate(0,'+h+'px) rotate(-90deg)':'translate('+w+'px,0) rotate(90deg)'}
+ else{S.width=S.height='100%';S.transform='none'}
+ bords(c?a:0)}
+function bords(a){try{var q=getComputedStyle(b),e=[q.paddingTop,q.paddingRight,q.paddingBottom,q.paddingLeft],r=f.contentDocument.documentElement.style,h=a===90?e[3]:a===270?e[1]:e[0],l=a===90?e[1]:a===270?e[3]:e[2];
+ if(parseFloat(h)>0||parseFloat(l)>0||vu){vu=1;r.setProperty('--sat',h);r.setProperty('--sab',l)}}catch(x){}}
+f.addEventListener('load',function(){var w=f.contentWindow,u;try{u=w.location;if(u.protocol==='about:')return}catch(e){return}
+ if(u.origin!==location.origin||u.pathname.indexOf('/app/')<0){location.replace(u.href);return}
+ try{history.replaceState(history.state,'',u.href);D.title=w.document.title}catch(e){}
+ w.document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(l&&!l.target&&!l.hasAttribute('download')&&/^https?:/.test(l.href)&&(l.origin!==location.origin||l.pathname.indexOf('/app/')<0))l.target='_top'},true);
+ new w.MutationObserver(pose).observe(w.document.body,{attributes:true,attributeFilter:['class']});pose()});
+['resize','orientationchange','pageshow'].forEach(function(n){W.addEventListener(n,function(){pose();setTimeout(pose,250)})});
+if(s.orientation&&s.orientation.addEventListener)s.orientation.addEventListener('change',pose);
+pose();f.src=location.href;
+})();</script>
 <script src="i18n.js"></script>
 <script>window.PCH=location.hash</script>
 <meta charset="utf-8">
@@ -142,13 +165,15 @@ var AFF={
  'spike-lee':['martin-scorsese','quentin-tarantino','clint-eastwood'],'damien-chazelle':['paul-thomas-anderson','christopher-nolan','wes-anderson'],
  'asghar-farhadi':['cristian-mungiu','hirokazu-kore-eda','michael-haneke'],'cristian-mungiu':['asghar-farhadi','jean-pierre-et-luc-dardenne','michael-haneke']};
 function yrs(k){return G[k][1].map(function(f){return +f[0]})}
+var RG=window.CINE_PLUS(G);
 Object.keys(G).forEach(function(k){G[k][1]=G[k][1].filter(function(f){return!J.COURT.test(f.o||f[1])})});
 var K=Object.keys(G).filter(function(k){return G[k][1].length>=4});
 function name(k){return G[k][0]}
-function build(){var A=J.pick(K),fa=J.sh(G[A][1].slice()).slice(0,3),y=yrs(A),lo=Math.min.apply(null,y),hi=Math.max.apply(null,y),B=null,fb=null;
- var titles={};G[A][1].forEach(function(f){titles[(f.o||f[1]).toLowerCase()]=1});
- function cands(list,test){var o=[];list.forEach(function(b){if(b===A||!G[b])return;G[b][1].forEach(function(f){if(!titles[(f.o||f[1]).toLowerCase()]&&test(+f[0]))o.push([b,f])})});return o}
- var others=K.filter(function(k){return k!==A}),c=[];
+var DER=[];/* les derniers cinéastes posés ne reviennent pas de sitôt */
+function build(){var KL=K.filter(function(k){return RG[k]<=LV}),A=J.pick(KL.filter(function(k){return DER.indexOf(k)<0}));DER.push(A);if(DER.length>30)DER.shift();var fa=J.sh(G[A][1].slice()).slice(0,3),y=yrs(A),lo=Math.min.apply(null,y),hi=Math.max.apply(null,y),B=null,fb=null;
+ var titles={};G[A][1].forEach(function(f){titles[CINE_CLE(f)]=1});
+ function cands(list,test){var o=[];list.forEach(function(b){if(b===A||!G[b])return;G[b][1].forEach(function(f){if(!titles[CINE_CLE(f)]&&test(+f[0]))o.push([b,f])})});return o}
+ var others=KL.filter(function(k){return k!==A}),c=[];
  if(LV===3)c=cands(AFF[A]||[],function(v){return v>=lo-6&&v<=hi+6});
  if(!c.length&&LV>=2)c=cands(others,function(v){return v>=lo-2&&v<=hi+2});
  if(!c.length&&LV===1)c=cands(others,function(v){return v<lo-12||v>hi+12});
@@ -161,7 +186,7 @@ function seg(){var h='';for(var i=0;i<N;i++)h+='<i class="'+(i<grid.length?grid[
 function recs(){[1,2,3].forEach(function(l){var b=J.get('pc-intrus-'+l);$('rb'+l).textContent=b?'Record '+b.g+'/10':''})}
 J.levels('glvls',function(l){LV=l});recs();
 var S=$('scene'),IM=['scene','trappe','lambrequin','billet','corde','bout'].map(function(n){return'decors/intrus/'+n+'.webp'}),Z={},P=[];
-function start(){rd=0;sc=0;good=0;st=0;bestSt=0;grid=[];times=[];P=[];$('go').innerHTML='';$('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gsc').textContent='0';$('gcombo').classList.remove('on');window.scrollTo(0,0);$('gt').textContent='';seg();DEC.pret(IM,1500).then(show)}
+function start(){DER=[];rd=0;sc=0;good=0;st=0;bestSt=0;grid=[];times=[];P=[];$('go').innerHTML='';$('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gsc').textContent='0';$('gcombo').classList.remove('on');window.scrollTo(0,0);$('gt').textContent='';seg();DEC.pret(IM,1500).then(show)}
 /* ——— la scène, réglée sur la taille de l'écran ——— */
 function place(){var W=S.clientWidth,H=S.clientHeight,iH=Math.max(H,W*1430/660),t=$('dirp'),y0=t.offsetTop+t.offsetHeight,sol=H-iH*.1656,ar=H-iH*.0955,av=iH*.0206;
  var lam=y0+4+W*.118,y1=lam+Math.max(18,H*.030),bas=sol-H*.004,ga=Math.max(26,Math.min(46,(bas-y1)*.085)),h=Math.min((bas-y1-ga)/2,W*.425*1.36),w=Math.min(W*.425,h*1.04+W*.02);

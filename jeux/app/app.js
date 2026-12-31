@@ -176,6 +176,11 @@ function award(ev){var D=today(),lines=[],base=Math.max(0,Math.round(ev.x||0)),t
  if(D.all&&!D.allc){D.allc=1;ls('pc-day',JSON.stringify(D));ls('pc-allq',String((+ls('pc-allq')||0)+1))}
  show(tot,lines,xp0,xp,done)}
 PC.award=award;
+/* la coupe des écrans de fin, commune à tous les jeux */
+PC.trophee=function(r){var lvl=r>=1?0:r>=.8?1:r>=.6?2:3,col=['#ffd23f','#c8ff2e','#8fa2ff','#8d8d92'][lvl];
+ return '<defs><radialGradient id="tg"><stop offset="0" stop-color="'+col+'" stop-opacity=".45"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></radialGradient></defs><circle cx="75" cy="62" r="62" fill="url(#tg)"/>'
+ +'<g fill="'+col+'"><path d="M48 24h54v20c0 18-12 30-27 30S48 62 48 44z"/><path d="M48 30H34c0 16 8 24 18 24M102 30h14c0 16-8 24-18 24" fill="none" stroke="'+col+'" stroke-width="6"/><rect x="69" y="72" width="12" height="18"/><rect x="54" y="90" width="42" height="10" rx="3"/><rect x="48" y="102" width="54" height="12" rx="3"/></g><text x="75" y="56" text-anchor="middle" font-family="Anton,sans-serif" font-size="26" fill="#0a0a0a">'+(lvl+1)+'</text>'
+ +'<g fill="#fff"><path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M124 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>'};
 /* fin de partie : les points gagnés, d'où ils viennent, et la piste des packs, dans l'écran de fin lui-même */
 function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),o=PC.packs(),n=o.n,n0=Math.max(0,n-tot),calme=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
  var k=o.jour?'seance':o.cad||o.max,go=k?(o.jour?'Ouvrir ma Séance offerte':({seance:'Ouvrir une Séance',avant:'Ouvrir une Avant-première',tapis:'Ouvrir un Tapis rouge'})[k]):'';
@@ -188,7 +193,7 @@ function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),o=PC.packs(),n=o.
  B.classList.toggle('pc-pack',!!go);if(go)t.querySelector('.pp-go').onclick=function(){PC.go('cartes.html#ouvrir='+k)};
  var bo=d.querySelector('.pcbo b'),arrive=function(){var j=t.querySelector('.pp-f i');j.style.width=j.getAttribute('data-l');setTimeout(function(){t.classList.add('fait')},calme?0:850)};
  /* la carte de gains passe entière à l'écran, une fois le résultat vu */
- var montre=function(){var q=t.getBoundingClientRect(),bas=q.bottom-innerHeight+14;if(bas>4&&F&&!F.hidden)window.scrollTo({top:window.scrollY+Math.min(bas,q.top-70),behavior:calme?'auto':'smooth'})};
+ var montre=function(){var q=t.getBoundingClientRect(),bas=q.bottom-innerHeight+14+(B.classList.contains('pc-ref')?96:0);if(bas>4&&F&&!F.hidden)window.scrollTo({top:window.scrollY+Math.min(bas,q.top-70),behavior:calme?'auto':'smooth'})};
  if(calme){if(bo)bo.textContent=nb(n);arrive();montre()}
  else setTimeout(montre,900),setTimeout(function(){if(tot)vole(t.querySelector('.pp-c'),d.querySelector('.pcbo svg'));compte(bo,n0,n,700);arrive()},1500+lines.length*160);
  if(done.length)setTimeout(function(){tap('MEDIUM')},700);
@@ -254,19 +259,23 @@ if(JEU){
   B.insertBefore(bar,B.firstChild);bar.querySelector('.pcbk').addEventListener('click',back);
   bar.querySelector('.pcbo').addEventListener('click',function(){var enJeu=PAGE==='frise'?vis('fplay')||(vis('fon')&&!vis('fonend')):vis('gplay');if(!enJeu)go('cartes.html')});
   /* un titre long rétrécit pour tenir à côté de la cagnotte */
-  var cale=function(){var h=bar.querySelector('.pct'),f=26;h.style.setProperty('--ft',f+'px');while(f>12&&h.scrollWidth>h.clientWidth+1)h.style.setProperty('--ft',--f+'px')};
+  var cale=function(){var h=bar.querySelector('.pct'),f=26;h.style.setProperty('--ft',f+'px');while(f>12&&h.scrollWidth>h.clientWidth)h.style.setProperty('--ft',--f+'px')};
   /* le grand titre du menu rétrécit s'il se coupe au milieu d'un mot ou s'il passe sur le dessin */
   var hero=function(){var h=d.querySelector('.ghero h2'),a=d.querySelector('.ghero .gh-art');if(!h||!h.offsetParent||PAGE==='sixdegres')return;h.style.fontSize='';h.style.overflowWrap='normal';
     var f=parseFloat(getComputedStyle(h).fontSize),R=d.createRange();R.selectNodeContents(h);
     var gene=function(){if(h.scrollWidth>h.clientWidth+1)return true;var z=a&&a.getBoundingClientRect();return!!z&&[].some.call(R.getClientRects(),function(r){return r.right>z.left+z.width*.08&&r.bottom>z.top+8&&r.top<z.bottom-8})};
     while(f>26&&gene())h.style.fontSize=--f+'px'},tout=function(){cale();hero()};
   requestAnimationFrame(tout);window.addEventListener('resize',tout);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(tout);window.addEventListener('load',tout);
-  /* sur le site, un téléphone couché n'a pas la hauteur d'un jeu : on demande de le redresser (l'appli, elle, reste debout) */
-  var to=d.createElement('div');to.className='pc-tourne';to.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="32" rx="4"/><path d="M8 30a17 17 0 0 0 11 12M40 18A17 17 0 0 0 29 6"/></svg><b>Redresse ton téléphone</b>';B.appendChild(to);
+  /* « Rejouer » reste sous le pouce en fin de partie, où que l'on soit dans la page ; il relaie le bouton de l'écran */
+  var re=d.createElement('button'),cible=null;re.type='button';re.className='pc-re';re.hidden=true;B.appendChild(re);
+  re.addEventListener('click',function(){if(cible)cible.click()});
+  var relais=function(fin){var c=null;if(fin&&!(PAGE==='frise'&&vis('fonend')))c=PAGE==='frise'?($('fagain').hidden?$('fmenu2'):$('fagain')):$('gagain');
+    if(c!==cible){if(cible)cible.classList.remove('pc-relais');cible=c;if(c)c.classList.add('pc-relais')}
+    if(c&&re.textContent!==c.textContent)re.textContent=c.textContent;if(re.hidden!==!c)re.hidden=!c;if(B.classList.contains('pc-ref')!==!!c)B.classList.toggle('pc-ref',!!c)};
   var played=false,rewarded=false,enCours=false,t0=0;
   var watch=function(){var play=PAGE==='frise'?(vis('fplay')||(vis('fon')&&!vis('fonend'))):vis('gplay');
     B.classList.toggle('pc-play',play);B.classList.toggle('pc-onl',PAGE==='frise'&&vis('fon'));
-    var end=PAGE==='frise'?(vis('fend')||vis('fonend')):vis('gend');if(end!==B.classList.contains('pc-end'))requestAnimationFrame(cale);B.classList.toggle('pc-end',end);
+    var end=PAGE==='frise'?(vis('fend')||vis('fonend')):vis('gend');if(end!==B.classList.contains('pc-end')){requestAnimationFrame(cale);setTimeout(cale,400);setTimeout(cale,2600)}B.classList.toggle('pc-end',end);relais(end);
     if(play&&!enCours)t0=Date.now();enCours=play;
     if(play){played=true;rewarded=false;window.PC_LAST=null}
     if(end&&played&&!rewarded){rewarded=true;played=false;var L=window.PC_LAST||{},ev={g:PAGE,r:L.r!=null?L.r:.5,s:L.s||0,win:!!L.win};

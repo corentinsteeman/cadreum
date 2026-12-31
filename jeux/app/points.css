@@ -30,9 +30,7 @@ body.pc-play .pcbo{opacity:.55}
 .pc-pts li em{flex:none;font-style:normal;font-weight:700;color:#ffdf73}
 @keyframes pp-li{from{opacity:0;transform:translateX(-16px)}}
 .pc-pts .pp-t{margin:14px 0 8px;font:400 18px/1.25 'Anton',Impact,sans-serif;letter-spacing:0;text-transform:uppercase;color:#fff;text-align:left;text-wrap:balance}
-.pc-pts .pp-go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;margin-top:14px;padding:8px 16px;border:0;border-radius:18px;background:#c8ff2e;color:#0a0a0a;font:400 21px/1.2 'Anton',Impact,sans-serif;text-transform:uppercase;text-wrap:balance;box-shadow:0 5px 0 #7fa314;cursor:pointer}
+.pc-pts .pp-go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;margin-top:14px;padding:8px 16px;border:0;border-radius:18px;background:linear-gradient(#ffe08a,#ffc53d);color:#2a1a00;font:400 21px/1.2 'Anton',Impact,sans-serif;text-transform:uppercase;text-wrap:balance;box-shadow:0 5px 0 #a8740c;cursor:pointer}
 .pp-go span{flex:none;display:inline-flex;align-items:center;gap:5px}
-/* un pack à ouvrir : « Rejouer » laisse la vedette */
-body.pc-pack .lk #gagain,body.pc-pack .gend .lk #fagain{background:#202024!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #2e2e33!important}
 .pc-vol{position:fixed;z-index:2150;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.pc-pts,.pc-pts *{animation:none!important;transition:none!important}.fait .pc-piste img.neuf{filter:none}}

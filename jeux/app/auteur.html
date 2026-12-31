@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>(function(){
+var W=window,D=document,s=W.screen;
+try{if(W.top!==W||!W.matchMedia('(pointer:coarse)').matches||Math.min(s.width,s.height)>=500)return}catch(e){return}
+D.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#0a0a0a;overscroll-behavior:none}#pc-cadre{position:fixed;border:0;left:0;top:0;width:100%;height:100%;transform-origin:0 0;background:#0a0a0a}#pc-bords{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}<\/style><\/head><body><div id="pc-bords"><\/div><iframe id="pc-cadre" title="Moteur !" allow="autoplay; fullscreen; clipboard-write; web-share; gyroscope; accelerometer; screen-wake-lock" allowfullscreen><\/iframe><plaintext style="display:none">');
+var f=D.getElementById('pc-cadre'),b=D.getElementById('pc-bords'),vu=null;
+function angle(){var a=W.orientation;if(typeof a!=='number'){a=s.orientation?s.orientation.angle:0;if(s.orientation&&!/^landscape/.test(s.orientation.type))a=0}return a===-90?270:((a%360)+360)%360}
+function table(){try{return f.contentDocument.body.classList.contains('tton')}catch(e){return false}}
+function pose(){var a=angle(),c=(a===90||a===270)&&!table(),w=W.innerWidth,h=W.innerHeight,S=f.style;
+ if(c&&w>h){S.width=h+'px';S.height=w+'px';S.transform=a===90?'translate(0,'+h+'px) rotate(-90deg)':'translate('+w+'px,0) rotate(90deg)'}
+ else{S.width=S.height='100%';S.transform='none'}
+ bords(c?a:0)}
+function bords(a){try{var q=getComputedStyle(b),e=[q.paddingTop,q.paddingRight,q.paddingBottom,q.paddingLeft],r=f.contentDocument.documentElement.style,h=a===90?e[3]:a===270?e[1]:e[0],l=a===90?e[1]:a===270?e[3]:e[2];
+ if(parseFloat(h)>0||parseFloat(l)>0||vu){vu=1;r.setProperty('--sat',h);r.setProperty('--sab',l)}}catch(x){}}
+f.addEventListener('load',function(){var w=f.contentWindow,u;try{u=w.location;if(u.protocol==='about:')return}catch(e){return}
+ if(u.origin!==location.origin||u.pathname.indexOf('/app/')<0){location.replace(u.href);return}
+ try{history.replaceState(history.state,'',u.href);D.title=w.document.title}catch(e){}
+ w.document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(l&&!l.target&&!l.hasAttribute('download')&&/^https?:/.test(l.href)&&(l.origin!==location.origin||l.pathname.indexOf('/app/')<0))l.target='_top'},true);
+ new w.MutationObserver(pose).observe(w.document.body,{attributes:true,attributeFilter:['class']});pose()});
+['resize','orientationchange','pageshow'].forEach(function(n){W.addEventListener(n,function(){pose();setTimeout(pose,250)})});
+if(s.orientation&&s.orientation.addEventListener)s.orientation.addEventListener('change',pose);
+pose();f.src=location.href;
+})();</script>
 <script src="i18n.js"></script>
 <script>window.PCH=location.hash</script>
 <meta charset="utf-8">
@@ -49,7 +72,7 @@
 .rayon{position:absolute;inset:0;z-index:40;pointer-events:none;background:linear-gradient(100deg,transparent 36%,rgba(255,241,216,.42) 50%,transparent 64%);transform:translateX(-110%)}
 .plateau.choc{animation:choc .34s linear}
 @keyframes choc{20%{transform:translate(-6px,4px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
-p.dit#hint,p.dit#gfb{bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
+p.dit#hint,p.dit#gfb{bottom:calc(var(--sab,0px) + 40px)}
 @media(prefers-reduced-motion:reduce){.bt.gl{transition:none}.bt.air .fl,.socle,.cin.in,.bt.vu .an,.plateau.choc,.rai{animation:none}.socle{opacity:.7}}
 </style>
 <link rel="stylesheet" href="accents.css">
@@ -99,8 +122,9 @@ var $=J.$,G=window.QAF.g,R=5,NF=5,LVN={4:'Novice',5:'Intermédiaire',6:'Cinéphi
 J.levels('glvls',function(l){NF=l});
 function recs(){[4,5,6].forEach(function(l){var b=J.get('pc-auteur-'+l);$('rb'+l).textContent=b?'Record '+b.sc+' pts':''})}recs();
 /* un court métrage ou un téléfilm ne se devine pas : ils restent hors du tirage */
+var RG=window.CINE_PLUS(G);
 Object.keys(G).forEach(function(k){G[k][1]=G[k][1].filter(function(f){return!J.COURT.test(f.o||f[1])})});
-function pool(){return Object.keys(G).filter(function(k){var s={};G[k][1].forEach(function(f){s[f[0]]=1});return Object.keys(s).length>=NF})}
+function pool(){return Object.keys(G).filter(function(k){var s={};G[k][1].forEach(function(f){s[f[0]]=1});return RG[k]<=NF-3&&Object.keys(s).length>=NF})}
 var belle,rd,sc,grid,perf,deck,cur,films,order,locked,placedOk;
 /* ——— la scène : des boîtes en l'air, une pile qui monte. Tout est mesuré sur l'image de la boîte (2,10 unités de large). ——— */
 var S=$('scene'),B=[],Z={},IM={},U=2.10,RH=.42,EL=13*Math.PI/180,PAS=.362*Math.cos(EL)/U,PIED=.4225/U,TETE=.4225/U,ANG=112*Math.PI/180,RA=1.0132;

@@ -24,10 +24,7 @@ J.GOOD=['Dans la boîte !','Prise unique !','Coupez, c’est parfait !','Chef-d�
 /* avance automatique, comme dans Qui a filmé ça ? */
 var autoT=null;J.auto=function(ms,fn){var b=$('autob');$('auto').classList.add('on');$('skip').classList.add('on');b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition='width '+ms+'ms linear';b.style.width='100%';clearTimeout(autoT);J._next=fn;autoT=setTimeout(J.next,ms)};
 J.next=function(){clearTimeout(autoT);var f=J._next;J._next=null;$('auto').classList.remove('on');$('skip').classList.remove('on');if(f)f()};
-J.trophy=function(r){var lvl=r>=1?0:r>=.8?1:r>=.6?2:3,col=['#ffd23f','#c8ff2e','#8fa2ff','#8d8d92'][lvl];
- return '<defs><radialGradient id="tg"><stop offset="0" stop-color="'+col+'" stop-opacity=".45"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></radialGradient></defs><circle cx="75" cy="62" r="62" fill="url(#tg)"/>'
- +'<g fill="'+col+'"><path d="M48 24h54v20c0 18-12 30-27 30S48 62 48 44z"/><path d="M48 30H34c0 16 8 24 18 24M102 30h14c0 16-8 24-18 24" fill="none" stroke="'+col+'" stroke-width="6"/><rect x="69" y="72" width="12" height="18"/><rect x="54" y="90" width="42" height="10" rx="3"/><rect x="48" y="102" width="54" height="12" rx="3"/></g><text x="75" y="56" text-anchor="middle" font-family="Anton,sans-serif" font-size="26" fill="#0a0a0a">'+(lvl+1)+'</text>'
- +'<g fill="#fff"><path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M124 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>'};
+J.trophy=PC.trophee;
 /* écran de fin commun */
 J.LVN={1:'Novice',2:'Intermédiaire',3:'Cinéphile'};
 /* la note qui fait les points (PC.bareme, dans app.js) : ce que le hasard donne déjà ne compte pas */

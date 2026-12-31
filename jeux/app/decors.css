@@ -32,7 +32,7 @@ p.dit{position:absolute;left:18px;right:18px;z-index:30;text-align:center;font:6
 p.dit b{font-weight:700}
 .dtemps{position:absolute;z-index:30;height:5px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden}
 .dtemps i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--yel));transform-origin:0 50%}
-.dsuite{position:absolute;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:31;pointer-events:none}
+.dsuite{position:absolute;left:18px;right:18px;bottom:calc(var(--sab,0px) + 8px);z-index:31;pointer-events:none}
 .dsuite .auto{margin:0;background:rgba(0,0,0,.4)}
 .dsuite .skip{margin:7px auto 0;font:500 14px/1.2 'Archivo',sans-serif;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:auto}
 /* le tampon du verdict, un peu plus petit pour laisser voir la scène */

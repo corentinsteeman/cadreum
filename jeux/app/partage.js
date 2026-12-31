@@ -37,7 +37,7 @@ function toile(o){var c=d.createElement('canvas');c.width=1080;c.height=1920;var
 function polices(o){if(!(d.fonts&&d.fonts.load))return Promise.resolve();return Promise.all([["400 40px 'Instrument Serif'",'Aéčő'],['400 17px Jost','Aéčő'],['500 17px Jost','Aéčő'],['600 17px Jost','Aéčő']].concat(o.polices||[]).map(function(f){return d.fonts.load(f[0],f[1])})).catch(function(){})}
 
 /* fenêtre d'aperçu, puis partage */
-var css='.psh{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);animation:pshin .25s ease}'
+var css='.psh{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(var(--sat,0px) + 14px) 18px calc(var(--sab,0px) + 18px);animation:pshin .25s ease}'
  +'@keyframes pshin{from{opacity:0}}.psh[hidden],.psh [hidden]{display:none!important}'
  +'.psh .pim{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}'
  +'.psh img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.9);background:#111}'
