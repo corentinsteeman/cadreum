@@ -1332,7 +1332,7 @@ body .oc.oc.up .ht{position:absolute;left:4%;right:4%;top:61%;bottom:7%;display:
 #fend .fsum{--cw:min(112px,calc((min(100vw,720px) - 92px)/5));flex-wrap:wrap;gap:6px;justify-content:center;width:auto;max-width:calc(var(--cw)*5 + 58px);padding:22px 12px}
 @media(prefers-reduced-motion:reduce){.pd.lum{animation:none}.pd.bob,body.pel #fplat #fline:before{transition:none}body.pel .hc.neuf,body.pel .hc.neuf.idle,body.pel .hc-f .hq:before{animation:none}}
 </style>
-<link rel="stylesheet" href="accents.css">
+<link rel="stylesheet" href="affiche.css"><link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
 <body data-pc="frise" class="hashero">
@@ -1975,7 +1975,7 @@ function shot(R){
  x.textAlign='right';x.fillStyle='#666';x.font='700 22px Archivo, sans-serif';x.fillText('@cs.cadreum',W-72,1253);
  return c;
 }
-var lastR=null,lastURL=null;
+var lastR=null,lastURL=null,T_=function(s){return window.PC_T?PC_T(s):s};
 function openShot(){
  if(!lastR)return;var o=$('fshot');o.hidden=false;$('fshimg').removeAttribute('src');$('fshst').textContent='Préparation de l’image…';$('fshare2').hidden=true;$('fdl').hidden=true;
  var fl=document.fonts&&document.fonts.load?Promise.all(['400 60px Anton','700 24px Archivo','italic 400 36px Newsreader','italic 500 19px Newsreader'].map(function(f){return document.fonts.load(f)})).catch(function(){}):Promise.resolve();
@@ -1989,7 +1989,7 @@ function openShot(){
 $('fshx').addEventListener('click',function(){$('fshot').hidden=true;$('fshare').focus()});
 $('fshot').addEventListener('click',function(e){if(e.target===this){this.hidden=true}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('fshot').hidden)$('fshot').hidden=true});
-$('fshare').addEventListener('click',function(){if(window.PCShot&&lastR){PCShot.open({canvas:function(){return shot(lastR)},ac:'#c8ff2e',text:lastR.text,file:'moteur-la-frise'});return}openShot()});
+$('fshare').addEventListener('click',function(){if(window.PCShot&&lastR){PCShot.open({title:'La frise',rank:lastR.title,sub:[lastR.kicker,lastR.sub].map(function(s){return s.split(' · ').map(T_).join(' · ')}),grid:lastR.grid,films:lastR.line.map(function(i){return[isD()?lab(i):String(Y_(i)),lastR.grid?'':F[i][0]]}),ac:'#c8ff2e',text:lastR.text,file:'moteur-la-frise'});return}openShot()});
 $('fstart').addEventListener('click',start);
 $('fagain').addEventListener('click',start);
 $('fmenu2').addEventListener('click',function(){clearT();leaveDay();dayMenu();$('fend').hidden=true;$('fmenu').hidden=false;$('qfc').scrollIntoView({behavior:'smooth',block:'start'})});

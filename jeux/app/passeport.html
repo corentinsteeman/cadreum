@@ -273,7 +273,7 @@ function mots(e){Z.t0=e.offsetTop;Z.t1=bas(e)}
 function reponse(titre,su,pt,no){var R=$('gans'),q=DEC.cale(titre,Z.W-36,Z.k*118,{police:SERIF,haut:false,max:64*Z.k,lignes:2,lh:.98});R.hidden=false;R.className='rep att';R._t=q;ecritTitre();phrase($('gsu'),T(su));$('gga').textContent=T(pt||'');$('gnote').textContent=no||'';return Math.max(Z.H*.355,bas(R)+15*Z.k)}
 function ecritTitre(){var q=$('gans')._t;$('gac').style.fontSize=q.t+'px';$('gac').innerHTML=q.l.map(J.esc).join('<br>')}
 function montre(){var R=$('gans');R.setAttribute('aria-live','polite');ecritTitre();mots(R);R.className='rep';void R.offsetWidth;R.classList.add('in')}
-function start(){var m=++run;G={list:deal(),i:0,sc:0,ok:0,streak:0,best:0,grid:[],pts:[],rows:[]};busy=true;etat='';
+function start(){var m=++run;G={list:deal(),i:0,sc:0,ok:0,streak:0,best:0,grid:[],pts:[],rows:[],bons:[],rates:[]};busy=true;etat='';
  $('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;window.scrollTo(0,0);$('gsc').textContent='0';$('gcombo').classList.remove('on');$('gflags').innerHTML='';$('gname').textContent='';$('gfilms').innerHTML='';$('gans').hidden=true;$('gpass').className='sujet non';
  $('gflags').hidden=LV!==1;$('gval').hidden=$('gzm').hidden=LV!==2;$('gtip').hidden=true;$('gmap').tabIndex=LV===2?0:-1;S.classList.toggle('carte',LV===2);F=ME=PI=RV=null;cache();NG=[];ON=[];ngo=0;mv=null;A.etat='non';
  var f=document.fonts?Promise.all(['400 40px "Instrument Serif"','italic 400 25px "Instrument Serif"','400 18px Jost','500 18px Jost'].map(function(x){return document.fonts.load(x,'Aé')})).catch(function(){}):0;
@@ -309,8 +309,8 @@ function choisit(b){if(busy||etat!=='question')return;busy=true;etat='vol';var c
  fenetre(0,ok||!ens?v:c1.v,ens?c1.R:rayon(bon));if(ok||ens)g3.fenetre(1,null);else fenetre(1,a,c1.R);peinsPays(bon,ens?c1.R:rayon(bon));
  nuages(ok||ens?c1:vers(v,rayon(bon),h),ens?[GT.proj(B,v),p]:[{x:Z.W/2,y:h+(Z.H-h)*.603}]);va(c1,ms*.9);
  vole(c1,p.x-(ok?34:0)*k,p.y-(ok?32:0)*k,ms,function(){
-  if(ok){plantage(bon,v,1,function(){G.ok++;G.streak++;G.best=Math.max(G.best,G.streak);G.sc+=gain;G.grid.push('g');G.rows.push({n:d.n,g:'g',r:P[c].n});J.good(Math.min(G.streak,6));J.count($('gsc'),G.sc);$('gcombo').classList.toggle('on',G.streak>=2);seg();J.auto(d.note?4400:2700,next)});return}
-  G.streak=0;G.grid.push('b');G.rows.push({n:d.n,g:'b',r:P[bon].n});$('gcombo').classList.remove('on');seg();J.bad();onde(a,1);
+  if(ok){plantage(bon,v,1,function(){G.ok++;G.bons.push(c);G.streak++;G.best=Math.max(G.best,G.streak);G.sc+=gain;G.grid.push('g');G.rows.push({n:d.n,g:'g',r:P[c].n});J.good(Math.min(G.streak,6));J.count($('gsc'),G.sc);$('gcombo').classList.toggle('on',G.streak>=2);seg();J.auto(d.note?4400:2700,next)});return}
+  G.streak=0;G.rates.push(bon);G.grid.push('b');G.rows.push({n:d.n,g:'b',r:P[bon].n});$('gcombo').classList.remove('on');seg();J.bad();onde(a,1);
   apres(DEC.calme?0:360,function(){mesureErreur(a,v,km,ens?null:vers(v,rayon(bon),h),function(){plantage(bon,v,0,function(){J.auto(d.note?5000:3500,next)})})})})}
 $('gflags').addEventListener('click',function(e){var b=e.target.closest('.pays');if(b)choisit(b)});
 function next(){G.i++;if(G.i>=N)end();else round()}
@@ -352,19 +352,32 @@ $('gval').onclick=function(){if(!tap||busy||etat!=='question')return;busy=true;e
  var h=reponse(P[c].n,(hit?'En plein dedans ! C’est le pays ':'Tu étais à '+DEC.nb(km)+' km du pays ')+de(d.n)+d.n,DEC.nb(p)+(p>1?' points':' point'),d.note),R=rayon(c),c1=hit?vers(v,R,h):deux(v,an,c,h),ens=!hit&&c1;if(!c1)c1=vers(v,Math.min(R,700*Z.W/390),h);
  var B=GT.repere(c1),e=GT.proj(B,v),k=Z.W/390,ms=duree(v);fenetre(0,ens?c1.v:hit?v:an,ens?c1.R:R);if(hit||ens)g3.fenetre(1,null);else fenetre(1,v,c1.R);peinsPays(c,ens?c1.R:R);
  nuages(hit||ens?c1:vers(an,R,h),ens?[GT.proj(B,an),e]:[{x:Z.W/2,y:h+(Z.H-h)*.603}]);va(c1,ms*.9);
- function compte(){G.sc+=p;G.pts.push(p);J.count($('gsc'),G.sc);G.grid.push(g);G.rows.push({n:d.n,g:g,r:P[d.ok[0]].n+' · '+p+' pts'});if(p>=800){G.streak++;G.ok++;J.good(Math.min(G.streak,6))}else{G.streak=0;if(p<300)J.bad();else J.tone(660,.15)}G.best=Math.max(G.best,G.streak);seg()}
+ function compte(){G.sc+=p;G.pts.push(p);(p>=800?G.bons:G.rates).push(c);J.count($('gsc'),G.sc);G.grid.push(g);G.rows.push({n:d.n,g:g,r:P[d.ok[0]].n+' · '+p+' pts'});if(p>=800){G.streak++;G.ok++;J.good(Math.min(G.streak,6))}else{G.streak=0;if(p<300)J.bad();else J.tone(660,.15)}G.best=Math.max(G.best,G.streak);seg()}
  vole(c1,e.x-(hit?34:21)*k,e.y-(hit?32:25)*k,ms,function(){onde(v,1);PI.pose=performance.now();
   if(hit){plantage(c,v,1,function(){compte();J.auto(d.note?4600:3000,next)});return}
   apres(DEC.calme?0:300,function(){mesureErreur(v,best.v,km,ens?null:vers(an,R,h),function(){plantage(c,an,p>=800,function(){compte();J.auto(d.note?5200:3800,next)})})})})};
 /* l'écran change de forme : on remesure, sans rien perdre */
 window.addEventListener('resize',function(){if($('gplay').hidden||!G)return;var h=C.y-C.R,H=Z.H;mesure();if(etat==='question'){ecris();if(LV===1)pastilles();var c=loin(),r=LV===2&&touche?Math.max(c.R*.96,C.R):c.R;C.x=c.x;C.y=c.y;C.R=r;if(LV===1)C.y=c.y;mv=null;C.f0=bas($('gpass'))-8*Z.k;C.f1=C.f0+54*Z.k}else{mv=null;C.x=Z.W/2;C.y=h*Z.H/H+C.R}});
+/* l'image à partager : la Terre dans la nuit, un drapeau planté sur chaque pays trouvé, un anneau sur ceux qui ont échappé */
+function affiche(x,K){return Promise.all([K.image(DR.src),GT.lisiere()]).then(function(){prepare();g3.prepare(1);
+ var B0=G.bons.filter(function(c,i,L){return L.indexOf(c)===i}),V=G.rates.filter(function(c,i,L){return L.indexOf(c)===i&&B0.indexOf(c)<0}),S0=[Z,C,A,F,cx,PI,ME,NG],m=null,a,b;
+ for(a=-180;a<180;a+=6)for(b=8;b<=32;b+=8){var B1=GT.repere({lo:a,la:b,x:0,y:0,R:1}),s=0;(B0.length?B0:V).forEach(function(c){var z=GT.proj(B1,ancre(c)).z;s+=z>.38?1+z*.7:z>.05?-.7:0});if(!m||s>m.s)m={s:s,lo:a,la:b}}
+ Z={W:390,H:K.H,k:1,r:1080/390,t0:46,t1:172};C={lo:m.lo,la:m.la,R:186,x:195,y:430,soir:0,f:0};cx=x;PI=ME=null;NG=[];
+ try{g3.cible(null);g3.fenetre(0,null);g3.fenetre(1,null);g3.taille(390,K.H,1080/390);g3.peins(C);x.drawImage($('gter'),0,0,K.L,K.H);var B=GT.repere(C),t=performance.now();etoiles(t);
+  V.forEach(function(c){var p=GT.proj(B,ancre(c));if(p.z<.08)return;x.globalAlpha=1;x.fillStyle='rgba(27,35,80,.8)';x.beginPath();x.arc(p.x,p.y,5,0,7);x.fill();x.fillStyle='#fff6e0';x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()});
+  A={etat:'non',v:[1,0,0],ph:2.7,h:1,op:1,c:0,tr:[],s:0,q:.5};var loin=-1,ph=2.7;for(a=0;a<6.28;a+=.35){var pv=GT.proj(B,rondeEn(a,C)),de=Math.min(pv.z>.35?200:0,Math.min.apply(null,B0.map(function(c){var q=GT.proj(B,ancre(c));return q.z<0?200:Math.hypot(q.x+12-pv.x,q.y-22-pv.y)}).concat(200)));if(de>loin){loin=de;ph=a}}for(var jj=40;jj>=0;jj--)trace(rondeEn(ph+jj*.05,C));A.etat='ronde';A.neuf=1;points(B,A.tr,A.tr[0].s,A.t-22/C.R,{pas:8,r:1.7,c:'#fff6e0',op:.95,queue:.5});
+  B0.map(function(c){return{c:c,p:GT.proj(B,ancre(c))}}).filter(function(q){return q.p.z>.05}).sort(function(p,q){return p.p.y-q.p.y}).forEach(function(q){plante(q.c,ancre(q.c));F.t=t-2600;F.petit=false;F.R=C.R*2.45;drapeau(B,t)});x.setTransform(1080/390,0,0,1080/390,0,0);x.globalAlpha=1;avion(B)}
+ finally{Z=S0[0];C=S0[1];A=S0[2];F=S0[3];cx=S0[4];PI=S0[5];ME=S0[6];NG=S0[7];mesure();x.globalAlpha=1}
+ var y=K.txt(x,K.T('Passeport'),195,50,340,{p:K.JO5,max:16,c:'#aebcf0'}).b+2;y=K.txt(x,K.T(LV===1?G.ok+' pays sur 10':DEC.nb(G.sc)+' points'),195,y,350,{max:60}).b+4;
+ K.txt(x,K.T(LV===1?J.rank(G.ok/N):rangMonde(G.sc/(N*1000))),195,y,330,{max:29,c:'#ffc87a',n:1});K.pied(x,K.H-41,'#fff1d8','#c3cdf2')})}
+function rangMonde(r){return r>=.9?'Palme d’or':r>=.75?'Grand Prix':r>=.6?'Sélection officielle':r>=.45?'Un certain regard':r>=.25?'Séance de minuit':'Sortie avant le générique'}
 function end(){var r,R,big,st;etat='';
  if(LV===1){r=G.ok/N;R=J.rank(r);big=G.ok+'/10';st=[[G.ok,'Bons pays'],[G.best,'Meilleure série'],[G.sc,'Score']]}
- else{r=G.sc/(N*1000);R=r>=.9?'Palme d’or':r>=.75?'Grand Prix':r>=.6?'Sélection officielle':r>=.45?'Un certain regard':r>=.25?'Séance de minuit':'Sortie avant le générique';big=DEC.nb(G.sc)+' pts';st=[[G.pts.filter(function(x){return x===1000}).length,'Pays exacts'],[Math.max.apply(null,G.pts),'Meilleur coup'],[G.best,'Meilleure série']]}
+ else{r=G.sc/(N*1000);R=rangMonde(r);big=DEC.nb(G.sc)+' pts';st=[[G.pts.filter(function(x){return x===1000}).length,'Pays exacts'],[Math.max.apply(null,G.pts),'Meilleur coup'],[G.best,'Meilleure série']]}
  var mode='Passeport · '+J.LVN[NV]+' · '+(LV===1?'4 drapeaux':'Carte du monde'),score=LV===1?G.ok:G.sc;
  J.end({ratio:r,mode:mode,rank:R,big:big,grid:G.grid,key:PK(),score:score,note:LV===1?J.note(G.ok,3,N):J.note(G.sc,3000,N*1000),lv:NV,stats:st,
   recTxt:function(b){return LV===1?b.sc+'/10':DEC.nb(b.sc)+' pts'},share:mode+' · '+big+' · '+R,
-  shot:{rows:G.rows,sub:LV===1?G.ok+' cinéastes sur 10 rendus à leur pays.':'Dix cinéastes placés sur la carte du monde.'}});recs()}
+  shot:{peint:affiche}});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();

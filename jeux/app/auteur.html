@@ -99,7 +99,7 @@ var $=J.$,G=window.QAF.g,R=5,NF=5,LVN={4:'Novice',5:'Intermédiaire',6:'Cinéphi
 J.levels('glvls',function(l){NF=l});
 function recs(){[4,5,6].forEach(function(l){var b=J.get('pc-auteur-'+l);$('rb'+l).textContent=b?'Record '+b.sc+' pts':''})}recs();
 function pool(){return Object.keys(G).filter(function(k){var s={};G[k][1].forEach(function(f){s[f[0]]=1});return Object.keys(s).length>=NF})}
-var rd,sc,grid,perf,deck,cur,films,order,locked,placedOk;
+var belle,rd,sc,grid,perf,deck,cur,films,order,locked,placedOk;
 /* ——— la scène : des boîtes en l'air, une pile qui monte. Tout est mesuré sur l'image de la boîte (2,10 unités de large). ——— */
 var S=$('scene'),B=[],Z={},IM={},U=2.10,RH=.42,EL=13*Math.PI/180,PAS=.362*Math.cos(EL)/U,PIED=.4225/U,TETE=.4225/U,ANG=112*Math.PI/180,RA=1.0132;
 /* corail, crème, menthe, ambre, rose, pervenche : l'encre du titre, puis la teinte de l'ombre */
@@ -120,16 +120,17 @@ function range(sauf,vite){var air=B.filter(function(b){return order.indexOf(b.i)
  B.forEach(function(b){var q=order.indexOf(b.i),p=q>=0?enPile(b,q):enAir(air.indexOf(b),air.length,k);b.e.style.zIndex=q>=0?10+q:30-air.indexOf(b);b.e.classList.toggle('air',q<0);b.e.classList.toggle('sur',q>0);if(q>0)b.e.style.setProperty('--om',OMB[B[order[q-1]].t]);if(b===sauf){b.but=p;return}b.e.classList.toggle('gl',!vite);pose(b,p)});
  $('sol').classList.toggle('oui',k>0);$('socle').classList.toggle('non',k>0||locked)}
 /* ——— peindre une boîte : sa couleur, puis le titre enroulé sur le cylindre ——— */
-function peins(b){return image(SRC[b.t]).then(function(I){if(!I||!b.e.isConnected)return;var d=Math.min(3,window.devicePixelRatio||1),w=Math.round(Z.w*d),h=Math.round(w*RH),c=b.c,x=c.getContext('2d');c.width=w;c.height=h;x.imageSmoothingQuality='high';x.drawImage(I,0,0,w,h);
+function peins(b){return image(SRC[b.t]).then(function(I){if(!I||!b.e.isConnected)return;boite(I,b,b.c,Math.round(Z.w*Math.min(3,window.devicePixelRatio||1)))})}
+function boite(I,b,c,w){var h=Math.round(w*RH),x=c.getContext('2d');c.width=w;c.height=h;x.imageSmoothingQuality='high';x.drawImage(I,0,0,w,h);
   /* le titre à plat, sur une ligne si possible */
   var u=w/U,lw=Math.round(RA*ANG*u),lh=Math.round(.258*Math.cos(EL)*u),T=document.createElement('canvas');T.width=lw;T.height=lh;var t=T.getContext('2d');t.fillStyle=ENC[b.t];t.textAlign='center';t.textBaseline='alphabetic';
   var q=DEC.cale(b.f[1],lw*.90,lh,{police:POL,haut:false,max:u*.205,lignes:1,lh:1}),serre=1;
   if(q.t<u*.150){var q2=DEC.cale(b.f[1],lw*.90,lh*.98,{police:POL,haut:false,max:u*.132,lignes:2,lh:.94});if(q2.l.length>1&&q2.t>q.t*.92)q=q2;else if(q.t*1.09>=u*.13){serre=1/1.09;q.t*=1.09}}
   t.font=POL.replace('{s}',q.t);q.l.forEach(function(l,k){t.save();t.translate(lw/2,lh*.5+(k-(q.l.length-1)/2)*q.t*.94+q.t*.29);t.scale(serre,1);t.fillText(l,0,0);t.restore()});
   var cx=w/2,cy=h/2-((.236*Math.cos(EL)-.2145)-RA*Math.sin(EL))*u,x0=Math.ceil(cx-RA*Math.sin(ANG/2)*u),x1=Math.floor(cx+RA*Math.sin(ANG/2)*u);
-  for(var i=x0;i<x1;i++){var s=(i+.5-cx)/(RA*u),f=Math.asin(s),su=(f/ANG+.5)*lw,dv=1/(Math.cos(f)*RA*u)/ANG*lw;x.drawImage(T,Math.max(0,su-dv/2),0,Math.max(.6,dv),lh,i,cy-RA*(1-Math.cos(f))*Math.sin(EL)*u-lh/2,1,lh)}})}
+  for(var i=x0;i<x1;i++){var s=(i+.5-cx)/(RA*u),f=Math.asin(s),su=(f/ANG+.5)*lw,dv=1/(Math.cos(f)*RA*u)/ANG*lw;x.drawImage(T,Math.max(0,su-dv/2),0,Math.max(.6,dv),lh,i,cy-RA*(1-Math.cos(f))*Math.sin(EL)*u-lh/2,1,lh)}}
 function seg(){var h='';for(var i=0;i<R;i++)h+='<i class="'+(i<grid.length?grid[i]:i===rd?'cur':'')+'"></i>';$('seg').innerHTML=h}
-function start(){rd=0;sc=0;grid=[];perf=0;placedOk=0;deck=J.sh(pool()).slice(0,R);$('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gsc').textContent='0';$('gcombo').classList.remove('on');$('go').innerHTML='';$('gt').textContent='';locked=true;window.scrollTo(0,0);DEC.pret(['decors/auteur/fond.webp'].concat(SRC),1800).then(function(){return document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("400 30px 'Instrument Serif'",'Aéč'),document.fonts.load("400 17px Jost",'Aé'),document.fonts.load("500 17px Jost",'19')]),new Promise(function(r){setTimeout(r,900)})]):0}).then(show)}
+function start(){belle=null;rd=0;sc=0;grid=[];perf=0;placedOk=0;deck=J.sh(pool()).slice(0,R);$('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gsc').textContent='0';$('gcombo').classList.remove('on');$('go').innerHTML='';$('gt').textContent='';locked=true;window.scrollTo(0,0);DEC.pret(['decors/auteur/fond.webp'].concat(SRC),1800).then(function(){return document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("400 30px 'Instrument Serif'",'Aéč'),document.fonts.load("400 17px Jost",'Aé'),document.fonts.load("500 17px Jost",'19')]),new Promise(function(r){setTimeout(r,900)})]):0}).then(show)}
 function show(){cur=deck[rd];locked=false;order=[];seg();$('gr').textContent=rd+1;$('gfb').innerHTML='';mesure();
  var g=$('gt');g.classList.remove('in');void g.offsetWidth;g.classList.add('in');g.textContent=G[cur][0];nom();
  var by={};J.sh(G[cur][1].slice()).forEach(function(f){if(!by[f[0]])by[f[0]]=f});films=J.sh(Object.keys(by)).slice(0,NF).map(function(y){return by[y]});/* au hasard dans toute la carrière, pas toujours les premiers films */
@@ -150,7 +151,7 @@ function tap(i,de){if(locked)return;var b=B[i],p=order.indexOf(i);de=de||{x:b.p.
 /* ——— on vérifie de bas en haut : chaque année juste sonne, la première fausse fait tout tomber ——— */
 function check(){var right=films.map(function(f,i){return i}).sort(function(a,b){return films[a][0]-films[b][0]}),ok=0,faux=-1;
  order.forEach(function(i,k){B[i].e.disabled=true;if(right[k]===i)ok++;else if(faux<0)faux=k});
- var pts=ok*10*(NF-3)+(ok===NF?20:0);sc+=pts;placedOk+=ok;var perfect=ok===NF;if(perfect)perf++;grid.push(perfect?'g':ok>=NF/2?'h':'b');rd++;
+ var pts=ok*10*(NF-3)+(ok===NF?20:0);sc+=pts;placedOk+=ok;if(!belle||ok>=belle.ok)belle={ok:ok,nom:G[cur][0],L:order.map(function(i,k){return{f:B[i].f,t:B[i].t,dx:B[i].dx,dr:B[i].dr,bon:right[k]===i}})};var perfect=ok===NF;if(perfect)perf++;grid.push(perfect?'g':ok>=NF/2?'h':'b');rd++;
  var suite=function(){if(rd>=R)end();else show()},note=function(){if(perfect){J.stamp('Frise parfaite !','+'+pts+' pts',true);J.good(3);J.confetti(40)}else if(ok>=NF/2){J.stamp(ok+' sur '+NF,'+'+pts+' pts',true);J.good(0)}else{J.stamp(J.pick(J.BAD),ok+' sur '+NF,false);J.bad()}
   verdict();$('gcombo').classList.toggle('on',perfect);J.count($('gsc'),sc);seg()},T=DEC.calme?0:185,n=perfect?NF:faux;
  for(var k=0;k<n;k++)(function(k){setTimeout(function(){var e=B[order[k]].e;e.classList.add('vu','ok');DEC.sons.etoile(k);DEC.vibre(9)},k*T)})(k);
@@ -179,9 +180,20 @@ function ecroule(j,right,choc,fin){var bouge=order.slice(j).map(function(i){retu
  o.addEventListener('click',function(e){var t=e.target.closest('.bt');if(!t||locked||Date.now()-der<80)return;var b=B.filter(function(x){return x.e===t})[0];if(b)tap(b.i)})})();
 window.addEventListener('resize',function(){if($('gplay').hidden||!B.length)return;mesure();nom();range(null,true);B.forEach(peins)});
 $('skip').onclick=J.next;$('gplay').addEventListener('click',function(e){if(locked&&$('auto').classList.contains('on')&&e.target.id!=='skip')J.next()});
+/* l'image à partager : la meilleure pile de la partie, dans l'ordre où elle a été montée ; les années fausses en rouge */
+function affiche(x,K){var P=belle,n=P.L.length,tt=placedOk+'/'+R*NF,W=Math.min(304,372/(TETE+PIED+(n-1)*PAS)),base=596;return Promise.all([K.image('decors/auteur/fond.webp')].concat(SRC.map(image))).then(function(I){
+ x.fillStyle='#0f2f3b';x.fillRect(0,0,K.L,K.H);K.couvre(x,I[0],1);
+ var y=K.txt(x,K.T('La frise d’un auteur'),195,52,340,{p:K.JO5,max:16,c:'#9fd8cd'}).b+3;y=K.txt(x,P.nom,195,y,354,{max:50}).b+3;
+ K.txt(x,K.T(P.ok===n?(n===4?'Quatre films dans l’ordre, sans une erreur.':n===6?'Six films dans l’ordre, sans une erreur.':'Cinq films dans l’ordre, sans une erreur.'):P.ok?P.ok+(P.ok>1?' films sur ':' film sur ')+n+' à sa place.'.replace('sa place',P.ok>1?'leur place':'sa place'):'Pas un film à sa place.'),195,y,330,{p:K.JOST,max:18.5,c:'#c9e8df',n:1});
+ var sy=base-W*.2+W*.1195;x.save();x.translate(195+W*.06,sy);x.scale(1,.215/1.10);var g=x.createRadialGradient(0,0,0,0,0,W*.55);g.addColorStop(0,'rgba(7,26,37,.88)');g.addColorStop(.8,'rgba(7,26,37,.88)');g.addColorStop(1,'rgba(7,26,37,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,W*.55,0,7);x.fill();x.restore();
+ P.L.forEach(function(b,k){var cy=base-W*(PIED+RH/2)-k*PAS*W,h=W*RH,c=document.createElement('canvas'),A=I[1+b.t];if(!A)return;boite(A,b,c,Math.round(W*1080/390));x.save();x.translate(195+b.dx*W,cy+h/2);x.rotate(b.dr*Math.PI/180);
+  if(k){x.save();x.globalAlpha=.6;x.translate(0,W*(.170+.137)-h/2);x.scale(1,.274/.952);var o=OMB[P.L[k-1].t],q=x.createRadialGradient(0,0,0,0,0,W*.476);q.addColorStop(0,o);q.addColorStop(.84,o);q.addColorStop(1,o+'00');x.fillStyle=q;x.beginPath();x.arc(0,0,W*.476,0,7);x.fill();x.restore()}
+  x.drawImage(c,-W/2,-h/2,W,h);x.restore()});
+ P.L.forEach(function(b,k){var cy=base-W*(PIED+RH/2)-k*PAS*W,l=W*.185,h=W*.096;x.save();x.translate(195+b.dx*W+W*.50,cy+W*RH*.52);x.rotate((b.bon?3:-4)*Math.PI/180);x.fillStyle='rgba(6,24,34,.42)';K.rr(x,-l/2+3,-h/2+5,l,h,W*.022);x.fill();x.fillStyle=b.bon?K.CREME:'#d6453f';K.rr(x,-l/2,-h/2,l,h,W*.022);x.fill();K.txt(x,b.f[0],0,.5,l,{p:K.JO5,max:W*.057,c:b.bon?'#123845':K.CREME,mil:1});x.restore()});
+ K.pied(x,K.H-49,'#fff1d8','#c9e8df',tt+' · cadreum.fr/jeux')})}
 function end(){var r=placedOk/(R*NF),R2=J.rank(r);
  J.end({ratio:r,mode:'La frise d’un auteur · '+LVN[NF],rank:R2,big:perf+'/'+R,grid:grid,key:'pc-auteur-'+NF,score:sc,save:{p:perf},note:J.note(placedOk,R,R*NF),lv:NF-3,
-  stats:[[sc,'Score'],[placedOk+'/'+(R*NF),'Films bien placés'],[perf,'Frises parfaites']],recTxt:function(b){return b.sc+' pts'},share:'La frise d’un auteur · '+LVN[NF]+' · '+perf+'/'+R+' frises parfaites · '+R2});recs()}
+  stats:[[sc,'Score'],[placedOk+'/'+(R*NF),'Films bien placés'],[perf,'Frises parfaites']],recTxt:function(b){return b.sc+' pts'},share:'La frise d’un auteur · '+LVN[NF]+' · '+perf+'/'+R+' frises parfaites · '+R2,shot:{peint:affiche}});recs()}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();
