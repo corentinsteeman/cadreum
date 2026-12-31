@@ -298,6 +298,8 @@ var ET='<svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12
 var PF=[['#ffe09a','#cf8f22','#fffaf0','#e5333f'],['#e39d48','#8a4a12','#ffdca6','#b9651a'],['#ff9db4','#c24468','#ffe6ec','#e4507f'],['#bfe07e','#6d922c','#f3fbdc','#4c9438'],['#b3a4f5','#5d4abb','#ece7ff','#6b57d6']];
 function KEY(l){return 'pc-ab-'+((l||LV)*2-1+(FR?1:0))}
 function sp(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+/* on compte comme on affiche, au dixième de million : ce que le joueur additionne tombe toujours juste, et un seau ne déborde jamais de « 0,0 M » */
+window.ENTREES.forEach(function(f){f.n=Math.round(f.n/KG)*KG});
 function M(n,d){return (n/1e6).toFixed(d==null?1:d).replace('.',EN?'.':',')+'\u00a0M'}
 function id(f){return f.t+f.y}
 function taille(n){return n<2e6?0:n<4e6?1:n<7e6?2:3}
