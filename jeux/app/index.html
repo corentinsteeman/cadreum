@@ -166,6 +166,7 @@ button:active{transform:scale(.97);transition:transform .07s}
 .pass2{position:relative;margin-top:14px;border-radius:26px;padding:18px 18px 16px;background:radial-gradient(120% 120% at 100% 0%,rgba(200,255,46,.22),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(43,75,255,.28),transparent 60%),#141416;box-shadow:inset 0 0 0 1.5px #2a2a2e;overflow:hidden}
 .pass2:before,.pass2:after{content:"";position:absolute;top:96px;width:22px;height:22px;border-radius:50%;background:#0a0a0a}
 .pass2:before{left:-11px}.pass2:after{right:-11px}
+.parb{flex:none;height:42px;padding:0 18px;border-radius:12px;background:#ffd247;color:#2a1a00;font:700 14.5px Archivo,sans-serif}
 .avb{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;padding:0;background:#2b2e35;color:#fff;font:400 20px 'Anton',sans-serif;box-shadow:0 0 0 2px rgba(200,255,46,.55);overflow:hidden}
 .avb.avbig{float:right;width:64px;height:64px;font-size:28px;margin:0 0 6px 10px}
 .avb svg,.pass2 .avb svg{width:100%!important;height:100%!important;position:static!important;transform:none!important}
@@ -430,6 +431,7 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
     <div class="row"><div>Langue<small>Language · Idioma</small></div><div class="ntfc" id="lang" role="radiogroup" aria-label="Langue" data-notr><button type="button" role="radio" data-l="fr">FR</button><button type="button" role="radio" data-l="en">EN</button><button type="button" role="radio" data-l="es">ES</button></div></div>
     <div class="row"><div>Photo de profil<small>Un dessin pour tes amis</small></div><button type="button" class="avb" id="avb" aria-label="Choisir ta photo de profil"></button></div>
     <div class="row name"><div>Ton prénom<small>Pour les parties à plusieurs</small></div><input id="pn" maxlength="16" placeholder="Joueur" autocomplete="nickname"></div>
+    <div class="row"><div>Code d’un ami<small id="parl"></small></div><button type="button" class="parb" id="parg">Entrer</button></div>
   </div>
   <div class="h"><b>Ta progression</b></div>
   <div id="acct" style="margin-bottom:12px"></div>
@@ -665,6 +667,8 @@ window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()}
 PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return false}if(!$('cfp').hidden){$('cfp').hidden=true;return true}if(!$('crp').hidden){$('crp').hidden=true;return true}if($('lvup').classList.contains('on')){$('lvup').classList.remove('on');return true}if(!$('fdj').hidden){$('fdj').hidden=true;return true}
   if(!$('v-play').classList.contains('on')){document.querySelector('.tabs button').click();return true}return false};
 /* réglages */
+/* le code d'un ami s'entre dans l'onglet Amis : on y va, la case prête */
+(function(){$('parl').textContent=PC.nf(PC.PAR)+' points chacun';$('parg').onclick=function(){var A=$('amis'),i0=A.querySelector('#amin'),n=0;document.querySelector('.tabs [data-v="v-amis"]').click();(function f(){var i=A.querySelector('#amin');if(i&&i!==i0){i.scrollIntoView({block:'center'});i.focus({preventScroll:true})}else if(n++<25)setTimeout(f,200)})()}})();
 /* chercher une nouvelle version sans attendre l'annonce */
 (function(){var b=$('vmaj'),t0=b.textContent,k=0;if(!PC.native)return;b.hidden=false;b.onclick=function(){if(k||!window.PCAcct)return;k=1;b.textContent='Un instant…';PCAcct.maj(function(r){k=0;if(r>0){b.textContent=t0;document.querySelector('.tabs [data-v="v-play"]').click();$('v-play').scrollTop=0;return}b.textContent=r<0?'Pas de réseau. Réessaie plus tard.':'Tu as la dernière version.';setTimeout(function(){b.textContent=t0},3500)})}})();
 function sw(id,key,def){var b=$(id),get=function(){var v=ls(key);return v===null?def:v!=='0'};b.setAttribute('aria-checked',String(get()));

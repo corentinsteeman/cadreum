@@ -169,8 +169,12 @@ function code(u){var a=me()||{};if(a.code)return Promise.resolve(a.code);
   return claim()}).then(function(c){var a=me()||{};a.code=c;ls(K,JSON.stringify(a));return pushProfile(u).then(function(){return c})})}
 function addFriend(u,c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6)return Promise.reject(new Error('code'));
  return X.get(X.ref(db,'codes/'+c)).then(function(s){var f=s.val();if(!f)throw new Error('introuvable');if(f===u.uid)throw new Error('soi');
-  return X.set(X.ref(db,'friends/'+u.uid+'/'+f),true).then(function(){return X.set(X.ref(db,'requests/'+f+'/'+u.uid),{name:pname(),t:X.serverTimestamp()})})
-   .then(function(){var p=JSON.parse(ls('pc-amis-att')||'{}');p[f]=c;ls('pc-amis-att',JSON.stringify(p));notify('ami',f);return f})})}
+  /* son profil ne se lit que s'il m'a déjà ajouté : dans ce cas, pas de nouvelle demande, on est amis tout de suite */
+  var lien=function(){return X.get(X.ref(db,'profiles/'+f)).then(function(p){return !!p.val()},function(){return false})};
+  return X.get(X.ref(db,'friends/'+u.uid+'/'+f)).then(function(a){a=a.val();return lien().then(function(l){if(a&&l)throw new Error('deja-ami');
+   return X.set(X.ref(db,'friends/'+u.uid+'/'+f),true).then(function(){
+    if(l){notify('ami-ok',f);return X.remove(X.ref(db,'requests/'+u.uid+'/'+f)).catch(function(){}).then(function(){return f})}
+    return X.set(X.ref(db,'requests/'+f+'/'+u.uid),{name:pname(),t:X.serverTimestamp()}).then(function(){var p=JSON.parse(ls('pc-amis-att')||'{}');p[f]=c;ls('pc-amis-att',JSON.stringify(p));notify('ami',f);return f})})})})})}
 function accept(u,f){return X.set(X.ref(db,'friends/'+u.uid+'/'+f),true).then(function(){notify('ami-ok',f);return X.remove(X.ref(db,'requests/'+u.uid+'/'+f))})}
 function refuse(u,f){return X.remove(X.ref(db,'requests/'+u.uid+'/'+f))}
 function unfriend(u,f){return X.remove(X.ref(db,'friends/'+u.uid+'/'+f)).then(function(){return X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){})})}
@@ -200,9 +204,10 @@ function share(c){var n=pname(),url='https://cadreum.fr/jeux/app/index.html#ami=
  if(navigator.share)return navigator.share({title:'Moteur !',text:t,url:url}).catch(function(){});
  if(navigator.clipboard)return navigator.clipboard.writeText(t+'\n'+url).then(function(){return 'copie'})}
 
-/* ---- parrainage : 1 000 points chacun, dès que le nouveau a fini sa première partie ----
+/* ---- parrainage : 1 000 points chacun, dès que le nouveau a fini sa première partie ; et pour deux joueurs confirmés, dès qu'ils sont amis ----
    filleuls/<moi> : mon parrain, une seule fois par compte. parrains/<parrain>/<moi> : écrit quand ma première partie est finie.
-   « pc-parrain » garde ce qui a déjà été crédité : « m » pour mon bonus de nouveau joueur, puis un jeton par filleul. */
+   « pc-parrain » garde ce qui a déjà été crédité : « m » pour mon bonus de nouveau joueur, puis un jeton par ami (filleul ou ami ajouté) : le même
+   ami ne compte jamais deux fois, même retiré puis rajouté. « pc-par-ami » : le code d'un ami entré sans être connecté. */
 var PMAX=10,AMSG='';
 function nf(n){return W.PC&&PC.nf?PC.nf(n):String(n)}
 function pjet(){var s=ls('pc-parrain');return s?s.split('.'):[]}
@@ -213,7 +218,7 @@ function parEtat(u){return Promise.all([X.get(X.ref(db,'filleuls/'+u.uid)),X.get
 /* j'entre le code d'un ami : la demande d'ami part toujours ; le parrainage, seulement si je suis nouveau et sans parrain */
 function parrainer(u,c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  return addFriend(u,c).then(function(f){return parEtat(u).then(function(E){
-   if(E.moi)return{deja:1};if(!(W.PC&&PC.parNeuf&&PC.parNeuf())||E.eux.some(function(x){return x.u===f}))return{ancien:1};
+   if(E.moi||!(W.PC&&PC.parNeuf&&PC.parNeuf())||pjet().indexOf(hkey(f))>=0||E.eux.some(function(x){return x.u===f}))return{ami:1,vu:pjet().indexOf(hkey(f))>=0||!!(E.moi&&E.moi.p===f)};
    return X.set(X.ref(db,'filleuls/'+u.uid),{p:f,c:c,t:X.serverTimestamp()}).then(function(){ls('pc-par-code',c);track('parrainage/code');return{ok:1}})},function(){return{}})})}
 /* ma première partie est finie : mon parrain est prévenu et mes points arrivent */
 function parValide(u,E){if(!E.moi||pjet().indexOf('m')>=0||!((num(ls('pc-games'))||0)>0))return Promise.resolve(false);var r=X.ref(db,'parrains/'+E.moi.p+'/'+u.uid);
@@ -221,18 +226,24 @@ function parValide(u,E){if(!E.moi||pjet().indexOf('m')>=0||!((num(ls('pc-games')
   .then(function(){pcred(['m']);ls('pc-par-code',null);ls('pc-par-de',null);track('parrainage/filleul');return true})}
 /* les filleuls arrivés depuis la dernière fois, dix au plus en tout */
 function parRecolte(E){var T=pjet(),l=E.eux.filter(function(x){return T.indexOf(x.j)<0}).slice(0,Math.max(0,PMAX-pfil()));if(l.length){pcred(l.map(function(x){return x.j}));track('parrainage/parrain')}return l.map(function(x){return x.n})}
+/* chaque ami ajouté vaut un parrainage, une fois la demande acceptée et une partie finie de chaque côté ; mon parrain, lui, est déjà compté */
+function amiRecolte(u,E){if(!((num(ls('pc-games'))||0)>0)||pfil()>=PMAX)return Promise.resolve([]);
+ return X.get(X.ref(db,'friends/'+u.uid)).then(function(s){var T=pjet(),ids=Object.keys(s.val()||{}).filter(function(f){return T.indexOf(hkey(f))<0&&!(E.moi&&E.moi.p===f)});
+  return Promise.all(ids.map(function(f){return X.get(X.ref(db,'profiles/'+f)).then(function(x){var p=x.val();return p&&(+p.games||0)>0?{j:hkey(f),n:String(p.name||'Un ami')}:null},function(){return null})}))}).then(function(l){
+  var T=pjet();l=l.filter(function(x){return x&&T.indexOf(x.j)<0}).slice(0,Math.max(0,PMAX-pfil()));if(l.length){pcred(l.map(function(x){return x.j}));track('parrainage/ami')}return l.map(function(x){return x.n})})}
 /* le tour complet : à l'ouverture, après une connexion, en fin de partie. Ce qui est gagné attend d'être fêté (la page peut se recharger entre-temps) */
-function parTour(){return user().then(function(u){if(!u)return null;return parEtat(u).then(function(E){var c=ls('pc-par-code');
-  if(!c||E.moi)return E;return parrainer(u,c).then(function(r){if(!r.ok){ls('pc-par-code',null);AMSG=parDit(r)}return parEtat(u)},function(e){if(parErr(e)){ls('pc-par-code',null);AMSG=parErr(e);return E}throw e})}).then(function(E){
-   return parValide(u,E).then(function(m){var x=parRecolte(E),o=null;if(!m&&!x.length)return{moi:false,eux:[]};
-    try{o=JSON.parse(sessionStorage.getItem('pc-par-fete')||'null')}catch(e){}o=o||{moi:false,eux:[]};o.moi=o.moi||m;o.eux=o.eux.concat(x);try{sessionStorage.setItem('pc-par-fete',JSON.stringify(o))}catch(e){}
-    sync().catch(function(){});return{moi:m,eux:x}})})})}
-function parErr(e){var c=e&&e.message;return c==='code'?'Un code a 6 caractères.':c==='introuvable'?'Ce code n’existe pas. Vérifie-le avec ton ami.':c==='soi'?'C’est ton propre code !':''}
-function parDit(r){return r.ok?'':r.deja?'Tu as déjà un parrain. Ta demande d’ami est partie.':r.ancien?'Le parrainage est réservé aux nouveaux joueurs. Ta demande d’ami est partie.':'Ta demande d’ami est partie.'}
+function parTour(){return user().then(function(u){if(!u)return null;return parEtat(u).then(function(E){var c=ls('pc-par-code'),k='pc-par-code';if(!c||E.moi){k='pc-par-ami';c=ls(k)}
+  if(!c)return E;return parrainer(u,c).then(function(r){if(k==='pc-par-ami'||!r.ok)ls(k,null);AMSG=parDit(r);return parEtat(u)},function(e){if(parErr(e)){ls(k,null);AMSG=parErr(e);return E}throw e})}).then(function(E){
+   return parValide(u,E).then(function(m){var x=parRecolte(E);return amiRecolte(u,E).catch(function(){return[]}).then(function(y){var o=null;if(!m&&!x.length&&!y.length)return{moi:false,eux:[],amis:[]};
+    try{o=JSON.parse(sessionStorage.getItem('pc-par-fete')||'null')}catch(e){}o=o||{moi:false,eux:[]};o.moi=o.moi||m;o.eux=o.eux.concat(x);o.amis=(o.amis||[]).concat(y);try{sessionStorage.setItem('pc-par-fete',JSON.stringify(o))}catch(e){}
+    if(y.length)AMSG='';sync().catch(function(){});return{moi:m,eux:x,amis:y}})})})})}
+function parErr(e){var c=e&&e.message;return c==='code'?'Un code a 6 caractères.':c==='introuvable'?'Ce code n’existe pas. Vérifie-le avec ton ami.':c==='soi'?'C’est ton propre code !':c==='deja-ami'?'Vous êtes déjà amis.':''}
+function parDit(r){return r.ok?'':r.ami&&!r.vu&&pfil()<PMAX?'Demande envoyée. Dès que ton ami accepte, vous gagnez '+nf(PC.PAR)+' points chacun.':'Ta demande d’ami est partie.'}
 /* la fête : le gain qui monte, une pluie de pièces */
 function parFete(apres){var r=null,F=[];try{r=JSON.parse(sessionStorage.getItem('pc-par-fete')||'null');sessionStorage.removeItem('pc-par-fete')}catch(e){}if(!r)return false;
  if(r.moi)F.push([1,'Parrainage','Bienvenue ! L’ami qui t’a invité gagne autant que toi.']);
  var x=r.eux||[],n=x.length;if(n)F.push([n,'Parrainage réussi',n===1?esc(x[0])+' a fini sa première partie grâce à ton invitation.':n===2?esc(x[0])+' et '+esc(x[1])+' ont fini leur première partie grâce à ton invitation.':n+' amis ont fini leur première partie grâce à ton invitation.']);
+ var y=r.amis||[],k=y.length;if(k)F.push([k,k===1?'Nouvel ami':'Nouveaux amis',k===1?esc(y[0])+' et toi êtes amis : '+nf(PC.PAR)+' points chacun.':k+' amis ajoutés, et '+nf(PC.PAR)+' points pour chacun d’eux aussi.']);
  (function suite(){var f=F.shift();if(f)fete(f[0],f[1],f[2],suite);else if(apres)apres()})();return true}
 function fete(k,t,p,suite){style4();var G=PC.PAR*k,calme=W.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,e=d.createElement('div');e.className='pfe';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label',t);
  e.innerHTML='<div class="pfe-c"><small>'+t+'</small><b><span data-notr>+'+(calme?nf(G):'0')+'</span>'+PC.piece(54)+'</b><p>'+p+'</p><button type="button" class="o">Ouvrir un pack</button><button type="button" class="n">Continuer</button></div>';d.body.appendChild(e);
@@ -255,14 +266,21 @@ function parBandeau(){var q=d.getElementById('quests'),o=d.getElementById('parb'
  b.innerHTML='<span>'+PC.piece(40)+'</span><div><b>'+nf(PC.PAR)+' points t’attendent</b><small>'+(fini?'Connecte-toi pour les recevoir.':'Finis ta première partie pour les recevoir.')+'</small></div>';
  b.onclick=function(){if(fini){var t=d.querySelector('[data-v="v-amis"]');if(t)t.click()}else PC.go('frise.html#jour')};q.parentNode.insertBefore(b,q)}
 /* fêter ce qui vient d'être gagné, puis remettre l'accueil à jour */
-function parFin2(){var f=function(){if(W.PC&&PC.cagnotte)PC.cagnotte();parBandeau();var a=d.getElementById('amis');if(a&&a.closest('.view.on')&&!a.querySelector('input:focus'))friends(a)};parBandeau();if(AMSG){var v=d.getElementById('v-amis');if(v&&!v.classList.contains('on')){banner('Code de parrainage',AMSG);AMSG=''}}if(!parFete(f)&&W.PC&&PC.cagnotte)PC.cagnotte()}
+function parFin2(){var f=function(){if(W.PC&&PC.cagnotte)PC.cagnotte();parBandeau();var a=d.getElementById('amis');if(a&&a.closest('.view.on')&&!a.querySelector('input:focus'))friends(a)};parBandeau();if(AMSG){var v=d.getElementById('v-amis');if(v&&!v.classList.contains('on')){banner('Code d’un ami',AMSG);AMSG=''}}if(!parFete(f)&&W.PC&&PC.cagnotte)PC.cagnotte()}
 /* le billet d'invitation, et la rangée de dix fauteuils qui se remplit */
 function billet(c){return '<section class="bil"><div class="bil-a"><h3>Parraine un ami</h3><p><em data-notr>'+nf(PC.PAR)+'</em>'+PC.piece(21)+'<span>chacun</span></p><div class="bil-c" data-notr role="img" aria-label="'+(c||'')+'">'+(c||'??????').split('').map(function(x){return '<i>'+x+'</i>'}).join('')+'</div></div>'
  +'<div class="bil-b">'+(c?'<button type="button" class="sh">Envoyer l’invitation</button><button type="button" class="cp" aria-label="Copier le code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 5.5 15"/></svg></button>':'<button type="button" class="acg">'+G_+'Continuer avec Google</button>')+'</div></section>'}
+/* la case où entrer le code d'un ami : toujours là, connecté ou non, nouveau joueur ou non */
+function saisie(o){var g=nf(PC.PAR),plein=pfil()>=PMAX&&!o.neuf;return '<section class="sai"><div class="sai-h"><h3>'+(o.inv?'Un ami t’invite':'Entre le code d’un ami')+'</h3>'+(plein?'':'<b data-notr>+'+g+PC.piece(20)+'</b>')+'</div>'
+ +'<div class="amf"><input id="amin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Code à 6 caractères" aria-label="Code d’un ami" value="'+esc(o.inv||'')+'"><button type="button" class="ad">Valider</button></div>'
+ +'<p class="acm" aria-live="polite">'+esc(o.msg||'')+'</p><p class="sai-p">'+(plein?'Il reçoit ta demande d’ami. Tes 10 parrainages sont déjà gagnés.':o.neuf?!o.joue?g+' points pour toi et pour lui, dès que tu as fini ta première partie.':g+' points pour toi et pour lui, tout de suite.':g+' points pour toi et pour lui, dès qu’il accepte ta demande.')+'</p></section>'}
 function rangee(E){var n=Math.min(PMAX,pfil()),T=pjet(),l=((E||{}).eux||[]).filter(function(x){return T.indexOf(x.j)>=0}),h='';
  for(var i=0;i<PMAX;i++){var o=i<n,x=l[i]?l[i].n.trim().charAt(0).toUpperCase():'';h+='<svg viewBox="0 0 28 28" class="'+(o?'on':'')+'"><rect x="4" y="1" width="20" height="21" rx="6"/><rect class="b" x="3" y="17" width="22" height="9" rx="4"/><rect class="a" y="12" width="5" height="13" rx="2.5"/><rect class="a" x="23" y="12" width="5" height="13" rx="2.5"/>'+(o?'<text x="14" y="13.5">'+esc(x)+'</text>':'')+'</svg>'}
  return '<div class="rgf"><div data-notr aria-hidden="true">'+h+'</div><p><span>'+(n?n===1?'1 ami parrainé sur 10':n+' amis parrainés sur 10':'10 fauteuils à remplir')+'</span>'+(n?'<b data-notr>+'+nf(PC.PAR*n)+PC.piece(17)+'</b>':'')+'</p></div>'}
-var css4='.am>:first-child{margin-top:16px}.am .pcc{margin-bottom:12px;background:#2a2008;box-shadow:inset 0 0 0 1.5px #8a6412}.am .pcc b{color:#ffdf73}.am .pcc small{color:#e8dcb8}.bil .cp.ok{background:#2a1a00;color:#c8ff2e}.am .bil+.acm{margin:8px 4px 0;font:600 13px Archivo,sans-serif;color:#ffd23f}.am .bil+.acm:empty{display:none}.bil{position:relative;border-radius:22px;color:#2a1a00;background:linear-gradient(116deg,#ffe391,#ffcd45 30%,#f3ab20 66%,#ffd55c);-webkit-mask:radial-gradient(circle 11px at 0 150px,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 150px,#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 150px,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 150px,#0000 96%,#000) 100% 0/51% 100% no-repeat}'
+var css4='.sai{margin:12px 0 0;padding:16px 18px 15px;border-radius:22px;background:#1d1a12;box-shadow:inset 0 0 0 2px #e0a526}.sai-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.sai h3{margin:0;font:400 23px/1.15 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff}.sai-h b{flex:none;display:flex;align-items:center;gap:5px;font:400 21px/1 Anton,Impact,sans-serif;color:#ffd75e}'
++'.am .sai .amf input{height:54px;border-radius:14px;background:#0b0a07;color:#ffd75e;font:400 25px/54px Anton,Impact,sans-serif;letter-spacing:.14em;box-shadow:inset 0 0 0 1.5px rgba(255,215,94,.28)}.am .sai .amf input:focus{outline:2px solid #ffd75e;outline-offset:0}.am .sai .amf input::placeholder{font:500 16px/54px Archivo,system-ui,sans-serif;letter-spacing:0;color:#a59a7c;transform:translateY(-3px)}.am .sai .amf button{height:54px;padding:0 18px;border-radius:14px;font-size:15.5px}'
++'.sai-p{margin:10px 0 0;font:500 14px/1.4 Archivo,system-ui,sans-serif;color:#cfc7b1}.sai .acm{margin:10px 0 0;font:600 14.5px/1.4 Archivo,system-ui,sans-serif;color:#ffd75e}.sai .acm:empty,.sai .acm:not(:empty)+.sai-p{display:none}.am .amr span small{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:13px;font-weight:600;color:#ffd75e}'
++'.am>:first-child{margin-top:16px}.am .pcc{margin-bottom:12px;background:#2a2008;box-shadow:inset 0 0 0 1.5px #8a6412}.am .pcc b{color:#ffdf73}.am .pcc small{color:#e8dcb8}.bil .cp.ok{background:#2a1a00;color:#c8ff2e}.am .bil+.acm{margin:8px 4px 0;font:600 13px Archivo,sans-serif;color:#ffd23f}.am .bil+.acm:empty{display:none}.bil{position:relative;border-radius:22px;color:#2a1a00;background:linear-gradient(116deg,#ffe391,#ffcd45 30%,#f3ab20 66%,#ffd55c);-webkit-mask:radial-gradient(circle 11px at 0 150px,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 150px,#0000 96%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 150px,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% 150px,#0000 96%,#000) 100% 0/51% 100% no-repeat}'
 +'.bil-a{height:150px;padding:16px 18px 0;box-sizing:border-box}.bil h3{margin:0;font:400 28px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap}.bil-a p{display:flex;align-items:center;gap:5px;margin:3px 0 11px;font:700 16px/22px Archivo,system-ui,sans-serif}.bil-a em{font-style:normal}'
 +'.bil-c{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:330px}.bil-c i{position:relative;display:grid;place-items:center;height:50px;border-radius:9px;background:#2a1a00;color:#ffd75e;font:400 31px/1 Anton,Impact,sans-serif;font-style:normal;user-select:text;-webkit-user-select:text}.bil-c i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:1.5px;background:#0a0600;opacity:.75}'
 +'.bil-b{display:flex;gap:8px;margin:0 15px;padding:15px 2px 16px;border-top:2.5px dotted rgba(42,26,0,.42)}.bil-b button{height:50px;border:0;border-radius:14px;cursor:pointer;font:700 15.5px Archivo,system-ui,sans-serif}.bil-b .sh{flex:1;background:#2a1a00;color:#ffe08a}.bil-b .cp{flex:none;width:52px;display:grid;place-items:center;background:rgba(42,26,0,.16);color:#2a1a00}.bil-b .cp svg{width:23px;height:23px}'
@@ -274,29 +292,32 @@ var css4='.am>:first-child{margin-top:16px}.am .pcc{margin-bottom:12px;backgroun
 +'@media(prefers-reduced-motion:reduce){.pfi.on svg{animation:none}.pfe{transition:none}}';
 function style4(){style();if(d.getElementById('pa-css'))return;var s=d.createElement('style');s.id='pa-css';s.textContent=css4;d.head.appendChild(s)}
 
+/* la touche « OK » du clavier valide le code */
+function entree(el){var i=el.querySelector('#amin');if(i)i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();i.blur();el.querySelector('.ad').click()}})}
 function friends(el){style();style4();if(!d.getElementById('am-css')){var s=d.createElement('style');s.id='am-css';s.textContent=css2;d.head.appendChild(s)}
  el.className='am';var inv=(location.hash.match(/ami=([A-Za-z0-9]{6})/)||[])[1];if(inv){try{sessionStorage.setItem('pc-ami-inv',inv.toUpperCase())}catch(e){}}
  try{inv=sessionStorage.getItem('pc-ami-inv')}catch(e){}
  if(!me()){var att=ls('pc-par-code'),neuf=W.PC&&PC.parNeuf&&PC.parNeuf(),joue=(num(ls('pc-games'))||0)>0;
+  var am2=ls('pc-par-ami');
   el.innerHTML=(att&&neuf?'<div class="ac pcc"><b>'+(joue?nf(PC.PAR)+' points t’attendent':'Code '+esc(att)+' enregistré')+'</b><small>'+(joue?'Connecte-toi pour les recevoir. Ton parrain gagne la même chose.':'Finis ta première partie, puis connecte-toi : vous gagnez '+nf(PC.PAR)+' points chacun.')+'</small></div>'
-   :inv?'<div class="ac pcc"><b>Un ami t’invite</b><small>Connecte-toi pour l’ajouter (code '+esc(inv)+').</small></div>':'')
-   +billet('')+'<p class="acm" aria-live="polite"></p><p class="bils">Connecte-toi pour recevoir ton code et retrouver tes amis : leur niveau, leurs séries, leur frise du jour. C’est gratuit et facultatif.</p>'
-   +(neuf&&!att?'<div class="ac" style="margin-top:14px"><b>Tu as reçu un code ?</b><small>Il te fait gagner '+nf(PC.PAR)+' points, et autant à l’ami qui t’invite.</small><div class="amf"><input id="amin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code à 6 caractères" aria-label="Code de parrainage"><button type="button" class="ad">Valider</button></div><p class="acm ac2" aria-live="polite"></p></div>':'');
+   :am2?'<div class="ac pcc"><b>Code '+esc(am2)+' enregistré</b><small>Connecte-toi pour envoyer ta demande : '+nf(PC.PAR)+' points chacun dès que ton ami accepte.</small></div>':'')
+   +billet('')+'<p class="acm acg2" aria-live="polite"></p>'+(neuf&&att||am2?'':saisie({neuf:neuf,joue:joue,inv:inv}))
+   +'<p class="bils">Connecte-toi pour recevoir ton code et retrouver tes amis : leur niveau, leurs séries, leur frise du jour. C’est gratuit et facultatif.</p>';
   if(!NATIVE)load().catch(function(){});var ad=el.querySelector('.ad');
-  if(ad)ad.onclick=function(){if(PC.parCode(el.querySelector('#amin').value)){friends(el);parBandeau()}else el.querySelector('.ac2').textContent='Un code a 6 caractères.'};
-  el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acm');b.disabled=true;signIn().then(function(){friends(el);var a=d.getElementById('acct');if(a)card(a);parFin2()},function(e){b.disabled=false;m.textContent=oops(e)})};return}
+  if(ad)ad.onclick=function(){var v=String(el.querySelector('#amin').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length!==6){el.querySelector('.sai .acm').textContent='Un code a 6 caractères.';return}
+   if(!PC.parCode(v))ls('pc-par-ami',v);try{sessionStorage.removeItem('pc-ami-inv')}catch(e){}friends(el);parBandeau();el.parentNode.scrollTop=0};entree(el);
+  el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acg2');b.disabled=true;signIn().then(function(){friends(el);var a=d.getElementById('acct');if(a)card(a);parFin2()},function(e){b.disabled=false;m.textContent=oops(e)})};return}
  el.innerHTML='<div class="ame">Chargement de tes amis…</div>';
  var U;user().then(function(u){if(!u){ls(K,null);friends(el);return}U=u;return Promise.all([code(u),loadFriends(u),loadDefis(u).catch(function(){return[]}),loadInv(u).catch(function(){return[]}),parEtat(u).catch(function(){return null})])}).then(function(r){if(!r)return;draw(r[0],r[1],r[2],r[3],r[4])},function(e){el.innerHTML='<div class="ame">'+(oops(e)||'Impossible de charger tes amis.')+'<br><button type="button" class="acg" style="margin-top:12px">Réessayer</button></div>';el.querySelector('button').onclick=function(){friends(el)}});
- function draw(c,D,DF,IV,PE){style3();var EX=(DF||[]).filter(function(x){return x.game==='echange'&&x.to===U.uid&&!x.s2&&Date.now()-x.t<ECHD});var EA=(DF||[]).filter(function(x){return x.game==='echange'&&x.from===U.uid&&!x.s2&&Date.now()-x.t<ECHD});DF=(DF||[]).filter(function(x){return x.game!=='echange'});var T=dN(),meP=profile();meP.uid=U.uid;var SEC=defiSection(U,DF||[]);IV=IV||[];DEF_N=SEC.n+EX.length;INV_N=IV.length;nb();
+ function draw(c,D,DF,IV,PE){style3();var EX=(DF||[]).filter(function(x){return x.game==='echange'&&x.to===U.uid&&!x.s2&&Date.now()-x.t<ECHD});var EA=(DF||[]).filter(function(x){return x.game==='echange'&&x.from===U.uid&&!x.s2&&Date.now()-x.t<ECHD});DF=(DF||[]).filter(function(x){return x.game!=='echange'});var T=dN(),meP=profile();meP.uid=U.uid;var SEC=defiSection(U,DF||[]);IV=IV||[];DEF_N=SEC.n+EX.length+D.req.length;INV_N=IV.length;nb();
   var rows=D.list.filter(function(x){return x.p}).map(function(x){var p=x.p;p.uid=x.uid;return p});rows.push(Object.assign(meP,{me:1}));
   rows.sort(function(a,b){return (b.xp||0)-(a.xp||0)});
   var att=JSON.parse(ls('pc-amis-att')||'{}'),wait=D.list.filter(function(x){return !x.p});
   /* le billet, la rangée, puis le code d'un ami : un parrainage pour un nouveau joueur, une simple demande pour les autres */
-  var neuf=W.PC&&PC.parNeuf&&PC.parNeuf(),lie=PE&&PE.moi,joue=(num(ls('pc-games'))||0)>0,h=billet(c)+'<p class="bils">Ton ami entre ce code en arrivant dans l’appli. Dès qu’il a fini sa première partie, vous gagnez '+nf(PC.PAR)+' points chacun.</p>'+rangee(PE)
-   +(lie&&neuf&&!joue?'<div class="ac pcc"><b>Code accepté</b><small>Finis ta première partie : '+nf(PC.PAR)+' points pour toi, autant pour l’ami qui t’invite.</small></div>':'')
-   +'<div class="ac"><b>'+(neuf&&!lie?'Tu as reçu un code ?':'Ajoute un ami')+'</b><small>'+(neuf&&!lie?'Il te fait gagner '+nf(PC.PAR)+' points, et autant à l’ami qui t’invite.':'Entre son code : il reçoit ta demande.')+'</small>'
-   +'<div class="amf"><input id="amin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code à 6 caractères" aria-label="Code d’un ami" value="'+esc(inv||'')+'"><button type="button" class="ad">'+(neuf&&!lie?'Valider':'Ajouter')+'</button></div><p class="acm" aria-live="polite">'+esc(AMSG)+'</p></div>';if(el.closest('.view.on'))AMSG='';
-  if(D.req.length){h+='<div class="amh">Demandes reçues</div>';D.req.forEach(function(r){h+='<div class="amr" data-u="'+esc(r.uid)+'"><span><b>'+esc(r.name)+'</b> veut t’ajouter</span><button type="button" class="ok">Accepter</button><button type="button" class="no">Refuser</button></div>'})}
+  var neuf=W.PC&&PC.parNeuf&&PC.parNeuf(),lie=PE&&PE.moi,joue=(num(ls('pc-games'))||0)>0,h='';
+  if(D.req.length){h+='<div class="amh">Demandes reçues</div>';D.req.forEach(function(r){var g=!(lie&&PE.moi.p===r.uid)&&pjet().indexOf(hkey(r.uid))<0&&pfil()<PMAX;h+='<div class="amr" data-u="'+esc(r.uid)+'"><span><b>'+esc(r.name)+'</b> veut t’ajouter'+(g?'<small data-notr>+'+nf(PC.PAR)+PC.piece(16)+'</small>':'')+'</span><button type="button" class="ok">Accepter</button><button type="button" class="no">Refuser</button></div>'});h+='<div style="height:14px"></div>'}
+  h+=(lie&&neuf&&!joue?'<div class="ac pcc"><b>Code accepté</b><small>Finis ta première partie : '+nf(PC.PAR)+' points pour toi, autant pour l’ami qui t’invite.</small></div>':'')
+   +billet(c)+saisie({neuf:neuf&&!lie,joue:joue,inv:inv,msg:AMSG})+rangee(PE)+'<p class="bils">Chaque ami ajouté compte comme un parrainage : '+nf(PC.PAR)+' points chacun, jusqu’à 10 amis.</p>';if(el.closest('.view.on'))AMSG='';
   h+=invSection(IV)+(EX.length||EA.length?'<div class="amh">Échanges</div>'+EX.map(function(x){return '<div class="dfr"><span><b>'+esc(x.fromName)+'</b> te propose un échange<small>Une carte contre une des tiennes</small></span><button type="button" data-x="1">Voir</button></div>'}).join('')+EA.map(function(x){return '<div class="dfr"><span>En attente de <b>'+esc(x.toName||'ton ami')+'</b><small>Échange de cartes proposé</small></span><span class="tg w">…</span></div>'}).join(''):'')+SEC.h;
   if(D.list.some(function(x){return x.p}))h+='<div class="amfr"><div><b>La frise <span>à plusieurs</span></b><small>Crée une salle : tes amis reçoivent l’invitation ici, dans leur onglet Amis, et vous jouez en direct.</small></div><button type="button" class="go">Créer une salle</button></div>';
   var M0=mon(0),M1=mon(7),wkx=function(p){return p.wk&&p.wk.d===M0?(+p.wk.x||0):0},lwx=function(p){return p.wp&&p.wp.d===M1?(+p.wp.x||0):(p.wk&&p.wk.d===M1?(+p.wk.x||0):0)};
@@ -315,7 +336,9 @@ function friends(el){style();style4();if(!d.getElementById('am-css')){var s=d.cr
   h+='</div>';
   if(wait.length){h+='<div class="amh">Invitations envoyées</div><div class="aml">';wait.forEach(function(x){h+='<div class="amp wait" data-u="'+esc(x.uid)+'"><i>?</i><div class="ab"><b>Code '+esc(att[x.uid]||'')+'</b><small>En attente de son accord</small></div><button type="button" class="x" aria-label="Annuler">×</button></div>'});h+='</div>'}
   if(rows.length<2&&!wait.length)h+='<div class="ame" style="margin-top:12px">Pas encore d’amis. Envoie ton invitation : dès que vous êtes amis, vous voyez vos niveaux, vos séries et votre frise du jour.</div>';
-  el.innerHTML=h;var m=el.querySelector('.acm'),inp=el.querySelector('#amin');
+  el.innerHTML=h;var m=el.querySelector('.sai .acm'),inp=el.querySelector('#amin');entree(el);
+  /* un ami a accepté depuis la dernière fois : ses points tombent dès qu'on ouvre l'onglet */
+  if(el.closest('.view.on')&&joue&&pfil()<PMAX&&D.list.some(function(x){return x.p&&(+x.p.games||0)>0&&pjet().indexOf(hkey(x.uid))<0&&!(lie&&PE.moi.p===x.uid)}))Promise.resolve(busy).catch(function(){}).then(parTour).then(function(r){if(r&&(r.moi||r.eux.length||r.amis.length))parFin2()},function(){});
   [].forEach.call(el.querySelectorAll('.amt button'),function(bt){bt.onclick=function(){var t=bt.dataset.t;ls('pc-amis-tab',t);[].forEach.call(el.querySelectorAll('.amt button'),function(x){x.setAttribute('aria-selected',String(x.dataset.t===t))});[].forEach.call(el.querySelectorAll('.aml[data-p]'),function(x){x.hidden=x.dataset.p!==t})}});
   el.querySelector('.sh').onclick=function(){var b=this,t=b.textContent;Promise.resolve(share(c)).then(function(r){if(r==='copie'){b.textContent='Lien copié';setTimeout(function(){b.textContent=t},2200)}})};
   el.querySelector('.cp').onclick=function(){var b=this;if(!navigator.clipboard)return;navigator.clipboard.writeText(c).then(function(){m.textContent='Code copié.';b.classList.add('ok');setTimeout(function(){b.classList.remove('ok');if(m.textContent)m.textContent=''},2200)},function(){})};
@@ -325,9 +348,9 @@ function friends(el){style();style4();if(!d.getElementById('am-css')){var s=d.cr
   [].forEach.call(el.querySelectorAll('.dfr button[data-i]'),function(b){b.onclick=function(){location.href=b.getAttribute('data-g')+'.html?defi='+b.getAttribute('data-i')}});
   el.querySelector('.ad').onclick=function(){var b=this;b.disabled=true;m.textContent='';
    parrainer(U,inp.value).then(function(r){try{sessionStorage.removeItem('pc-ami-inv')}catch(e){}if(/ami=/.test(location.hash))history.replaceState(null,'',location.pathname);inv='';
-     return (r.ok?parTour():Promise.resolve(null)).catch(function(){}).then(function(){AMSG=parDit(r);friends(el);parFin2()})},function(e){b.disabled=false;m.textContent=parErr(e)||oops(e)||'L’ajout n’a pas abouti.'})};
+     AMSG=parDit(r);return parTour().catch(function(){}).then(function(){friends(el);parFin2()})},function(e){b.disabled=false;m.textContent=parErr(e)||oops(e)||'L’ajout n’a pas abouti.'})};
   [].forEach.call(el.querySelectorAll('.amr'),function(r){var f=r.getAttribute('data-u');
-   r.querySelector('.ok').onclick=function(){accept(U,f).then(function(){friends(el)},function(e){m.textContent=oops(e)})};
+   r.querySelector('.ok').onclick=function(){this.disabled=true;accept(U,f).then(function(){return parTour().catch(function(){})}).then(function(){friends(el);parFin2()},function(e){m.textContent=oops(e)})};
    r.querySelector('.no').onclick=function(){refuse(U,f).then(function(){friends(el)},function(e){m.textContent=oops(e)})}});
   [].forEach.call(el.querySelectorAll('.amp .x'),function(b){var row=b.closest('.amp'),f=row.getAttribute('data-u'),nm=(row.querySelector('.ab b')||{}).textContent||'';
    b.onclick=function(){var go=function(ok){if(ok)unfriend(U,f).then(function(){var p=JSON.parse(ls('pc-amis-att')||'{}');delete p[f];ls('pc-amis-att',JSON.stringify(p));friends(el)},function(e){m.textContent=oops(e)})};
