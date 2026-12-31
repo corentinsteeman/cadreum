@@ -1,5 +1,7 @@
 // Liste de toutes les critiques du site. Pour en ajouter une : une ligne de plus.
 const CRITIQUES = [
+    { titre: "The Only Living Pickpocket in New York", cineaste: "Noah Segan", sortie: "2026-12-30", accroche: "Un ladrón que se pasa el tiempo dando", page: "critiques/the-last-pickpocket-in-new-york.html", note: 3.5, pub: "2026-12-31", likes: 0 },
+    { titre: "How to Be Normal and the Oddness of the Other World", cineaste: "Florian Pochlatko", sortie: "2027-01-06", accroche: "Para estar loca hace falta un público", page: "critiques/how-to-be-normal.html", note: 4, pub: "2026-12-31", likes: 0 },
     { titre: "Kakeru", cineaste: "Hirokazu Kore-eda", sortie: "2027-01-06", accroche: "Un juguete de alta gama", page: "critiques/le-fils-ideal.html", note: 1, pub: "2026-12-30", likes: 0 },
     { titre: "Las nuevas desventuras de Cliff Booth", cineaste: "David Fincher", sortie: "2026-12-23", accroche: "Todo se regatea", page: "critiques/cliff-booth.html", note: 4, pub: "2026-12-24", likes: 0 },
     { titre: "Gentle Monster", cineaste: "Marie Kreutzer", sortie: "2027-01-13", accroche: "El horror tiene su planta", page: "critiques/gentle-monster.html", note: 3.5, pub: "2026-12-23", likes: 2 },
