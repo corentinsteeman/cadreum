@@ -209,12 +209,12 @@ function vis(id){var e=$(id);return !!(e&&!e.hidden&&getComputedStyle(e).display
 PC.PAR=1000;PC.parN=function(){var s=ls('pc-parrain');return s?s.split('.').length:0};
 PC.pts=function(){return Math.max(0,(+ls('pc-xp')||0)+(+ls('pc-rev')||0)+PC.PAR*PC.parN()-(+ls('pc-dep')||0))};
 /* un nombre écrit comme dans la langue du joueur */
-PC.nf=function(n){var L=window.PC_LANG||'fr';n=String(Math.round(n));return n.length<5&&L==='es'?n:n.replace(/\B(?=(\d{3})+(?!\d))/g,L==='en'?',':'\u202f')};
+PC.nf=function(n){var L=window.PC_LANG||'fr';n=String(Math.round(n));return n.length<5&&L==='es'?n:n.replace(/\B(?=(\d{3})+(?!\d))/g,L==='en'?',':L==='es'?'.':'\u202f')};
 /* un code de parrainage reçu : il ne sert qu'à un nouveau joueur, une seule fois, et attend sa première partie et sa connexion */
 PC.parNeuf=function(){return (+ls('pc-xp')||0)<1000&&('.'+(ls('pc-parrain')||'')+'.').indexOf('.m.')<0};
 PC.parCode=function(c,n){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6||!PC.parNeuf())return null;ls('pc-par-code',c);ls('pc-par-de',String(n||'').replace(/[<>&"]/g,'').trim().slice(0,16)||null);return c};
 if(PAGE==='hub')(function(){var h=/[#&]ami=([A-Za-z0-9]{6})(?:&de=([^&]{1,90}))?/.exec(location.hash),n='';if(!h)return;try{n=decodeURIComponent(h[2]||'')}catch(e){}PC.parCode(h[1],n)})();
-function nb(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+function nb(n){return PC.nf(n)}
 /* la pièce : une bobine de film en or */
 PC.piece=function(s){var t='';for(var i=0;i<5;i++){var a=(-90+72*i)*Math.PI/180;t+='<circle cx="'+(12+5.7*Math.cos(a)).toFixed(2)+'" cy="'+(12+5.7*Math.sin(a)).toFixed(2)+'" r="2.15"/>'}
  return '<svg class="pc-pi" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.4" fill="#7a4b00"/><circle cx="12" cy="12" r="10.1" fill="#dd9a10"/><circle cx="12" cy="11.4" r="9.4" fill="#ffd247"/><g fill="#7a4b00">'+t+'<circle cx="12" cy="12" r="1.6"/></g></svg>'};
@@ -254,12 +254,19 @@ if(JEU){
   B.insertBefore(bar,B.firstChild);bar.querySelector('.pcbk').addEventListener('click',back);
   bar.querySelector('.pcbo').addEventListener('click',function(){var enJeu=PAGE==='frise'?vis('fplay')||(vis('fon')&&!vis('fonend')):vis('gplay');if(!enJeu)go('cartes.html')});
   /* un titre long rétrécit pour tenir à côté de la cagnotte */
-  var cale=function(){var h=bar.querySelector('.pct'),f=26;h.style.setProperty('--ft',f+'px');while(f>15&&h.scrollWidth>h.clientWidth+1)h.style.setProperty('--ft',--f+'px')};
-  requestAnimationFrame(cale);window.addEventListener('resize',cale);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(cale);window.addEventListener('load',cale);
+  var cale=function(){var h=bar.querySelector('.pct'),f=26;h.style.setProperty('--ft',f+'px');while(f>12&&h.scrollWidth>h.clientWidth+1)h.style.setProperty('--ft',--f+'px')};
+  /* le grand titre du menu rétrécit s'il se coupe au milieu d'un mot ou s'il passe sur le dessin */
+  var hero=function(){var h=d.querySelector('.ghero h2'),a=d.querySelector('.ghero .gh-art');if(!h||!h.offsetParent||PAGE==='sixdegres')return;h.style.fontSize='';h.style.overflowWrap='normal';
+    var f=parseFloat(getComputedStyle(h).fontSize),R=d.createRange();R.selectNodeContents(h);
+    var gene=function(){if(h.scrollWidth>h.clientWidth+1)return true;var z=a&&a.getBoundingClientRect();return!!z&&[].some.call(R.getClientRects(),function(r){return r.right>z.left+z.width*.08&&r.bottom>z.top+8&&r.top<z.bottom-8})};
+    while(f>26&&gene())h.style.fontSize=--f+'px'},tout=function(){cale();hero()};
+  requestAnimationFrame(tout);window.addEventListener('resize',tout);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(tout);window.addEventListener('load',tout);
+  /* sur le site, un téléphone couché n'a pas la hauteur d'un jeu : on demande de le redresser (l'appli, elle, reste debout) */
+  var to=d.createElement('div');to.className='pc-tourne';to.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="32" rx="4"/><path d="M8 30a17 17 0 0 0 11 12M40 18A17 17 0 0 0 29 6"/></svg><b>Redresse ton téléphone</b>';B.appendChild(to);
   var played=false,rewarded=false,enCours=false,t0=0;
   var watch=function(){var play=PAGE==='frise'?(vis('fplay')||(vis('fon')&&!vis('fonend'))):vis('gplay');
     B.classList.toggle('pc-play',play);B.classList.toggle('pc-onl',PAGE==='frise'&&vis('fon'));
-    var end=PAGE==='frise'?(vis('fend')||vis('fonend')):vis('gend');B.classList.toggle('pc-end',end);
+    var end=PAGE==='frise'?(vis('fend')||vis('fonend')):vis('gend');if(end!==B.classList.contains('pc-end'))requestAnimationFrame(cale);B.classList.toggle('pc-end',end);
     if(play&&!enCours)t0=Date.now();enCours=play;
     if(play){played=true;rewarded=false;window.PC_LAST=null}
     if(end&&played&&!rewarded){rewarded=true;played=false;var L=window.PC_LAST||{},ev={g:PAGE,r:L.r!=null?L.r:.5,s:L.s||0,win:!!L.win};

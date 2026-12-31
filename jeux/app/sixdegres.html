@@ -427,7 +427,7 @@ function affiche(ok,s){var P=G.path.slice(),C=[],a=AN[G.a],b=AN[G.b];for(var i=0
  clair(function(){K.txt(x,'Moteur !',26,641,120,{max:26,al:'left',c:BL});K.txt(x,K.T(ok?'À toi de jouer : cadreum.fr/jeux':'Tu trouverais, toi ? cadreum.fr/jeux'),364,646,240,{p:K.JO5,max:15.5,al:'right',c:BL})});K.grain(x,.05)})}}
 function fin(ok,s,st){var n=films(),R=!ok?'Sortie avant le générique':s===3?'Palme d’or':s===2?'Grand Prix':'Sélection officielle',lvl={2:'Novice',3:'Intermédiaire',4:'Cinéphile'}[LV];raz();lieu('gare');$('gbar').hidden=true;
  J.end({ratio:ok?s/3:0,mode:'Correspondances · '+lvl,rank:R,big:ok?'★★★'.slice(0,s)+'☆☆☆'.slice(0,3-s):'Raté',grid:['g'],key:'pc-6d-'+LV,score:st,note:!ok?0:s===3?1:s===2?.65:G.hints>1?.08:.3,lv:LV-1,
-  stats:[[ok?n:'–','Films utilisés'],[G.par,'Au plus court'],[st,'Série']],recTxt:function(b){return 'série de '+b.sc+' duo'+(b.sc>1?'s':'')+' reliés'},
+  stats:[[ok?n:'–','Films utilisés'],[G.par,'Au plus court'],[st,'Série']],recTxt:function(b){return b.sc+' duo'+(b.sc>1?'s reliés':' relié')+' d’affilée'},
   share:'Correspondances · '+AN[G.a]+' → '+AN[G.b]+' · '+(ok?n+' film'+(n>1?'s':'')+' ('+G.par+' au plus court) '+'★★★'.slice(0,s):'pas relié'),
   shot:{peint:affiche(ok,s)}});
  var sol=bfs(G.a,G.b),h='';if(ok)h+=credits(G.path,'Ton trajet',1);if(sol&&(!ok||sol.length<G.path.length))h+=credits(sol,ok?'Le plus court':'Un chemin possible');

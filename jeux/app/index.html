@@ -69,7 +69,7 @@ button:active,.tile:active,.hero:active{transform:scale(.97);transition:transfor
 .hero .k{position:relative;display:inline-flex;align-items:center;gap:6px;font:700 11px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--lime);border-radius:999px;padding:5px 10px}
 .hero .k i{width:7px;height:7px;border-radius:50%;background:#0a0a0a;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.25}}
-.hero h2{position:relative;font:400 44px/.9 'Anton',sans-serif;text-transform:uppercase;margin:14px 0 8px;max-width:52%}
+.hero h2{position:relative;font:400 44px/1.1 'Anton',sans-serif;text-transform:uppercase;margin:14px 0 8px;max-width:52%}
 .hero h2 span{color:var(--lime)}
 html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 .hero .s{position:relative;font-size:14px;line-height:1.35;color:#c4cfa3;font-weight:500;max-width:48%}
@@ -96,7 +96,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 .tile .art{display:block;width:100%;height:auto;aspect-ratio:360/152}
 .tile .bd{position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px 16px}
 .tile .tx{flex:1;min-width:0}
-.tile h3{font:400 30px/.95 'Anton',sans-serif;text-transform:uppercase}
+.tile h3{font:400 30px/1.16 'Anton',sans-serif;text-transform:uppercase}
 .tile p{font-size:14px;line-height:1.35;font-weight:500;margin-top:6px;color:rgba(255,255,255,.72)}
 .tile .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tile .tags span{font:700 11px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.1)}
@@ -119,7 +119,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 .xt:after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none}
 .xt svg.xa{flex:none;width:86px;height:86px}
 .xt .tx{flex:1;min-width:0}
-.xt h3{font:400 24px/1 'Anton',sans-serif;text-transform:uppercase}
+.xt h3{font:400 24px/1.12 'Anton',sans-serif;text-transform:uppercase}
 .xt p{font-size:13px;line-height:1.3;font-weight:500;margin-top:4px;color:rgba(255,255,255,.75)}
 .xt .tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .xt .tags span{font:700 10.5px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.28)}
@@ -159,7 +159,7 @@ html[lang="es"] .hero h2{font-size:33px;line-height:.98}
 .sw{position:relative;width:54px;height:32px;border-radius:99px;background:#34343a;flex:none;transition:background .2s}
 .sw:after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.2,1.2,.3,1)}
 .sw[aria-checked=true]{background:var(--lime)}.sw[aria-checked=true]:after{transform:translateX(22px);background:#0a0a0a}
-.row.name{flex-direction:column;align-items:stretch;text-align:center;gap:12px}
+.row.name{flex-direction:column;align-items:stretch;gap:12px}
 .row input{width:100%;height:50px;border-radius:14px;border:0;background:#222226;color:#fff;font:400 22px 'Anton',sans-serif;letter-spacing:.02em;text-transform:uppercase;padding:0 12px;text-align:center}
 .row input::placeholder{color:#55555b}
 .row input:focus{outline:2px solid var(--lime)}
@@ -256,7 +256,7 @@ html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
 .wkb span{font-size:11.5px;font-weight:700;color:#7d7d83;text-transform:uppercase}
 .wkb div.td span{color:var(--lime)}
 @keyframes wkg{from{transform:scaleY(0)}}
-.bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .bdg .bd{position:relative;border-radius:20px;padding:14px 8px 12px;text-align:center;background:#141416;box-shadow:inset 0 0 0 1.5px #26262a}
 .bdg .bd .bi{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font:400 22px/1 'Anton',sans-serif;color:#0a0a0a}
 .bdg .bd b{display:block;font-size:12.5px;font-weight:700;line-height:1.2}
@@ -268,8 +268,8 @@ html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
 .gms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gm{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;padding:14px;border-radius:22px;text-align:left;overflow:hidden;color:#fff}
 .gm:active{transform:scale(.98)}
-.gm i{position:absolute;right:-10px;top:-14px;font:400 74px/1 'Anton',sans-serif;opacity:.16;font-style:normal}
-.gm b{font:400 19px/1.02 'Anton',sans-serif;text-transform:uppercase;max-width:90%}
+.gm i{position:absolute;right:-6px;bottom:-8px;font:400 62px/1 'Anton',sans-serif;opacity:.12;font-style:normal}
+.gm b{font:400 19px/1.16 'Anton',sans-serif;text-transform:uppercase;max-width:90%}
 .gm .rc{margin-top:auto;font:400 22px/1 'Anton',sans-serif}
 .gm .rc small{font:700 11px 'Archivo',sans-serif;opacity:.75;margin-left:3px}
 .gm .mt{font-size:11.5px;font-weight:700;opacity:.75}
@@ -390,6 +390,8 @@ html[lang="es"] .hero .hart{width:150px;height:163px;top:58px}
 }
 .bsite{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 14px 8px 10px;width:max-content;max-width:100%;border-radius:999px;text-decoration:none;color:#d6d6da;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);font:700 14px 'Archivo',sans-serif}
 .bsite svg{width:18px;height:18px}.bsite b{font:400 16px/1 'Anton',sans-serif;letter-spacing:.02em;color:#fff;margin-left:4px}.bsite b i{font-style:normal;color:#2b4bff}
+html[lang=es] .hero h2{font-size:37px}
+@media(max-width:345px){.who b{font-size:16px}html[lang=es] .hero h2{font-size:31px}}
 </style>
 <link rel="stylesheet" href="accents.css">
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
@@ -761,7 +763,7 @@ var MOIS={1:['hiver','Films d’hiver','La neige, le froid et la glace, de Chapl
 var $=function(i){return document.getElementById(i)},ls=PC.ls;
 function J(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
 function dayN(){var t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),b=new Date(2026,11,17);return Math.round((a-b)/864e5)+1}
-function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+function fmt(n){return PC.nf(n)}
 /* profil */
 var xp=+ls('pc-xp')||0,L=PC.lvl(xp),b0=PC.base(L),b1=PC.need(L),frac=(xp-b0)/(b1-b0);
 $('nm').textContent=ls('cadreum-frise-nom')||'Joueur';

@@ -98,6 +98,8 @@ p.dit#hint,p.dit#gfb{bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
 var $=J.$,G=window.QAF.g,R=5,NF=5,LVN={4:'Novice',5:'Intermédiaire',6:'Cinéphile'};
 J.levels('glvls',function(l){NF=l});
 function recs(){[4,5,6].forEach(function(l){var b=J.get('pc-auteur-'+l);$('rb'+l).textContent=b?'Record '+b.sc+' pts':''})}recs();
+/* un court métrage ou un téléfilm ne se devine pas : ils restent hors du tirage */
+Object.keys(G).forEach(function(k){G[k][1]=G[k][1].filter(function(f){return!J.COURT.test(f.o||f[1])})});
 function pool(){return Object.keys(G).filter(function(k){var s={};G[k][1].forEach(function(f){s[f[0]]=1});return Object.keys(s).length>=NF})}
 var belle,rd,sc,grid,perf,deck,cur,films,order,locked,placedOk;
 /* ——— la scène : des boîtes en l'air, une pile qui monte. Tout est mesuré sur l'image de la boîte (2,10 unités de large). ——— */

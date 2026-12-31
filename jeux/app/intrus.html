@@ -142,11 +142,12 @@ var AFF={
  'spike-lee':['martin-scorsese','quentin-tarantino','clint-eastwood'],'damien-chazelle':['paul-thomas-anderson','christopher-nolan','wes-anderson'],
  'asghar-farhadi':['cristian-mungiu','hirokazu-kore-eda','michael-haneke'],'cristian-mungiu':['asghar-farhadi','jean-pierre-et-luc-dardenne','michael-haneke']};
 function yrs(k){return G[k][1].map(function(f){return +f[0]})}
+Object.keys(G).forEach(function(k){G[k][1]=G[k][1].filter(function(f){return!J.COURT.test(f.o||f[1])})});
 var K=Object.keys(G).filter(function(k){return G[k][1].length>=4});
 function name(k){return G[k][0]}
 function build(){var A=J.pick(K),fa=J.sh(G[A][1].slice()).slice(0,3),y=yrs(A),lo=Math.min.apply(null,y),hi=Math.max.apply(null,y),B=null,fb=null;
- var titles={};G[A][1].forEach(function(f){titles[f[1].toLowerCase()]=1});
- function cands(list,test){var o=[];list.forEach(function(b){if(b===A||!G[b])return;G[b][1].forEach(function(f){if(!titles[f[1].toLowerCase()]&&test(+f[0]))o.push([b,f])})});return o}
+ var titles={};G[A][1].forEach(function(f){titles[(f.o||f[1]).toLowerCase()]=1});
+ function cands(list,test){var o=[];list.forEach(function(b){if(b===A||!G[b])return;G[b][1].forEach(function(f){if(!titles[(f.o||f[1]).toLowerCase()]&&test(+f[0]))o.push([b,f])})});return o}
  var others=K.filter(function(k){return k!==A}),c=[];
  if(LV===3)c=cands(AFF[A]||[],function(v){return v>=lo-6&&v<=hi+6});
  if(!c.length&&LV>=2)c=cands(others,function(v){return v>=lo-2&&v<=hi+2});

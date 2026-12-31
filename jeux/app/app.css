@@ -42,6 +42,7 @@ body.pc-play main.at .wrap.gz,body.pc-end main.at .wrap.gz{padding-bottom:calc(2
 .pc-mode{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-height:0!important;padding:16px 6px 14px!important;border-radius:20px!important;text-align:center;background:#131315!important;border:0!important;box-shadow:inset 0 0 0 1.5px #26262a!important;color:#8c8c92!important;overflow:visible!important;transition:background .2s,box-shadow .2s,transform .1s}
 .pc-mode:before,.pc-mode:after{display:none!important}
 .pc-mode .pc-mi{display:block;width:64px;height:43px;margin:2px 0 12px;color:#6d6d74;transition:color .2s,transform .3s cubic-bezier(.2,1.5,.3,1)}
+.pc-mode.pc-mode,.pc-mode.pc-mode *{text-align:center!important}
 .pc-mode .pc-mt{display:block;font:400 17px/1.02 'Anton',Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.01em;color:#e6e6e6;white-space:normal;hyphens:manual;overflow-wrap:normal;margin:0!important}
 .pc-mode .pc-ms{display:block;font:600 11.5px/1.25 'Archivo',sans-serif;color:#77777d;margin-top:5px}
 .pc-mode .pc-ck{position:absolute;top:-7px;right:-5px;width:24px;height:24px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.2,1.6,.3,1);box-shadow:0 0 0 3px #0a0a0a}
@@ -183,3 +184,6 @@ body.hashero .pct{transition:opacity .2s,transform .2s}
 
 /* tests d'écrans : jamais de défilement horizontal de la page, et des cibles tactiles assez grandes */
 html,body{overflow-x:clip}
+.pc-tourne{display:none;position:fixed;inset:0;z-index:9000;background:#0a0a0a;color:#fff;place-content:center;justify-items:center;gap:14px;font:400 24px/1.2 'Anton',Impact,sans-serif;text-transform:uppercase}
+.pc-tourne svg{width:72px;height:72px;fill:none;stroke:var(--lime);stroke-width:2.6;stroke-linecap:round}.pc-tourne b{font-weight:400}
+@media(orientation:landscape) and (max-height:460px) and (pointer:coarse){body.pc-play:not(.tton) .pc-tourne{display:grid}}

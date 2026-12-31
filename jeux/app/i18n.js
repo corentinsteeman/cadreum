@@ -68,10 +68,12 @@ var AND=L==='es'?' y ':' and ';
 function ti(t,y){if(!ready())return t;var k=norm(String(t));var r=String((y!=null&&TT[k+'|'+y])||TT[k]||t).replace(/[\s\u00a0\u202f]+([:;!?])/g,'$1');NOTR.add(k);NOTR.add(norm(String(r)));return r}
 function who(s){if(typeof s!=='string')return s;var r=s.replace(/ et /g,AND);NOTR.add(norm(s));NOTR.add(norm(r));return r}
 function clue(s){var r=T(s);return r}
+/* le titre français reste attaché au film : les tirages communs (frise du jour, défis entre amis) doivent donner les mêmes films dans les trois langues */
+function orig(a,t){a.o=t;return a}
 var FIX={
- FRISE:function(v){for(var k in v)if(Array.isArray(v[k]))v[k]=v[k].map(function(x){return Array.isArray(x)?[ti(x[0],x[2]),who(x[1])].concat(x.slice(2)):x});return v},
+ FRISE:function(v){for(var k in v)if(Array.isArray(v[k]))v[k]=v[k].map(function(x){return Array.isArray(x)?orig([ti(x[0],x[2]),who(x[1])].concat(x.slice(2)),x[0]):x});return v},
  QAF:function(v){var g=v&&v.g;if(g)for(var k in g){var c=g[k];if(!Array.isArray(c))continue;
-   if(typeof c[0]==='string')c[0]=who(c[0]);if(Array.isArray(c[1]))c[1]=c[1].map(function(f){return [f[0],ti(f[1],f[0])].concat(f.slice(2))});
+   if(typeof c[0]==='string')c[0]=who(c[0]);if(Array.isArray(c[1]))c[1]=c[1].map(function(f){return orig([f[0],ti(f[1],f[0])].concat(f.slice(2)),f[1])});
    for(var i=2;i<c.length;i++)if(Array.isArray(c[i]))c[i]=c[i].map(function(s){return typeof s==='string'?clue(s):s})}return v},
  ENTREES:function(v){if(Array.isArray(v))v.forEach(function(e){if(e&&e.t){e.t=ti(e.t,e.y);e.d=who(e.d)}});return v},
  CAST:function(v){if(v&&Array.isArray(v.f))v.f=v.f.map(function(f){return Array.isArray(f)?[ti(f[0],f[1])].concat(f.slice(1)):f});return v},

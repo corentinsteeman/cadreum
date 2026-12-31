@@ -39,7 +39,7 @@
 .gh-k{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font:700 10.5px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--ac);border-radius:999px;padding:5px 10px}
 .gh-k i{width:6px;height:6px;border-radius:50%;background:#0a0a0a;animation:ghb 1.4s infinite}
 @keyframes ghb{50%{opacity:.25}}
-.ghero h2{position:relative;z-index:1;margin:13px 0 8px;font:400 40px/.92 'Anton',Impact,sans-serif;text-transform:uppercase;max-width:64%;overflow-wrap:break-word}
+.ghero h2{position:relative;z-index:1;margin:13px 0 8px;font:400 40px/1.14 'Anton',Impact,sans-serif;text-transform:uppercase;max-width:64%;overflow-wrap:break-word}
 .ghero h2 span{color:var(--ac)}
 .ghero p{position:relative;z-index:1;margin:0;max-width:60%;font-family:'Archivo',sans-serif;font-style:normal;font-size:14px;line-height:1.38;font-weight:500;color:rgba(255,255,255,.78)}
 .gh-art{position:absolute;right:4px;top:24px;width:128px;height:128px;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45));animation:ghf 4.5s ease-in-out infinite}
@@ -48,7 +48,7 @@
 .gh-stub:before{content:"";position:absolute;left:16px;right:16px;top:0;border-top:2px dashed var(--gl)}
 .gh-stub>div{text-align:center;min-width:0}
 .gh-stub b{display:block;font:400 22px/1 'Anton',Impact,sans-serif;color:var(--ac);white-space:nowrap}
-.gh-stub span{display:block;margin-top:4px;font-size:10.5px;line-height:1.2;font-weight:700;color:rgba(255,255,255,.66)}
+.gh-stub span{display:block;margin-top:4px;font-family:'Archivo',sans-serif;font-size:10.5px;line-height:1.2;font-weight:700;color:rgba(255,255,255,.66)}
 
 #fmenu .ghero{margin-top:6px}
 
@@ -66,6 +66,14 @@
 .fonnet-sp{display:block;width:26px;height:26px;margin:16px auto 4px;border-radius:50%;border:3px solid #2c2c31;border-top-color:#c8ff2e;animation:fonsp 1s linear infinite}
 @keyframes fonsp{to{transform:rotate(360deg)}}
 .fonnet button{margin-top:14px;height:44px;padding:0 18px;border-radius:14px;border:1.5px solid #3a3a3e;background:none;color:#fff;font:700 14px 'Archivo',sans-serif;cursor:pointer}
+#qfc{scroll-margin-top:calc(84px + var(--sat,0px))}
+/* mots écrits par la feuille de style : le traducteur ne les voit pas */
+html[lang=en] .fonpl li.h:after{content:" · host"}html[lang=es] .fonpl li.h:after{content:" · anfitrión"}
+html[lang=en] .fon .fbonus:before{content:"★ year?"}html[lang=es] .fon .fbonus:before{content:"★ ¿año?"}
+html[lang=en] .ftable:before{content:"The table"}html[lang=es] .ftable:before{content:"La mesa"}
+/* les petits textes sans police propre retombaient en Times */
+#fmenu,#fon,#fend{font-family:'Archivo',system-ui,sans-serif}
+#fonl>.gstep,#flay>.gstep,#fmulti>.gstep{margin-top:26px!important}
 </style>
 <style>
   :root{--blue:#0000ff;--blue-l:#5c5cff;--black:#0a0a0a;--ink:#202020;--muted:#9e9e9e;--grey:#ededed;--white:#fff}
@@ -1472,9 +1480,9 @@ function sfx(k,c){if(!SND||!AC)return;try{var t=AC.currentTime+.01,up=Math.pow(2
 function setSnd(v){SND=v;store('cadreum-frise-son',v?'1':'0');[].forEach.call(document.querySelectorAll('.fsnd'),function(b){b.setAttribute('aria-pressed',String(v))});if(v){acInit();sfx('pick')}}
 function scorePts(p,ok,exact){if(!ok){p.combo=0;return 0}p.combo=(p.combo||0)+1;var dt=(performance.now()-tDraw)/1000,sp=Math.round(50*Math.max(0,Math.min(1,1-(dt-2)/10))),m=Math.min(3,1+(p.combo-1)*.5);var pts=Math.round((100+sp)*m)+(exact?100:0);p.score=(p.score||0)+pts;return pts}
 function popPts(pts,c){var host=$('fverdict').parentNode,e=document.createElement('span');e.className='fpop';e.innerHTML='+'+pts+(c>=2?'<small>Combo ×'+DEC.nb(Math.min(3,1+(c-1)*.5))+'</small>':'');host.appendChild(e);setTimeout(function(){e.remove()},1400)}
-function fmtPts(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+function fmtPts(n){return PC.nf(n)}
 // ----- Frise du jour
-var POOL=(function(){var seen={},o=[];['classiques','d2000','d2010','comedies','horreur','cinephile'].forEach(function(k){DK[k].forEach(function(f){var t=f[0].toLowerCase();if(!seen[t]){seen[t]=1;o.push(f)}})});return o})();
+var POOL=(function(){var seen={},o=[];['classiques','d2000','d2010','comedies','horreur','cinephile'].forEach(function(k){DK[k].forEach(function(f){var t=(f.o||f[0]).toLowerCase();if(!seen[t]){seen[t]=1;o.push(f)}})});return o})();
 DK.jour=POOL;['classiques','cinephile'].forEach(function(k){var x=window.FRISE[k+'X'];if(x&&!DK[k].__x){DK[k]=DK[k].concat(x);DK[k].__x=1}});F=DK[dk];DN.jour='La Frise du jour';
 var DKEY='cadreum-frise-jour',SKEY='cadreum-frise-serie',HKEY='cadreum-frise-hist',daily=false,dayNo=0,G=[],prev=null;
 function dayN(){var t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),b=new Date(2026,11,17);return Math.round((a-b)/864e5)+1}
@@ -2070,7 +2078,7 @@ function netVeil(){var v=$('fonnet');if(!v)return;var down=ON.code&&NETV.seen&&!
  if(!down&&!hostGone){v.hidden=true;return}
  NETV.t=setTimeout(function(){$('fonnett').textContent=down?'Connexion perdue':'L’hôte s’est déconnecté';
   $('fonnetp').textContent=down?'Reconnexion en cours… La partie reprend toute seule dès que le réseau revient.':'La partie reprendra dès son retour. Tu peux aussi quitter la salle.';v.hidden=false},down?1200:2500)}
-function enterRoom(){$('fonform').hidden=true;$('fonlobby').hidden=false;$('fonc').textContent=ON.code;
+function enterRoom(){$('fonform').hidden=true;$('fonlobby').hidden=false;setTimeout(function(){$('fonlobby').scrollIntoView({block:'center',behavior:'smooth'})},60);$('fonc').textContent=ON.code;
  if(NET.conn&&!ON.connUn){ON.connUn=NET.conn(function(up){NETV.up=up;if(up)NETV.seen=true;
    if(up&&ON.code&&ON.room&&ON.room.players&&!ON.room.players[ON.me])NET.set(roomP()+'/players/'+ON.me,{name:oName()||'Joueur',t:NET.now()}).catch(function(){});
    if(up&&ON.code)NET.onDisc(roomP()+'/players/'+ON.me);netVeil()})}

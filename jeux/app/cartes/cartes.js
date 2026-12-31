@@ -240,7 +240,7 @@ function va(...v) { if (pret) HAUT.set(JSON.stringify(vue), scrollY); vue = v; t
 const remonte = (...v) => { const y = HAUT.get(JSON.stringify(v)) || 0; va(...v); while (lot && document.documentElement.scrollHeight < y + innerHeight) if (!lot()) lot = null; scrollTo(0, y); veille(); };
 function montre() {
   const [v, x] = vue, c = pret && v === 'collection' && collection(x), g = pret && v === 'famille' && NOMS.get(x), racine = v === 'packs' || v === 'album';
-  $('seg').hidden = !racine; $('retour').hidden = racine; $('titre').hidden = racine; $('titre').textContent = c ? c.f ? c.f.n : nomCol(c) : g ? g.n : v === 'aide' ? T('Comment ça marche') : '';
+  $('seg').hidden = !racine; $('retour').hidden = racine; $('titre').hidden = racine; $('titre').textContent = c ? c.f ? c.f.n : nomCol(c) : g ? g.n : v === 'aide' ? T('Comment ça marche') : ''; { const h = $('titre'); h.style.fontSize = ''; for (let z = 23; z > 12 && h.scrollWidth > h.clientWidth + 1; z--) h.style.fontSize = z + 'px'; }
   document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.va === v)));
   if (!pret && v !== 'packs') { $('vue').innerHTML = `<p class="doux" id="charge" style="padding:36vh 0;text-align:center">${T('Chargement des cartes…')}</p>`; if (panne) charge(); return avancee(); }
   $('vue').className = v === 'aide' ? '' : 'large'; lot = null; if (oeil) oeil.disconnect(); oeil = null; bourse(); ({ packs: vPacks, album: vAlbum, collection: () => vCollection(c), famille: () => vFamille(g), aide: vAide }[v] || vPacks)(); veille();

@@ -41,7 +41,7 @@ function waiting(){try{return JSON.parse(ls(KP)||'[]')}catch(e){return[]}}
 function flush(){var L=waiting();if(!L.length||!navigator.onLine)return;var o=L[0];send(o).then(function(){ls(KP,JSON.stringify(waiting().slice(1)));if(waiting().length)flush()}).catch(function(){})}
 
 /* ---- interface ---- */
-var css='.sgb{display:block;margin:14px auto 0;background:none;border:0;color:#9a9aa2;font:500 14px/1.2 Archivo,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:8px 6px;cursor:pointer}'
+var css='.sgb{display:block;margin:8px auto 0;background:none;border:0;color:#9a9aa2;font:500 14px/1.2 Archivo,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:14px 12px;cursor:pointer}'
 +'.sgb svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px}'
 +'.sgo{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;animation:sgf .2s ease-out}'
 +'@keyframes sgf{from{opacity:0}}@keyframes sgu{from{transform:translateY(40px);opacity:0}}'
