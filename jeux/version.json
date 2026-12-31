@@ -1,7 +1,7 @@
 {
-  "code": 53,
-  "version": "1.52",
+  "code": 54,
+  "version": "1.53",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
-  "taille": "18,4 Mo",
-  "notes": "Corrige la page « Alarmes et rappels » qui s'ouvrait sans cesse. À installer avant le 10 janvier : les versions d'avant la 1.51 se bloqueront."
+  "taille": "18,2 Mo",
+  "notes": "Tous les jeux côte à côte sur l'accueil, et un nouveau défi du mois pour janvier : cent premiers films. À installer avant le 10 janvier : les versions d'avant la 1.51 se bloqueront."
 }
