@@ -229,9 +229,9 @@ body.affiche.pc-play .pcbk svg{stroke:var(--enc)}
   <div class="maff" style="--ac:#ff8a7d"><div class="mdec" aria-hidden="true"><i class="mst"></i><i class="mra"></i></div><h2 class="mpl"><span>Correspondances</span></h2></div>
   <div class="mpan"><p class="mgr">Deux acteurs, six films au plus pour les relier.</p><svg class="mli" viewBox="0 0 302 24" aria-hidden="true"><path d="M12 12H290" stroke="#c9c2b2" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="#fff7e4" stroke="#1c2a4a" stroke-width="5"/><circle cx="290" cy="12" r="9" fill="#fff7e4" stroke="#d64a4a" stroke-width="5"/><circle cx="105" cy="12" r="6" fill="#fff7e4" stroke="#a9a496" stroke-width="2.5"/><circle cx="198" cy="12" r="6" fill="#fff7e4" stroke="#a9a496" stroke-width="2.5"/></svg>
   <div class="choice mrow mniv" id="glvls">
-    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Deux stars du grand écran</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Des visages connus, des seconds rôles</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="4" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Des acteurs de festivals</span><em id="rb4"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Deux stars du grand écran</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Des visages connus, des seconds rôles</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="4" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Des acteurs de festivals</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
   </div>
   <p class="src" id="gsrc"></p>
@@ -288,8 +288,8 @@ function draw(L){var pool=[],i,mn=L===4?3:5;
  for(var t2=0;t2<80;t2++){var A2=J.pick(pool),d2=dist(A2,5),c2=[];for(var b2=L===2?0:250;b2<NA;b2++)if(d2[b2]>=2&&AF[b2].length>=3)c2.push(b2);if(c2.length){var B2=J.pick(c2);return[A2,B2,d2[B2]]}}
  return[0,1,1]}
 var G,busy=false;
-J.levels('glvls',function(l){LV=l;recs()});
-function recs(){[2,3,4].forEach(function(l){var b=J.get('pc-6d-'+l);$('rb'+l).textContent=b&&b.sc?'Série '+b.sc:''})}recs();
+J.levels('glvls',function(l){LV=l;});
+
 function stk(l){return +(localStorage.getItem('pc-6d-s-'+l)||0)}
 function start(){var p=draw(LV);G={a:p[0],b:p[1],par:p[2],path:[p[0]],lig:[],hints:0,moves:0,lastR:null,lastSt:3,show:PAGE,dT:dist(p[1],9)};busy=false;
  $('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gbar').hidden=false;$('gbar').classList.remove('bas');window.scrollTo(0,0);$('gferme').classList.remove('on');$('garr').className='arr';$('garr').innerHTML='';$('glist').innerHTML='';$('gnow').innerHTML='';if(cherche())ouvre(false);raz();lieu('gare');
@@ -467,7 +467,7 @@ function fin(ok,s,st){var n=films(),R=!ok?'Sortie avant le générique':s===3?'P
   share:'Correspondances · '+AN[G.a]+' → '+AN[G.b]+' · '+(ok?n+' film'+(n>1?'s':'')+' ('+G.par+' au plus court) '+'★★★'.slice(0,s):'pas relié'),
   shot:{peint:affiche(ok,s)}});
  var sol=bfs(G.a,G.b),h='';if(ok)h+=credits(G.path,'Ton trajet',1);if(sol&&(!ok||sol.length<G.path.length))h+=credits(sol,ok?'Le plus court':'Un chemin possible');
- $('gsol').innerHTML=h;recs()}
+ $('gsol').innerHTML=h;}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 var RT=0;window.addEventListener('resize',function(){if($('gplay').hidden||!G||$('garr').classList.contains('on'))return;clearTimeout(RT);RT=setTimeout(function(){var w=Z.W,h=Z.H;if(!cherche())S.style.width='';place();if(cherche()||(w===Z.W&&h===Z.H))return;raz();lieu(isFilm()?'rame':'gare');if(!isFilm())pendue(cur());girouette();var hi=G.hintId,sh=G.show,ls=G.lastR;render(false);G.lastR=ls;G.hintId=hi;G.show=sh;list()},80)});if(window.visualViewport)visualViewport.addEventListener('resize',clavier);
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};

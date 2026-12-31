@@ -130,7 +130,7 @@ function card(el){style();var a=me();el.classList.add('ac');
 function offer(box){if(me()||ls(ASK)||ls('pc-par-code')||!box||box.querySelector('.acof'))return;
  if(!NATIVE&&!navigator.onLine)return;
  style();ls(ASK,'1');var el=d.createElement('div');el.className='ac acof';
- el.innerHTML='<b>Sauvegarde ta progression</b><small>Retrouve ton niveau et tes records sur tous tes appareils. C’est facultatif.</small><div class="acb"><button type="button" class="acg">'+G+'Continuer avec Google</button><button type="button" class="later">Plus tard</button></div><p class="acm" aria-live="polite"></p>';
+ el.innerHTML='<b>Sauvegarde ta progression</b><small>Retrouve ton niveau et tes cartes sur tous tes appareils. C’est facultatif.</small><div class="acb"><button type="button" class="acg">'+G+'Continuer avec Google</button><button type="button" class="later">Plus tard</button></div><p class="acm" aria-live="polite"></p>';
  box.appendChild(el);if(!NATIVE)load().catch(function(){});
  el.querySelector('.later').onclick=function(){el.remove()};
  el.querySelector('.acg').onclick=function(){var b=this,m=el.querySelector('.acm');b.disabled=true;

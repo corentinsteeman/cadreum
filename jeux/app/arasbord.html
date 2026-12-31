@@ -172,9 +172,9 @@ body.decor #gplay:not([hidden]){height:auto!important}
   <div class="maff" style="--ac:#ffb35c"><div class="mdec" aria-hidden="true"><i class="mimg" style="background-image:url(decors/arasbord/mur.webp);background-size:cover"></i><i class="mgu"></i><i class="mco"></i><i class="mse"></i></div><div class="mtit"><h2>À ras bord</h2><p>Chaque film verse ses entrées dans le seau. Remplis-le sans que ça déborde.</p></div></div>
   <p class="lab">Le niveau</p>
   <div class="choice mrow mniv" id="glvls">
-    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">La taille des cornets t’aide</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Des cornets tous pareils</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Seau opaque&nbsp;: lis sur les visages</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">La taille des cornets t’aide</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Des cornets tous pareils</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Seau opaque&nbsp;: lis sur les visages</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
   <p class="lab">Les films</p>
   <div class="flt mrow mmod" id="gfr"><button type="button" data-f="0" aria-pressed="true">Tous les films</button><button type="button" data-f="1" aria-pressed="false">Cinéma français</button></div>
@@ -302,9 +302,9 @@ function M(n,d){return (n/1e6).toFixed(d==null?1:d).replace('.',EN?'.':',')+'\u0
 function id(f){return f.t+f.y}
 function taille(n){return n<2e6?0:n<4e6?1:n<7e6?2:3}
 var TX=['1 à 2 M','2 à 4 M','4 à 7 M','plus de 7 M'],TZ=[.76,.84,.92,1],TP=[.87,.91,.95,1];
-J.levels('glvls',function(l){LV=l;recs()});
-[].forEach.call($('gfr').children,function(b){b.onclick=function(){FR=b.getAttribute('data-f')==='1';[].forEach.call($('gfr').children,function(x){x.setAttribute('aria-pressed',String(x===b))});recs();J.tick()}});
-function recs(){[1,2,3].forEach(function(l){var b=J.get(KEY(l));$('rb'+l).textContent=b?'Record '+b.sc+'/25':''})}recs();
+J.levels('glvls',function(l){LV=l;});
+[].forEach.call($('gfr').children,function(b){b.onclick=function(){FR=b.getAttribute('data-f')==='1';[].forEach.call($('gfr').children,function(x){x.setAttribute('aria-pressed',String(x===b))});J.tick()}});
+
 
 /* ——— dessin du pop-corn ——— */
 var FORMES=[[[-.42,.12,.5],[.44,.16,.5],[0,-.4,.56],[.04,.42,.42]],[[-.38,-.2,.52],[.36,-.26,.5],[-.1,.36,.55],[.46,.28,.36]],[[0,-.36,.6],[-.46,.24,.46],[.42,.3,.48]],[[-.4,-.1,.48],[.1,-.42,.5],[.46,.04,.46],[0,.38,.52]]];
@@ -466,7 +466,7 @@ function fin(){run++;var ravis=notes.filter(function(s){return s>=4}).length,deb
  $('livre').innerHTML=carnet.map(function(c){return '<div><i class="'+(c.s>=4?'happy':c.s===3?'ok':c.s?'meh':'choc')+'">'+clientSVG(c.c)+'</i><p><b>'+c.c.nom+'</b><span>'+c.q+'</span></p><u>'+c.s+ET+'</u></div>'}).join('');
  J.end({ratio:ra,mode:md,rank:R,big:score+'/25',grid:notes.map(function(s){return s>=4?'g':s?'h':'b'}),key:KEY(),score:score,note:J.note(score,11,25),lv:LV,
   stats:[[ravis+'/'+N,pl(ravis)?'Clients ravis':'Client ravi'],[meilleur?Math.floor(meilleur*100)+PCT:'–','Meilleur seau'],[deb,pl(deb)?'Débordements':'Débordement']],
-  recTxt:function(b){return b.sc+'/25'},share:md+' · '+score+'/25 · '+R});recs()}
+  recTxt:function(b){return b.sc+'/25'},share:md+' · '+score+'/25 · '+R});}
 $('gstart').onclick=function(){J.tick();depart()};$('gagain').onclick=depart;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 /* l'affiche du menu : un client au hasard, son seau qui déborde un peu */

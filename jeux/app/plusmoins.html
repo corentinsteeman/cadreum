@@ -79,9 +79,9 @@ pose();f.src=location.href;
   <div class="maff" style="--ac:#ffd23f"><div class="mdec" aria-hidden="true"><i class="msa"></i></div><div class="mtit"><h2>Plus ou moins</h2><p>Le second film a-t-il fait plus ou moins d’entrées en France&nbsp;? Une erreur et c’est fini.</p></div></div>
   <p class="lab">Le niveau</p>
   <div class="choice mrow mniv" id="glvls">
-    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Des succès connus, des écarts nets</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Tout le box-office, de plus en plus serré</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Des écarts minces dès le départ</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Des succès connus, des écarts nets</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Tout le box-office, de plus en plus serré</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Des écarts minces dès le départ</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
   <p class="lab">Les films</p>
   <div class="flt mrow mmod" id="gfr"><button type="button" data-f="0" aria-pressed="true">Tous les films</button><button type="button" data-f="1" aria-pressed="false">Cinéma français</button></div>
@@ -113,9 +113,9 @@ pose();f.src=location.href;
 (function(){
 var $=J.$,LV=2,FR=false,P,A,B,score,used,busy,grid,last;
 function KEY(l){return 'pc-pm-'+({'2':1,'2f':2,'1':3,'1f':4,'3':5,'3f':6})[(l||LV)+(FR?'f':'')]}
-J.levels('glvls',function(l){LV=l;recs()});
-[].forEach.call($('gfr').children,function(b){b.onclick=function(){FR=b.getAttribute('data-f')==='1';[].forEach.call($('gfr').children,function(x){x.setAttribute('aria-pressed',String(x===b))});recs();J.tick()}});
-function recs(){[1,2,3].forEach(function(l){var b=J.get(KEY(l));$('rb'+l).textContent=b?'Record '+b.sc:''})}recs();
+J.levels('glvls',function(l){LV=l;});
+[].forEach.call($('gfr').children,function(b){b.onclick=function(){FR=b.getAttribute('data-f')==='1';[].forEach.call($('gfr').children,function(x){x.setAttribute('aria-pressed',String(x===b))});J.tick()}});
+
 function fmt(n){if(n>=1e6){return DEC.nb(n/1e6,{maximumFractionDigits:2})+' million'+(n>=2e6?'s':'')}return DEC.nb(n)}
 function unit(n){return n>=1e6?'d’entrées':'entrées'}
 function pick(){var lo=LV===1?Math.max(1.5,2.6-score*.05):LV===3?Math.max(1.12,1.4-score*.015):Math.max(1.15,1.9-score*.05),hi=LV===1?Math.max(3,9-score*.3):LV===3?Math.max(1.3,2.2-score*.05):Math.max(1.5,7-score*.35),c=P.filter(function(f){if(used[f.t+f.y])return false;var r=Math.max(f.n,A.n)/Math.min(f.n,A.n);return r>=lo&&r<=hi});
@@ -171,8 +171,8 @@ $('btns').addEventListener('click',function(ev){var b=ev.target.closest('button'
   else{grid.push('b');e.el.classList.add('ko');J.bad();var t=performance.now();e.P.forEach(function(p){p.a=t+DEC.hasard(0,260);p.v=DEC.hasard(-.62,.62)});if(!DEC.calme)anime(e);J.stamp(J.pick(J.BAD),B.n>A.n?'Il en a fait plus':'Il en a fait moins',false);setTimeout(end,1900)}},d+60)});
 function end(){var R=score>=25?'Palme d’or':score>=18?'Grand Prix':score>=12?'Sélection officielle':score>=8?'Un certain regard':score>=4?'Séance de minuit':'Sortie avant le générique';
  J.end({ratio:Math.min(1,score/25),mode:'Plus ou moins · '+J.LVN[LV]+(FR?' · Cinéma français':''),rank:R,big:String(score),grid:grid.slice(-20),key:KEY(),score:score,note:J.note(score,2,18),lv:LV,
-  stats:[[score,'Bonnes réponses'],[score+1,'Films comparés'],[(J.get(KEY())||{sc:score}).sc,'Record']],recTxt:function(b){return b.sc+' bonnes réponses d’affilée'},
-  share:'Plus ou moins · '+(J.LVN[LV]+(FR?' · Cinéma français':''))+' · '+score+' bonnes réponses d’affilée · '+R});recs()}
+  stats:[[score,'Bonnes réponses'],[score+1,'Films comparés']],recTxt:function(b){return b.sc+' bonnes réponses d’affilée'},
+  share:'Plus ou moins · '+(J.LVN[LV]+(FR?' · Cinéma français':''))+' · '+score+' bonnes réponses d’affilée · '+R});}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();

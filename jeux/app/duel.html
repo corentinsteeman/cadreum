@@ -104,9 +104,9 @@ body.affiche .dh .cmb.on{opacity:1;transform:none}.dh .cmb svg{display:none}
   <div class="maff" style="--ac:#c9a6ff"><div class="mdec" aria-hidden="true"><canvas id="mscene"></canvas></div><div class="mtit"><h2>Duel</h2><p>Lequel est sorti en premier&nbsp;?</p></div></div>
   <p class="lab">Le niveau</p>
   <div class="choice mrow mniv" id="glvls">
-    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Grand public, des années bien écartées</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Grand public, de plus en plus serré</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Les grands auteurs, de Méliès à nos jours</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Grand public, des années bien écartées</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Grand public, de plus en plus serré</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Les grands auteurs, de Méliès à nos jours</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
 </div>
 <button class="gstart" type="button" id="gstart">Jouer</button>
@@ -139,7 +139,7 @@ body.affiche .dh .cmb.on{opacity:1;transform:none}.dh .cmb svg{display:none}
 (function(){
 var $=J.$,D=window.FRISE,LV=2,T=60,DK={1:'pc-duel-0',2:'pc-duel-1',3:'pc-duel-2'};
 J.levels('glvls',function(l){LV=l});
-function recs(){[1,2,3].forEach(function(l){var b=J.get(DK[l]);$('rb'+l).textContent=b?'Record '+b.sc:''})}recs();
+
 function pool(){var keys=LV<3?['classiques','classiquesX','horreur','d2000','d2010','comedies','anim']:['cinephile','cinephileX','palmes'],seen={},o=[];
  keys.forEach(function(k){(D[k]||[]).forEach(function(f){var y=parseInt(String(f[2]).slice(0,4),10),t=(f.o||f[0]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');if(y&&!seen[t]){seen[t]=1;o.push([f[0],f[1],y])}})});return o}
 var P,sc,good,bad,st,bestSt,left,tEnd,tick,pair,busy,grid;
@@ -252,7 +252,7 @@ function end(){cancelAnimationFrame(tick);busy=true;var tot=good+bad,r=Math.min(
  var gr=grid.slice(-20);
  J.end({ratio:r,mode:'Duel · '+J.LVN[LV],rank:R2,big:String(sc),grid:gr.length?gr:['b'],key:DK[LV],score:sc,save:{g:good},note:J.note(good-bad,0,25),lv:LV,
   stats:[[good,'Bonnes réponses'],[tot?Math.round(good/tot*100)+' %':'0 %','Précision'],[bestSt,'Meilleure série']],recTxt:function(b){return b.sc+' pts'},share:'Duel · '+J.LVN[LV]+' · '+sc+' points en 60 secondes · '+R2,
-  shot:{peint:affiche,polices:[["400 40px 'League Gothic'",'AÉČ'],['300 57px Jost','0123456789']]}});recs()}
+  shot:{peint:affiche,polices:[["400 40px 'League Gothic'",'AÉČ'],['300 57px Jost','0123456789']]}});}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();

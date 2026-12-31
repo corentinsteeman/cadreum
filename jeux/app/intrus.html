@@ -95,9 +95,9 @@ pose();f.src=location.href;
   <div class="maff" style="--ac:#ff8a8a"><div class="mdec" aria-hidden="true"><i class="mimg" style="background-image:url(decors/intrus/scene.webp);background-size:cover;background-position:50% 100%"></i><div class="mbil"><svg viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-4 6C90 34 300 34 394 6" fill="none" stroke="#5a3a18" stroke-width="5"/><path d="M-4 5C90 33 300 33 394 5" fill="none" stroke="#d9b777" stroke-width="3"/></svg><i class="mbi" style="--x:-168;--y:12;--r:-3deg"></i><i class="mbi" style="--x:-52;--y:17;--r:1deg"></i><i class="mbi" style="--x:63;--y:12;--r:3deg"></i><i class="mbi" style="--x:-22;--y:134;--r:19deg"></i></div><i class="mlam"></i></div><div class="mtit"><h2>L’intrus</h2><p>Trois films du même cinéaste, un quatrième qui n’a rien à faire là.</p></div></div>
   <p class="lab">Le niveau</p>
   <div class="choice mrow mniv" id="glvls">
-    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Un intrus d’une autre époque</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Un intrus de la même époque</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Un cousin, sans les années</span><em id="rb3"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="1" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Un intrus d’une autre époque</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Un intrus de la même époque</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Un cousin, sans les années</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
 </div>
 <button class="gstart" type="button" id="gstart">Jouer</button>
@@ -186,8 +186,8 @@ function build(){var KL=K.filter(function(k){return RG[k]<=LV}),A=J.pick(KL.filt
  return{A:A,B:B,opts:opts}}
 var rd,sc,good,st,bestSt,grid,R,answered,t0,tick,times;
 function seg(){var h='';for(var i=0;i<N;i++)h+='<i class="'+(i<grid.length?grid[i]:i===rd?'cur':'')+'"></i>';$('seg').innerHTML=h}
-function recs(){[1,2,3].forEach(function(l){var b=J.get('pc-intrus-'+l);$('rb'+l).textContent=b?'Record '+b.g+'/10':''})}
-J.levels('glvls',function(l){LV=l});recs();
+
+J.levels('glvls',function(l){LV=l});
 var S=$('scene'),IM=['scene','trappe','lambrequin','billet','corde','bout'].map(function(n){return'decors/intrus/'+n+'.webp'}),Z={},P=[];
 function start(){DER=[];rd=0;sc=0;good=0;st=0;bestSt=0;grid=[];times=[];P=[];$('go').innerHTML='';$('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gsc').textContent='0';$('gcombo').classList.remove('on');window.scrollTo(0,0);$('gt').textContent='';seg();DEC.pret(IM,1500).then(show)}
 /* ——— la scène, réglée sur la taille de l'écran ——— */
@@ -248,7 +248,7 @@ $('skip').onclick=J.next;$('gplay').addEventListener('click',function(e){if(answ
 function end(){clearInterval(tick);var r=good/N,R2=J.rank(r);
  J.end({ratio:r,mode:'L’intrus · '+LVN[LV],rank:R2,big:good+'/'+N,grid:grid,key:'pc-intrus-'+LV,score:sc,save:{g:good},note:J.note(good,3,N),lv:LV,
   stats:[[sc,'Score'],[bestSt,'Meilleure série'],[DEC.nb(times.reduce(function(a,b){return a+b},0)/Math.max(1,times.length),{minimumFractionDigits:1,maximumFractionDigits:1})+' s','Temps moyen']],
-  recTxt:function(b){return (b.g||0)+'/10 · '+b.sc+' pts'},share:'L’intrus · '+LVN[LV]+' · '+good+'/'+N+' · '+R2});recs()}
+  recTxt:function(b){return (b.g||0)+'/10 · '+b.sc+' pts'},share:'L’intrus · '+LVN[LV]+' · '+good+'/'+N+' · '+R2});}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();

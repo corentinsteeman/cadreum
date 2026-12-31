@@ -88,9 +88,9 @@ p.dit#hint,p.dit#gfb{bottom:calc(var(--sab,0px) + 40px)}
   <div class="maff" style="--ac:#7af0e3"><div class="mdec" aria-hidden="true"><i class="mimg" style="background-image:url(decors/auteur/fond.webp);background-size:cover;background-position:50% 100%"></i><div class="mpile"><i style="--k:0;--d:0;background-image:url(decors/auteur/boite-5.webp)"></i><i style="--k:1;--d:6;background-image:url(decors/auteur/boite-4.webp)"></i><i style="--k:2;--d:-5;background-image:url(decors/auteur/boite-3.webp)"></i><i style="--k:3;--d:3;background-image:url(decors/auteur/boite-2.webp)"></i><i style="--k:4;--d:-2;background-image:url(decors/auteur/boite-0.webp)"></i></div></div><div class="mtit"><h2>La frise d’un auteur</h2><p>Remets sa carrière dans l’ordre.</p></div></div>
   <p class="lab">Le niveau</p>
   <div class="choice mrow mniv" id="glvls">
-    <button type="button" class="pc-mode" data-l="4" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">4 films par cinéaste</span><em id="rb4"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="5" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">5 films par cinéaste</span><em id="rb5"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="6" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">6 films par cinéaste</span><em id="rb6"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="4" aria-pressed="false"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">4 films par cinéaste</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="5" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">5 films par cinéaste</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="6" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">6 films par cinéaste</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
 </div>
 <button class="gstart" type="button" id="gstart">Jouer</button>
@@ -122,7 +122,7 @@ p.dit#hint,p.dit#gfb{bottom:calc(var(--sab,0px) + 40px)}
 (function(){
 var $=J.$,G=window.QAF.g,R=5,NF=5,LVN={4:'Novice',5:'Intermédiaire',6:'Cinéphile'};
 J.levels('glvls',function(l){NF=l});
-function recs(){[4,5,6].forEach(function(l){var b=J.get('pc-auteur-'+l);$('rb'+l).textContent=b?'Record '+b.sc+' pts':''})}recs();
+
 /* un court métrage ou un téléfilm ne se devine pas : ils restent hors du tirage */
 var RG=window.CINE_PLUS(G);
 Object.keys(G).forEach(function(k){G[k][1]=G[k][1].filter(function(f){return!J.COURT.test(f.o||f[1])})});
@@ -221,7 +221,7 @@ function affiche(x,K){var P=belle,n=P.L.length,W=Math.min(304,372/(TETE+PIED+(n-
  K.pied(x,K.H-49,'#fff1d8','#c9e8df')})}
 function end(){var r=placedOk/(R*NF),R2=J.rank(r);
  J.end({ratio:r,mode:'La frise d’un auteur · '+LVN[NF],rank:R2,big:perf+'/'+R,grid:grid,key:'pc-auteur-'+NF,score:sc,save:{p:perf},note:J.note(placedOk,R,R*NF),lv:NF-3,
-  stats:[[sc,'Score'],[placedOk+'/'+(R*NF),'Films bien placés'],[perf,'Frises parfaites']],recTxt:function(b){return b.sc+' pts'},share:'La frise d’un auteur · '+LVN[NF]+' · '+perf+'/'+R+' frises parfaites · '+R2,shot:{peint:affiche}});recs()}
+  stats:[[sc,'Score'],[placedOk+'/'+(R*NF),'Films bien placés'],[perf,'Frises parfaites']],recTxt:function(b){return b.sc+' pts'},share:'La frise d’un auteur · '+LVN[NF]+' · '+perf+'/'+R+' frises parfaites · '+R2,shot:{peint:affiche}});}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();

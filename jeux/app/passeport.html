@@ -121,8 +121,8 @@ body.affiche .dsuite .auto{background:rgba(8,14,40,.38)}body.affiche .dsuite .sk
   </div>
   <p class="lab">Le mode</p>
   <div class="choice mrow mmod" id="glvls" style="grid-template-columns:1fr 1fr">
-    <button type="button" class="pc-mode" data-l="1" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">4 drapeaux</b><span class="pc-ms">Choisis parmi quatre pays voisins</span><em id="rb1"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="2" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Carte du monde</b><span class="pc-ms">Tourne le globe et pose-toi au plus près</span><em id="rb2"></em><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="1" aria-pressed="true"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">4 drapeaux</b><span class="pc-ms">Choisis parmi quatre pays voisins</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="2" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Carte du monde</b><span class="pc-ms">Tourne le globe et pose-toi au plus près</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
   <p class="src" id="gsrc"></p>
 </div>
@@ -164,10 +164,10 @@ var NEAR={weu:['bri','ceu','seu'],bri:['weu','nor'],nor:['ceu','bri'],ceu:['eeu'
 var RG=Object.keys(P);function drap(c,l){var i=RG.indexOf(c);return'<i class="dr" style="--dl:'+l+';--dx:'+i%12+';--dy:'+Math.floor(i/12)+'"></i>'}
 $('gsrc').textContent=CI.length+' cinéastes, des classiques aux habitués des festivals. Nationalités vérifiées sur Wikidata, double nationalité acceptée.';
 function rules(){var gr=$('grules');if(gr)gr.innerHTML=LV===1?'<div><b>10</b><span>cinéastes</span></div><div><b>4</b><span>drapeaux voisins</span></div><div><b>×2</b><span>en série de 3</span></div>':'<div><b>10</b><span>cinéastes</span></div><div><b>1000</b><span>points dans le bon pays</span></div><div><b>−</b><span>de points avec la distance</span></div>'}
-J.levels('glvls',function(l){LV=l;recs();rules()});rules();
-J.levels('gniv',function(l){NV=l;recs()});
+J.levels('glvls',function(l){LV=l;rules()});rules();
+J.levels('gniv',function(l){NV=l;});
 function PK(){return 'pc-pp-'+(LV+(NV===1?2:NV===3?4:0))}
-function recs(){[1,2].forEach(function(l){var b=J.get('pc-pp-'+(l+(NV===1?2:NV===3?4:0)));$('rb'+l).textContent=b?'Record '+b.sc+(l===2?' pts':'/10'):''})}recs();
+
 /* dix cinéastes, des plus célèbres aux plus pointus, sans trop de doublons de pays */
 function deal(){var plan=NV===1?[1,1,1,1,1,1,1,2,2,2]:NV===3?[2,2,2,2,3,3,3,3,3,3]:[1,1,1,1,2,2,2,2,3,3],seen={},used={},out=[];
  plan.forEach(function(t){var c=J.sh(CI.filter(function(x){return x.t===t&&!used[x.n]&&(seen[x.ok[0]]||0)<(x.ok[0]==='FR'||x.ok[0]==='US'?2:1)}));var d=c[0]||J.pick(CI.filter(function(x){return!used[x.n]}));used[d.n]=1;seen[d.ok[0]]=(seen[d.ok[0]]||0)+1;out.push(d)});return out}
@@ -401,7 +401,7 @@ function end(){var r,R,big,st;etat='';
  var mode='Passeport · '+J.LVN[NV]+' · '+(LV===1?'4 drapeaux':'Carte du monde'),score=LV===1?G.ok:G.sc;
  J.end({ratio:r,mode:mode,rank:R,big:big,grid:G.grid,key:PK(),score:score,note:LV===1?J.note(G.ok,3,N):J.note(G.sc,3000,N*1000),lv:NV,stats:st,
   recTxt:function(b){return LV===1?b.sc+'/10':DEC.nb(b.sc)+' pts'},share:mode+' · '+big+' · '+R,
-  shot:{peint:affiche}});recs()}
+  shot:{peint:affiche}});}
 $('gstart').onclick=function(){J.tick();start()};$('gagain').onclick=start;
 $('gmenu2').onclick=function(){$('gend').hidden=true;$('gmenu').hidden=false;window.scrollTo(0,0)};
 })();
