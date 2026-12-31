@@ -229,9 +229,9 @@ body.affiche.pc-play .pcbk svg{stroke:var(--enc)}
   <div class="maff" style="--ac:#ff8a7d"><div class="mdec" aria-hidden="true"><i class="mst"></i><i class="mra"></i></div><h2 class="mpl"><span>Correspondances</span></h2></div>
   <div class="mpan"><p class="mgr">Deux acteurs, six films au plus pour les relier.</p><svg class="mli" viewBox="0 0 302 24" aria-hidden="true"><path d="M12 12H290" stroke="#c9c2b2" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="#fff7e4" stroke="#1c2a4a" stroke-width="5"/><circle cx="290" cy="12" r="9" fill="#fff7e4" stroke="#d64a4a" stroke-width="5"/><circle cx="105" cy="12" r="6" fill="#fff7e4" stroke="#a9a496" stroke-width="2.5"/><circle cx="198" cy="12" r="6" fill="#fff7e4" stroke="#a9a496" stroke-width="2.5"/></svg>
   <div class="choice mrow mniv" id="glvls">
-    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Deux stars du grand écran</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Des visages connus, des seconds rôles</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
-    <button type="button" class="pc-mode" data-l="4" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Des acteurs de festivals</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="2" aria-pressed="true"><span class="pw"><s class="on"></s><s></s><s></s></span><b class="pc-mt">Novice</b><span class="pc-ms">Que de très grandes stars</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="3" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s></s></span><b class="pc-mt">Intermé&shy;diaire</b><span class="pc-ms">Une star, un visage connu</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <button type="button" class="pc-mode" data-l="4" aria-pressed="false"><span class="pw"><s class="on"></s><s class="on"></s><s class="on"></s></span><b class="pc-mt">Cinéphile</b><span class="pc-ms">Une star, un acteur de festival</span><i class="pc-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
   </div>
   </div>
   <p class="src" id="gsrc"></p>
@@ -260,7 +260,7 @@ body.affiche.pc-play .pcbk svg{stroke:var(--enc)}
 </div>
 </main>
 <div class="verdict" id="gverdict"></div>
-<script>if(window.PC_LANG&&PC_LANG!=="fr")document.write('<script src="data-casting-titres.js"><\/script>')</script><script src="data-casting.js"></script>
+<script>if(window.PC_LANG&&PC_LANG!=="fr")document.write('<script src="data-casting-titres.js"><\/script>')</script><script src="data-casting.js"></script><script src="data-stars.js"></script>
 <script src="app.js"></script>
 <script src="partage.js"></script><script src="compte.js" defer></script><script src="signal.js" defer></script>
 <script src="jeu.js"></script><script src="decors.js"></script>
@@ -280,7 +280,23 @@ function bfs(src,dst){var pa=new Int32Array(NA).fill(-2),pf=new Int32Array(NA),s
  if(pa[dst]===-2)return null;var p=[dst];for(var x=dst;pa[x]>=0;x=pa[x]){p.unshift(pf[x]);p.unshift(pa[x])}return p}
 function dist(src,cap){var d=new Int8Array(NA).fill(-1),seenF=new Uint8Array(NF),q=[src],h=0;d[src]=0;
  while(h<q.length){var a=q[h++];if(d[a]>=cap)continue;var fs=AF[a];for(var k=0;k<fs.length;k++){var fi=fs[k];if(seenF[fi])continue;seenF[fi]=1;var cs=FL[fi][2];for(var m=0;m<cs.length;m++){var b=cs[m];if(d[b]<0){d[b]=d[a]+1;q.push(b)}}}}return d}
-function draw(L){var pool=[],i,mn=L===4?3:5;
+/* les stars, choisies à la main pour chaque langue (data-stars.js) : NIV vaut 1 pour une très grande star, 2 pour un visage connu */
+var NIV=new Uint8Array(NA),VOIX=new Uint8Array(NF);(function(){var S=window.STARS,L=window.PC_LANG||'fr';[2,1].forEach(function(n){['monde',L].forEach(function(k){(S[k+n]||[]).forEach(function(a){NIV[a]=n})})});S.an.forEach(function(f){VOIX[f]=1})})();
+function parmi(n){var l=[];for(var i=0;i<NA;i++)if(NIV[i]&&(n===3||NIV[i]===n))l.push(i);return l}
+/* les films les plus connus d'un acteur, hors dessins animés ; les têtes d'affiche d'un film */
+function phares(a,n){return AF[a].filter(function(f){return !VOIX[f]}).slice(0,n)}
+function tetes(f,n){return FL[f][2].filter(function(a){return NIV[a]}).slice(0,n)}
+/* deux acteurs connus qui n'ont pas joué ensemble, reliés par un troisième visage connu et par des films connus de chacun */
+function duo(A,ok){var co={},c={};AF[A].forEach(function(f){FL[f][2].forEach(function(a){co[a]=1})});
+ phares(A,10).forEach(function(f1){tetes(f1,7).forEach(function(X){if(X===A)return;phares(X,10).forEach(function(f2){if(f2===f1)return;FL[f2][2].forEach(function(b){if(!co[b]&&ok(b)&&!c[b]&&phares(b,10).indexOf(f2)>=0)c[b]=1})})})});return Object.keys(c).map(Number)}
+function draw(L){var i,t,A,c;
+ if(L===4){var fe=(C.fe||[]).filter(function(a){return AF[a].length>=3&&NIV[a]!==1}),st=parmi(3);for(t=0;t<80;t++){A=J.pick(st);var d=dist(A,4);c=fe.filter(function(b){return b!==A&&d[b]>=2});if(c.length){var B=J.pick(c);return[A,B,d[B]]}}}
+ var dep=parmi(L===2?1:3);for(t=0;t<80;t++){A=J.pick(dep);c=duo(A,function(b){return NIV[b]===(L===2?1:2)});if(c.length>2)return[A,J.pick(c),2]}
+ return[0,1,1]}
+/* un défi envoie le nom de ses deux acteurs : la même partie dans toutes les langues. Sans eux, il vient d'une version d'avant : l'ancien tirage */
+function tire(){var D=window.PC_DEFI,P=window.PC||{},g=P.lastCfg,x=null;if(D&&D.playing&&!D.done){(D.cfg||[]).forEach(function(q){if(q&&Array.isArray(q.duo))x=q.duo});if(!x)return avant(LV);var a=AN.indexOf(x[0]),b=AN.indexOf(x[1]),n=a>=0&&b>=0&&a!==b?dist(a,6)[b]:0;if(n>0)return[a,b,n]}
+ var p=draw(LV);if(Array.isArray(g)&&!(D&&D.playing))P.lastCfg=g.concat({duo:[AN[p[0]],AN[p[1]]]});return p}
+function avant(L){var pool=[],i,mn=L===4?3:5;
  if(L===4)pool=(C.fe||[]).slice();else for(i=(L===2?0:250);i<Math.min(NA,L===2?250:1500);i++)pool.push(i);
  pool=pool.filter(function(a){return AF[a].length>=mn});var mx=L===4?4:3;
  for(var t=0;t<80;t++){var A=J.pick(pool),d=dist(A,mx),c=pool.filter(function(b){return b!==A&&d[b]>=2&&d[b]<=mx});
@@ -291,10 +307,12 @@ var G,busy=false;
 J.levels('glvls',function(l){LV=l;});
 
 function stk(l){return +(localStorage.getItem('pc-6d-s-'+l)||0)}
-function start(){var p=draw(LV);G={a:p[0],b:p[1],par:p[2],path:[p[0]],lig:[],hints:0,moves:0,lastR:null,lastSt:3,show:PAGE,dT:dist(p[1],9)};busy=false;
+function start(){var p=tire();G={a:p[0],b:p[1],par:p[2],path:[p[0]],lig:[],hints:0,moves:0,lastR:null,lastSt:3,show:voit(),dT:dist(p[1],9)};busy=false;
  $('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gbar').hidden=false;$('gbar').classList.remove('bas');window.scrollTo(0,0);$('gferme').classList.remove('on');$('garr').className='arr';$('garr').innerHTML='';$('glist').innerHTML='';$('gnow').innerHTML='';if(cherche())ouvre(false);raz();lieu('gare');
  DEC.pret(IMG,1500).then(function(){return document.fonts&&document.fonts.load?Promise.race([Promise.all(['600 30px Jost','500 19px Jost','400 17px Jost'].map(function(f){return document.fonts.load(f)})),new Promise(function(ok){setTimeout(ok,700)})]):0}).then(function(){place();girouette();render(true);premiere()})}
 function films(){return G.path.length>>1}
+/* combien de noms on montre d'abord : peu en Novice, le reste derrière « Voir les autres » */
+function voit(){var f=!!(G&&G.path.length%2===0);return LV===2?f?8:12:LV===3?f?12:18:PAGE}
 function cur(){return G.path[G.path.length-1]}
 function isFilm(){return G.path.length%2===0}
 /* nombre minimal de films restants depuis la position actuelle */
@@ -379,12 +397,12 @@ function render(fresh,sens){var p=G.path,c=cur(),fm=isFilm(),nf=films(),t=$('gte
  if(fm){var l=ligne(nf-1),q=DEC.cale(FL[c][0],Z.W-140*Z.v,56*Z.v,{police:'600 {s}px Jost,Archivo,sans-serif',haut:false,max:23*Z.v,lignes:2,lh:1.12});S.style.setProperty('--c',l.c);
   h='<div class="fil"><i class="n'+(l.n>99?' p':'')+'">'+l.n+'</i><h2 data-notr style="font-size:'+q.t+'px">'+q.l.map(tt).join('<br>')+'</h2><p>'+(r===0?'<span class="bu">Ton terminus est sur cette ligne</span>':'<span>Où descends-tu ?</span><em class="'+(r>=9?'mo':r===1?'pr':'')+'">'+(r>=9?'voie sans issue':encore(r))+'</em>')+'</p></div>';surPorte()}
  else h=trajet(fresh&&sens!=='retour')+'<div class="lig"><span>'+(c===G.b?'Terminus':nf>=MAX?'Plus de ticket':'Choisis une ligne')+'</span>'+tickets(fresh&&sens!=='retour'&&nf)+'</div>';
- $('gnow').innerHTML=h;t.classList.toggle('bord',fm);t.classList.toggle('bout',c===G.b);t.classList.remove('out');$('gback').disabled=p.length<2;G.show=PAGE;G.hintId=null;$('gq').value='';
+ $('gnow').innerHTML=h;t.classList.toggle('bord',fm);t.classList.toggle('bout',c===G.b);t.classList.remove('out');$('gback').disabled=p.length<2;G.show=voit();G.hintId=null;$('gq').value='';
  var items;
  if(fm){items=FL[c][2].filter(function(a){return a!==p[p.length-2]}).map(function(a){return{k:'a',i:a,t:AN[a]}});
-  items.sort(function(x,y){return(y.i===G.b)-(x.i===G.b)});
+  items.sort(function(x,y){return(y.i===G.b)-(x.i===G.b)||!!NIV[y.i]-!!NIV[x.i]});
   /* ce qui reste à prendre à chaque station */var pris={};for(var j=1;j<p.length;j+=2)pris[p[j]]=1;items.forEach(function(it){it.n=AF[it.i].reduce(function(s,f){return s+(pris[f]?0:1)},0)})}
- else{var used={};for(var j2=1;j2<p.length;j2+=2)used[p[j2]]=1;items=AF[c].filter(function(fi){return!used[fi]}).map(function(fi){return{k:'f',i:fi,t:FL[fi][0]}});
+ else{var used={};for(var j2=1;j2<p.length;j2+=2)used[p[j2]]=1;items=AF[c].filter(function(fi){return!used[fi]}).map(function(fi){return{k:'f',i:fi,t:FL[fi][0]}}).sort(function(x,y){return VOIX[x.i]-VOIX[y.i]});
   /* une couleur par ligne, jamais celle qu'on vient de quitter */var av=nf?ligne(nf-1).c:'',P=LIG.filter(function(x){return x!==av});items.forEach(function(it,k){it.n=k+1;it.c=P[k%P.length]})}
  G.items=items;$('glist').classList.remove('out');list(fresh)}
 function tt(s){return J.esc(s).replace(/ ([:;!?»])/g,'&nbsp;$1')}
@@ -413,8 +431,8 @@ function prend(b){if(busy)return;var k=b.getAttribute('data-k'),i=+b.getAttribut
  setTimeout(function(){busy=false;if(k==='f'&&it)G.lig[films()]={c:it.c,n:it.n};G.path.push(i);if(cherche()){S.classList.remove('cherche');$('gsearch').setAttribute('aria-pressed','false');$('gq').blur();clavier();redescend(function(){render(true)})}else redescend(function(){render(true)});if(k==='a'&&i===G.b)win(vite)},DEC.calme?0:150)}
 $('gback').onclick=function(){if(G.path.length<2||busy)return;G.path.pop();G.lig.length=films();J.tick();DEC.sons.vole(.05);revient(isFilm()?'rame':'gare');redescend(function(){render(true,'retour')})};
 $('ghint').onclick=function(){if(busy)return;var p=G.path,c=cur(),nx=null;
- if(isFilm()){var best=99;FL[c][2].forEach(function(a){if(a===p[p.length-2]||G.dT[a]<0)return;if(G.dT[a]<best){best=G.dT[a];nx=a}})}
- else if(films()<MAX){/* parmi les films encore proposés : celui dont le casting s'approche le plus de l'arrivée */var m=99;G.items.forEach(function(it){FL[it.i][2].forEach(function(a){if(a!==c&&G.dT[a]>=0&&G.dT[a]<m){m=G.dT[a];nx=it.i}})})}
+ if(isFilm()){var best=99;G.items.forEach(function(it){var a=it.i,v=G.dT[a]*2+(NIV[a]?0:1);if(G.dT[a]<0)return;if(v<best){best=v;nx=a}})}
+ else if(films()<MAX){/* parmi les films encore proposés : celui dont le casting s'approche le plus de l'arrivée */var m=99;G.items.forEach(function(it){FL[it.i][2].forEach(function(a){var v=G.dT[a]*2+(NIV[a]?0:1);if(a!==c&&G.dT[a]>=0&&v<m){m=v;nx=it.i}})})}
  if(nx==null){J.bad();return}
  G.hints++;J.tone(988,.14);G.hintId=nx;$('gq').value='';list();heat();
  var hb=$('glist').querySelector('.hint');if(hb){var D=$('gdef'),r=hb.getBoundingClientRect(),t=$('gtete').getBoundingClientRect(),d=D.getBoundingClientRect(),bas=d.bottom-96;if(r.top<t.bottom||r.bottom>bas)D.scrollBy({top:(r.top+r.bottom)/2-(d.top+t.height+bas)/2,behavior:DEC.calme?'auto':'smooth'})}};

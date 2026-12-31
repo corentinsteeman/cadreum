@@ -516,7 +516,7 @@ d.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.targe
 /* ---- défi par lien : la partie voyage dans l'adresse, aucun compte ---- */
 function b64e(o){var s=unescape(encodeURIComponent(JSON.stringify(o)));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(t){t=String(t).replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))))}
-function okCfg(c){return Array.isArray(c)&&c.length<=12&&c.every(function(x){return x&&typeof x==='object'&&(x.id?/^[A-Za-z][\w-]{0,40}$/.test(x.id):/^[A-Za-z][\w-]{0,40}$/.test(x.p||'')&&/^data-[a-z][\w-]{0,20}$/.test(x.a||'')&&String(x.v).length<=40)})}
+function okCfg(c){return Array.isArray(c)&&c.length<=12&&c.every(function(x){return x&&typeof x==='object'&&(x.duo?Array.isArray(x.duo)&&x.duo.length===2&&x.duo.every(function(n){return typeof n==='string'&&n.length<=60}):x.id?/^[A-Za-z][\w-]{0,40}$/.test(x.id):/^[A-Za-z][\w-]{0,40}$/.test(x.p||'')&&/^data-[a-z][\w-]{0,20}$/.test(x.a||'')&&String(x.v).length<=40)})}
 function readLink(t){try{var o=b64d(t);if(!o||!GN[o.g]||o.g!==page())return null;var sd=+o.s;if(!(sd>=0&&sd<4294967296&&sd===Math.floor(sd)))return null;
  var p=+o.p;if(!(p>=0&&p<1e7))return null;if(!okCfg(o.c||[]))return null;
  return{game:o.g,seed:sd>>>0,cfg:o.c||[],s1:{score:Math.floor(p),big:String(o.b||'').slice(0,20)},fromName:(String(o.n||'').trim()||'Ton ami').slice(0,16),mode:String(o.m||'').slice(0,60)}}catch(e){return null}}
