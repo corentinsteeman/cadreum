@@ -1,4 +1,4 @@
-/* Moteur ! : le style « affiche ». Des aplats à grain, une couleur par jeu, Instrument Serif pour les titres, Jost pour le reste. */
+/* Moteur ! : le style « affiche ». Des aplats à grain, une couleur par jeu, Instrument Serif pour les titres, Jost pour le reste. Les menus, eux, parlent comme l'accueil : Anton et Archivo. */
 @font-face{font-family:'Instrument Serif';src:url(cartes/polices/instrument.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Instrument Serif';src:url(cartes/polices/instrument-x.woff2) format('woff2');font-display:block;unicode-range:U+100-130,U+132-151,U+154-24F,U+1E80-1E85,U+1EF2-1EF9}
 @font-face{font-family:'Jost';src:url(fonts/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:block}
@@ -39,7 +39,7 @@ body.pc-menu .pcbar:before,body.pc-menu .pcbar:after{display:none!important}
 body.pc-menu .pcbk{background:none!important;box-shadow:none!important;pointer-events:auto}body.pc-menu .pcbk svg{width:27px;height:27px;stroke:var(--mbar,var(--mc));stroke-width:1.9}
 body.pc-menu .pct,body.pc-menu .pcbo{visibility:hidden}
 .mdr{display:none}body.pc-menu .mdr{display:grid;place-items:center;position:fixed;z-index:871;top:calc(var(--sat) + 10px);right:calc((100vw - var(--mw))/2 + 10px);width:44px;height:44px;padding:0;border:0;background:none;color:var(--mbar,var(--mc));opacity:.75;cursor:pointer}.mdr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body.pc-menu :is(#gmenu,#fmenu){position:fixed;inset:0;z-index:860;width:var(--mw);margin:0 auto;padding:0 0 calc(94px + var(--sab));display:flex;flex-direction:column;overflow:hidden;color:var(--mc);font-family:'Jost',sans-serif}
+body.pc-menu :is(#gmenu,#fmenu){position:fixed;inset:0;z-index:860;width:var(--mw);margin:0 auto;padding:0 0 calc(94px + var(--sab));display:flex;flex-direction:column;overflow:hidden;color:var(--mc);font-family:'Archivo',sans-serif}
 .maff{position:relative;order:1;flex:1 1 0;min-height:0}
 .mdec{position:fixed;z-index:-1;top:0;bottom:0;left:calc((100vw - var(--mw))/2);width:var(--mw);overflow:hidden;background:var(--mf)}
 @media(min-width:700px){.mdec{-webkit-mask:linear-gradient(90deg,transparent,#000 46px calc(100% - 46px),transparent);mask:linear-gradient(90deg,transparent,#000 46px calc(100% - 46px),transparent)}}
@@ -47,8 +47,8 @@ body.pc-menu :is(#gmenu,#fmenu){position:fixed;inset:0;z-index:860;width:var(--m
 .mdec:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--bas) + 120px);background:linear-gradient(transparent,var(--mf) calc(100% - var(--bas) + 14px));pointer-events:none}
 .mimg{inset:0;background:50% 0/100% auto no-repeat}
 .mtit{position:absolute;left:0;right:0;top:calc(var(--sat) + max(52px,var(--ut)*78));padding:0 calc(var(--u)*30);text-align:center}
-.mtit h2{margin:0;font:400 calc(var(--ut)*80)/.98 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;text-transform:none;color:var(--mc);text-wrap:balance;text-shadow:0 2px 24px color-mix(in srgb,var(--mf) 55%,transparent)}
-.mtit p{margin:calc(var(--ut)*13) auto 0;max-width:19em;font:400 max(15px,calc(var(--ut)*19))/1.38 'Jost',sans-serif;font-style:normal;color:var(--mdit,var(--mc));text-wrap:balance;text-shadow:0 1px 14px color-mix(in srgb,var(--mf) 80%,transparent)}
+.mtit h2{margin:0;font:400 calc(var(--ut)*66)/1.14 'Anton',Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;color:var(--mc);text-wrap:balance;text-shadow:0 2px 24px color-mix(in srgb,var(--mf) 55%,transparent)}
+.mtit p{margin:calc(var(--ut)*13) auto 0;max-width:19em;font:500 max(15px,calc(var(--ut)*18))/1.38 'Archivo',sans-serif;font-style:normal;color:var(--mdit,var(--mc));text-wrap:balance;text-shadow:0 1px 14px color-mix(in srgb,var(--mf) 80%,transparent)}
 /* le défi d'un ami, s'il y en a un */
 body.pc-menu .dbn{order:2;flex:none;margin:0 22px 10px!important;position:relative;z-index:2}
 /* les réglages : des mots, le choix est souligné */
@@ -63,20 +63,20 @@ body.pc-menu .mrow button:focus-visible{outline:2px solid #fff;outline-offset:2p
 body.pc-menu .mrow button>*{display:none!important}
 body.pc-menu .mrow button>b{all:unset;display:block!important;font:inherit!important;color:inherit!important;text-transform:none!important;letter-spacing:inherit!important}
 body.pc-menu .mrow button *{text-align:center!important}
-.mdit{display:none}body.pc-menu .mdit{order:5;position:relative;z-index:1;flex:none;display:block;min-height:22px;margin:8px 0 0;padding:0 12px;text-align:center;font:400 clamp(12.8px,calc(var(--u)*15),17px)/22px 'Jost',sans-serif;font-style:normal;color:var(--mc);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdit{display:none}body.pc-menu .mdit{order:5;position:relative;z-index:1;flex:none;display:block;min-height:22px;margin:8px 0 0;padding:0 12px;text-align:center;font:500 clamp(12.8px,calc(var(--u)*14.5),16.5px)/22px 'Archivo',sans-serif;font-style:normal;color:var(--mc);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mdit span+span:not(:empty):before{content:" · "}
 body.pc-menu :is(.lab,.src,.sgb,.gstep,.fhead,.fday){display:none!important}
-body.maf.pc-menu .gstart{left:calc((100vw - var(--mw))/2 + var(--u)*20)!important;right:calc((100vw - var(--mw))/2 + var(--u)*20)!important;bottom:calc(20px + var(--sab))!important;height:60px!important;max-width:none!important;border-radius:30px!important;background:var(--mbt,var(--mc))!important;color:var(--mi)!important;font:500 21px/60px 'Jost',sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)!important}
+body.maf.pc-menu .gstart{left:calc((100vw - var(--mw))/2 + var(--u)*20)!important;right:calc((100vw - var(--mw))/2 + var(--u)*20)!important;bottom:calc(20px + var(--sab))!important;height:60px!important;max-width:none!important;border-radius:30px!important;background:var(--mbt,var(--mc))!important;color:var(--mi)!important;font:400 23px/60px 'Anton',Impact,sans-serif!important;text-transform:uppercase!important;letter-spacing:.03em!important;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)!important}
 body.maf.pc-menu .gstart:after{display:none}body.maf.pc-menu .gstart:active{transform:scale(.985)}
 /* La frise : le paquet et la partie à plusieurs s'ouvrent dans une feuille */
 .mpaqs{display:none}body.pc-menu .mpaqs{order:6;position:relative;z-index:1;flex:none;display:flex;gap:8px;padding:8px calc(var(--u)*20) 0}
-.mpaqs button{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 16px 0 18px;border:0;border-radius:15px;background:rgba(12,12,14,.66);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.13);color:var(--mc);font:400 16px/1.2 'Jost',sans-serif;cursor:pointer}.mpaqs button[hidden]{display:none}
+.mpaqs button{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 16px 0 18px;border:0;border-radius:15px;background:rgba(12,12,14,.66);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.13);color:var(--mc);font:500 15.5px/1.2 'Archivo',sans-serif;cursor:pointer}.mpaqs button[hidden]{display:none}
 .mpaqs span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpaqs svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mfeu{display:none}body.pc-menu .mfeu.on{display:block;position:fixed;inset:0;z-index:1000;background:rgba(4,8,2,.6);animation:mvoile .2s}
 .mfeu>div{position:absolute;left:0;right:0;bottom:0;width:var(--mw);max-height:min(86dvh,760px);margin:0 auto;padding:0 18px calc(20px + var(--sab));overflow-y:auto;overscroll-behavior:contain;background:#141d10;border-radius:26px 26px 0 0;animation:mfeu .3s cubic-bezier(.2,.9,.3,1)}
 .mfeu header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;margin:0 -18px 8px;padding:16px 14px 10px 22px;background:linear-gradient(#141d10 82%,transparent)}
-.mfeu header b{font:400 34px/1.1 'Instrument Serif',Georgia,serif;color:var(--mc)}
-.mfeu header button{flex:none;height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--mc);color:var(--mi);font:500 16px/1 'Jost',sans-serif;cursor:pointer}
+.mfeu header b{font:400 28px/1.15 'Anton',Impact,sans-serif;text-transform:uppercase;color:var(--mc)}
+.mfeu header button{flex:none;height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--mc);color:var(--mi);font:700 15px/1 'Archivo',sans-serif;cursor:pointer}
 body.pc-menu .mfeu .gstep{display:none!important}
 @keyframes mvoile{from{opacity:0}}@keyframes mfeu{from{transform:translateY(60%)}}
 @media(prefers-reduced-motion:reduce){.mfeu.on,.mfeu>div{animation:none!important}body.pc-menu .mrow button{transition:none}}
