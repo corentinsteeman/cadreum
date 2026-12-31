@@ -1,7 +1,8 @@
 {
-  "code": 54,
-  "version": "1.53",
+  "code": 55,
+  "version": "1.54",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "18,2 Mo",
-  "notes": "Tous les jeux côte à côte sur l'accueil, et un nouveau défi du mois pour janvier : cent premiers films. À installer avant le 10 janvier : les versions d'avant la 1.51 se bloqueront."
+  "play": { "code": 54, "version": "1.53" },
+  "notes": "Tous les jeux côte à côte sur l'accueil, des menus dans le même style et le défi de janvier : cent premiers films."
 }

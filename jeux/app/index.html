@@ -110,7 +110,7 @@ button:active{transform:scale(.97);transition:transform .07s}
 .row input::placeholder{color:#55555b}
 .row input:focus{outline:2px solid var(--lime)}
 .danger{width:100%;height:52px;border-radius:16px;background:#2a1215;color:#ff6b78;font-weight:700;margin-top:6px}
-.ver{text-align:center;color:#5f5f63;font-size:12px;margin-top:18px}
+.vmaj{display:block;width:100%;height:50px;margin-top:22px;border-radius:16px;box-shadow:inset 0 0 0 1.5px #2a2a2e;font-weight:700;font-size:14.5px;color:#d6d6da}.vmaj[hidden]{display:none}.ver{text-align:center;color:#8d8d92;font-size:12px;margin-top:18px}
 .ver a{color:#8d8d92}
 /* barre d’onglets */
 .tabs{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(6px,calc((100% - 520px)/2)) calc(8px + var(--sab));background:rgba(12,12,14,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line)}
@@ -333,7 +333,7 @@ button:active{transform:scale(.97);transition:transform .07s}
 /* ---------- l'accueil : tous les jeux côte à côte ---------- */
 #v-play{display:flex;flex-direction:column;padding-bottom:4px}
 #v-play>*{flex:none}#v-play>.top{margin:0}
-.gr{flex:1 0 auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(132px,1.06fr) repeat(3,minmax(116px,1fr));gap:9px;margin-top:14px;max-height:860px}
+.gr{flex:1 0 auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(146px,1.06fr) repeat(3,minmax(116px,1fr));gap:9px;margin-top:14px;max-height:860px}
 .cs{position:relative;overflow:hidden;min-width:0;padding:0;border-radius:18px;text-align:left;color:#fff;background:var(--fd,#0d160a);container-type:inline-size;isolation:isolate}
 .cs>i{position:absolute;z-index:-2;inset:0;background:50% 20%/cover no-repeat}
 .cs:before{content:"";position:absolute;z-index:-1;inset:32% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--fd) 55%,transparent) 34%,color-mix(in srgb,var(--fd) 92%,transparent) 66%,var(--fd))}
@@ -447,6 +447,7 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
   <button class="crb" type="button" id="sigo" data-signal><span class="cri" aria-hidden="true" style="background:rgba(255,77,94,.12);color:#ff8a8a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="crt"><b>Signaler une erreur</b><small>Une date fausse, une coquille, un bug</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="crb" type="button" id="onbre"><span class="cri" aria-hidden="true" style="background:rgba(200,255,46,.12);color:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="crt"><b>Revoir la présentation</b><small>Les trois écrans du premier lancement</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="danger" type="button" id="wipe">Effacer ma progression</button>
+  <button type="button" class="vmaj" id="vmaj" hidden>Vérifier les mises à jour</button>
   <p class="ver">Version 1.54 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
 </section>
 <div class="crp" id="cfp" role="dialog" aria-modal="true" aria-labelledby="cfh" hidden>
@@ -664,6 +665,8 @@ window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()}
 PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return false}if(!$('cfp').hidden){$('cfp').hidden=true;return true}if(!$('crp').hidden){$('crp').hidden=true;return true}if($('lvup').classList.contains('on')){$('lvup').classList.remove('on');return true}if(!$('fdj').hidden){$('fdj').hidden=true;return true}
   if(!$('v-play').classList.contains('on')){document.querySelector('.tabs button').click();return true}return false};
 /* réglages */
+/* chercher une nouvelle version sans attendre l'annonce */
+(function(){var b=$('vmaj'),t0=b.textContent,k=0;if(!PC.native)return;b.hidden=false;b.onclick=function(){if(k||!window.PCAcct)return;k=1;b.textContent='Un instant…';PCAcct.maj(function(r){k=0;if(r>0){b.textContent=t0;document.querySelector('.tabs [data-v="v-play"]').click();$('v-play').scrollTop=0;return}b.textContent=r<0?'Pas de réseau. Réessaie plus tard.':'Tu as la dernière version.';setTimeout(function(){b.textContent=t0},3500)})}})();
 function sw(id,key,def){var b=$(id),get=function(){var v=ls(key);return v===null?def:v!=='0'};b.setAttribute('aria-checked',String(get()));
   b.onclick=function(){var v=!get();ls(key,v?'1':'0');b.setAttribute('aria-checked',String(v));if(v)PC.tap('MEDIUM')}}
 sw('snd','cadreum-frise-son',true);sw('vib','pc-vib',true);

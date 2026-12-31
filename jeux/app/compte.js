@@ -526,17 +526,18 @@ function finishLink(box){var D=W.PC_DEFI,R=W.PC_RES;if(!D||!R)return;D.done=true
  var a=el.querySelector('.acinst');if(a)a.onclick=function(){track('defi-lien/installer')};try{el.scrollIntoView({block:'nearest'})}catch(e){}}
 
 /* ---- mise à jour : la version publiée sur cadreum.fr/jeux/version.json ---- */
-function verCheck(){if(!NATIVE||W.PC_CANAL==='play'||!d.getElementById('v-play'))return;var A=C.Plugins&&C.Plugins.App;
- if(d.querySelector('.upd'))return;var last=+(ls('pc-upd-t')||0);if(Date.now()-last<6e5&&!ls('pc-upd-v'))return;ls('pc-upd-t',String(Date.now()));
+/* sur Google Play, c'est « play » qui compte : la version déjà acceptée par Google, et le bouton ouvre le Play Store */
+function verCheck(dit){if(!NATIVE||!d.getElementById('v-play'))return;var A=C.Plugins&&C.Plugins.App,PL=W.PC_CANAL==='play';
+ if(d.querySelector('.upd')){if(dit)dit(1);return}var last=+(ls('pc-upd-t')||0);if(!dit&&Date.now()-last<6e5&&!ls('pc-upd-v'))return;
  Promise.all([A&&A.getInfo?A.getInfo().catch(function(){return{}}):Promise.resolve({}),fetch('https://cadreum.fr/jeux/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})]).then(function(r){
-  var cur=+(r[0]&&r[0].build)||0,V=r[1]||{};if(!cur||!(+V.code>cur)){ls('pc-upd-v',null);return}ls('pc-upd-v',String(V.code));
-  if(+(ls('pc-upd-skip')||0)===+V.code&&Date.now()<+(ls('pc-upd-until')||0))return;
-  var apk=/^https:\/\/cadreum\.fr\/[\w\/.-]+\.apk$/.test(V.apk||'')?V.apk:'https://cadreum.fr/jeux/moteur.apk';style3();
+  var cur=+(r[0]&&r[0].build)||0,V=r[1]||{};ls('pc-upd-t',String(Date.now()));if(PL)V={code:V.play&&V.play.code,version:V.play&&V.play.version,notes:V.notes};if(!cur||!(+V.code>cur)){ls('pc-upd-v',null);if(dit)dit(0);return}ls('pc-upd-v',String(V.code));if(dit)dit(1);
+  if(d.querySelector('.upd'))return;if(!dit&&+(ls('pc-upd-skip')||0)===+V.code&&Date.now()<+(ls('pc-upd-until')||0))return;
+  var apk=/^https:\/\/cadreum\.fr\/[\w\/.-]+\.apk$/.test(V.apk||'')?V.apk:'https://cadreum.fr/jeux/moteur.apk';if(PL)apk='https://play.google.com/store/apps/details?id=fr.cadreum.pleincadre';style3();
   var el=d.createElement('div');el.className='ac upd';el.innerHTML='<b>Nouvelle version <span>'+esc(String(V.version||''))+'</span></b><small>'+esc(String(V.notes||'Des corrections et des nouveautés.').slice(0,200))+' Ta progression est gardée.</small><div class="acb"><button type="button" class="acg" style="background:#c8ff2e;color:#0a0a0a">Mettre à jour'+(V.taille?' ('+esc(String(V.taille).slice(0,12))+')':'')+'</button><button type="button" class="later">Plus tard</button></div>';
   var host=d.getElementById('v-play'),t=host.querySelector('h1,h2,.title');host.insertBefore(el,t&&t.parentNode===host?t.nextSibling:host.firstChild);track('maj/affichee');
   el.querySelector('.later').onclick=function(){ls('pc-upd-skip',String(V.code));ls('pc-upd-until',String(Date.now()+3*864e5));el.remove()};
-  el.querySelector('.acg').onclick=function(){track('maj/cliquee');setTimeout(function(){location.href=apk},150)}}).catch(function(){})}
-W.PCAcct={pickFriend:pickFriend,loadDefis:loadDefis,friends:friends,me:me,sync:sync,signIn:signIn,signOut:signOut,del:del,card:card,offer:offer,merge:merge,track:track,ech:ECH,bandeau:parBandeau,tour:parTour};
+  el.querySelector('.acg').onclick=function(){track('maj/cliquee');setTimeout(function(){location.href=apk},150)}}).catch(function(){if(dit)dit(-1)})}
+W.PCAcct={maj:verCheck,pickFriend:pickFriend,loadDefis:loadDefis,friends:friends,me:me,sync:sync,signIn:signIn,signOut:signOut,del:del,card:card,offer:offer,merge:merge,track:track,ech:ECH,bandeau:parBandeau,tour:parTour};
 function boot(){watch();defiBoot();linkBoot();verCheck();try{var AP=NATIVE&&C.Plugins&&C.Plugins.App;if(AP&&AP.addListener)AP.addListener('resume',function(){verCheck()})}catch(e){}if(d.getElementById('v-play')){var dk=new Date().toDateString();if(ls('pc-gc-day')!==dk){ls('pc-gc-day',dk);track('ouverture')}}if(PN&&me()){pushListen();if(W.PC_HUB!==0&&d.getElementById('acct')&&!ls('pc-push-ask')){ls('pc-push-ask','1');pushInit(true)}else pushInit(false)}var am=d.getElementById('amis');if(am){friends(am);liveInv(am);var tbb=d.querySelector('[data-v="v-amis"]');if(tbb)tbb.addEventListener('click',function(){var t=d.querySelector('.ivt');if(t)t.remove();if(!am.querySelector('input:focus'))friends(am)});if(/ami=/.test(location.hash)&&!(W.PC&&PC.parNeuf&&PC.parNeuf()&&ls('pc-par-code'))){var tb=d.querySelector('[data-v="v-amis"]');if(tb)setTimeout(function(){tb.click()},300)}}var el=d.getElementById('acct');if(el){W.PC_HUB=1;card(el);
  parBandeau();if(me())sync().then(function(ch){return parTour().catch(function(){}).then(function(){if(ch){location.reload();return}card(el);parFin2()})},function(){card(el)})}}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot);else boot();
