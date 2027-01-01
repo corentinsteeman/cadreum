@@ -1,8 +1,8 @@
 {
-  "code": 59,
-  "version": "1.58",
+  "code": 60,
+  "version": "1.59",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "18,5 Mo",
   "play": { "code": 59, "version": "1.58" },
-  "notes": "La grande carte s'affiche de nouveau à la fin de l'ouverture d'un pack. Les cinquante défis de la vitrine sont bien plus durs et rapportent davantage : tes bobines déjà gagnées restent."
+  "notes": "À La frise, chaque erreur enlève un point : 10/10 veut dire sans-faute. Les défis de la vitrine se paient à part des parties, et chaque compte garde sa propre progression."
 }
