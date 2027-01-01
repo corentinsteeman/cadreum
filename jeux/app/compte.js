@@ -37,6 +37,13 @@ W.PCCol=COL;
 /* ---- ce qui voyage d'un appareil à l'autre ---- */
 var SKIP=/^(pc-par-|pc-amis-tab|pc-lang|pc-bat-|pc-upd|pc-gc|pc-push|pc-acct|pc-onb|pc-notif|pc-vib|pc-layout|pc-save|pc-dev|plein-cadre-ok|cadreum-frise-son|cadreum-mock)/;
 function mine(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(/^pc-/.test(k)||/^cadreum-frise/.test(k))&&!SKIP.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
+/* un compte, une progression. L'appareil retient à qui est celle qu'il garde (DER) : si quelqu'un d'autre s'y connecte, elle est mise de côté,
+   et reprise quand son propriétaire revient. Une progression jouée sans compte, elle, rejoint le premier compte connecté */
+var DER='pc-acct-der',COTE='pc-save-';
+function tout(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^(pc-|cadreum-frise|qaf3-|cartes-)/.test(k)&&!SKIP.test(k))o[k]=localStorage.getItem(k)}return o}
+function change(uid){var der=ls(DER);if(!der||der===uid){ls(DER,uid);return false}
+ var o=tout(),k,r=null;localStorage.setItem(COTE+der,JSON.stringify(o));   /* plus de place : on s'arrête là, et rien n'a bougé */
+ for(k in o)ls(k,null);try{r=JSON.parse(ls(COTE+uid)||'null')}catch(e){}for(k in r||{})ls(k,r[k]);ls(COTE+uid,null);ls(DER,uid);return true}
 function num(v){return v!=null&&v!==''&&isFinite(v)?+v:null}
 function obj(v){try{var o=JSON.parse(v);return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
 /* les compteurs qui s'additionnent. Chaque appareil tient le sien dans « pc-cpt » ({appareil:{compteur:n}}, « 0 » pour tout ce qui date d'avant),
@@ -76,7 +83,7 @@ var busy=null;
 W.addEventListener('pc-av',function(){if(me()){clearTimeout(tm);tm=setTimeout(function(){sync().catch(function(){})},800)}});
 function sync(){if(busy)return busy;
  busy=user().then(function(u){if(!u){if(me())ls(K,null);return false}
-  var r=X.ref(db,'users/'+u.uid);
+  if(!ls(DER))ls(DER,u.uid);var r=X.ref(db,'users/'+u.uid);
   return X.get(r).then(function(s){var v=s.val(),rem=null;try{rem=v&&v.save?JSON.parse(v.save):null}catch(e){}
    var loc=mine(),avant=W.PC&&PC.pts?PC.pts():0,m=merge(loc,rem),ch=apply(m,loc);
    if(avant>=0&&W.PC&&PC.pts&&PC.pts()<0&&page()!=='cartes')feter({b:['Bobines déjà dépensées','Tu les avais aussi utilisées sur un autre appareil. Ton solde remonte à chaque partie.']});
@@ -95,13 +102,18 @@ function signIn(){
   p=nativeToken().then(function(t){return load().then(function(){return X.signInWithCredential(auth,X.GoogleAuthProvider.credential(t))})})}
  else if(X)p=X.signInWithPopup(auth,new X.GoogleAuthProvider());  /* appel direct : la fenêtre doit s'ouvrir pendant le clic */
  else p=load().then(function(){return X.signInWithPopup(auth,new X.GoogleAuthProvider())});
- return p.then(function(c){var u=c.user;ls(K,JSON.stringify({uid:u.uid,name:u.displayName||'',email:u.email||''}));ls(ASK,'1');return sync()}).then(function(ch){return parTour().then(function(){return ch},function(){return ch})})}
-function signOut(){return user().then(function(u){return pushDrop(u)},function(){}).then(function(){return X.signOut(auth)}).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
+ return p.then(function(c){var u=c.user,autre;try{autre=change(u.uid)}catch(e){return X.signOut(auth).catch(function(){}).then(function(){throw e})}
+  ls(K,JSON.stringify({uid:u.uid,name:u.displayName||'',email:u.email||''}));ls(ASK,'1');
+  return sync().then(function(ch){return ch},function(e){if(!autre)throw e;return true}).then(function(ch){return parTour().then(function(){return ch},function(){return ch})}).then(function(ch){
+   if(!autre)return ch;feter({b:['Changement de compte','Chaque compte garde sa propre progression. L’autre retrouvera la sienne en se reconnectant.']});
+   setTimeout(function(){location.reload()},60);return true})})}
+/* ce qui vient d'être joué part d'abord vers le compte */
+function signOut(){return (me()?sync().catch(function(){}):Promise.resolve()).then(user).then(function(u){return pushDrop(u)},function(){}).then(function(){return X.signOut(auth)}).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
 function reauth(u){if(NATIVE)return nativeToken().then(function(t){return X.reauthenticateWithCredential(u,X.GoogleAuthProvider.credential(t))});
  return X.reauthenticateWithPopup(u,new X.GoogleAuthProvider())}
 function del(){return user().then(function(u){if(!u){ls(K,null);return}
  var c=(me()||{}).code;return X.get(X.ref(db,'filleuls/'+u.uid)).then(function(s){var v=s.val();return Promise.all([v&&v.p?X.remove(X.ref(db,'parrains/'+v.p+'/'+u.uid)):null,X.remove(X.ref(db,'parrains/'+u.uid))]).then(function(){return X.remove(X.ref(db,'filleuls/'+u.uid))})}).catch(function(){}).then(function(){return X.get(X.ref(db,'mydefis/'+u.uid))}).then(function(sn){return Promise.all(Object.keys(sn.val()||{}).map(function(id){return X.remove(X.ref(db,'defis/'+id)).catch(function(){})}))},function(){}).then(function(){return X.get(X.ref(db,'friends/'+u.uid))}).then(function(sn){var fr=Object.keys(sn.val()||{});return Promise.all(fr.map(function(f){return Promise.all([X.remove(X.ref(db,'friends/'+f+'/'+u.uid)).catch(function(){}),X.remove(X.ref(db,'invites/'+f+'/'+u.uid)).catch(function(){})])}))},function(){}).then(function(){return Promise.all([X.remove(X.ref(db,'friends/'+u.uid)),X.remove(X.ref(db,'requests/'+u.uid)),X.remove(X.ref(db,'profiles/'+u.uid)),X.remove(X.ref(db,'mydefis/'+u.uid)),X.remove(X.ref(db,'invites/'+u.uid)),X.remove(X.ref(db,'push/'+u.uid)),c?X.remove(X.ref(db,'codes/'+c)):null].map(function(p){return p&&p.catch(function(){})}))}).then(function(){return X.remove(X.ref(db,'users/'+u.uid))}).then(function(){ls('pc-amis-att',null);ls('pc-push-k',null);return X.deleteUser(u).catch(function(e){if(e&&e.code==='auth/requires-recent-login')return reauth(u).then(function(){return X.deleteUser(u)});throw e})})
- }).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null)})}
+ }).then(function(){if(NATIVE&&SL)return SL.logout({provider:'google'}).catch(function(){})}).then(function(){ls(K,null);ls(DER,null)})}
 function oops(e){var c=e&&(e.code||e.message)||'';
  if(/popup-closed|cancelled-popup|canceled|cancelled|USER_CANCELED|annul/i.test(c))return '';
  if(/popup-blocked/.test(c))return 'Ton navigateur a bloqué la fenêtre Google. Autorise-la puis réessaie.';
@@ -169,7 +181,7 @@ function cartes(){var t=ls('pc-cartes');if(!t)return null;var n=0,l=[];COL.lire(
 function profile(){var P=W.PC||{},xp=num(ls('pc-xp'))||0,L=P.lvl?P.lvl(xp):1,run=0,j=null;
  try{run=(P.run?P.run():{}).s||0}catch(e){}try{j=JSON.parse(ls('cadreum-frise-jour')||'null')}catch(e){}
  var o={name:pname(),xp:xp,lvl:L,title:P.title?P.title(L):'',run:run,games:num(ls('pc-games'))||0,t:X.serverTimestamp()};
- if(j&&j.n)o.jour={n:j.n,won:!!j.won,placed:j.placed||0,score:j.score||0};
+ if(j&&j.n)o.jour={n:j.n,won:!!j.won,placed:j.placed||0,score:j.score||0,note:Math.max(0,Math.min(j.placed||0,10-(3-(j.lives||0))))};
  var HI={};try{HI=JSON.parse(ls('pc-hist')||'{}')||{}}catch(e){}var M0=mon(0),M1=mon(7),wx=0,wn=0,px=0;
  for(var k in HI){var h=HI[k]||{};if(k>=M0){wx+=+h.x||0;wn+=+h.n||0}else if(k>=M1)px+=+h.x||0}
  o.wk={d:M0,x:wx,n:wn};o.wp={d:M1,x:px};
@@ -363,7 +375,7 @@ function friends(el){style();style4();if(!d.getElementById('am-css')){var s=d.cr
   h+=invSection(IV)+(EX.length||EA.length?'<div class="amh">Échanges</div>'+EX.map(function(x){return '<div class="dfr"><span><b>'+esc(x.fromName)+'</b> '+(x.cadeau?'t’offre une carte<small>Elle t’attend dans tes cartes</small></span><button type="button" data-x="1">Ouvrir</button></div>':'te propose un échange<small>Une carte contre une des tiennes</small></span><button type="button" data-x="1">Voir</button></div>')}).join('')+EA.map(function(x){return '<div class="dfr"><span>En attente de <b>'+esc(x.toName||'ton ami')+'</b><small>'+(x.cadeau?'Carte offerte, pas encore ouverte':'Échange de cartes proposé')+'</small></span><span class="tg w">…</span></div>'}).join(''):'')+SEC.h;
   var M0=mon(0),M1=mon(7),wkx=function(p){return p.wk&&p.wk.d===M0?(+p.wk.x||0):0},lwx=function(p){return p.wp&&p.wp.d===M1?(+p.wp.x||0):(p.wk&&p.wk.d===M1?(+p.wk.x||0):0)};
   var left=Math.max(1,7-((new Date().getDay()+6)%7));
-  var rowH=function(p,i,val,lab){var j=p.jour,fj=j&&j.n===T?'<span class="fj ok">Frise du jour : '+(j.won?'10/10':(j.placed||0)+'/10')+'</span>':'<span class="fj">Frise du jour : à jouer</span>';
+  var rowH=function(p,i,val,lab){var j=p.jour,fj=j&&j.n===T?'<span class="fj ok">Frise du jour : '+(j.note!=null?j.note+'/10':j.won?'réussie':(j.placed||0)+'/10')+'</span>':'<span class="fj">Frise du jour : à jouer</span>';
    return '<div class="amp'+(p.me?' me':'')+(i<3&&val>0?' top'+(i+1):'')+'" data-u="'+esc(p.uid)+'"><span class="rk">'+(i+1)+'</span>'+(W.PC_AV&&W.PC_AV.has(p.av)?'<i class="pav">'+W.PC_AV.svg(p.av,42)+'</i>':'<i>'+esc((p.name||'?').charAt(0).toUpperCase())+'</i>')+'<div class="ab"><b>'+esc(p.name||'Toi')+'</b><small>Niv. '+(p.lvl||1)+(W.PC&&PC.title?' · '+esc(PC.title(+p.lvl||1)):p.title?' · '+esc(p.title):'')+(!p.me&&tally(U,DF||[],p.uid)?' · Défis '+tally(U,DF||[],p.uid):'')+'</small><small>'+(p.games||0)+' partie'+((p.games||0)>1?'s':'')+(p.run?' · '+p.run+' j d’affilée':'')+'</small>'+(p.cx&&p.cx.n?'<small>'+(+p.cx.n).toLocaleString({en:'en-GB',es:'es-ES'}[W.PC_LANG]||'fr-FR')+(p.cx.n>1?' cartes':' carte')+'</small>':'')+fj+'</div>'
     +'<div class="ax"><b>'+val.toLocaleString({en:'en-GB',es:'es-ES'}[W.PC_LANG]||'fr-FR')+'</b><small>'+lab+'</small></div>'+(p.me?'':'<button type="button" class="x" aria-label="Retirer">×</button>')+'</div>'};
   var wkR=rows.slice().sort(function(a,b){return wkx(b)-wkx(a)||(b.xp||0)-(a.xp||0)}),allR=rows.slice().sort(function(a,b){return (b.xp||0)-(a.xp||0)});
