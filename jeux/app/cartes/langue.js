@@ -33,7 +33,7 @@ var M={
 "tes bobines de la partie comptent double":["your reels from that game count double","las bobinas de esa partida valen el doble"],
 "Atteindre un objectif":["Reach a goal","Lograr un objetivo"],
 "cinquante objectifs à retrouver dans ta vitrine":["fifty goals, all in your showcase","cincuenta objetivos en tu vitrina"],
-"100 à 6 000":["100 to 6,000","de 100 a 6000"],
+"50 à 1 000":["50 to 1,000","de 50 a 1000"],
 "Le podium de la semaine":["The weekly podium","El podio de la semana"],
 "À partir de trois dans le classement de la semaine, le premier gagne un Tapis rouge, le deuxième une Avant-première, le troisième une Séance. Les packs arrivent le lundi.":["With at least three players in the weekly ranking, first place wins a Red Carpet, second a Premiere, third a Matinee. Packs arrive on Monday.","Con al menos tres en la clasificación de la semana, el primero gana una Alfombra roja, el segundo un Preestreno y el tercero una Sesión. Los sobres llegan el lunes."],
 "Voir le classement":["See the ranking","Ver la clasificación"],

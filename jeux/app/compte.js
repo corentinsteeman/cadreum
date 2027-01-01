@@ -52,8 +52,9 @@ function additionne(m,a,b){var moi=ls('pc-dev'),A=carnet(a,moi),B=carnet(b,null)
  m['pc-cpt']=JSON.stringify(T);return m}
 /* ce qui se garde en liste (parrainages, objectifs, défis et semaines gagnés) : on réunit les deux, sans doublon */
 var LISTE=/^pc-(parrain|obj|duo|sem|vit)$/;
+function plat(a){var o={},k;for(k in a)o[k]=a[k];return o}
 function plusGrand(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b)o[k]=Math.max(+o[k]||0,+b[k]||0);return o}
-function merge(a,b){if(!b)return a;
+function merge(a,b){if(!b)return additionne(plat(a),a,{});
  var W1=(num(b['pc-xp'])||0)>(num(a['pc-xp'])||0)?b:a,O=W1===a?b:a,m={},k;
  for(k in O)m[k]=O[k];for(k in W1)m[k]=W1[k];
  for(k in a)if(k in b&&a[k]!==b[k]){
@@ -271,11 +272,16 @@ function semaine(rows,val,ko){var M=mon(7);if(M<SEM0||ko||!W.PC||!PC.semL)return
  feter({k:LOTS[r-1],t:['Premier de la semaine !','Deuxième de la semaine','Troisième de la semaine'][r-1],p:nf(v)+' XP entre amis la semaine dernière. Ton pack t’attend dans tes cartes.'});track('semaine/'+r);return r}
 
 /* ---- les défis entre amis : le gagnant double les bobines de sa partie ----
-   Celui qui relève est payé tout de suite, celui qui a lancé l'est quand il revient. « pc-duo » garde « défi~bobines » (0 : perdu ou nul). */
+   Celui qui relève est payé tout de suite, celui qui a lancé l'est quand il revient. « pc-duo » garde « défi~bobines » (0 : perdu ou nul).
+   La même partie envoyée à plusieurs amis ne double qu'une fois */
+/* une partie parfaite en Cinéphile, avec la plus longue série : 78 + 30 % */
+var DUOMAX=101;
 function duoVu(id){return ('.'+(ls('pc-duo')||'')).indexOf('.'+id+'~')>=0}
 function duoPaie(id,g){if(duoVu(id))return false;var l=ls('pc-duo');ls('pc-duo',(l?l+'.':'')+id+'~'+Math.max(0,Math.round(g)||0));return true}
-function duoRegle(u,L){var g=0,N=[],P=[];L.forEach(function(D){if(D.from!==u.uid||!D.s2||D.game==='echange'||!D.s1||D.s1.pts==null||duoVu(D.id))return;var v=verdict(D,u.uid),x=v==='g'?Math.min(500,+D.s1.pts||0):0;duoPaie(D.id,x);if(v==='g'){g+=x;N.push(D)}else P.push([D,v])});
- if(N.length)feter({g:g,t:N.length>1?N.length+' défis gagnés':'Défi gagné',p:(N.length>1?'Tes amis n’ont pas fait mieux que toi.':esc(N[0].toName||'Ton ami')+' n’a pas battu ton score : '+esc(pts(N[0].s1))+' contre '+esc(pts(N[0].s2))+'.')+'<br>Tes bobines comptent double.'});
+function duoDeja(L,D){return L.some(function(E){return E!==D&&E.from===D.from&&E.game===D.game&&E.seed===D.seed&&E.s1&&E.s1.score===D.s1.score&&new RegExp('(^|\\.)'+E.id+'~[1-9]').test(ls('pc-duo')||'')})}
+function duoRegle(u,L){var g=0,N=[],P=[];L.forEach(function(D){if(D.from!==u.uid||!D.s2||D.game==='echange'||!D.s1||D.s1.pts==null||duoVu(D.id))return;var v=verdict(D,u.uid),x=v==='g'&&!duoDeja(L,D)?Math.min(DUOMAX,+D.s1.pts||0):0;duoPaie(D.id,x);if(v==='g'){g+=x;N.push(D)}else P.push([D,v])});
+ if(N.length&&!g){var W0=N[0];feter({b:['Défi gagné',(W0.toName||'Ton ami')+' n’a pas battu ton score : '+pts(W0.s1)+' contre '+pts(W0.s2)+'.']})}
+ else if(N.length)feter({g:g,t:N.length>1?N.length+' défis gagnés':'Défi gagné',p:(N.length>1?'Tes amis n’ont pas fait mieux que toi.':esc(N[0].toName||'Ton ami')+' n’a pas battu ton score : '+esc(pts(N[0].s1))+' contre '+esc(pts(N[0].s2))+'.')+'<br>Tes bobines comptent double.'});
  if(P.length){var D=P[0][0];feter({b:[P[0][1]==='e'?'Égalité avec '+(D.toName||'ton ami'):(D.toName||'Ton ami')+' a gagné ton défi',(GN[D.game]||D.game)+DP+pts(D.s2)+' contre '+pts(D.s1)+' pour toi.']})}
  return N.length+P.length}
 /* fin de partie avec un code en attente : les bobines tombent, ou attendent la connexion */
