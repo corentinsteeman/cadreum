@@ -144,7 +144,7 @@ function tire(k) {
 function mise(k, l, avant) {
   const r = l.slice().sort((x, y) => rang(y) - rang(x) || renom(y) - renom(x)), s = r[0], o = objet(s, 1), d = { cle: 'x', pack: k, fam: FAMILLE[fam(s)], carte: o, double: avant.has(s), graine: 3 + Math.floor(Math.random() * 9e4) * 2, autres: r.slice(1, 5).map((c) => FAMILLE[fam(c)]) };
   d.r = d.fam; d.star = s; d.pays = o.pays;
-  if (s < nF) { const ds = F[s][3], x = famDe(s); d.mots = [o.c, String(o.y)]; d.titre = o.t; if (x.st) d.studio = { n: x.n, s: String(o.y), e: D.encres(x.fr) }; if (ds.length === 1) { const i = CIN.get(ds[0]), p = i !== undefined && P[i - nF]; if (p) d.signe = [p[2], p[3]].filter(Boolean); else { const m = G[ds[0]].split(' '), z = m.pop(); d.signe = [m.join(' '), z].filter(Boolean); } } else d.signe = noms(ds).slice(0, 3); } else { const p = P[s - nF]; d.mots = [o.c, o.role]; d.lien = objet(p[11].slice().sort((x, y) => F[y][8] - F[x][8])[0]); d.titre = o.p && (o.p + o.n).length < 13 ? o.p + ' ' + o.n : o.n; }
+  if (s < nF) { const ds = F[s][3], x = famDe(s); d.seul = ds.length === 1; d.mots = [o.c, String(o.y)]; d.titre = o.t; if (x.st) d.studio = { n: x.n, s: String(o.y), e: D.encres(x.fr) }; if (ds.length === 1) { const i = CIN.get(ds[0]), p = i !== undefined && P[i - nF]; if (p) d.signe = [p[2], p[3]].filter(Boolean); else { const m = G[ds[0]].split(' '), z = m.pop(); d.signe = [m.join(' '), z].filter(Boolean); } } else d.signe = noms(ds).slice(0, 3); } else { const p = P[s - nF]; d.mots = [o.c, o.role]; d.lien = objet(p[11].slice().sort((x, y) => F[y][8] - F[x][8])[0]); d.titre = o.p && (o.p + o.n).length < 13 ? o.p + ' ' + o.n : o.n; }
   return d;
 }
 
@@ -160,7 +160,7 @@ const SON = (() => {
     tourne: joue(() => souffle(0, .2, .15, 620, 2300, .9)),
     dechire: joue((p) => souffle(0, .1, .26 + p * .3, 1400 + p * 2600, 2600 + p * 3200, 1.2)),
     boum: joue(() => { note(120, 0, .55, .8, 'sine', 36); souffle(0, .5, .5, 4200, 260, .5); [1318, 1760, 2349].forEach((f, i) => note(f, .06 + i * .05, .5, .07, 'sine')); }),
-    info: joue((i) => { souffle(0, .22, .2, 500, 2800); note([392, 494, 587][i], .05, .36, .24); note([784, 988, 1175][i], .07, .32, .07, 'sine'); }),
+    info: joue((i) => { souffle(0, .05, .5, 2600, 900, 1.6); note(190, 0, .09, .4, 'sine', 70); souffle(0, .22, .12, 500, 2400); note([392, 494, 587][i], .05, .36, .24); note([784, 988, 1175][i], .07, .32, .07, 'sine'); }),
     star: joue((f) => { note(98, 0, .7, .7, 'sine', 41); souffle(0, .7, .42, 5200, 380, .5); const n = { film: [523, 659, 784], acteur: [523, 659, 784, 1047], cineaste: [523, 659, 784, 1047, 1319, 1568] }[f]; n.forEach((x, i) => { note(x, .08 + i * .075, .85, .2); note(x * 2, .1 + i * .075, .6, .05, 'sine'); }); if (f === 'cineaste') for (let i = 0; i < 9; i++) note(2093 + Math.random() * 2600, .6 + i * .07, .35, .035, 'sine'); }),
     carte: joue((i) => { souffle(0, .08, .42, 2400, 900, 1.4); note(520 + i * 26, .02, .14, .2); }),
     pose: joue(() => { souffle(0, .07, .5, 700, 180, .8); note(165, 0, .12, .5, 'sine', 72); }),
@@ -204,22 +204,22 @@ function achete(k) {
   if (calme) finOuv();
 }
 const heure = (x) => { O.h = x; O.A.forEach((b) => { b.currentTime = x * 1000; }); };
-const allume = (d) => { const l = $('lueur'); l.style.transition = `opacity ${d}s ease-out`; l.style.opacity = 1; };
+const allume = (d, o) => { const l = $('lueur'); l.style.transition = `opacity ${d}s ease-out`; l.style.opacity = o === undefined ? 1 : o; };
 function part(x) { const o = O; o.etat = 'joue'; $('passer').hidden = false; $('aide').hidden = true; $('doigt')?.remove(); if (x !== undefined) heure(x); o.A.forEach((b) => b.play()); requestAnimationFrame(suit); }
 /* suit l'heure de l'animation : sons, vibrations, fin */
 function suit() {
   const o = O; if (!o || o.etat !== 'joue') return; const x = (o.A[0].currentTime || 0) / 1000, t = o.t; o.h = x;
   const e = (k, q, f) => { if (x >= q && !o.fait.has(k)) { o.fait.add(k); if (x < q + .5) f(); } };
   if (x < t.bou && x - o.der > .07) { o.der = x; SON.dechire(Math.max(0, (x - t.sec) / (t.bou - t.sec))); }
-  e('bou', t.bou, () => { allume(.35); SON.boum(); vibre(40); if (vite()) heure(t.re); });
+  e('bou', t.bou, () => { allume(.35, vite() ? 1 : .3); SON.boum(); vibre(40); if (vite()) heure(t.st - .02); });
   if (!vite()) t.i.forEach((q, i) => e('i' + i, q, () => { SON.info(i); vibre(12); }));
-  e('st', t.st, () => { SON.star(o.d.r); vibre(o.d.r === 'cineaste' ? [60, 40, 120] : 60); });
+  e('st', t.st, () => { allume(.25); SON.star(o.d.r); vibre(o.d.r === 'cineaste' ? [60, 40, 120] : 60); });
   if (x >= t.fin + .3) return finOuv();
   requestAnimationFrame(suit);
 }
 function finOuv() { const o = O; if (!o || o.etat === 'fini') return; if (!o.fait.has('st')) SON.star(o.d.r); o.etat = 'fini'; $('doigt')?.remove(); $('aide').hidden = true; $('passer').hidden = true; allume(0); heure(o.t.T); $('suite').hidden = false; }
 /* toucher l'écran avance d'une étape */
-function etape() { const o = O, t = o.t, l = (vite() ? [t.bou, t.re, t.st] : [t.bou, ...t.i, t.re, t.fin]).filter((q) => q > o.h + .06); heure(l.length ? l[0] : t.fin + .3); }
+function etape() { const o = O, t = o.t, l = (vite() ? [t.bou, t.st] : [t.bou, ...t.i, t.re, t.fin]).filter((q) => q > o.h + .06); heure(l.length ? l[0] : t.fin + .3); }
 const zone = $('ouv');
 zone.addEventListener('pointerdown', (e) => { if (!O || e.target.closest('button')) return; O.x = e.clientX; O.x0 = e.clientX; O.t0 = performance.now(); if (O.etat === 'attente') { SON.reveil(); try { zone.setPointerCapture(e.pointerId); } catch { /* sans capture */ } } });
 zone.addEventListener('pointermove', (e) => { const o = O; if (!o || o.etat !== 'attente' || o.x === null) return; const p = Math.min(1, Math.abs(e.clientX - o.x0) / (215 * o.ech)); if (Math.abs(p - o.p) < .004) return; if (p > .06) $('doigt')?.remove(); if (Math.abs(p - o.p) > .035 || p - o.der > .035) SON.dechire(p); o.p = p; heure(o.t.sec + (o.t.bou - o.t.sec) * p); if (p >= 1) { vibre(20); o.der = 99; part(o.t.bou - .01); } });
