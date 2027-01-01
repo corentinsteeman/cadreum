@@ -37,7 +37,7 @@ ${PQ.map((q, i) => `<button type="button" class="pq" data-pq="${i}" aria-label="
     if (moyen === 'jour') return balise('vert', T('Ouvrir, c’est offert'));
     if (moyen === 'cadeau') return balise('vert', T('Ouvrir le pack gagné') + (cadeaux > 1 ? `<span class="px">×${cadeaux}</span>` : ''));
     if (moyen) return balise('vert', `${T('Acheter')} ${nf(p)} ${piece(21)}`);
-    return balise('loin', `<span>${T('Encore {0}', nf(p - pts))} ${piece(18)}</span>`, ` style="--p:${(pts / p * 100).toFixed(1)}%"`);
+    return balise('loin', `<span>${T('Encore {0}', nf(p - pts))} ${piece(18)}</span>`, ` style="--p:${(Math.max(0, pts) / p * 100).toFixed(1)}%"`);
   };
   /* entree : « tour » (les paquets arrivent en tournant, la première fois), « plie » (celui de devant est seul, les autres sortent de derrière lui à l'appel de deplie), ou rien */
   m.monte = (entree) => {

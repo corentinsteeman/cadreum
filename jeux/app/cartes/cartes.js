@@ -112,7 +112,10 @@ function ecrit() {
 }
 /* les cinéastes les plus connus qu'il possède : écrits au dos de la carte de membre, dans les stats */
 function stars() { ls('cartes-stars', [...Q.keys()].filter((c) => c >= nF && !P[c - nF][0]).sort((x, y) => renom(y) - renom(x)).slice(0, 3).map((c) => P[c - nF][3]).join('|')); }
-function synchro() { PCAcct.sync().then(() => { if ((ls('pc-cartes') || '') !== brut) { lit(); if (libre()) montre(); } bourse(); }, () => {}); }
+function synchro() { const s0 = PC.pts(); PCAcct.sync().then(() => { if (s0 >= 0 && PC.pts() < 0) avis(T('Ces bobines étaient déjà dépensées sur un autre appareil. Ton solde remonte à chaque partie.')); if ((ls('pc-cartes') || '') !== brut) { lit(); if (libre()) montre(); } else if (PC.pts() !== s0 && vue[0] === 'packs' && libre() && $('achats')) $('achats').innerHTML = rayons(); bourse(); }, () => { tFrais = 0; }); }
+/* en arrivant et en revenant sur la page : ce qui a été dépensé sur un autre appareil est su avant d'acheter ici */
+let tFrais = 0; const frais = () => { if (pret && self.PCAcct && PCAcct.me() && Date.now() - tFrais > 15000) { tFrais = Date.now(); synchro(); } };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && libre()) frais(); }); addEventListener('online', () => { if (libre()) frais(); });
 /* les cartes jamais touchées brillent, celles qui n'ont pas encore rejoint leur page attendent qu'on l'ouvre pour se poser dans leur case. Gardé sur l'appareil, sans passer par le compte */
 let NEUF = new Set(), POSE = new Set(), arrivees = num('cartes-nb');
 const neufLit = () => { [NEUF, POSE] = ['cartes-neuf', 'cartes-pose'].map((k) => new Set((ls(k) || '').split('.').filter(Boolean).map(deCle).filter((c) => c >= 0 && a(c)))); };
@@ -121,7 +124,7 @@ const pastille = (n) => { arrivees = n; ls('cartes-nb', String(n)); const b = $(
 const prend = (c) => { if (!a(c)) { NEUF.add(c); POSE.add(c); arrivees++; } const k = cle(c), v = R.get(k) || [0, 0]; R.delete(k); R.set(k, [v[0] + 1, v[1]]); const n = qte(c) + 1; Q.delete(c); Q.set(c, n); };
 const rend = (c, n) => { const k = cle(c), v = R.get(k); if (!v) return; v[1] += n || 1; const q = v[0] - v[1]; if (q > 0) Q.set(c, q); else { Q.delete(c); NEUF.delete(c); POSE.delete(c); } };
 const doubles = () => [...Q].filter(([, n]) => n > 1).map(([c]) => c), prixDoubles = (l) => l.reduce((s, c) => s + (qte(c) - 1) * REV[fam(c)], 0);
-function revend(l) { const g = prixDoubles(l); if (!g) return 0; l.forEach((c) => rend(c, qte(c) - 1)); plus('pc-rev', g); ecrit(); bourse(true); SON.rare(2); return g; }
+function revend(l) { const g = prixDoubles(l); if (!g) return 0; let nv = 0; l.forEach((c) => { nv += qte(c) - 1; rend(c, qte(c) - 1); }); plus('pc-rev', g); plus('pc-nb-vendu', nv); ecrit(); bourse(true); SON.rare(2); return g; }
 /* les packs gratuits : la Séance du jour, ceux des collections finies et ceux du podium de la semaine */
 const jourLibre = () => (ls('pc-cartes-jour') || '') < PC.day(), cadeaux = (k) => PC.cadeaux(k);
 const moyen = (k) => k === 'seance' && jourLibre() ? 'jour' : cadeaux(k) ? 'cadeau' : PC.pts() >= PACKS.PK[k].prix ? 'points' : '';
@@ -362,7 +365,7 @@ let vue = ['packs'], onglet = 'f', lot = null;
 const MAT = { cineaste: { nom: T('Cinéaste'), f: 'linear-gradient(100deg,#b87a14 0%,#ffe58c 20%,#d6951a 40%,#fff6cf 58%,#dba636 78%,#ffdf73 100%)', c: '#ffd95e' }, acteur: { nom: T('Acteur'), f: 'linear-gradient(100deg,#b9b4d8 0%,#ffffff 24%,#a9bfe8 48%,#f6d3ea 72%,#c9c4ea 100%)', c: '#e3e0f6' }, film: { nom: T('Film'), f: '#ffd60a', c: '#ffd60a' } };
 const piece = (s) => PC.piece(s);
 let affiche = 0;
-function bourse(anime) { const n = PC.pts(), b = $('sous'); if (!b) return; if (!anime || calme || n === affiche) { affiche = n; b.textContent = nf(n); return; } const d = affiche, t0 = performance.now(); affiche = n; const pas = (t) => { const x = Math.min(1, (t - t0) / 600); b.textContent = nf(Math.round(d + (n - d) * x)); if (x < 1 && affiche === n) requestAnimationFrame(pas); }; requestAnimationFrame(pas); }
+function bourse(anime) { const n = PC.pts(), b = $('sous'); if (!b) return; if (!anime || calme || n === affiche) { affiche = n; b.textContent = PC.nf(n); return; } const d = affiche, t0 = performance.now(); affiche = n; const pas = (t) => { const x = Math.min(1, (t - t0) / 600); b.textContent = PC.nf(Math.round(d + (n - d) * x)); if (x < 1 && affiche === n) requestAnimationFrame(pas); }; requestAnimationFrame(pas); }
 const HAUT = new Map();                                                                // où l'on était dans chaque écran
 function va(...v) { if (pret) HAUT.set(JSON.stringify(vue), scrollY); vue = v; try { sessionStorage.setItem('pc-cartes-vue', JSON.stringify(v)); } catch { /* rien */ } montre(); if ($('ici')) $('ici').scrollIntoView(); else scrollTo(0, 0); veille(); if (vue[0] === 'collection') setTimeout(vers1, 260, $('vue').firstElementChild); }
 /* une carte attend plus bas qu'on la pose : la page y descend */
@@ -521,7 +524,7 @@ function ouvre(c, de) {
   const lache = (q) => { const d = e.doigt; e.doigt = null; if (q.pointerType !== 'mouse' || q.type !== 'pointerup') fcPose(.5, .5); if (q.type === 'pointerup' && d && !d.b && performance.now() - d.t < 500) fcTourne(); };
   t.onpointerup = t.onpointercancel = t.onpointerleave = (q) => { if (q.type !== 'pointerleave' || !e.doigt) lache(q); };
   t.onkeydown = (q) => { if (q.key === 'Enter' || q.key === ' ') { q.preventDefault(); fcTourne(); } };
-  if (double) { $('offrir').onclick = () => offre(c); $('troc').onclick = () => echange(c); $('vend').onclick = () => { if (qte(c) < 2) return; fcSort(c); rend(c, 1); fcPile(); plus('pc-rev', REV[fam(c)]); ecrit(); bourse(true); SON.rare(2); avis(T('+{0} bobines', REV[fam(c)])); if (qte(c) < 2) setTimeout(() => { if (FC === e) fcRentre(); }, calme ? 0 : 420); }; fcPile(); }
+  if (double) { $('offrir').onclick = () => offre(c); $('troc').onclick = () => echange(c); $('vend').onclick = () => { if (qte(c) < 2) return; fcSort(c); rend(c, 1); fcPile(); plus('pc-rev', REV[fam(c)]); plus('pc-nb-vendu', 1); ecrit(); bourse(true); SON.rare(2); avis(T('+{0} bobines', REV[fam(c)])); if (qte(c) < 2) setTimeout(() => { if (FC === e) fcRentre(); }, calme ? 0 : 420); }; fcPile(); }
   if (!$('ouv').hidden) setTimeout(() => { if (FC === e && !e.fin) $('ouv').classList.add('dort'); }, calme ? 0 : 300);                                    // sous la carte ouverte, le décor presque noir s'endort
   incline(true); const p = fcPlace(); if (de) de.style.visibility = 'hidden'; SON.carte(3); vibre(10);
   if (calme) { e.ang = 180; fcPeint(); return; }
@@ -633,7 +636,7 @@ function recu(e) {
   if ($('oui')) $('oui').onclick = () => rep(true); $('non').onclick = () => rep(false);
 }
 
-let tAvis; function avis(t) { const z = document.querySelector('dialog[open]'); (z || document.body).append($('avis')); $('avis').textContent = t; $('avis').hidden = false; clearTimeout(tAvis); tAvis = setTimeout(() => { $('avis').hidden = true; }, 3200); }
+let tAvis; function avis(t) { const z = document.querySelector('dialog[open]'); (z || document.body).append($('avis')); $('avis').textContent = t; $('avis').hidden = false; clearTimeout(tAvis); tAvis = setTimeout(() => { $('avis').hidden = true; }, Math.max(3200, t.length * 60)); }
 document.addEventListener('click', (e) => {
   const q = (s) => e.target.closest(s); let b;
   if (b = q('[data-ferme]')) return b.closest('#fiche') ? fcRentre() : b.closest('dialog').close();
@@ -689,7 +692,7 @@ function charge() {
     document.documentElement.style.setProperty('--m', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440' preserveAspectRatio='none'><path d='${D.ticket(0, 16, 11, 336)}'/></svg>`)}")`);
     if (vue[0] === 'packs') await FACES;
     pret = true; if (vue[0] === 'packs' && $('manege')) { $('achats').innerHTML = rayons(); bourse(); } else montre();
-    echanges(); const k = voulu; voulu = null; if (k && vue[0] === 'packs' && PQ[MAN.devant] === k && moyen(k)) MAN.endroit(() => achete(k));
+    echanges(); const k = voulu; voulu = null; if (k && vue[0] === 'packs' && PQ[MAN.devant] === k && moyen(k)) MAN.endroit(() => achete(k)); else frais();
     /* les lettrages arrivent d'avance, pour que les cartes ne clignotent pas */
     if (!PC.native && navigator.connection && navigator.connection.saveData) return;
     const po = [...new Set(Object.values(C.P).map((x) => (x[2] ? 'italic ' : '') + x[1] + " 20px '" + x[0] + "'"))]; const tour = () => { const n = po.splice(0, 5); if (n.length) Promise.all(n.map((x) => document.fonts.load(x).catch(() => {}))).then(() => setTimeout(tour, 60)); }; setTimeout(tour, 400);
@@ -699,5 +702,5 @@ function charge() {
   });
 }
 charge();
-self.PCCartes = { get pret() { return pret; }, get Q() { return Q; }, get O() { return O; }, get cols() { return COLS; }, get n() { return [nF, nC]; }, achete, mise, tire, objet, recto, verso, collection, colsDe, get fa() { return FA; }, get gens() { return GENS; }, a, get noms() { return NOMS; }, trouves, cle, deCle, prend, ecrit, lit, montre, va, SON, recu, impose: (l) => { force = l; }, ouverture: (d) => OUV.ouverture(d) };
+self.PCCartes = { get pret() { return pret; }, get Q() { return Q; }, get O() { return O; }, get cols() { return COLS; }, get n() { return [nF, nC]; }, achete, mise, tire, objet, recto, verso, collection, colsDe, get fa() { return FA; }, get gens() { return GENS; }, a, get noms() { return NOMS; }, trouves, cle, deCle, prend, ecrit, lit, montre, va, SON, recu, revend: () => revend(doubles()), impose: (l) => { force = l; }, ouverture: (d) => OUV.ouverture(d) };
 }

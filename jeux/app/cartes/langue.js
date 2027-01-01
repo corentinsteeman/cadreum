@@ -28,6 +28,7 @@ var M={
 "Derniers acteurs reçus":["Latest actors","Últimos actores"],
 "Dans chaque pays, les cartes vont de la génération la plus ancienne à la plus jeune.":["Within each country, cards run from the oldest generation to the youngest.","En cada país, las cartas van de la generación más antigua a la más joven."],
 "Acteurs et actrices":["Actors","Actores y actrices"],
+"Ces bobines étaient déjà dépensées sur un autre appareil. Ton solde remonte à chaque partie.":["Those reels were already spent on another device. Your balance goes up with every game.","Esas bobinas ya se habían gastado en otro dispositivo. Tu saldo sube con cada partida."],
 "Objectif atteint":["Goal reached","Objetivo logrado"],
 "Gagner un défi contre un ami":["Win a challenge against a friend","Ganar un reto contra un amigo"],
 "tes bobines de la partie comptent double":["your reels from that game count double","las bobinas de esa partida valen el doble"],

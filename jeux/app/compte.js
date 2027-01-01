@@ -27,6 +27,8 @@ var COL={
   String(o.c||'').split('.').forEach(function(x){if((m=/^(_?[0-9a-z]{1,4})(?:\*(\d{1,5}))?(?:-(\d{1,5}))?$/.exec(x)))c.set(m[1],[m[2]?+m[2]:1,m[3]?+m[3]:0])});
   return{c:c,k:new Set(String(o.k||'').split('.').filter(function(x){return/^[0-9a-z]{1,8}$/.test(x)}))}},
  texte:function(c,k){var l=[],f=[];c.forEach(function(v,i){l.push(i+(v[0]>1?'*'+v[0]:'')+(v[1]?'-'+v[1]:''))});k.forEach(function(x){f.push(x)});return JSON.stringify({v:1,c:l.join('.'),k:f.join('.')})},
+ /* combien de cartes sont parties dans « a » sans l'être encore dans « b » */
+ parties:function(a,b){var A=COL.lire(a),B=COL.lire(b),n=0;A.c.forEach(function(v,i){var w=B.c.get(i);n+=Math.max(0,v[1]-(w?w[1]:0))});return n},
  merge:function(a,b){if(a===b)return a;var A=COL.lire(a),B=COL.lire(b);if(!B.c.size&&!B.k.size)return a;if(!A.c.size&&!A.k.size)return b;
   /* l'ordre d'arrivée de la collection la plus fournie d'abord, puis les cartes de l'autre */
   var g=A.c.size>=B.c.size?A:B,p=g===A?B:A;p.c.forEach(function(v,i){var w=g.c.get(i);if(w){w[0]=Math.max(w[0],v[0]);w[1]=Math.max(w[1],v[1])}else g.c.set(i,v)});p.k.forEach(function(x){g.k.add(x)});return COL.texte(g.c,g.k)}};
@@ -42,12 +44,18 @@ function obj(v){try{var o=JSON.parse(v);return o&&typeof o==='object'&&!Array.is
 var CPT=/^pc-(xp|rev|dep|games|allq|cadu?-\w+|packs-\w+|tir-\w+|nb-\w+)$/;
 function somme(L,k){var s=0,q;for(q in L)s+=+L[q][k]||0;return s}
 function carnet(o,moi){var L=obj(o['pc-cpt']),q=L&&moi||'0',k,x;L=L||{};for(k in o)if(CPT.test(k)&&(x=(num(o[k])||0)-somme(L,k))>0){L[q]=L[q]||{};L[q][k]=(+L[q][k]||0)+x}return L}
+/* ce que le compte doit : positif si plus de bobines ont été dépensées que gagnées */
+function dette(L,o){return somme(L,'pc-dep')-somme(L,'pc-xp')-somme(L,'pc-rev')-(W.PC&&PC.PAR||1000)*(o['pc-parrain']?o['pc-parrain'].split('.').length:0)-(W.PC&&PC.objN?PC.objN(o['pc-obj']||'')+PC.duoN(o['pc-duo']||''):0)}
 function additionne(m,a,b){var moi=ls('pc-dev'),A=carnet(a,moi),B=carnet(b,null),T={},q,k,x;
  [A,B].forEach(function(L){for(q in L){T[q]=T[q]||{};for(k in L[q])T[q][k]=Math.max(+T[q][k]||0,+L[q][k]||0)}});
  if(!moi)ls('pc-dev',moi=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3));
- /* les deux ont dépensé les mêmes bobines : on efface la dette, sinon les prochaines parties ne rapporteraient rien */
- x=somme(T,'pc-dep')-somme(T,'pc-xp')-somme(T,'pc-rev')-(W.PC&&PC.PAR||1000)*(m['pc-parrain']?m['pc-parrain'].split('.').length:0)-(W.PC&&PC.objN?PC.objN(m['pc-obj']||'')+PC.duoN(m['pc-duo']||''):0);
- if(x>0){T[moi]=T[moi]||{};T[moi]['pc-rev']=(+T[moi]['pc-rev']||0)+x}
+ T[moi]=T[moi]||{};var Lb=obj(b['pc-cpt']);
+ /* les mêmes bobines dépensées sans réseau sur deux appareils du compte restent dues : le solde passe sous zéro, et remonte en jouant.
+    Seul un appareil qui rejoint le compte est tenu quitte de ce que la réunion lui a fait perdre : il avait bien gagné ce qu'il a dépensé */
+ if(!(Lb&&Lb[moi])){x=dette(T,m)-Math.max(0,dette(A,a))-Math.max(0,dette(B,b));if(x>0)T[moi]['pc-rev']=(+T[moi]['pc-rev']||0)+x}
+ /* la même carte revendue sans réseau sur deux appareils n'est partie qu'une fois : elle ne se paie qu'une fois */
+ else{var nv=(+T[moi]['pc-nb-vendu']||0)-(+Lb[moi]['pc-nb-vendu']||0),sv=(+T[moi]['pc-rev']||0)-(+Lb[moi]['pc-rev']||0),pv;
+  if(nv>0&&sv>0&&(pv=COL.parties(a['pc-cartes'],b['pc-cartes']))<nv){T[moi]['pc-rev']-=Math.round(sv*(1-pv/nv));T[moi]['pc-nb-vendu']-=nv-pv}}
  for(q in T)for(k in T[q])m[k]=String(somme(T,k));
  m['pc-cpt']=JSON.stringify(T);return m}
 /* ce qui se garde en liste (parrainages, objectifs, défis et semaines gagnés) : on réunit les deux, sans doublon */
@@ -70,7 +78,8 @@ function sync(){if(busy)return busy;
  busy=user().then(function(u){if(!u){if(me())ls(K,null);return false}
   var r=X.ref(db,'users/'+u.uid);
   return X.get(r).then(function(s){var v=s.val(),rem=null;try{rem=v&&v.save?JSON.parse(v.save):null}catch(e){}
-   var loc=mine(),m=merge(loc,rem),ch=apply(m,loc);
+   var loc=mine(),avant=W.PC&&PC.pts?PC.pts():0,m=merge(loc,rem),ch=apply(m,loc);
+   if(avant>=0&&W.PC&&PC.pts&&PC.pts()<0&&page()!=='cartes')feter({b:['Bobines déjà dépensées','Tu les avais aussi utilisées sur un autre appareil. Ton solde remonte à chaque partie.']});
    return X.set(r,{save:JSON.stringify(m),t:X.serverTimestamp(),v:1}).then(function(){return pushProfile(u).catch(function(){})}).then(function(){var a=me()||{};a.sync=Date.now();ls(K,JSON.stringify(a));return ch})})
  }).then(function(ch){busy=null;return ch},function(e){busy=null;throw e});
  return busy}

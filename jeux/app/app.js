@@ -230,7 +230,7 @@ PC.trophee=function(r){var lvl=r>=1?0:r>=.8?1:r>=.6?2:3,col=['#ffd23f','#c8ff2e'
  +'<g fill="'+col+'"><path d="M48 24h54v20c0 18-12 30-27 30S48 62 48 44z"/><path d="M48 30H34c0 16 8 24 18 24M102 30h14c0 16-8 24-18 24" fill="none" stroke="'+col+'" stroke-width="6"/><rect x="69" y="72" width="12" height="18"/><rect x="54" y="90" width="42" height="10" rx="3"/><rect x="48" y="102" width="54" height="12" rx="3"/></g><text x="75" y="56" text-anchor="middle" font-family="Anton,sans-serif" font-size="26" fill="#0a0a0a">'+(lvl+1)+'</text>'
  +'<g fill="#fff"><path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M124 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>'};
 /* fin de partie : les bobines gagnées, d'où elles viennent, et la piste des packs, dans l'écran de fin lui-même */
-function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),o=PC.packs(),n=o.n,n0=Math.max(0,n-tot),calme=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function show(tot,lines,xp0,xp,done){var L0=lvl(xp0),L=lvl(xp),o=PC.packs(),n=o.n,n0=n-tot,calme=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
  var k=o.jour?'seance':o.cad||o.max,go=k?(o.jour?'Ouvrir ma Séance offerte':({seance:'Ouvrir une Séance',avant:'Ouvrir une Avant-première',tapis:'Ouvrir un Tapis rouge'})[k]):'';
  [].forEach.call(d.querySelectorAll('.pc-pts'),function(x){x.remove()});
  var t=d.createElement('section');t.className='pc-pts';
@@ -262,9 +262,10 @@ function vis(id){var e=$(id);return !!(e&&!e.hidden&&getComputedStyle(e).display
 PC.PAR=1000;PC.parN=function(){var s=ls('pc-parrain');return s?s.split('.').length:0};
 /* « pc-duo » : les défis entre amis déjà réglés, « id~bobines » séparés par des points (0 si perdu). Comme les objectifs, une liste : la réunir entre deux appareils ne compte rien deux fois */
 PC.duoN=function(s){var n=0;String(s==null?ls('pc-duo')||'':s).split('.').forEach(function(x){n+=+(x.split('~')[1]||0)||0});return n};
-PC.pts=function(){return Math.max(0,(+ls('pc-xp')||0)+(+ls('pc-rev')||0)+PC.PAR*PC.parN()+PC.objN()+PC.duoN()-(+ls('pc-dep')||0))};
+/* il peut passer sous zéro : les mêmes bobines dépensées sans réseau sur deux appareils sont dues deux fois, et les parties suivantes les remboursent */
+PC.pts=function(){return (+ls('pc-xp')||0)+(+ls('pc-rev')||0)+PC.PAR*PC.parN()+PC.objN()+PC.duoN()-(+ls('pc-dep')||0)};
 /* un nombre écrit comme dans la langue du joueur */
-PC.nf=function(n){var L=window.PC_LANG||'fr';n=String(Math.round(n));return n.length<5&&L==='es'?n:n.replace(/\B(?=(\d{3})+(?!\d))/g,L==='en'?',':L==='es'?'.':'\u202f')};
+PC.nf=function(n){if(Math.round(n)<0)return '\u2212'+PC.nf(-n);var L=window.PC_LANG||'fr';n=String(Math.round(n));return n.length<5&&L==='es'?n:n.replace(/\B(?=(\d{3})+(?!\d))/g,L==='en'?',':L==='es'?'.':'\u202f')};
 /* un code de parrainage reçu : il ne sert qu'à un nouveau joueur, une seule fois, et attend sa première partie et sa connexion */
 PC.parNeuf=function(){return (+ls('pc-xp')||0)<1000&&('.'+(ls('pc-parrain')||'')+'.').indexOf('.m.')<0};
 PC.parCode=function(c,n){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6||!PC.parNeuf())return null;ls('pc-par-code',c);ls('pc-par-de',String(n||'').replace(/[<>&"]/g,'').trim().slice(0,16)||null);return c};
@@ -386,7 +387,7 @@ PC.phrase=function(o){var m=o.suiv&&PK[o.suiv].prix-o.n;
   :o.suiv?'Encore '+m+(m>1?' bobines pour ':' bobine pour ')+PK[o.suiv].un:o.n>=600?'De quoi ouvrir '+Math.floor(o.n/300)+' Tapis rouges':'De quoi ouvrir un Tapis rouge'};
 /* la piste : la cagnotte avance vers les trois packs */
 var RP=[[0,0],[100,15],[175,50],[300,85],[450,100]];
-function part(n){for(var i=1;i<RP.length;i++)if(n<=RP[i][0]){var a=RP[i-1],b=RP[i];return a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0])}return 100}
+function part(n){n=Math.max(0,n);for(var i=1;i<RP.length;i++)if(n<=RP[i][0]){var a=RP[i-1],b=RP[i];return a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0])}return 100}
 PC.piste=function(n0,n,o){var G=window.PC_LANG||'fr';o=o||{};
  return '<span class="pc-piste" aria-hidden="true">'+PKS.map(function(k){var q=PK[k],don=k==='seance'&&o.jour||k===o.cad,ok=don||n>=q.prix;
   return '<img class="'+(ok?'ok':'')+(ok&&!don&&n0<q.prix?' neuf':'')+'" src="cartes/mini-'+k+'-'+G+'.webp" alt="" width="'+q.l+'" height="'+Math.round(q.l*1.6)+'" style="left:'+q.x+'%;margin-left:-'+q.l/2+'px">'}).join('')
