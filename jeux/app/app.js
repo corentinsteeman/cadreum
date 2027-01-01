@@ -308,7 +308,7 @@ var OBJ=[
   ['role','Premier rôle','Atteins le niveau 10',300,'10',function(s){return s.lv},10],
   ['haut','Haut de l’affiche','Atteins le niveau 25',1200,'25',function(s){return s.lv},25],
   ['legende','Étoile sur le trottoir','Atteins le niveau 50',5000,'50',function(s){return s.lv},50]]]];
-var OBP={},OBN=0;OBJ.forEach(function(g){g[2].forEach(function(o){OBP[o[0]]=o[3];OBN+=o[3]})});PC.objMax=OBN;
+var OBP={};OBJ.forEach(function(g){g[2].forEach(function(o){OBP[o[0]]=o[3]})});
 function objEtat(){var GP=J('pc-gpl')||{},HI=J('pc-hist')||{},HF=J('cadreum-frise-hist')||{},jo=J('cadreum-frise-jour'),s={n:+ls('pc-games')||0,ex:J('pc-ex')||{},run:(J('pc-run')||{}).best||0,suite:PC.run().s,all:+ls('pc-allq')||0,lv:lvl(+ls('pc-xp')||0),jour:0,fr:0,parf:0,ami:+ls('pc-amis-n')||0,def:0};
  if(jo&&jo.n&&!HF[jo.n])HF[jo.n]=jo;
  s.jeux=Object.keys(GAMES).filter(function(g){return GP[g]>0||(J('pc-xpg')||{})[g]>0}).length;s.dix=Object.keys(GAMES).filter(function(g){return GP[g]>=10}).length;
