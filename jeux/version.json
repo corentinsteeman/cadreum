@@ -1,8 +1,8 @@
 {
-  "code": 58,
-  "version": "1.57",
+  "code": 59,
+  "version": "1.58",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "18,5 Mo",
   "play": { "code": 56, "version": "1.55" },
-  "notes": "La grande carte s'affiche de nouveau à la fin de l'ouverture d'un pack, et la lumière des cartes ne saute plus quand tu tiens ton téléphone bien droit."
+  "notes": "La grande carte s'affiche de nouveau à la fin de l'ouverture d'un pack. Les cinquante défis de la vitrine sont bien plus durs et rapportent davantage : tes bobines déjà gagnées restent."
 }

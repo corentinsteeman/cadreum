@@ -277,82 +277,87 @@ PC.piece=function(s){var t='';for(var i=0;i<5;i++){var a=(-90+72*i)*Math.PI/180;
  return '<svg class="pc-pi" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.4" fill="#7a4b00"/><circle cx="12" cy="12" r="10.1" fill="#dd9a10"/><circle cx="12" cy="11.4" r="9.4" fill="#ffd247"/><g fill="#7a4b00">'+t+'<circle cx="12" cy="12" r="1.6"/></g></svg>'};
 /* ---------- les objectifs de la vitrine ---------- */
 /* cinquante objectifs, rangés sur dix-huit objets qui s'allument. [clé, nom, ce qu'il faut faire, bobines gagnées, sur le jeton, où on en est, combien il en faut].
-   Plus c'est dur, plus ça rapporte. « pc-obj » garde la liste de ceux déjà payés : la réunir entre deux appareils ne paie rien deux fois */
+   Ils demandent des semaines ou des mois : le premier de chaque objet n'est jamais donné. « pc-obj » garde la liste de ceux déjà payés : la réunir entre deux appareils ne paie rien deux fois.
+   Un objectif dont on change le seuil change aussi de clé ; l'ancienne passe dans OBA */
 var OBJ=[
  ['ticket','Séances',[
-  ['seance','Première séance','Termine ta première partie',50,'1',function(s){return s.n},1],
-  ['abonne','Abonné','Termine 25 parties',100,'25',function(s){return s.n},25],
-  ['pilier','Pilier de la salle','Termine 100 parties',250,'100',function(s){return s.n},100],
-  ['illimite','Carte illimitée','Termine 250 parties',500,'250',function(s){return s.n},250],
-  ['rang','Premier rang','Termine 500 parties',1000,'500',function(s){return s.n},500],
-  ['mille','Mille et une séances','Termine 1 001 parties',2500,'1001',function(s){return s.n},1001]]],
+  ['n25','Abonné','Termine 25 parties',100,'25',function(s){return s.n},25],
+  ['n150','Pilier de la salle','Termine 150 parties',300,'150',function(s){return s.n},150],
+  ['n500','Carte illimitée','Termine 500 parties',800,'500',function(s){return s.n},500],
+  ['n1001','Mille et une séances','Termine 1 001 parties',1500,'1001',function(s){return s.n},1001],
+  ['n2000','Premier rang','Termine 2 000 parties',2500,'2000',function(s){return s.n},2000],
+  ['n3500','Fauteuil à ton nom','Termine 3 500 parties',4000,'3500',function(s){return s.n},3500]]],
  ['clap','Tous les jeux',[
-  ['ecart','Grand écart','Joue à 8 jeux différents',100,'8',function(s){return s.jeux},8],
-  ['marathon','Marathon','Termine 10 parties le même jour',200,'#eclair',function(s){return s.jour},10],
-  ['festival','Festivalier','Termine 10 parties à chacun des 9 jeux',600,'9×10',function(s){return s.dix},9]]],
+  ['j9','Grand écart','Joue aux 9 jeux le même jour',150,'9',function(s){return s.jj},9],
+  ['j30','Marathon','Termine 30 parties le même jour',400,'#eclair',function(s){return s.jour},30],
+  ['j50','Festivalier','Termine 50 parties à chacun des 9 jeux',1500,'9×50',function(s){return s.cinq},9]]],
  ['flamme','Jours d’affilée',[
-  ['fidele','Fidèle','Joue 3 jours d’affilée',75,'3',function(s,n){return s.run>=n?n:s.suite},3],
-  ['assidu','Assidu','Joue 7 jours d’affilée',200,'7',function(s,n){return s.run>=n?n:s.suite},7],
-  ['mois','Un mois à l’affiche','Joue 30 jours d’affilée',1000,'30',function(s,n){return s.run>=n?n:s.suite},30],
-  ['cent','Cent jours en salle','Joue 100 jours d’affilée',4000,'100',function(s,n){return s.run>=n?n:s.suite},100]]],
+  ['r10','Assidu','Joue 10 jours d’affilée',200,'10',function(s,n){return s.run>=n?n:s.suite},10],
+  ['r30','Un mois à l’affiche','Joue 30 jours d’affilée',800,'30',function(s,n){return s.run>=n?n:s.suite},30],
+  ['r100','Cent jours en salle','Joue 100 jours d’affilée',2500,'100',function(s,n){return s.run>=n?n:s.suite},100],
+  ['r365','Un an en salle','Joue 365 jours d’affilée',6000,'365',function(s,n){return s.run>=n?n:s.suite},365]]],
  ['agenda','Défis du jour',[
-  ['complete','Journée complète','Réussis les 3 défis du jour',75,'1',function(s){return s.all},1],
-  ['quinzaine','La quinzaine','Réussis les 3 défis du jour 15 fois',600,'15',function(s){return s.all},15],
-  ['saison','Toute la saison','Réussis les 3 défis du jour 60 fois',2500,'60',function(s){return s.all},60]]],
+  ['q15','La quinzaine','Réussis les 3 défis du jour 15 fois',500,'15',function(s){return s.all},15],
+  ['q60','Toute la saison','Réussis les 3 défis du jour 60 fois',1500,'60',function(s){return s.all},60],
+  ['q200','Programme complet','Réussis les 3 défis du jour 200 fois',4000,'200',function(s){return s.all},200]]],
  ['bobine','La frise',[
-  ['palme','Palme d’or','Réussis une frise du jour sans faute',150,'#palme',function(s){return s.parf},1],
-  ['friseur','Abonné à la frise','Réussis 10 frises du jour',400,'10',function(s){return s.fr},10],
-  ['historien','Historien du cinéma','Réussis 50 frises du jour',2000,'50',function(s){return s.fr},50]]],
+  ['f30','Abonné à la frise','Réussis 30 frises du jour',600,'30',function(s){return s.fr},30],
+  ['fp15','Palme d’or','Réussis 15 frises du jour sans faute',1000,'#palme',function(s){return s.parf},15],
+  ['f200','Historien du cinéma','Réussis 200 frises du jour',4000,'200',function(s){return s.fr},200]]],
  ['camera','Qui a filmé ça ?',[
-  ['lynx','Œil de lynx','Fais 10/10 à Qui a filmé ça ?',150,'#coche',function(s){return s.ex.quiz||s.g(['qaf3-filmo-1','qaf3-filmo-2','qaf3-filmo-3','qaf3-robot-1','qaf3-robot-2','qaf3-robot-3'],'g')>=10},1],
-  ['auteurs','Regard d’auteur','Fais 10/10 à Qui a filmé ça ?, niveau Cinéphile',600,'#etoile',function(s){return s.ex.quiz3||s.g(['qaf3-filmo-3','qaf3-robot-3'],'g')>=10},1]]],
+  ['qf10','Œil de lynx','Fais 10 fois 10/10 à Qui a filmé ça ?',500,'×10',function(s){return s.sf('quiz',s.g(['qaf3-filmo-1','qaf3-filmo-2','qaf3-filmo-3','qaf3-robot-1','qaf3-robot-2','qaf3-robot-3'],'g')>=10)},10],
+  ['qf5','Regard d’auteur','Fais 5 fois 10/10 à Qui a filmé ça ?, niveau Cinéphile',1000,'#etoile',function(s){return s.sf('quiz3',s.g(['qaf3-filmo-3','qaf3-robot-3'],'g')>=10)},5]]],
  ['loupe','L’intrus',[
-  ['masque','Démasqué','Fais 10/10 à L’intrus',200,'#coche',function(s){return s.ex.intrus||s.g(['pc-intrus-1','pc-intrus-2','pc-intrus-3'],'g')>=10},1],
-  ['limier','Fin limier','Fais 10/10 à L’intrus, niveau Cinéphile',600,'#etoile',function(s){return s.ex.intrus3||s.g(['pc-intrus-3'],'g')>=10},1]]],
+  ['in10','Démasqué','Fais 10 fois 10/10 à L’intrus',500,'×10',function(s){return s.sf('intrus',s.g(['pc-intrus-1','pc-intrus-2','pc-intrus-3'],'g')>=10)},10],
+  ['in5','Fin limier','Fais 5 fois 10/10 à L’intrus, niveau Cinéphile',1000,'#etoile',function(s){return s.sf('intrus3',s.g(['pc-intrus-3'],'g')>=10)},5]]],
  ['boites','La frise d’un auteur',[
-  ['oeuvre','Œuvre complète','Aucune erreur à La frise d’un auteur',250,'#coche',function(s){return s.ex.auteur},1]]],
+  ['au20','Œuvre complète','Termine 20 fois La frise d’un auteur sans erreur',800,'20',function(s){return s.sf('auteur')},20]]],
  ['enseigne','Duel',[
-  ['images','24 images par seconde','24 bonnes réponses dans un Duel',400,'24',function(s){return s.g(['pc-duel-0','pc-duel-1','pc-duel-2','pc-duel-3'],'g')},24]]],
+  ['du30','30 images par seconde','30 bonnes réponses dans un Duel',600,'30',function(s){return s.g(['pc-duel-0','pc-duel-1','pc-duel-2','pc-duel-3'],'g')},30]]],
  ['boussole','Plus ou moins',[
-  ['boussole','Boussole du box-office','Atteins 15 d’affilée à Plus ou moins',200,'15',function(s){return s.pm},15],
-  ['oracle','Oracle du box-office','Atteins 25 d’affilée à Plus ou moins',800,'25',function(s){return s.pm},25]]],
+  ['pm25','Boussole du box-office','Atteins 25 d’affilée à Plus ou moins',600,'25',function(s){return s.pm},25],
+  ['pm50','Oracle du box-office','Atteins 50 d’affilée à Plus ou moins',2500,'50',function(s){return s.pm},50]]],
  ['seau','À ras bord',[
-  ['compte','Le compte est bon','Obtiens 20 étoiles à À ras bord',300,'20',function(s){return s.ab},20],
-  ['goutte','Pas une goutte','Obtiens les 25 étoiles à À ras bord',2000,'25',function(s){return s.ab},25]]],
+  ['ab23','Le compte est bon','Obtiens 23 étoiles à À ras bord',500,'23',function(s){return s.ab},23],
+  ['ab5','Pas une goutte','Obtiens 5 fois les 25 étoiles à À ras bord',3000,'×5',function(s){return s.sf('arasbord',s.ab>=25)},5]]],
  ['metro','Correspondances',[
-  ['relie','Correspondances','Relie un duo au niveau Cinéphile',200,'1',function(s){return s.g(['pc-6d-4'],'sc')},1],
-  ['gare','Chef de gare','Relie 10 duos de suite à Correspondances',800,'10',function(s){return s.g(['pc-6d-2','pc-6d-3','pc-6d-4'],'sc')},10]]],
+  ['m20','Correspondances','Relie 20 duos de suite à Correspondances',800,'20',function(s){return s.g(['pc-6d-2','pc-6d-3','pc-6d-4'],'sc')},20],
+  ['m10','Chef de gare','Relie 10 duos de suite au niveau Cinéphile',1500,'#etoile',function(s){return s.g(['pc-6d-4'],'sc')},10]]],
  ['globe','Passeport',[
-  ['douane','Douanier','Fais 9/10 à Passeport',200,'9',function(s){return s.g(['pc-pp-1','pc-pp-3','pc-pp-5'],'sc')>=9||s.g(['pc-pp-2','pc-pp-4','pc-pp-6'],'sc')>=8000},1],
-  ['monde','Tour du monde','Fais 10/10 à Passeport, niveau Cinéphile',600,'#etoile',function(s){return s.g(['pc-pp-5'],'sc')>=10},1]]],
+  ['pp10','Douanier','Fais 10 fois 10/10 à Passeport',500,'×10',function(s){return s.sf('passeport',s.g(['pc-pp-1','pc-pp-3','pc-pp-5'],'sc')>=10)},10],
+  ['pp5','Tour du monde','Fais 5 fois 10/10 à Passeport, niveau Cinéphile',1000,'#etoile',function(s){return s.sf('passeport3',s.g(['pc-pp-5'],'sc')>=10)},5]]],
  ['cartes','Cartes',[
-  ['pack','Premier pack','Ouvre un pack de cartes',50,'1',function(s){return s.c('n')},1],
-  ['cent2','Collectionneur','Réunis 100 cartes différentes',150,'100',function(s){return s.c('n')},100],
-  ['mille2','Cinémathèque','Réunis 1 000 cartes différentes',1500,'1000',function(s){return s.c('n')},1000],
-  ['patrimoine','Patrimoine mondial','Réunis 5 000 cartes différentes',5000,'5000',function(s){return s.c('n')},5000]]],
+  ['c100','Collectionneur','Réunis 100 cartes différentes',150,'100',function(s){return s.c('n')},100],
+  ['c750','Ciné-club','Réunis 750 cartes différentes',600,'750',function(s){return s.c('n')},750],
+  ['c3000','Cinémathèque','Réunis 3 000 cartes différentes',2000,'3000',function(s){return s.c('n')},3000],
+  ['c10000','Patrimoine mondial','Réunis 10 000 cartes différentes',6000,'10k',function(s){return s.c('n')},10000]]],
  ['album','Collections',[
-  ['col','Collection complète','Termine une collection de cartes',200,'1',function(s){return s.c('f')},1],
-  ['conserve','Conservateur','Termine 10 collections de cartes',1000,'10',function(s){return s.c('f')},10]]],
+  ['k5','Archiviste','Termine 5 collections de cartes',800,'5',function(s){return s.c('f')},5],
+  ['k30','Conservateur','Termine 30 collections de cartes',2500,'30',function(s){return s.c('f')},30]]],
  ['porte','Cinéastes et acteurs',[
-  ['or','Carte en or','Trouve un cinéaste dans un pack',100,'#etoile',function(s){return s.c('c')},1],
-  ['politique','Politique des auteurs','Réunis 50 cinéastes',800,'50',function(s){return s.c('c')},50],
-  ['casting','Directeur de casting','Réunis 100 acteurs et actrices',500,'100',function(s){return s.c('a')},100]]],
+  ['ci25','Carré d’or','Réunis 25 cinéastes',300,'25',function(s){return s.c('c')},25],
+  ['ci200','Politique des auteurs','Réunis 200 cinéastes',1500,'200',function(s){return s.c('c')},200],
+  ['ac500','Directeur de casting','Réunis 500 acteurs et actrices',1500,'500',function(s){return s.c('a')},500]]],
  ['lunettes','Amis',[
-  ['affiche','Double affiche','Ajoute un premier ami',100,'#duo',function(s){return s.ami},1],
-  ['geste','Beau geste','Offre une carte à un ami',100,'#cadeau',function(s){return +ls('pc-nb-don')||0},1],
-  ['face','Face à face','Gagne un défi contre un ami',150,'#coupe',function(s){return s.def},1],
-  ['champion','Champion du quartier','Gagne 10 défis contre tes amis',700,'10',function(s){return s.def},10],
-  ['tete','Tête d’affiche','Termine premier de la semaine entre amis',500,'1er',function(s){return PC.semL().filter(function(r){return r===1}).length},1]]],
+  ['am5','La bande','Ajoute 5 amis',300,'5',function(s){return s.ami},5],
+  ['do10','Beau geste','Offre 10 cartes à tes amis',300,'#cadeau',function(s){return +ls('pc-nb-don')||0},10],
+  ['de10','Face à face','Gagne 10 défis contre tes amis',400,'#coupe',function(s){return s.def},10],
+  ['de50','Champion du quartier','Gagne 50 défis contre tes amis',1500,'50',function(s){return s.def},50],
+  ['se5','Tête d’affiche','Termine 5 fois premier de la semaine entre amis',1500,'1er',function(s){return PC.semL().filter(function(r){return r===1}).length},5]]],
  ['coupe','Carrière',[
-  ['role','Premier rôle','Atteins le niveau 10',300,'10',function(s){return s.lv},10],
-  ['haut','Haut de l’affiche','Atteins le niveau 25',1200,'25',function(s){return s.lv},25],
+  ['lv20','Premier rôle','Atteins le niveau 20',800,'20',function(s){return s.lv},20],
+  ['lv35','Haut de l’affiche','Atteins le niveau 35',2500,'35',function(s){return s.lv},35],
   ['legende','Étoile sur le trottoir','Atteins le niveau 50',5000,'50',function(s){return s.lv},50]]]];
-var OBP={};OBJ.forEach(function(g){g[2].forEach(function(o){OBP[o[0]]=o[3]})});
+/* les objectifs de la 1.56, bien plus faciles : plus rien ne les donne, mais les bobines qu'ils ont rapportées restent dans la cagnotte */
+var OBA={seance:50,abonne:100,pilier:250,illimite:500,rang:1000,mille:2500,ecart:100,marathon:200,festival:600,fidele:75,assidu:200,mois:1000,cent:4000,complete:75,quinzaine:600,saison:2500,palme:150,friseur:400,historien:2000,lynx:150,auteurs:600,masque:200,limier:600,oeuvre:250,images:400,boussole:200,oracle:800,compte:300,goutte:2000,relie:200,gare:800,douane:200,monde:600,pack:50,cent2:150,mille2:1500,patrimoine:5000,col:200,conserve:1000,or:100,politique:800,casting:500,affiche:100,geste:100,face:150,champion:700,tete:500,role:300,haut:1200};
+var OBP={};Object.keys(OBA).forEach(function(k){OBP[k]=OBA[k]});OBJ.forEach(function(g){g[2].forEach(function(o){OBP[o[0]]=o[3]})});
 function objEtat(){var GP=J('pc-gpl')||{},HI=J('pc-hist')||{},HF=J('cadreum-frise-hist')||{},jo=J('cadreum-frise-jour'),s={n:+ls('pc-games')||0,ex:J('pc-ex')||{},run:(J('pc-run')||{}).best||0,suite:PC.run().s,all:+ls('pc-allq')||0,lv:lvl(+ls('pc-xp')||0),jour:0,fr:0,parf:0,ami:+ls('pc-amis-n')||0,def:0};
  if(jo&&jo.n&&!HF[jo.n])HF[jo.n]=jo;
- s.jeux=Object.keys(GAMES).filter(function(g){return GP[g]>0||(J('pc-xpg')||{})[g]>0}).length;s.dix=Object.keys(GAMES).filter(function(g){return GP[g]>=10}).length;
- Object.keys(HI).forEach(function(k){s.jour=Math.max(s.jour,+(HI[k]||{}).n||0)});Object.keys(HF).forEach(function(k){var r=HF[k];if(r&&r.won&&!r.arch){s.fr++;if(r.lives===3)s.parf=1}});
+ var DJ=J('pc-day')||{};s.jj=DJ.d===day()?Object.keys(GAMES).filter(function(g){return(DJ.games||{})[g]>0}).length:0;s.cinq=Object.keys(GAMES).filter(function(g){return GP[g]>=50}).length;
+ Object.keys(HI).forEach(function(k){s.jour=Math.max(s.jour,+(HI[k]||{}).n||0)});Object.keys(HF).forEach(function(k){var r=HF[k];if(r&&r.won&&!r.arch){s.fr++;if(r.lives===3)s.parf++}});
  s.g=function(l,f){var m=0;l.forEach(function(k){var v=J(k);if(v)m=Math.max(m,+v[f]||0)});return m};s.c=function(k){return +ls('pc-cartes-'+k)||0};
+ /* les sans-faute ne se comptent que depuis la 1.56 : un record d'avant en vaut un */
+ s.sf=function(k,avant){return Math.max(+s.ex[k]||0,avant?1:0)};
  s.pm=s.g([1,2,3,4,5,6].map(function(i){return 'pc-pm-'+i}),'sc');s.ab=s.g([1,2,3,4,5,6].map(function(i){return 'pc-ab-'+i}),'sc');
  s.def=(ls('pc-duo')||'').split('.').filter(function(x){return +(x.split('~')[1]||0)>0}).length;return s}
 function objPris(){var l=ls('pc-obj');return l?l.split('.'):[]}
