@@ -274,10 +274,10 @@ function image(t){raf=requestAnimationFrame(image);if($('gplay').hidden){cancelA
  if(etat==='question'&&!mv&&!doigt&&!DEC.calme){if(Math.abs(lent[0])+Math.abs(lent[1])>.0006){C.lo+=lent[0]*dt;C.la=borne(-82,C.la+lent[1]*dt,82);var fr=Math.exp(-dt/330);lent[0]*=fr;lent[1]*=fr}else if(LV===1||!touche)C.lo-=dt*.0042}
  avance(dt,t);mesurer(t);if(RV){var k=borne(0,(t-RV.t)/RV.ms,1);g3.revele(RV.v,RV.inv?RV.r*(1-k):k>=1?2.1:RV.r*DEC.sort(k));if(k>=1&&RV.inv)RV=null}
  if(ng1!=null)ngo+=borne(-dt/300,ng1-ngo,dt/500);
- g3.peins(C);var B=GT.repere(C),r=Z.r;cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,Z.W,Z.H);etoiles(t);nuage(B,1,t);if(A.etat!=='non'&&A.tr.length>1)points(B,A.tr,A.tr[0].s,A.t-(A.h>0?22:27)*Z.W/390/C.R,{pas:8*Z.k,r:1.8*Z.k,c:'#fff6e0',op:.95*A.op,queue:A.q});
- mesureLigne(B);repere(B,t);ondes(B,t);if(!(A.h>.02))avion(B);nuage(B,0,t);drapeau(B,t);if(A.h>.02)avion(B);regle(dt)}
+ regle(dt);g3.peins(C);var B=GT.repere(C),r=Z.r;cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,Z.W,Z.H);etoiles(t);nuage(B,1,t);if(A.etat!=='non'&&A.tr.length>1)points(B,A.tr,A.tr[0].s,A.t-(A.h>0?22:27)*Z.W/390/C.R,{pas:8*Z.k,r:1.8*Z.k,c:'#fff6e0',op:.95*A.op,queue:A.q});
+ mesureLigne(B);repere(B,t);ondes(B,t);if(!(A.h>.02))avion(B);nuage(B,0,t);drapeau(B,t);if(A.h>.02)avion(B)}
 var ng1=null;
-/* un téléphone qui peine : moins de points à l'écran, le même dessin */
+/* un téléphone qui peine : moins de points à l'écran, le même dessin. Toujours réglé juste avant de peindre : changer la taille efface le globe, il restait noir le temps d'une image */
 var RT=[];function regle(dt){if(document.hidden)return;RT.push(dt);if(RT.length<50)return;var m=RT.slice(12).sort(function(a,b){return a-b})[19];RT=[];if(m>23&&(Z.q||2)>1){Z.q=(Z.q||2)>1.5?1.5:1;g3.taille(Z.W,Z.H,Math.min(window.devicePixelRatio||1,Z.q))}}
 function tourne(){if(!raf){t1=performance.now();raf=requestAnimationFrame(image)}}
 /* ——— la partie ——— */
@@ -310,7 +310,7 @@ function round(){var d=G.list[G.i],un=!G.i,c,Q=$('gpass');run++;busy=false;touch
  c=loin();c.f0=bas(Q)-8*Z.k;c.f1=c.f0+54*Z.k;C.f0=c.f0;C.f1=c.f1;
  if(un){for(var i in c)C[i]=c[i];C.lo=DEC.hasard(-8,34);ronde(C)}else{c.lo=C.lo+(LV===2?0:DEC.hasard(-34,-18));va(c,1050);ronde(c);efface()}etat='question';
  if(LV===1){var g=$('gflags');g.className='choix';g.style.setProperty('--d',un?'.25s':'.42s');g.innerHTML=choices(d).map(function(c,i){return'<button type="button" class="pays" style="--i:'+i+'" data-c="'+c+'">'+drap(c,36)+'<b data-notr></b></button>'}).join('');pastilles();void g.offsetWidth;g.classList.add('vient')}
- if(un)PC.geste(LV===2?'passeport-carte':'passeport',1100,function(){if(etat!=='question'||touche)return null;if(LV===2){var r=S.getBoundingClientRect(),a=C.lo;return{t:'tourne',x:r.left+C.x,y:r.top+Math.min(C.y,innerHeight*.66),r:Math.min(105,innerWidth*.26),f:function(k){if(!touche)C.lo=a+26*k}}}var b=$('gflags').children;return b.length?{t:'touche',l:[b[0],b[b.length-1]]}:null});
+ if(un)PC.geste(LV===2?'passeport-carte':'passeport',1100,function(){if(etat!=='question'||touche||G.i)return null;if(LV===2){var r=S.getBoundingClientRect(),a=C.lo;return{t:'tourne',x:r.left+C.x,y:r.top+Math.min(C.y,innerHeight*.66),r:Math.min(105,innerWidth*.26),f:function(k){if(!touche)C.lo=a+26*k}}}var b=$('gflags').children;return b.length?{t:'touche',l:[b[0],b[b.length-1]]}:null});
  /* le pays cherché est peint d'avance, pour que le vol commence sans à-coup */
  apres(un?700:1250,function(){if(etat!=='question')return;d.ok.slice(0,1).forEach(function(k){avantDe(k)})})}
 /* le pays cherché est prêt, mais rien ne le montre avant la réponse */

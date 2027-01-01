@@ -1672,10 +1672,10 @@ function draw(){
  if(nfilm===1&&!TT&&mode!=='multi')PC.geste('frise',1100,montreGeste);
 }
 /* la première fois : la carte monte d'elle-même jusqu'au « + », puis revient */
-function montreGeste(){var hc=$('fhc'),q=$('fline').querySelector('.slot button .p')||$('fline').querySelector('.slot button');if(phase!=='place'||!q||flyFrom||$('fturn').classList.contains('on')||document.querySelector('.fdrag'))return null;
+function montreGeste(essai){var hc=$('fhc'),q=$('fline').querySelector('.slot button .p')||$('fline').querySelector('.slot button');if(phase!=='place'||!q||flyFrom||$('fturn').classList.contains('on')||document.querySelector('.fdrag')||nfilm!==1)return null;if(essai)return{};
  var r=hc.getBoundingClientRect(),w=hc.offsetWidth,h=hc.offsetHeight,el=hc.cloneNode(true),s=q.getBoundingClientRect(),L=r.left+r.width/2-w/2,T=r.top+r.height/2-h/2;el.removeAttribute('id');[].forEach.call(el.querySelectorAll('[id]'),function(n){n.removeAttribute('id')});
- el.className='hc fdrag on gs-c';el.style.cssText='left:'+L+'px;top:'+T+'px;width:'+w+'px;height:'+h+'px;--hw:'+w+'px;--hh:'+h+'px';document.body.appendChild(el);hc.style.visibility='hidden';
- return{t:'glisse',de:hc,el:el,a:q,dx:s.left+s.width/2-(L+w/2),dy:s.top+s.height/2-(T+h/2),k:.62,fin:function(){el.remove();if(phase==='place')hc.style.visibility=''}}}
+ el.className='hc fdrag on gs-c';el.style.cssText='left:'+L+'px;top:'+T+'px;width:'+w+'px;height:'+h+'px;--hw:'+w+'px;--hh:'+h+'px';document.body.appendChild(el);hc.style.opacity=0;
+ return{t:'glisse',de:hc,el:el,a:q,dx:s.left+s.width/2-(L+w/2),dy:s.top+s.height/2-(T+h/2),k:.62,fin:function(){el.remove();hc.style.opacity=''}}}
 function mini(i){return '<i class="mc '+dec(i)+'" title="'+esc(F[i][0]+' ('+lab(i)+')')+'">'+(isD()?esc(lab(i)):F[i][2])+'</i>'}
 function table(){
  var n=P.length,h='';
