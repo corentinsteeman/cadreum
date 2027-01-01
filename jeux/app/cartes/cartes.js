@@ -104,15 +104,22 @@ const RECOMP = (n) => n >= 15 ? 'tapis' : n >= 6 ? 'avant' : 'seance';
 /* ————— ce que le joueur possède ————— */
 let R = new Map(), Q = new Map(), FINI = new Set(), brut = '', tSync = 0, vers = 0, versF = 0;            // R : clé → [reçues, parties] ; Q : carte → combien il en a
 const a = (c) => Q.has(c), qte = (c) => Q.get(c) || 0, trouves = (l) => { let n = 0; for (const c of l) if (Q.has(c)) n++; return n; };
-function lit() { brut = ls('pc-cartes') || ''; const o = PCCol.lire(brut); R = o.c; FINI = o.k; Q = new Map(); R.forEach((v, k) => { const c = deCle(k), n = v[0] - v[1]; if (c >= 0 && n > 0) Q.set(c, n); }); }
+function lit() { brut = ls('pc-cartes') || ''; const o = PCCol.lire(brut); R = o.c; FINI = o.k; Q = new Map(); R.forEach((v, k) => { const c = deCle(k), n = v[0] - v[1]; if (c >= 0 && n > 0) Q.set(c, n); }); neufLit(); }
 function ecrit() {
-  vers++; brut = PCCol.texte(R, FINI); ls('pc-cartes', brut); let ci = 0, ac = 0; Q.forEach((n, c) => { if (c >= nF) P[c - nF][0] ? ac++ : ci++; });
+  vers++; brut = PCCol.texte(R, FINI); ls('pc-cartes', brut); neufEcrit(); pastille(arrivees); let ci = 0, ac = 0; Q.forEach((n, c) => { if (c >= nF) P[c - nF][0] ? ac++ : ci++; });
   [['n', Q.size], ['c', ci], ['a', ac], ['f', FINI.size]].forEach(([k, n]) => { if (n > num('pc-cartes-' + k)) ls('pc-cartes-' + k, String(n)); });
-  clearTimeout(tSync); if (self.PCAcct && PCAcct.me()) tSync = setTimeout(synchro, 2500);
+  stars(); clearTimeout(tSync); if (self.PCAcct && PCAcct.me()) tSync = setTimeout(synchro, 2500);
 }
+/* les cinéastes les plus connus qu'il possède : écrits au dos de la carte de membre, dans les stats */
+function stars() { ls('cartes-stars', [...Q.keys()].filter((c) => c >= nF && !P[c - nF][0]).sort((x, y) => renom(y) - renom(x)).slice(0, 3).map((c) => P[c - nF][3]).join('|')); }
 function synchro() { PCAcct.sync().then(() => { if ((ls('pc-cartes') || '') !== brut) { lit(); if (libre()) montre(); } bourse(); }, () => {}); }
-const prend = (c) => { const k = cle(c), v = R.get(k) || [0, 0]; R.delete(k); R.set(k, [v[0] + 1, v[1]]); const n = qte(c) + 1; Q.delete(c); Q.set(c, n); };
-const rend = (c, n) => { const k = cle(c), v = R.get(k); if (!v) return; v[1] += n || 1; const q = v[0] - v[1]; if (q > 0) Q.set(c, q); else Q.delete(c); };
+/* les cartes jamais touchées brillent, celles qui n'ont pas encore rejoint leur page attendent qu'on l'ouvre pour se poser dans leur case. Gardé sur l'appareil, sans passer par le compte */
+let NEUF = new Set(), POSE = new Set(), arrivees = num('cartes-nb');
+const neufLit = () => { [NEUF, POSE] = ['cartes-neuf', 'cartes-pose'].map((k) => new Set((ls(k) || '').split('.').filter(Boolean).map(deCle).filter((c) => c >= 0 && a(c)))); };
+const neufEcrit = () => { ls('cartes-neuf', [...NEUF].slice(-60).map(cle).join('.')); ls('cartes-pose', [...POSE].slice(-300).map(cle).join('.')); };
+const pastille = (n) => { arrivees = n; ls('cartes-nb', String(n)); const b = $('nba'); if (b) { b.hidden = !n; b.textContent = n ? '+' + nf(n) : ''; } };
+const prend = (c) => { if (!a(c)) { NEUF.add(c); POSE.add(c); arrivees++; } const k = cle(c), v = R.get(k) || [0, 0]; R.delete(k); R.set(k, [v[0] + 1, v[1]]); const n = qte(c) + 1; Q.delete(c); Q.set(c, n); };
+const rend = (c, n) => { const k = cle(c), v = R.get(k); if (!v) return; v[1] += n || 1; const q = v[0] - v[1]; if (q > 0) Q.set(c, q); else { Q.delete(c); NEUF.delete(c); POSE.delete(c); } };
 const doubles = () => [...Q].filter(([, n]) => n > 1).map(([c]) => c), prixDoubles = (l) => l.reduce((s, c) => s + (qte(c) - 1) * REV[fam(c)], 0);
 function revend(l) { const g = prixDoubles(l); if (!g) return 0; l.forEach((c) => rend(c, qte(c) - 1)); plus('pc-rev', g); ecrit(); bourse(true); SON.rare(2); return g; }
 /* les packs gratuits : la Séance du jour, ceux des collections finies et ceux du podium de la semaine */
@@ -156,6 +163,9 @@ const SON = (() => {
     info: joue((i) => { souffle(0, .22, .2, 500, 2800); note([392, 494, 587][i], .05, .36, .24); note([784, 988, 1175][i], .07, .32, .07, 'sine'); }),
     star: joue((f) => { note(98, 0, .7, .7, 'sine', 41); souffle(0, .7, .42, 5200, 380, .5); const n = { film: [523, 659, 784], acteur: [523, 659, 784, 1047], cineaste: [523, 659, 784, 1047, 1319, 1568] }[f]; n.forEach((x, i) => { note(x, .08 + i * .075, .85, .2); note(x * 2, .1 + i * .075, .6, .05, 'sine'); }); if (f === 'cineaste') for (let i = 0; i < 9; i++) note(2093 + Math.random() * 2600, .6 + i * .07, .35, .035, 'sine'); }),
     carte: joue((i) => { souffle(0, .08, .42, 2400, 900, 1.4); note(520 + i * 26, .02, .14, .2); }),
+    pose: joue(() => { souffle(0, .07, .5, 700, 180, .8); note(165, 0, .12, .5, 'sine', 72); }),
+    file: joue((i) => { souffle(0, .1, .16, 900, 3200, 1.3); note(620 + i * 22, .03, .09, .07); }),
+    tampon: joue(() => { note(110, 0, .28, .9, 'sine', 42); souffle(0, .14, .6, 1600, 160, .6); [659, 988, 1319].forEach((x, i) => note(x, .12 + i * .07, .5, .13)); }),
     rare: joue((r) => (r === 3 ? [784, 1047, 1319, 1568] : [659, 988]).forEach((x, i) => note(x, i * .07, .5, .17))),
   };
 })();
@@ -237,7 +247,7 @@ function contenu() {
   $('evf').innerHTML = l.map((c, i) => `<div class="evk petite" data-i="${i}"><span>${i ? D.dos(1, rang(c)) : recto(c, .5, 1)}</span></div>`).join(''); EV.P = [...$('evf').children];
   evPied(false); evMesure(); evPeint(); [1, EV.n - 1].forEach(evGrande);
   if (!calme) $('evf').animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.08)', fill: 'backwards' });
-  const z = $('ev'); z.onpointerdown = evPrend; z.onpointermove = evGlisse; z.onpointerup = z.onpointercancel = evLache; z.onpointerleave = evDroit;
+  incline(true); const z = $('ev'); z.onpointerdown = evPrend; z.onpointermove = evGlisse; z.onpointerup = z.onpointercancel = evLache; z.onpointerleave = evDroit;
   z.onclick = (e) => { const b = e.target.closest('[data-pas]'); if (b) evVa(+b.dataset.pas); else if (!e.detail && e.target.closest('.grande')) evOuvre(); };
   $('tout').onclick = () => { const e = EV, r = l.map((c, i) => i).filter((i) => !e.vus.has(l[i])).sort((x, y) => Math.abs(evEcart(x, e.p)) - Math.abs(evEcart(y, e.p))); $('tout').disabled = true; r.forEach((i, j) => setTimeout(() => { if (EV === e) evMontre(i); }, j * (e.n > 10 ? 80 : 130))); };
 }
@@ -289,8 +299,11 @@ function evPrend(ev) {
 /* la grande carte suit le doigt, ou la souris qui passe dessus */
 function evIncline(ev) {
   const e = EV, r = $('ev').getBoundingClientRect(), i = evIci(), g = e.G.get(i), x = (ev.clientX - r.left - (e.W - e.b) / 2) / e.b, y = (ev.clientY - r.top - 4) / (e.b * e.R), d = e.d;
-  if (calme || !g || g.classList.contains('dos') || (d ? d.main || d.i !== i : x < 0 || x > 1 || y < 0 || y > 1)) return evDroit(); if (e.inc && e.inc !== g) evDroit(); e.inc = g;
-  const b = (v) => Math.max(0, Math.min(1, v)), X = b(x), Y = b(y), s = g.style; g.classList.add('vif'); s.setProperty('--ix', ((.5 - Y) * 20).toFixed(1) + 'deg'); s.setProperty('--iy', ((X - .5) * 26).toFixed(1) + 'deg'); s.setProperty('--rx', (100 - X * 100).toFixed(1) + '%'); s.setProperty('--ry', (100 - Y * 100).toFixed(1) + '%');
+  if (calme || !g || g.classList.contains('dos') || (d ? d.main || d.i !== i : x < 0 || x > 1 || y < 0 || y > 1)) return evDroit();
+  const b = (v) => Math.max(0, Math.min(1, v)); evPenche(g, b(x), b(y), 1);
+}
+function evPenche(g, X, Y, f) {
+  const e = EV; if (!g || g.classList.contains('dos')) return; if (e.inc && e.inc !== g) evDroit(); e.inc = g; const s = g.style; g.classList.add('vif'); s.setProperty('--ix', ((.5 - Y) * 20 * f).toFixed(1) + 'deg'); s.setProperty('--iy', ((X - .5) * 26 * f).toFixed(1) + 'deg'); s.setProperty('--rx', (100 - X * 100).toFixed(1) + '%'); s.setProperty('--ry', (100 - Y * 100).toFixed(1) + '%');
 }
 function evDroit() { const g = EV && EV.inc; if (!g) return; EV.inc = null; g.classList.remove('vif'); g.style.setProperty('--ix', '0deg'); g.style.setProperty('--iy', '0deg'); }
 function evGlisse(ev) {
@@ -307,7 +320,23 @@ addEventListener('resize', () => { if (EV && !$('cont').hidden) { evMesure(); ev
 function evPied(fin) {
   const k = EV.o.k, m = moyen(k), kg = fin && ['tapis', 'avant', 'seance'].find((q) => EV.o.gagnes.some((y) => y.k === q) && cadeaux(q));
   $('pied').innerHTML = `<button class="${m || kg ? 'gris' : 'vert'}" type="button" id="range">${T(m || kg ? 'Ranger' : 'Ranger mes cartes')}</button>${kg ? `<button class="vert" type="button" id="gagne">${T('Ouvrir le pack gagné')}</button>` : m ? `<button class="vert" type="button" id="encore">${T(k === 'tapis' ? 'En ouvrir un autre' : 'En ouvrir une autre')}${m === 'points' ? `<span class="px">${nf(PACKS.PK[k].prix)} ${piece(20)}</span>` : ''}</button>` : ''}`;
-  $('pied').classList.toggle('un', !(m || kg)); if ($('encore')) $('encore').onclick = () => achete(k); if ($('gagne')) $('gagne').onclick = () => achete(kg); $('range').onclick = () => { ferme(); va('album'); };
+  $('pied').classList.toggle('un', !(m || kg)); if ($('encore')) $('encore').onclick = () => achete(k); if ($('gagne')) $('gagne').onclick = () => achete(kg); $('range').onclick = range;
+}
+/* ranger : les cartes encore à l'écran filent vers l'onglet Album, qui compte les nouvelles */
+let enVol = 0;
+function range() {
+  const e = EV; if (calme || !e || enVol) { ferme(); return va('album'); }
+  const r = $('evf').getBoundingClientRect(), i = evIci(), g = e.G.get(i), z = document.createElement('div'), L_ = e.P.map((n, j) => ({ n, j, k: Math.abs(evEcart(j, e.p)) })).filter((x) => x.j !== i && x.n.style.visibility !== 'hidden' && +x.n.style.opacity > .2).sort((x, y) => x.k - y.k); if (g) { evDroit(); L_.unshift({ n: g, j: i, k: 0 }); }
+  const neuves = e.l.filter((c) => !e.o.avant.has(c)).length, n0 = Math.max(0, arrivees - neuves); z.id = 'vol'; z.innerHTML = '<i></i><div></div>'; const d = z.lastChild; d.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--w:${e.w}px;--b:${e.b}px`;
+  L_.slice().reverse().forEach((x) => d.append(x.n)); document.body.append(z); enVol = 1; ferme(); va('album'); pastille(n0); z.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' });
+  const b = document.querySelector('#seg [data-va=album]'), q = b.getBoundingClientRect(), X = q.left + q.width / 2 - r.left, Y = q.top + q.height / 2 - r.top, pas = Math.min(46, 620 / L_.length); let vus = 0;
+  L_.forEach((x, k) => {
+    const w = x.n.offsetWidth, h = x.n.offsetHeight, de = x.n.style.transform;
+    x.n.animate([{ transform: de, opacity: 1 }, { opacity: 1, offset: .82 }, { transform: `translate(${(X - w / 2).toFixed(1)}px,${(Y - h / 2).toFixed(1)}px) rotate(${k % 2 ? 16 : -14}deg) scale(${(26 / w).toFixed(3)})`, opacity: .2 }], { duration: 520, delay: k * pas, easing: 'cubic-bezier(.55,-.08,.6,.96)', fill: 'both' }).onfinish = () => {
+      x.n.remove(); vus++; SON.file(k % 14); b.animate([{ transform: 'none' }, { transform: 'scale(1.09)' }, { transform: 'none' }], { duration: 170 }); const n = Math.round(neuves * vus / L_.length); if (n) pastille(n0 + n); if (vus === L_.length) { vibre(18); z.remove(); enVol = 0; setTimeout(() => { if (vue[0] === 'album' && !enVol) pastille(0); }, 2400); }
+    };
+  });
+  setTimeout(() => { if (z.isConnected) { z.remove(); enVol = 0; } }, 2600);
 }
 /* tout est retourné : les doubles à revendre, et ce que le paquet a fait gagner, une ligne à la fois */
 function bilan(o) {
@@ -320,7 +349,7 @@ function bilan(o) {
   evPied(true); evMesure(); if (g.length) { SON.star('cineaste'); vibre([40, 40, 80]); }
   (function suite() { if (EV !== e || !$('evn')) return; $('evn').innerHTML = L_.shift() || ''; if ($('evn').firstChild) setTimeout(suite, 4200); })();
 }
-function ferme() { EV = null; $('cont').hidden = true; $('ouv').hidden = true; $('scene').textContent = ''; O = null; document.documentElement.style.overflow = ''; }
+function ferme() { EV = null; incline(false); $('cont').hidden = true; $('ouv').hidden = true; $('scene').textContent = ''; O = null; document.documentElement.style.overflow = ''; }
 const libre = () => $('ouv').hidden && $('cont').hidden && !document.querySelector('dialog[open]');
 
 /* ————— les écrans ————— */
@@ -330,7 +359,9 @@ const piece = (s) => PC.piece(s);
 let affiche = 0;
 function bourse(anime) { const n = PC.pts(), b = $('sous'); if (!b) return; if (!anime || calme || n === affiche) { affiche = n; b.textContent = nf(n); return; } const d = affiche, t0 = performance.now(); affiche = n; const pas = (t) => { const x = Math.min(1, (t - t0) / 600); b.textContent = nf(Math.round(d + (n - d) * x)); if (x < 1 && affiche === n) requestAnimationFrame(pas); }; requestAnimationFrame(pas); }
 const HAUT = new Map();                                                                // où l'on était dans chaque écran
-function va(...v) { if (pret) HAUT.set(JSON.stringify(vue), scrollY); vue = v; try { sessionStorage.setItem('pc-cartes-vue', JSON.stringify(v)); } catch { /* rien */ } montre(); if ($('ici')) $('ici').scrollIntoView(); else scrollTo(0, 0); veille(); }
+function va(...v) { if (pret) HAUT.set(JSON.stringify(vue), scrollY); vue = v; try { sessionStorage.setItem('pc-cartes-vue', JSON.stringify(v)); } catch { /* rien */ } montre(); if ($('ici')) $('ici').scrollIntoView(); else scrollTo(0, 0); veille(); if (vue[0] === 'collection') setTimeout(vers1, 260, $('vue').firstElementChild); }
+/* une carte attend plus bas qu'on la pose : la page y descend */
+function vers1(z) { const e = z && z.isConnected && $('vue').querySelector('.cc.vide'), r = e && scrollY < 4 && e.getBoundingClientRect(); if (r && r.bottom > innerHeight - 80) scrollTo({ top: r.top + scrollY - innerHeight * .46, behavior: calme ? 'auto' : 'smooth' }); }
 /* revenir en arrière retrouve l'endroit qu'on avait quitté */
 const remonte = (...v) => { const y = HAUT.get(JSON.stringify(v)) || 0; va(...v); while (lot && document.documentElement.scrollHeight < y + innerHeight) if (!lot()) lot = null; scrollTo(0, y); veille(); };
 function montre() {
@@ -338,8 +369,10 @@ function montre() {
   $('seg').hidden = !racine; $('retour').hidden = racine; $('titre').hidden = racine; $('titre').textContent = c ? c.f ? c.f.n : nomCol(c) : g ? g.n : v === 'aide' ? T('Comment ça marche') : ''; { const h = $('titre'); h.style.fontSize = ''; for (let z = 23; z > 12 && h.scrollWidth > h.clientWidth + 1; z--) h.style.fontSize = z + 'px'; }
   document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.va === v)));
   if (!pret && v !== 'packs') { $('vue').innerHTML = `<p class="doux" id="charge" style="padding:36vh 0;text-align:center">${T('Chargement des cartes…')}</p>`; if (panne) charge(); return avancee(); }
-  $('vue').className = v === 'aide' ? '' : 'large'; lot = null; if (oeil) oeil.disconnect(); oeil = null; bourse(); ({ packs: vPacks, album: vAlbum, collection: () => vCollection(c), famille: () => vFamille(g), aide: vAide }[v] || vPacks)(); veille();
+  $('vue').className = v === 'aide' ? '' : 'large'; lot = null; if (oeil) oeil.disconnect(); oeil = null; bourse(); ({ packs: vPacks, album: vAlbum, collection: () => vCollection(c), famille: () => vFamille(g), aide: vAide }[v] || vPacks)(); veille(); points(); if (v === 'album' && !enVol) pastille(0); else pastille(arrivees);
 }
+/* un point là où une carte neuve attend d'être regardée */
+function points() { const N = [...NEUF], o = (e, f) => e.classList.toggle('nouv', N.some(f)); $('vue').querySelectorAll('[data-onglet]').forEach((e) => o(e, (c) => fam(c) === e.dataset.onglet)); $('vue').querySelectorAll('.tf,.per').forEach((e) => { const x = e.dataset.g ? NOMS.get(e.dataset.g) : collection(e.dataset.k), l = N.length && x && new Set(x.l); o(e, (c) => l && l.has(c)); }); }
 /* ————— les packs : le manège est dans packs.js ; ici, la cagnotte et ce qu'on peut ouvrir ————— */
 const { PQ, FLG, FLD } = self.MANEGE; let MAN = null;
 const boutonPack = (k) => MAN.bouton(k, moyen(k), PC.pts(), cadeaux(k), (cl, h, st) => `<button class="${cl}" type="button" data-pack="${k}"${st || ''}>${h}</button>`);
@@ -358,7 +391,8 @@ function vPacks() {
 }
 addEventListener('resize', () => { if (vue[0] !== 'packs' || !$('manege') || !libre() || (innerWidth === mesure[0] && Math.abs(innerHeight - mesure[1]) < 130)) return; montre(); });
 /* album */
-const dedans = (c, page) => `${a(c) ? recto(c) : manque(c, page)}${qte(c) > 1 ? `<span class="x2">×${qte(c)}</span>` : ''}`;
+/* les exemplaires en trop dépassent derrière la carte ; au-delà de quatre, leur nombre s'écrit */
+const dedans = (c, page) => { const n = qte(c); if (!n) return manque(c, page); const at = page && POSE.has(c); return `<span class="cc${n > 1 ? ' pil p' + Math.min(4, n) : ''}${NEUF.has(c) ? ' neuve' : ''}${at ? ' vide' : ''}">${at ? `<span class="casev">${manque(c, page)}</span>` : ''}${recto(c)}${n > 4 ? `<span class="x2">×${n}</span>` : ''}</span>`; };
 const case_ = (c, leg, page) => `<button type="button" data-c="${c}">${dedans(c, page)}${leg ? `<span class="legende">${esc(nomDe(c))}</span>` : ''}</button>`;
 /* ————— les rangées : les cartes défilent du doigt, avec le pack à gagner au bout de chaque série.
    On ne dessine que ce qui approche de l'écran : la France des années 2000 compte 518 cartes. ————— */
@@ -371,27 +405,54 @@ function tend(el) {
   const S = x.t === 'q' ? [x.tete] : [], L_ = lots(x), deb = []; let de = 1; L_.forEach((l) => { deb.push(S.length); S.push(...l); if (l.length >= 3) S.push(prime(l, de, x)); de += l.length; });
   el.innerHTML = S.map((c) => typeof c === 'number' ? `<button type="button" data-c="${c}"></button>` : c).join('');
   const B = el.children, pas = B.length > 1 ? B[1].offsetLeft - B[0].offsetLeft : 1, vus = new Set(), [g, d] = [el.previousElementSibling, el.nextElementSibling]; let im = 0;
-  const peint = () => { im = 0; const z = el.scrollLeft, l = el.clientWidth, n = Math.min(S.length, Math.ceil((z + l + 320) / pas)); for (let i = Math.max(0, Math.floor((z - 320) / pas)); i < n; i++) if (!vus.has(i)) { vus.add(i); if (typeof S[i] === 'number') B[i].innerHTML = dedans(S[i], x.f); } PLACES.set(x.k, z); g.disabled = z < 4; d.disabled = z + l > el.scrollWidth - 4; };
+  const peint = () => { im = 0; const z = el.scrollLeft, l = el.clientWidth, n = Math.min(S.length, Math.ceil((z + l + 320) / pas)); for (let i = Math.max(0, Math.floor((z - 320) / pas)); i < n; i++) if (!vus.has(i)) { vus.add(i); if (typeof S[i] === 'number') { B[i].innerHTML = dedans(S[i], x.f); attend(B[i]); } } PLACES.set(x.k, z); g.disabled = z < 4; d.disabled = z + l > el.scrollWidth - 4; };
   /* la rangée s'ouvre sur la première carte trouvée de la série la plus avancée, avec un bout de la carte d'avant */
   let z = PLACES.get(x.k); if (z === undefined) { const p = L_.length > 1 ? avance(x.f) : 0, i = L_[p].findIndex(a); z = i > 0 || p > 0 && i === 0 ? (deb[p] + i) * pas - 40 : 0; }
   if (z) el.scrollLeft = z; peint(); el.addEventListener('scroll', () => { if (!im) im = requestAnimationFrame(peint); }, { passive: true });
 }
 /* une série en entier, dans la vue d'une période */
-function plein(el) { if (FAITS.has(el)) return; FAITS.add(el); [...el.children].forEach((b) => { b.innerHTML = dedans(+b.dataset.c, 1); }); }
+function plein(el) { if (FAITS.has(el)) return; FAITS.add(el); [...el.children].forEach((b) => { b.innerHTML = dedans(+b.dataset.c, 1); }); attend(el); }
 let oeil = null;
+/* ————— une carte neuve se pose dans sa case la première fois qu'on ouvre sa page. La dernière d'une série déclenche le tampon ————— */
+let oeilP = null, FILE = [], pose1 = 0;
+function attend(z) {
+  const l = z.querySelectorAll('.cc.vide:not(.vu)'); if (!l.length) return;
+  if (!oeilP) oeilP = new IntersectionObserver((m) => { m.forEach((e) => { if (e.isIntersecting) { oeilP.unobserve(e.target); FILE.push(e.target); } }); if (!pose1 && FILE.length) pose1 = setTimeout(posee, 380); }, { rootMargin: '-60px 0px -70px 0px', threshold: .6 });
+  l.forEach((e) => { e.classList.add('vu'); oeilP.observe(e); });
+}
+function posee() {
+  pose1 = 0; FILE = FILE.filter((e) => e.isConnected); const s = FILE.shift(); if (!s) return; const b = s.parentNode, c = +b.dataset.c, k = s.querySelector('.casev'), v = s.querySelector('svg.carte'), rub = b.closest('.rub'), fin = () => { k.remove(); finie(b); };
+  POSE.delete(c); neufEcrit(); s.classList.remove('vide'); pose1 = setTimeout(posee, Math.max(70, Math.min(170, 1500 / (FILE.length + 1)))); if (calme) return fin(); b.style.zIndex = 3;
+  v.animate(rub ? [{ transform: 'scale(.5) rotate(-9deg)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: .7 }, { transform: 'none' }] : [{ transform: 'translateY(-30px) scale(1.55) rotate(-8deg)', opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none', opacity: 1 }], { duration: rub ? 300 : 330, easing: rub ? 'ease-out' : 'cubic-bezier(.5,0,.8,.45)' }).onfinish = () => { b.style.zIndex = ''; fin(); SON.pose(); vibre(9); s.animate([{ transform: 'none' }, { transform: 'scale(.95)' }, { transform: 'scale(1.015)' }, { transform: 'none' }], { duration: 240 }); };
+}
+/* une série vient-elle de se remplir sous les yeux du joueur ? */
+function finie(b) {
+  const g = b.closest('.lazy') || b.closest('#coule'), rub = b.closest('.rub'), plat_ = (l) => l.every((c) => a(c) && !POSE.has(c));
+  if (rub) { let p = b; while (p && !p.classList.contains('prime')) p = p.nextElementSibling; if (!p) return; const l = []; for (let q = p.previousElementSibling; q && !q.classList.contains('prime'); q = q.previousElementSibling) l.push(+q.dataset.c); if (plat_(l)) { p.classList.add('fete'); SON.rare(3); vibre([20, 40, 30]); } return; }
+  const x = g && g.id === 'coule' && collection(vue[1]), l = g ? x ? x.l : [...g.children].map((q) => +q.dataset.c) : []; if (l.length > 2 && plat_(l)) setTimeout(() => tampon(g), 260);
+}
+/* le reflet traverse la page, le tampon tombe, puis il rejoint l'en-tête de la série */
+const TAMPON = () => `<em class="tamp">${T('Complet')}</em>`;
+function tampon(g) {
+  const h = g.closest('.lot') ? g.closest('.lot').querySelector('.lott') : $('vue').querySelector('.tetec'); if (!g.isConnected || !h) return; if (calme) return h.classList.remove('att');
+  const z = document.createElement('div'); z.className = 'fini'; z.innerHTML = `<i></i>${TAMPON()}`; g.append(z); const s = z.lastChild, r = g.getBoundingClientRect(), y = Math.max(r.top, 70), b = Math.min(r.bottom, innerHeight - 90); s.style.top = ((y + b) / 2 - r.top).toFixed(0) + 'px';
+  z.firstChild.animate([{ transform: 'translateX(-130%) skewX(-18deg)' }, { transform: 'translateX(330%) skewX(-18deg)' }], { duration: 950, easing: 'cubic-bezier(.4,0,.4,1)', fill: 'both' });
+  s.animate([{ transform: 'translate(-50%,-50%) rotate(-3deg) scale(3)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-11deg) scale(1)', opacity: 1 }], { duration: 260, delay: 620, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'both' }).onfinish = () => { SON.tampon(); vibre([35, 30, 20]); g.animate([{ translate: '0 0' }, { translate: '0 4px' }, { translate: '0 -2px' }, { translate: '0 0' }], { duration: 220 }); };
+  setTimeout(() => { if (!z.isConnected) return; h.classList.remove('att'); const q = h.querySelector('.tamp'), u = q.getBoundingClientRect(), w = s.getBoundingClientRect(); q.style.opacity = 0; s.animate([{ transform: 'translate(-50%,-50%) rotate(-11deg)' }, { transform: `translate(calc(-50% + ${(u.left + u.width / 2 - w.left - w.width / 2).toFixed(0)}px),calc(-50% + ${(u.top + u.height / 2 - w.top - w.height / 2).toFixed(0)}px)) rotate(-5deg) scale(${(q.offsetWidth / s.offsetWidth).toFixed(3)})` }], { duration: 460, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).onfinish = () => { q.style.opacity = ''; z.remove(); }; }, 2300);
+}
 const remplit = (el) => el.classList.contains('rub') ? tend(el) : plein(el);
 function veille() {
   if (!oeil) oeil = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { oeil.unobserve(e.target); remplit(e.target); } }), { rootMargin: '700px 0px' });
   $('vue').querySelectorAll('.rub,.lazy').forEach((el) => { if (FAITS.has(el)) return; const q = el.getBoundingClientRect(); if (q.top < innerHeight + 60 && q.bottom > -60) remplit(el); else oeil.observe(el); });
 }
-function coule(l, f, pas) { const z = $('coule'); let i = 0; const suite = () => { const n = l.slice(i, i + pas); if (!n.length) return false; i += pas; z.insertAdjacentHTML('beforeend', n.map(f).join('')); return true; }; suite(); lot = suite; guette(); }
+function coule(l, f, pas) { const z = $('coule'); let i = 0; const suite = () => { const n = l.slice(i, i + pas); if (!n.length) return false; i += pas; z.insertAdjacentHTML('beforeend', n.map(f).join('')); attend(z); return true; }; suite(); lot = suite; guette(); }
 const guette = () => { while (lot && $('coule') && $('coule').getBoundingClientRect().bottom < innerHeight + 900) if (!lot()) { lot = null; break; } };
 addEventListener('scroll', guette, { passive: true });
 let INDEX = null; const cherche = (q) => { if (!INDEX) INDEX = Array.from({ length: nC }, (_, c) => ' ' + plat(nomDe(c) + (c < nF && F[c][9] ? ' ' + F[c][9] : ''))); const m = plat(q).split(' ').filter(Boolean); if (!m.length) return []; const l = []; for (let c = 0; c < nC; c++) if (m.every((x) => INDEX[c].includes(' ' + x))) l.push(c); return l.sort((x, y) => a(y) - a(x) || renom(y) - renom(x)).slice(0, 120); };
 let mot = '';
 function vAlbum() {
   const tous = [...Q.keys()], nb = { f: 0, a: 0, c: 0 }, db = doubles(); tous.forEach((c) => nb[fam(c)]++); if (onglet === 'd' && !db.length) onglet = 'f';
-  if (!tous.length) { $('vue').innerHTML = `<div class="vide"><h2>${T('Ton album est vide')}</h2><p class="doux">${T('Ouvre un premier pack pour le commencer.')}</p><button class="vert" type="button" data-va="packs">${T('Voir les packs')}</button></div>`; return; }
+  if (!tous.length) { $('vue').innerHTML = `<div class="rienalbum"><h2>${T('Ton album est vide')}</h2><p class="doux">${T('Ouvre un premier pack pour le commencer.')}</p><button class="vert" type="button" data-va="packs">${T('Voir les packs')}</button></div>`; return; }
   const O_ = [['f', T('Films') + ' ' + nf(nb.f)], ['c', T('Cinéastes') + ' ' + nf(nb.c)], ['a', T('Acteurs') + ' ' + nf(nb.a)]].concat(db.length ? [['d', T('Doubles') + ' ' + nf(db.length)]] : []);
   $('vue').innerHTML = `<div class="tetea"><p class="doux"><b>${pl(tous.length, '{0} carte', '{0} cartes')}</b> ${T('sur {0}', nf(nC))}</p><input id="rech" type="search" placeholder="${esc(T('Chercher une carte'))}" aria-label="${esc(T('Chercher une carte'))}" autocomplete="off" value="${esc(mot)}"></div><div class="onglets" id="ong">${O_.map(([k, t]) => `<button type="button" data-onglet="${k}" aria-pressed="${k === onglet}">${t}</button>`).join('')}</div><div id="corps"></div>`;
   const o = $('ong'); o.scrollLeft += o.querySelector('[aria-pressed=true]').getBoundingClientRect().right + 16 - o.getBoundingClientRect().right; /* l'onglet choisi reste visible */
@@ -428,7 +489,7 @@ const avance = (x) => { let b = 0, v = -1; x.pages.forEach((l, p) => { const n =
 /* une collection ; une période se déroule d'un seul tenant, série après série */
 function vCollection(x0) {
   if (!x0) return va('album'); const x = x0.t === 'pg' ? collection(x0.f.k) : x0, n = trouves(x.l), t = x.l.length, q = x.t === 'q', f = x.f, L_ = lots(x), S = L_.length > 1, fini = n === t;
-  $('vue').innerHTML = `<div class="tetec"><p class="doux">${f ? f.q && !f.s ? T({ c: 'Cinéastes', a: 'Acteurs et actrices' }[f.q]) : f.lab : T(FAM_COL[x.t])}</p><p class="gros">${nf(n)} / ${nf(t)}</p></div><div class="fil"><i style="width:${(n / t * 100).toFixed(1)}%"></i></div><p class="sousc">${t >= 3 ? fini ? T('Collection complète.') : S ? T('Chaque série complète rapporte un pack.') : T(q && !a(x.tete) ? 'Trouve sa carte et tous ses films pour gagner {0}.' : 'Complète-la pour gagner {0}.', UNPACK(RECOMP(t))) : ''}</p>${S ? L_.map((l, p) => { const m = trouves(l); return `<section class="lot"${x0.p === p && p ? ' id="ici"' : ''}><div class="lott${m === l.length ? ' ok' : ''}"><h2>${T('Cartes {0} à {1}', nf(p * PAGE + 1), nf(p * PAGE + l.length))}</h2><span>${nf(m)} / ${nf(l.length)}</span>${pochette(RECOMP(l.length))}</div><div class="grille page lazy">${l.map((c) => `<button type="button" data-c="${c}"></button>`).join('')}</div></section>`; }).join('') : `<div id="coule" class="grille${f ? ' page' : ''}"></div>`}`;
+  $('vue').innerHTML = `<div class="tetec${x.l.some((c) => POSE.has(c)) ? ' att' : ''}"><p class="doux">${f ? f.q && !f.s ? T({ c: 'Cinéastes', a: 'Acteurs et actrices' }[f.q]) : f.lab : T(FAM_COL[x.t])}</p>${fini && !S ? TAMPON() : ''}<p class="gros">${nf(n)} / ${nf(t)}</p></div><div class="fil"><i style="width:${(n / t * 100).toFixed(1)}%"></i></div><p class="sousc">${t >= 3 ? fini ? T('Collection complète.') : S ? T('Chaque série complète rapporte un pack.') : T(q && !a(x.tete) ? 'Trouve sa carte et tous ses films pour gagner {0}.' : 'Complète-la pour gagner {0}.', UNPACK(RECOMP(t))) : ''}</p>${S ? L_.map((l, p) => { const m = trouves(l); return `<section class="lot"${x0.p === p && p ? ' id="ici"' : ''}><div class="lott${m === l.length ? ' ok' : ''}${l.some((c) => POSE.has(c)) ? ' att' : ''}"><h2>${T('Cartes {0} à {1}', nf(p * PAGE + 1), nf(p * PAGE + l.length))}</h2><span>${nf(m)} / ${nf(l.length)}</span>${m === l.length ? TAMPON() : pochette(RECOMP(l.length))}</div><div class="grille page lazy">${l.map((c) => `<button type="button" data-c="${c}"></button>`).join('')}</div></section>`; }).join('') : `<div id="coule" class="grille${f ? ' page' : ''}"></div>`}`;
   if (!S) coule((q ? [x.tete] : []).concat(x.l), (c) => case_(c, 0, f), 48);
 }
 /* tout ce qu'il faut savoir : gagner des bobines, les chances, les doubles, les collections */
@@ -448,8 +509,8 @@ ${t ? `<div class="bloc"><h3>${T('Tes tirages jusqu’ici')}</h3><dl><dt>${T('Fi
    et toucher à côté la renvoie d'où elle vient. Dans l'onglet Doubles, trois boutons permettent de la donner, de l'échanger ou de la revendre. ————— */
 let FC = null;
 function ouvre(c, de) {
-  if (!a(c)) return avis(T('Il te manque cette carte.')); if (FC) return; const double = vue[0] === 'album' && onglet === 'd' && !mot && $('cont').hidden && $('ouv').hidden && qte(c) > 1;
-  $('fc').innerHTML = `<div class="nuitc" data-ferme></div><div class="vole r${rang(c)}"><div class="tour" role="button" tabindex="0" aria-label="${T('Retourner la carte')}"><div class="face">${recto(c, 1)}<div class="reflet"></div></div><div class="face">${verso(c)}<div class="reflet"></div></div></div></div>${double ? `<div class="act"><button class="gris" type="button" id="offrir">${T('Offrir')}</button><button class="gris" type="button" id="troc">${T('Échanger')}</button><button class="gris" type="button" id="vend">${T('Revendre')}<span class="px or">+${REV[fam(c)]} ${piece(18)}</span></button></div>` : ''}<button class="rond" type="button" data-ferme aria-label="${T('Fermer')}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>`;
+  if (!a(c)) return avis(T('Il te manque cette carte.')); if (FC || de && de.closest('.vide')) return; if (NEUF.delete(c)) { neufEcrit(); document.querySelectorAll(`#vue [data-c="${c}"] .neuve`).forEach((e) => e.classList.remove('neuve')); points(); } const double = vue[0] === 'album' && onglet === 'd' && !mot && $('cont').hidden && $('ouv').hidden && qte(c) > 1;
+  $('fc').innerHTML = `<div class="nuitc" data-ferme></div><div class="vole r${rang(c)}"><div class="tour" role="button" tabindex="0" aria-label="${T('Retourner la carte')}"><div class="face">${recto(c, 1)}<div class="reflet"></div></div><div class="face">${verso(c)}<div class="reflet"></div></div>${double ? pile(c) : ''}</div></div>${double ? `<div class="act"><button class="gris" type="button" id="offrir">${T('Offrir')}</button><button class="gris" type="button" id="troc">${T('Échanger')}</button><button class="gris" type="button" id="vend">${T('Revendre')}<span class="px or">+${REV[fam(c)]} ${piece(18)}</span></button></div>` : ''}<button class="rond" type="button" data-ferme aria-label="${T('Fermer')}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>`;
   versF = vers; $('fiche').classList.toggle('db', double); $('fiche').showModal();
   const v = $('fc').querySelector('.vole'), t = v.firstElementChild, e = FC = { de, vis: de ? de.style.visibility : '', v, t, but: 180, ang: 0, vit: 0, x: .5, y: .5, cx: .5, cy: .5, im: 0, der: 0, doigt: null, touche: 0, fin: 0, k: 130, f: 16 };
   t.onpointerdown = (q) => { if (q.button || e.fin) return; e.touche = 1; e.doigt = { x: q.clientX, y: q.clientY, b: 0, t: performance.now() }; try { t.setPointerCapture(q.pointerId); } catch { /* sans capture */ } fcVise(q); };
@@ -457,13 +518,30 @@ function ouvre(c, de) {
   const lache = (q) => { const d = e.doigt; e.doigt = null; if (q.pointerType !== 'mouse' || q.type !== 'pointerup') fcPose(.5, .5); if (q.type === 'pointerup' && d && !d.b && performance.now() - d.t < 500) fcTourne(); };
   t.onpointerup = t.onpointercancel = t.onpointerleave = (q) => { if (q.type !== 'pointerleave' || !e.doigt) lache(q); };
   t.onkeydown = (q) => { if (q.key === 'Enter' || q.key === ' ') { q.preventDefault(); fcTourne(); } };
-  if (double) { $('offrir').onclick = () => offre(c); $('troc').onclick = () => echange(c); $('vend').onclick = () => { if (qte(c) < 2) return; rend(c, 1); plus('pc-rev', REV[fam(c)]); ecrit(); bourse(true); SON.rare(2); avis(T('+{0} bobines', REV[fam(c)])); if (qte(c) < 2) fcRentre(); }; }
-  const p = fcPlace(); if (de) de.style.visibility = 'hidden'; SON.carte(3); vibre(10);
+  if (double) { $('offrir').onclick = () => offre(c); $('troc').onclick = () => echange(c); $('vend').onclick = () => { if (qte(c) < 2) return; fcSort(c); rend(c, 1); fcPile(); plus('pc-rev', REV[fam(c)]); ecrit(); bourse(true); SON.rare(2); avis(T('+{0} bobines', REV[fam(c)])); if (qte(c) < 2) setTimeout(() => { if (FC === e) fcRentre(); }, calme ? 0 : 420); }; fcPile(); }
+  incline(true); const p = fcPlace(); if (de) de.style.visibility = 'hidden'; SON.carte(3); vibre(10);
   if (calme) { e.ang = 180; fcPeint(); return; }
   if (p) v.animate([{ transform: p }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.25,.8,.25,1)' }); else v.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'ease-out' });
   $('fc').querySelectorAll('.nuitc,.act,.rond').forEach((z, n) => z.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: n ? 220 : 0, fill: 'backwards' })); fcPeint(); fcBouge();
   /* une fois posée, elle se balance un instant : on voit qu'elle bouge */
   [[620, .78, .4], [860, .26, .58], [1120, .5, .5]].forEach(([q, x, y]) => setTimeout(() => { if (FC === e && !e.touche && !e.fin) fcPose(x, y); }, q));
+}
+/* les autres exemplaires, empilés derrière : trois au plus */
+const pile = (c) => Array.from({ length: Math.min(3, qte(c) - 1) }, (_, i) => `<div class="ex" style="--i:${i + 1}">${recto(c, .6, 1)}</div>`).join('');
+function fcPile() { const e = FC; if (e) e.t.style.setProperty('--ez', -(e.t.querySelectorAll('.ex').length * 7 + 1) + 'px'); }
+/* celui qu'on revend sort de la pile et file vers la cagnotte */
+function fcSort(c) {
+  const e = FC, l = e.t.querySelectorAll('.ex'), n = qte(c) - 1; if (n <= l.length && l.length) l[l.length - 1].remove(); if (calme) return;
+  const d = document.createElement('div'), b = $('bourse').getBoundingClientRect(), r = e.v.getBoundingClientRect(); d.className = 'parti'; d.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px`; d.innerHTML = recto(c, .6, 1); e.v.before(d);
+  d.animate([{ transform: 'translate(10px,10px)' }, { transform: `translate(${r.width * .3}px,-${r.height * .12}px) rotate(9deg) scale(.9)`, offset: .4 }, { transform: `translate(${(b.left + b.width / 2 - r.left - r.width / 2).toFixed(0)}px,${(b.top + b.height / 2 - r.top - r.height / 2).toFixed(0)}px) rotate(24deg) scale(.07)`, opacity: .3 }], { duration: 620, easing: 'cubic-bezier(.45,0,.55,1)' }).onfinish = () => d.remove();
+}
+/* le téléphone qu'on incline déplace la lumière. La position tenue en main sert de repère, et se recale doucement */
+let GY = null;
+function incline(oui) { if (calme || !('DeviceOrientationEvent' in self)) return; removeEventListener('deviceorientation', penche); GY = null; if (oui) addEventListener('deviceorientation', penche); }
+function penche(q) {
+  if (q.beta === null || q.gamma === null) return; if (!GY || Math.abs(q.gamma - GY.g) > 40 || Math.abs(q.beta - GY.b) > 60) GY = { b0: q.beta, g0: q.gamma }; GY.b = q.beta; GY.g = q.gamma; GY.b0 += (q.beta - GY.b0) * .008; GY.g0 += (q.gamma - GY.g0) * .008;
+  const b = (v) => Math.max(-1, Math.min(1, v / 20)), x = b(q.gamma - GY.g0), y = b(q.beta - GY.b0);
+  if (FC) { if (!FC.doigt && !FC.fin && (FC.gy || Math.hypot(x, y) > .12)) { FC.gy = FC.touche = 1; fcPose(.5 + x * .46, .5 + y * .46); } } else if (EV && !EV.d && EV.cible === null && !$('cont').hidden && (EV.gy || Math.hypot(x, y) > .12)) { EV.gy = 1; evPenche(EV.G.get(evIci()), .5 + x * .5, .5 + y * .5, .5); }
 }
 /* où elle était, vu de là où elle se pose */
 function fcPlace() { const e = FC, r = e.de && e.de.isConnected && e.de.getBoundingClientRect(), g = e.v.getBoundingClientRect(); return r && r.width > 0 && r.bottom > 0 && r.top < innerHeight ? `translate(${(r.left + r.width / 2 - g.left - g.width / 2).toFixed(1)}px,${(r.top + r.height / 2 - g.top - g.height / 2).toFixed(1)}px) scale(${(r.width / g.width).toFixed(4)})` : ''; }
@@ -486,7 +564,7 @@ function fcRentre() {
 }
 $('fiche').addEventListener('cancel', (e) => { e.preventDefault(); fcRentre(); });
 $('fiche').addEventListener('close', () => {
-  const e = FC; FC = null; if (e) { cancelAnimationFrame(e.im); if (e.de) e.de.style.visibility = e.vis; } document.body.append($('avis')); $('fc').textContent = '';
+  const e = FC; FC = null; incline(!$('cont').hidden); if (e) { cancelAnimationFrame(e.im); if (e.de) e.de.style.visibility = e.vis; } document.body.append($('avis')); $('fc').textContent = '';
   if (vers !== versF && libre() && (vue[0] === 'album' || vue[0] === 'collection' || vue[0] === 'famille')) { const y = scrollY; montre(); scrollTo(0, y); }
 });
 
@@ -562,7 +640,7 @@ document.addEventListener('click', (e) => {
   if (b = q('[data-dit]')) return avis(b.dataset.dit);
   if (b = q('[data-k]')) { $('fiche').close(); ferme(); return va('collection', b.dataset.k); }
   if (b = q('[data-g]')) { const g = NOMS.get(b.dataset.g); return g && (seule(g) ? va('collection', g.f[0].k) : va('famille', g.c)); }
-  if (b = q('[data-c]')) return ouvre(+b.dataset.c, b.querySelector('svg'));
+  if (b = q('[data-c]')) return ouvre(+b.dataset.c, b.querySelector('svg.carte'));
 });
 $('retour').onclick = () => PC.back();
 /* bouton Retour d'Android et flèche du haut : on remonte d'un cran */
@@ -598,7 +676,7 @@ function charge() {
     C.M(m); LF = l; L = l2 || l; TI = ti; G = g; P = p; F = f; DRAP = dr; nF = F.length; nC = nF + P.length; D.langue(W.dessin);
     familles(); generations(); CIN = new Map(); ACT = new Map(); P.forEach((x, i) => (x[0] ? ACT : CIN).set(x[1], nF + i)); COLS = monte();
     PAR = { f: [], a: [], c: [], connus: [] }; for (let i = 0; i < nC; i++) { PAR[fam(i)].push(i); if (i < nF && F[i][8] >= 80) PAR.connus.push(i); }
-    OUV = self.OUVERTURE(K, PACKS); lit();
+    OUV = self.OUVERTURE(K, PACKS); lit(); stars();
     /* les séries de cinéastes et d'acteurs déjà complètes avant d'être rangées ainsi : leur pack est dû */
     const dus = recompense([...Q.keys()].filter((c) => c >= nF)); if (dus.length) { ecrit(); setTimeout(() => avis(T('Tu gagnes {0}.', UNPACK(dus[0].k))), 900); }
     document.documentElement.style.setProperty('--m', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440' preserveAspectRatio='none'><path d='${D.ticket(0, 16, 11, 336)}'/></svg>`)}")`);

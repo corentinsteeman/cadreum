@@ -97,7 +97,23 @@ input::placeholder{color:#8f8f99}
 .grille button{position:relative;border:0;background:none;padding:0;display:block;border-radius:8px}
 .grille button svg{display:block}
 .x2{position:absolute;right:4px;bottom:5px;min-width:30px;height:22px;padding:0 7px;border-radius:11px;background:#0a0a0a;box-shadow:0 0 0 1.5px #fff;font-weight:800;font-size:12.5px;line-height:22px;text-align:center}
-.vide{padding:16vh 10px;text-align:center;display:grid;gap:18px;justify-items:center}.vide .vert{width:auto}
+/* les doubles dépassent comme les feuilles d'une pile, les cartes neuves brillent, une case attend sa carte */
+.cc{position:relative;display:block}.pil>.carte{transform-origin:0 0;--n:drop-shadow(1px 1px 0 #0b0b0d) drop-shadow(1.6px 1.6px 0 #cfced8)}
+.p2>.carte{width:calc(100% - 3px)!important;filter:var(--n)}.p3>.carte{width:calc(100% - 6px)!important;filter:var(--n) var(--n)}.p4>.carte{width:calc(100% - 9px)!important;filter:var(--n) var(--n) var(--n)}
+.neuve::before{content:"";position:absolute;inset:0 0 2px;border-radius:9px;box-shadow:0 0 0 2px var(--vert),0 0 14px rgba(200,255,46,.55)}
+.neuve::after{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(112deg,#0000 40%,rgba(255,255,255,.55) 50%,#0000 60%) 130% 0/260% 100% no-repeat;animation:neuve 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes neuve{0%,55%{background-position:130% 0}100%{background-position:-60% 0}}
+.casev{position:absolute;inset:0}.vide>.carte{opacity:0}.vide::before,.vide::after{display:none}
+.onglets .nouv,.tf.nouv,.per.nouv{position:relative}.onglets .nouv::after,.tf.nouv::after,.per.nouv::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--vert);box-shadow:0 0 0 2.5px var(--fond)}.onglets .nouv[aria-pressed=true]::after{background:#0a0a0a;box-shadow:none}.onglets .nouv{padding-right:19px}
+#seg button{position:relative}#nba{position:absolute;right:-9px;top:-3px;min-width:25px;height:22px;padding:0 6px;border-radius:11px;background:var(--vert);color:#0a0a0a;font:800 13px/22px Archivo,Arial,sans-serif;box-shadow:0 0 0 2.5px var(--fond);animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
+#vol{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none}#vol>i{position:absolute;inset:0;background:var(--fond)}#vol>div{position:absolute}
+/* une série vient de se remplir */
+.grille{position:relative}.fini{position:absolute;inset:-6px;overflow:hidden;pointer-events:none;z-index:4}.fini>i{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,#0000,rgba(255,255,255,.6),#0000);mix-blend-mode:overlay}
+.tamp{font:400 15px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--vert);padding:5px 8px 6px;border:2px solid currentColor;border-radius:6px;transform:rotate(-5deg);white-space:nowrap}
+.fini .tamp{position:absolute;left:50%;transform:translate(-50%,-50%);font-size:54px;padding:12px 20px 15px;border-width:6px;border-radius:14px;background:rgba(10,10,12,.86);box-shadow:0 12px 34px rgba(0,0,0,.6),inset 0 0 0 3px rgba(10,10,12,1),inset 0 0 0 5px var(--vert)}
+.att .tamp{visibility:hidden}.tetec .tamp{margin:0 4px 0 auto;align-self:center}
+.prime.fete{animation:fetep .7s cubic-bezier(.2,1.4,.4,1)}@keyframes fetep{0%{transform:none}35%{transform:scale(1.14) rotate(-3deg);box-shadow:inset 0 0 0 2px var(--vert),0 0 26px var(--vert)}100%{transform:none}}
+.rienalbum{padding:16vh 10px;text-align:center;display:grid;gap:18px;justify-items:center}.rienalbum .vert{width:auto}
 .rien{padding:12vh 0;text-align:center;color:var(--doux)}
 .tetec{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .gros{font:400 24px/1.2 Anton,Impact,sans-serif}.gros.v{font-size:20px;color:var(--vert);font-weight:400}
@@ -125,7 +141,7 @@ input::placeholder{color:#8f8f99}
 .rub{display:flex;gap:9px;height:calc(var(--cw)*1.4667 + 6px);padding:0 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}.rub::-webkit-scrollbar{display:none}
 .rubb .fl{top:calc(var(--cw)*.7334 - 22px)}
 .rub>button{flex:none;position:relative;width:var(--cw);height:calc(var(--cw)*1.4667);border:0;background:none;padding:0;border-radius:8px}
-.rub>button>svg{display:block;width:100%;height:auto}
+.rub>button svg{display:block;width:100%;height:auto}
 .rub>.prime{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 8px 8px;border-radius:12px;background:radial-gradient(90% 60% at 50% 36%,#38383f,#17171a);box-shadow:inset 0 0 0 1.5px #44444c}
 .prime img{width:auto;height:calc(100% - 34px);filter:drop-shadow(0 4px 7px rgba(0,0,0,.55))}
 .prime b{font-weight:800;font-size:13.5px;line-height:18px;white-space:nowrap}
@@ -205,6 +221,7 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 .vole{position:relative;flex:none;width:min(420px,92vw,calc((100dvh - 132px - var(--sat) - var(--sab))*.6818));aspect-ratio:300/440;perspective:1200px}
 .db .vole{width:min(420px,92vw,calc((100dvh - 210px - var(--sat) - var(--sab))*.6818))}
 .vole .tour{transition:none;will-change:transform;cursor:pointer;touch-action:none}.vole .tour:focus{outline:none}.vole:has(.tour:focus-visible){outline:3px solid var(--vert);outline-offset:8px;border-radius:14px}
+.vole .face+.face{transform:rotateY(180deg) translateZ(calc(var(--ez,0px)*-1))}.ex{position:absolute;inset:0;transform:translate3d(calc(var(--i)*5px),calc(var(--i)*5px),calc(var(--i)*-7px));filter:brightness(.8);pointer-events:none}.ex svg,.parti svg{display:block;width:100%;height:auto}.parti{position:fixed;pointer-events:none}
 #fc .rond{position:absolute;right:12px;top:calc(10px + var(--sat));background:rgba(255,255,255,.13)}
 #fc .act{position:relative;display:grid;grid-template-columns:repeat(3,auto);gap:8px;width:min(420px,100%)}#fc .act .gris{padding:8px 6px;gap:6px;font-size:clamp(13.5px,4vw,15.5px);white-space:nowrap}
 .reflet{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;background-size:260% 260%;background-position:var(--rx,30%) var(--ry,30%);opacity:var(--ro,.5);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
@@ -231,7 +248,7 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 <link rel="manifest" href="../manifest.webmanifest?v=moteur1"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=moteur1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moteur !">
 </head>
 <body data-pc="cartes">
-<header data-notr><div><button class="rond" id="retour" type="button" aria-label="Retour" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 id="titre" hidden></h1><div class="seg" id="seg"><button type="button" data-va="packs" data-m="Packs" aria-pressed="true">Packs</button><button type="button" data-va="album" data-m="Album" aria-pressed="false">Album</button></div><button id="bourse" type="button" data-va="aide" aria-label="Tes bobines : comment en gagner"><span id="piece" style="display:grid"></span><span id="sous">0</span></button></div></header>
+<header data-notr><div><button class="rond" id="retour" type="button" aria-label="Retour" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 id="titre" hidden></h1><div class="seg" id="seg"><button type="button" data-va="packs" data-m="Packs" aria-pressed="true">Packs</button><button type="button" data-va="album" aria-pressed="false"><span data-m="Album">Album</span><em id="nba" hidden></em></button></div><button id="bourse" type="button" data-va="aide" aria-label="Tes bobines : comment en gagner"><span id="piece" style="display:grid"></span><span id="sous">0</span></button></div></header>
 <main id="vue" class="large" data-notr><p class="doux" id="charge" style="padding:36vh 0;text-align:center" data-m="Chargement des cartes…">Chargement des cartes…</p></main>
 <div class="bas" role="navigation" data-notr>
 <button type="button" data-hub=""><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/></svg></span><b data-m="Jouer">Jouer</b></button>
