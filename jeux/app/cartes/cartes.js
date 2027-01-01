@@ -309,7 +309,7 @@ function bilan(o) {
   if (rv) $('rev').onclick = () => { const n = revend(db); e.vendu = 1; $('evd').innerHTML = ''; evDit(); evMesure(); evPied(true); avis(T('+{0} bobines', nf(n))); };
   const ob = PC.objVerif(), g = o.gagnes.slice().sort((x, y) => x.x.l.length - y.x.l.length), L_ = [], f = g[g.length - 1]; if (ob.length) bourse(true);
   if (g.length) L_.push(`<button type="button" class="note" data-k="${esc(f.x.k)}">${pochette(f.k)}<span>${g.length > 1 ? T('{0} collections complètes', g.length) : esc(nomCol(f.x))}</span><em>${g.length > 1 ? T('+{0} packs', g.length) : T('Complète')}</em></button>`);
-  if (ob.length) L_.push(`<div class="note">${PC.medaille({ ...ob[0], fait: true })}<span>${ob.length > 1 ? T('{0} objectifs atteints', ob.length) : (self.PC_T || String)(ob[0].t)}</span><em>+${nf(ob.reduce((s, x) => s + x.b, 0))} ${piece(18)}</em></div>`);
+  if (ob.length) L_.push(`<div class="note">${PC.objetsDe([ob[0].k])[0]}<span>${ob.length > 1 ? T('{0} objectifs atteints', ob.length) : (self.PC_T || String)(ob[0].t)}</span><em>+${nf(ob.reduce((s, x) => s + x.b, 0))} ${piece(18)}</em></div>`);
   evPied(true); evMesure(); if (g.length) { SON.star('cineaste'); vibre([40, 40, 80]); }
   (function suite() { if (EV !== e || !$('evn')) return; $('evn').innerHTML = L_.shift() || ''; if ($('evn').firstChild) setTimeout(suite, 4200); })();
 }

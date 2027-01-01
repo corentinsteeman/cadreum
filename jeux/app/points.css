@@ -1,5 +1,7 @@
 /* Moteur ! : la cagnotte, la carte de gains en fin de partie et la piste des trois packs (accueil et écrans de jeu) */
 .pc-pi{flex:none;display:block}
+/* les objets de la vitrine */
+.vob{display:block;aspect-ratio:108/100;background:url(cartes/objets.webp) 0 0/600% 300% no-repeat}.vob.n{background-image:url(cartes/objets-n.webp)}
 /* cagnotte en haut des écrans de jeu */
 .pcbo{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;height:44px;padding:0 13px 0 9px;border:0;border-radius:22px;background:#241a05;box-shadow:inset 0 0 0 1.5px #6b4c0c;color:#ffdf73;cursor:pointer}
 .pcbo b{font:400 19px/1 'Anton',Impact,sans-serif;font-variant-numeric:tabular-nums}

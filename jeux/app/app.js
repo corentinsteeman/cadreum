@@ -237,67 +237,79 @@ PC.cadeaux=function(k){var n={tapis:1,avant:2,seance:3}[k];return Math.max(0,(+l
 PC.piece=function(s){var t='';for(var i=0;i<5;i++){var a=(-90+72*i)*Math.PI/180;t+='<circle cx="'+(12+5.7*Math.cos(a)).toFixed(2)+'" cy="'+(12+5.7*Math.sin(a)).toFixed(2)+'" r="2.15"/>'}
  return '<svg class="pc-pi" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.4" fill="#7a4b00"/><circle cx="12" cy="12" r="10.1" fill="#dd9a10"/><circle cx="12" cy="11.4" r="9.4" fill="#ffd247"/><g fill="#7a4b00">'+t+'<circle cx="12" cy="12" r="1.6"/></g></svg>'};
 /* ---------- les objectifs de la vitrine ---------- */
-/* cinquante objectifs, rangés par étagère. [clé, nom, ce qu'il faut faire, bobines gagnées, sur la médaille, où on en est, combien il en faut].
+/* cinquante objectifs, rangés sur dix-huit objets qui s'allument. [clé, nom, ce qu'il faut faire, bobines gagnées, sur le jeton, où on en est, combien il en faut].
    Plus c'est dur, plus ça rapporte. « pc-obj » garde la liste de ceux déjà payés : la réunir entre deux appareils ne paie rien deux fois */
 var OBJ=[
- ['salle','En salle',[
+ ['ticket','Séances',[
   ['seance','Première séance','Termine ta première partie',50,'1',function(s){return s.n},1],
   ['abonne','Abonné','Termine 25 parties',100,'25',function(s){return s.n},25],
   ['pilier','Pilier de la salle','Termine 100 parties',250,'100',function(s){return s.n},100],
   ['illimite','Carte illimitée','Termine 250 parties',500,'250',function(s){return s.n},250],
   ['rang','Premier rang','Termine 500 parties',1000,'500',function(s){return s.n},500],
-  ['mille','Mille et une séances','Termine 1 001 parties',2500,'1001',function(s){return s.n},1001],
+  ['mille','Mille et une séances','Termine 1 001 parties',2500,'1001',function(s){return s.n},1001]]],
+ ['clap','Tous les jeux',[
   ['ecart','Grand écart','Joue à 8 jeux différents',100,'8',function(s){return s.jeux},8],
-  ['festival','Festivalier','Termine 10 parties à chacun des 9 jeux',600,'9×10',function(s){return s.dix},9],
-  ['marathon','Marathon','Termine 10 parties le même jour',200,'#eclair',function(s){return s.jour},10]]],
- ['suite','Fidélité',[
-  ['fidele','Fidèle','Joue 3 jours d’affilée',75,'3 j',function(s){return s.run},3],
-  ['assidu','Assidu','Joue 7 jours d’affilée',200,'7 j',function(s){return s.run},7],
-  ['mois','Un mois à l’affiche','Joue 30 jours d’affilée',1000,'30 j',function(s){return s.run},30],
-  ['cent','Cent jours en salle','Joue 100 jours d’affilée',4000,'100 j',function(s){return s.run},100],
-  ['complete','Journée complète','Réussis les 3 défis du jour',75,'#coche',function(s){return s.all},1],
-  ['quinzaine','La quinzaine','Réussis les 3 défis du jour 15 fois',600,'×15',function(s){return s.all},15],
-  ['saison','Toute la saison','Réussis les 3 défis du jour 60 fois',2500,'×60',function(s){return s.all},60]]],
- ['jeux','Les jeux',[
+  ['marathon','Marathon','Termine 10 parties le même jour',200,'#eclair',function(s){return s.jour},10],
+  ['festival','Festivalier','Termine 10 parties à chacun des 9 jeux',600,'9×10',function(s){return s.dix},9]]],
+ ['flamme','Jours d’affilée',[
+  ['fidele','Fidèle','Joue 3 jours d’affilée',75,'3',function(s,n){return s.run>=n?n:s.suite},3],
+  ['assidu','Assidu','Joue 7 jours d’affilée',200,'7',function(s,n){return s.run>=n?n:s.suite},7],
+  ['mois','Un mois à l’affiche','Joue 30 jours d’affilée',1000,'30',function(s,n){return s.run>=n?n:s.suite},30],
+  ['cent','Cent jours en salle','Joue 100 jours d’affilée',4000,'100',function(s,n){return s.run>=n?n:s.suite},100]]],
+ ['agenda','Défis du jour',[
+  ['complete','Journée complète','Réussis les 3 défis du jour',75,'1',function(s){return s.all},1],
+  ['quinzaine','La quinzaine','Réussis les 3 défis du jour 15 fois',600,'15',function(s){return s.all},15],
+  ['saison','Toute la saison','Réussis les 3 défis du jour 60 fois',2500,'60',function(s){return s.all},60]]],
+ ['bobine','La frise',[
   ['palme','Palme d’or','Réussis une frise du jour sans faute',150,'#palme',function(s){return s.parf},1],
-  ['friseur','Abonné à la frise','Réussis 10 frises du jour',400,'×10',function(s){return s.fr},10],
-  ['historien','Historien du cinéma','Réussis 50 frises du jour',2000,'×50',function(s){return s.fr},50],
-  ['lynx','Œil de lynx','Fais 10/10 à Qui a filmé ça ?',150,'#oeil',function(s){return s.ex.quiz||s.g(['qaf3-filmo-1','qaf3-filmo-2','qaf3-filmo-3','qaf3-robot-1','qaf3-robot-2','qaf3-robot-3'],'g')>=10},1],
-  ['auteurs','Regard d’auteur','Fais 10/10 à Qui a filmé ça ?, niveau Cinéphile',600,'#camera',function(s){return s.ex.quiz3||s.g(['qaf3-filmo-3','qaf3-robot-3'],'g')>=10},1],
-  ['masque','Démasqué','Fais 10/10 à L’intrus',200,'#loupe',function(s){return s.ex.intrus||s.g(['pc-intrus-1','pc-intrus-2','pc-intrus-3'],'g')>=10},1],
-  ['limier','Fin limier','Fais 10/10 à L’intrus, niveau Cinéphile',600,'10',function(s){return s.ex.intrus3||s.g(['pc-intrus-3'],'g')>=10},1],
-  ['oeuvre','Œuvre complète','Aucune erreur à La frise d’un auteur',250,'#pellicule',function(s){return s.ex.auteur},1],
-  ['images','24 images par seconde','24 bonnes réponses dans un Duel',400,'24',function(s){return s.g(['pc-duel-0','pc-duel-1','pc-duel-2','pc-duel-3'],'g')},24],
+  ['friseur','Abonné à la frise','Réussis 10 frises du jour',400,'10',function(s){return s.fr},10],
+  ['historien','Historien du cinéma','Réussis 50 frises du jour',2000,'50',function(s){return s.fr},50]]],
+ ['camera','Qui a filmé ça ?',[
+  ['lynx','Œil de lynx','Fais 10/10 à Qui a filmé ça ?',150,'#coche',function(s){return s.ex.quiz||s.g(['qaf3-filmo-1','qaf3-filmo-2','qaf3-filmo-3','qaf3-robot-1','qaf3-robot-2','qaf3-robot-3'],'g')>=10},1],
+  ['auteurs','Regard d’auteur','Fais 10/10 à Qui a filmé ça ?, niveau Cinéphile',600,'#etoile',function(s){return s.ex.quiz3||s.g(['qaf3-filmo-3','qaf3-robot-3'],'g')>=10},1]]],
+ ['loupe','L’intrus',[
+  ['masque','Démasqué','Fais 10/10 à L’intrus',200,'#coche',function(s){return s.ex.intrus||s.g(['pc-intrus-1','pc-intrus-2','pc-intrus-3'],'g')>=10},1],
+  ['limier','Fin limier','Fais 10/10 à L’intrus, niveau Cinéphile',600,'#etoile',function(s){return s.ex.intrus3||s.g(['pc-intrus-3'],'g')>=10},1]]],
+ ['boites','La frise d’un auteur',[
+  ['oeuvre','Œuvre complète','Aucune erreur à La frise d’un auteur',250,'#coche',function(s){return s.ex.auteur},1]]],
+ ['enseigne','Duel',[
+  ['images','24 images par seconde','24 bonnes réponses dans un Duel',400,'24',function(s){return s.g(['pc-duel-0','pc-duel-1','pc-duel-2','pc-duel-3'],'g')},24]]],
+ ['boussole','Plus ou moins',[
   ['boussole','Boussole du box-office','Atteins 15 d’affilée à Plus ou moins',200,'15',function(s){return s.pm},15],
-  ['oracle','Oracle du box-office','Atteins 25 d’affilée à Plus ou moins',800,'25',function(s){return s.pm},25],
+  ['oracle','Oracle du box-office','Atteins 25 d’affilée à Plus ou moins',800,'25',function(s){return s.pm},25]]],
+ ['seau','À ras bord',[
   ['compte','Le compte est bon','Obtiens 20 étoiles à À ras bord',300,'20',function(s){return s.ab},20],
-  ['goutte','Pas une goutte','Obtiens les 25 étoiles à À ras bord',2000,'#goutte',function(s){return s.ab},25],
-  ['relie','Correspondances','Relie un duo au niveau Cinéphile',200,'#plan',function(s){return s.g(['pc-6d-4'],'sc')},1],
-  ['gare','Chef de gare','Relie 10 duos de suite à Correspondances',800,'10',function(s){return s.g(['pc-6d-2','pc-6d-3','pc-6d-4'],'sc')},10],
+  ['goutte','Pas une goutte','Obtiens les 25 étoiles à À ras bord',2000,'25',function(s){return s.ab},25]]],
+ ['metro','Correspondances',[
+  ['relie','Correspondances','Relie un duo au niveau Cinéphile',200,'1',function(s){return s.g(['pc-6d-4'],'sc')},1],
+  ['gare','Chef de gare','Relie 10 duos de suite à Correspondances',800,'10',function(s){return s.g(['pc-6d-2','pc-6d-3','pc-6d-4'],'sc')},10]]],
+ ['globe','Passeport',[
   ['douane','Douanier','Fais 9/10 à Passeport',200,'9',function(s){return s.g(['pc-pp-1','pc-pp-3','pc-pp-5'],'sc')>=9||s.g(['pc-pp-2','pc-pp-4','pc-pp-6'],'sc')>=8000},1],
-  ['monde','Tour du monde','Fais 10/10 à Passeport, niveau Cinéphile',600,'#globe',function(s){return s.g(['pc-pp-5'],'sc')>=10},1]]],
- ['cartes','Les cartes',[
-  ['pack','Premier pack','Ouvre un pack de cartes',50,'#cartes',function(s){return s.c('n')},1],
-  ['or','Carte en or','Trouve un cinéaste dans un pack',100,'#etoile',function(s){return s.c('c')},1],
-  ['col','Collection complète','Termine une collection de cartes',200,'#coche',function(s){return s.c('f')},1],
-  ['conserve','Conservateur','Termine 10 collections de cartes',1000,'×10',function(s){return s.c('f')},10],
+  ['monde','Tour du monde','Fais 10/10 à Passeport, niveau Cinéphile',600,'#etoile',function(s){return s.g(['pc-pp-5'],'sc')>=10},1]]],
+ ['cartes','Cartes',[
+  ['pack','Premier pack','Ouvre un pack de cartes',50,'1',function(s){return s.c('n')},1],
   ['cent2','Collectionneur','Réunis 100 cartes différentes',150,'100',function(s){return s.c('n')},100],
-  ['casting','Directeur de casting','Réunis 100 acteurs et actrices',500,'#clap',function(s){return s.c('a')},100],
-  ['politique','Politique des auteurs','Réunis 50 cinéastes',800,'50',function(s){return s.c('c')},50],
   ['mille2','Cinémathèque','Réunis 1 000 cartes différentes',1500,'1000',function(s){return s.c('n')},1000],
   ['patrimoine','Patrimoine mondial','Réunis 5 000 cartes différentes',5000,'5000',function(s){return s.c('n')},5000]]],
- ['amis','Les amis',[
+ ['album','Collections',[
+  ['col','Collection complète','Termine une collection de cartes',200,'1',function(s){return s.c('f')},1],
+  ['conserve','Conservateur','Termine 10 collections de cartes',1000,'10',function(s){return s.c('f')},10]]],
+ ['porte','Cinéastes et acteurs',[
+  ['or','Carte en or','Trouve un cinéaste dans un pack',100,'#etoile',function(s){return s.c('c')},1],
+  ['politique','Politique des auteurs','Réunis 50 cinéastes',800,'50',function(s){return s.c('c')},50],
+  ['casting','Directeur de casting','Réunis 100 acteurs et actrices',500,'100',function(s){return s.c('a')},100]]],
+ ['lunettes','Amis',[
   ['affiche','Double affiche','Ajoute un premier ami',100,'#duo',function(s){return s.ami},1],
   ['geste','Beau geste','Offre une carte à un ami',100,'#cadeau',function(s){return +ls('pc-nb-don')||0},1],
   ['face','Face à face','Gagne un défi contre un ami',150,'#coupe',function(s){return s.def},1],
-  ['champion','Champion du quartier','Gagne 10 défis contre tes amis',700,'×10',function(s){return s.def},10],
+  ['champion','Champion du quartier','Gagne 10 défis contre tes amis',700,'10',function(s){return s.def},10],
   ['tete','Tête d’affiche','Termine premier de la semaine entre amis',500,'1er',function(s){return PC.semL().filter(function(r){return r===1}).length},1]]],
- ['grade','La carrière',[
+ ['coupe','Carrière',[
   ['role','Premier rôle','Atteins le niveau 10',300,'10',function(s){return s.lv},10],
   ['haut','Haut de l’affiche','Atteins le niveau 25',1200,'25',function(s){return s.lv},25],
-  ['legende','Étoile sur le trottoir','Atteins le niveau 50',5000,'#etoile',function(s){return s.lv},50]]]];
-var OBP={};OBJ.forEach(function(g){g[2].forEach(function(o){OBP[o[0]]=o[3]})});
-function objEtat(){var GP=J('pc-gpl')||{},HI=J('pc-hist')||{},HF=J('cadreum-frise-hist')||{},jo=J('cadreum-frise-jour'),s={n:+ls('pc-games')||0,ex:J('pc-ex')||{},run:(J('pc-run')||{}).best||0,all:+ls('pc-allq')||0,lv:lvl(+ls('pc-xp')||0),jour:0,fr:0,parf:0,ami:+ls('pc-amis-n')||0,def:0};
+  ['legende','Étoile sur le trottoir','Atteins le niveau 50',5000,'50',function(s){return s.lv},50]]]];
+var OBP={},OBN=0;OBJ.forEach(function(g){g[2].forEach(function(o){OBP[o[0]]=o[3];OBN+=o[3]})});PC.objMax=OBN;
+function objEtat(){var GP=J('pc-gpl')||{},HI=J('pc-hist')||{},HF=J('cadreum-frise-hist')||{},jo=J('cadreum-frise-jour'),s={n:+ls('pc-games')||0,ex:J('pc-ex')||{},run:(J('pc-run')||{}).best||0,suite:PC.run().s,all:+ls('pc-allq')||0,lv:lvl(+ls('pc-xp')||0),jour:0,fr:0,parf:0,ami:+ls('pc-amis-n')||0,def:0};
  if(jo&&jo.n&&!HF[jo.n])HF[jo.n]=jo;
  s.jeux=Object.keys(GAMES).filter(function(g){return GP[g]>0||(J('pc-xpg')||{})[g]>0}).length;s.dix=Object.keys(GAMES).filter(function(g){return GP[g]>=10}).length;
  Object.keys(HI).forEach(function(k){s.jour=Math.max(s.jour,+(HI[k]||{}).n||0)});Object.keys(HF).forEach(function(k){var r=HF[k];if(r&&r.won&&!r.arch){s.fr++;if(r.lives===3)s.parf=1}});
@@ -307,24 +319,17 @@ function objEtat(){var GP=J('pc-gpl')||{},HI=J('pc-hist')||{},HF=J('cadreum-fris
 function objPris(){var l=ls('pc-obj');return l?l.split('.'):[]}
 /* ce que les objectifs ont rapporté en tout */
 PC.objN=function(t){var n=0;String(t==null?ls('pc-obj')||'':t).split('.').forEach(function(k){n+=OBP[k]||0});return n};
-/* la vitrine entière : chaque étagère, chaque objectif, où on en est */
-PC.objectifs=function(){var s=objEtat(),P=objPris();return OBJ.map(function(g){return{c:g[0],t:g[1],l:g[2].map(function(o){var v=Math.min(o[6],Math.max(0,+o[5](s)||0)),f=P.indexOf(o[0])>=0;return{k:o[0],t:o[1],d:o[2],b:o[3],m:o[4],v:f?o[6]:v,n:o[6],fait:f||v>=o[6]}})}})};
+/* la vitrine entière : chaque objet, chaque objectif, où on en est */
+PC.objectifs=function(){var s=objEtat(),P=objPris();return OBJ.map(function(g){return{c:g[0],t:g[1],l:g[2].map(function(o){var v=Math.min(o[6],Math.max(0,+o[5](s,o[6])||0)),f=P.indexOf(o[0])>=0;return{k:o[0],t:o[1],d:o[2],b:o[3],m:o[4],v:f?o[6]:v,n:o[6],fait:f||v>=o[6]}})}})};
 /* paie ceux qui viennent d'être atteints, et les rend */
 PC.objVerif=function(){var P=objPris(),N=[];PC.objectifs().forEach(function(g){g.l.forEach(function(o){if(o.fait&&P.indexOf(o.k)<0){P.push(o.k);N.push(o)}})});if(N.length){ls('pc-obj',P.join('.'));N.sort(function(a,b){return b.b-a.b})}return N};
-/* une médaille : bronze, argent, or ou cristal selon ce qu'elle rapporte ; tant qu'elle n'est pas gagnée, elle reste sombre et son tour se remplit */
-var METAL=[['#ffd9b0','#c9793f','#7c3f18','#4a2208'],['#ffffff','#b9c1d1','#69738a','#2b3244'],['#fff3bf','#f2b632','#a86c08','#4d2e00'],['#f3fdff','#9bdcf3','#3f83b0','#0d3a57']],
- DENT=(function(){var p='',n=180;for(var i=0;i<n;i++){var a=i/n*2*Math.PI,r=34.6+1.1*Math.cos(a*30);p+=(i?'L':'M')+(44+r*Math.cos(a)).toFixed(1)+' '+(44+r*Math.sin(a)).toFixed(1)}return p+'z'})(),
- ICO={eclair:'<path d="M13.5 3L6 13.5h5L10 21l8-11h-5.2z"/>',coche:'<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/>',palme:'<path d="M9 20C4.6 17.5 3.5 11 6.5 5M15 20c4.4-2.5 5.5-9 2.5-15M5.2 9.500L2.8 8M4.9 13l-2.7-.3M6.2 16.500L3.7 17.600M18.8 9.500L21.2 8M19.1 13l2.7-.3M17.8 16.500l2.5 1.100M8.5 21h7"/><path d="M12 7.500l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.300L9.6 15l.5-2.7-2-1.9 2.7-.4z" fill="currentColor" stroke="none"/>',oeil:'<path d="M2.5 12S6 5.7 12 5.7 21.5 12 21.5 12 18 18.3 12 18.3 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.9" fill="currentColor"/>',
- camera:'<circle cx="7.5" cy="6.5" r="3"/><circle cx="14.5" cy="6" r="3.5"/><rect x="4" y="10.5" width="13" height="9.5" rx="2"/><path d="M17 14l4.5-2.500v7.500L17 16.5"/>',loupe:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21" stroke-width="3"/>',pellicule:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M3 15h18M7.5 4.500V9M12 4.500V9M16.5 4.500V9M7.5 15v4.500M12 15v4.500M16.5 15v4.5"/>',
- goutte:'<path d="M12 3c3.6 4.7 6.3 7.7 6.3 11.500a6.3 6.3 0 0 1-12.6 0C5.7 10.7 8.4 7.7 12 3z"/><path d="M9 14.500a3 3 0 0 0 3 3"/>',plan:'<path d="M5.5 18.500v-6l6-5h7M5.5 12.500h9"/><g fill="currentColor"><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18.5" cy="7.5" r="1.8"/><circle cx="14.5" cy="12.5" r="1.8"/></g>',globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/>',
- cartes:'<rect x="9.5" y="4" width="10" height="14" rx="2" transform="rotate(10 14.5 11)"/><path d="M7 7.200l-2.3.6a1.8 1.8 0 0 0-1.2 2.200l2.7 9a1.8 1.8 0 0 0 2.2 1.200l2.4-.7"/>',etoile:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.100L6.4 20l1.2-6.200L3 9.500l6.3-.8z" fill="currentColor"/>',clap:'<path d="M3.5 10.500h17v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM3.5 10.500L3 7l16.5-3 .6 3.400zM8.5 6l1.8 3.300M13.5 5.100l1.8 3.3"/>',
- duo:'<circle cx="8.5" cy="8.5" r="3.3"/><path d="M2.5 19.500c0-3.8 2.6-6 6-6s6 2.2 6 6"/><path d="M15.5 5.500a3.3 3.3 0 0 1 0 6.200M17.5 14c2.4.7 4 2.7 4 5.5"/>',cadeau:'<rect x="4" y="11" width="16" height="9.5" rx="1.5"/><path d="M3 7.500h18V11H3zM12 7.500v13M12 7.500C8 7.5 6.5 3.5 9 3.500c2 0 3 2.5 3 4zM12 7.500c4 0 5.5-4 3-4-2 0-3 2.5-3 4z"/>',coupe:'<path d="M7 4h10v5.500a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.5 1.3 5.3 3.8 5.500M17 5.500h3.500c0 3.5-1.3 5.3-3.8 5.500M12 14.500V18M8 20.500h8"/>'},MEDN=0;
-PC.medaille=function(o){var M=METAL[o.b<=150?0:o.b<=400?1:o.b<=1000?2:3],i='md'+(++MEDN),f=o.fait,c=f?M[3]:'#74747f',s=String(o.m),k=Math.min(1,o.v/o.n),P=2*Math.PI*41;
- return '<svg viewBox="0 0 88 88" aria-hidden="true">'+(f?'<defs><linearGradient id="'+i+'" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="'+M[0]+'"/><stop offset=".48" stop-color="'+M[1]+'"/><stop offset="1" stop-color="'+M[2]+'"/></linearGradient><linearGradient id="'+i+'b" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="'+M[1]+'"/><stop offset="1" stop-color="'+M[0]+'"/></linearGradient></defs>'
-  +'<path d="'+DENT+'" fill="url(#'+i+')"/><circle cx="44" cy="44" r="28.5" fill="'+M[2]+'" fill-opacity=".55"/><circle cx="44" cy="44.8" r="27.6" fill="url(#'+i+'b)"/>'
-  :'<circle cx="44" cy="44" r="41" fill="none" stroke="#2c2c32" stroke-width="3.6"/>'+(k>0?'<circle cx="44" cy="44" r="41" fill="none" stroke="'+M[1]+'" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="'+(P*k).toFixed(1)+' '+P.toFixed(1)+'" transform="rotate(-90 44 44)"/>':'')+'<path d="'+DENT+'" fill="#26262b"/><circle cx="44" cy="44" r="28.5" fill="#18181b"/>')
-  +(s.charAt(0)==='#'?'<g transform="translate(26 26) scale(1.5)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:'+c+'">'+ICO[s.slice(1)]+'</g>'
-   :'<text x="44" y="'+(s.length>3?51:s.length>2?53:55)+'" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="'+(s.length>3?19:s.length>2?24:30)+'" fill="'+c+'">'+s+'</text>')+'</svg>'};
+/* les dix-huit objets : deux planches de dessins, allumés et éteints (decors-src/vitrine) */
+var VITN=OBJ.map(function(g){return g[0]}),ICO={cadeau:'<rect x="4" y="11" width="16" height="9.5" rx="1.5"/><path d="M3 7.500h18V11H3zM12 7.500v13M12 7.500C8 7.5 6.5 3.5 9 3.500c2 0 3 2.5 3 4zM12 7.500c4 0 5.5-4 3-4-2 0-3 2.5-3 4z"/>',coche:'<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/>',coupe:'<path d="M7 4h10v5.500a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.5 1.3 5.3 3.8 5.500M17 5.500h3.500c0 3.5-1.3 5.3-3.8 5.500M12 14.500V18M8 20.500h8"/>',duo:'<circle cx="8.5" cy="8.5" r="3.3"/><path d="M2.5 19.500c0-3.8 2.6-6 6-6s6 2.2 6 6"/><path d="M15.5 5.500a3.3 3.3 0 0 1 0 6.200M17.5 14c2.4.7 4 2.7 4 5.5"/>',eclair:'<path d="M13.5 3L6 13.5h5L10 21l8-11h-5.2z"/>',etoile:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.100L6.4 20l1.2-6.200L3 9.500l6.3-.8z" fill="currentColor"/>',palme:'<path d="M9 20C4.6 17.5 3.5 11 6.5 5M15 20c4.4-2.5 5.5-9 2.5-15M5.2 9.500L2.8 8M4.9 13l-2.7-.3M6.2 16.500L3.7 17.600M18.8 9.500L21.2 8M19.1 13l2.7-.3M17.8 16.500l2.5 1.100M8.5 21h7"/><path d="M12 7.500l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.300L9.6 15l.5-2.7-2-1.9 2.7-.4z" fill="currentColor" stroke="none"/>'};
+PC.objet=function(c,off){var i=VITN.indexOf(c);return '<i class="vob'+(off?' n':'')+'" style="background-position:'+i%6*20+'% '+Math.floor(i/6)*50+'%" aria-hidden="true"></i>'};
+/* les objets de quelques objectifs, sans répéter le même */
+PC.objetsDe=function(l){var r=[];l.forEach(function(k){OBJ.forEach(function(g){if(r.indexOf(g[0])<0&&g[2].some(function(o){return o[0]===k}))r.push(g[0])})});return r.map(function(c){return PC.objet(c)})};
+/* ce qui est écrit sur un jeton : un nombre, ou un petit dessin */
+PC.jeton=function(m){return m.charAt(0)==='#'?'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[m.slice(1)]+'</svg>':'<span'+(m.length>2?' class="l'+m.length+'"':'')+'>'+m+'</span>'};
 var PK={seance:{prix:100,un:'une Séance',x:15,l:52},avant:{prix:175,un:'une Avant-première',x:50,l:59},tapis:{prix:300,un:'un Tapis rouge',x:85,l:68}},PKS=['seance','avant','tapis'];
 PC.PK=PK;
 /* où en est le joueur : packs offerts, packs à sa portée, prochain pack à atteindre */
