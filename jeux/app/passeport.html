@@ -310,6 +310,7 @@ function round(){var d=G.list[G.i],un=!G.i,c,Q=$('gpass');run++;busy=false;touch
  c=loin();c.f0=bas(Q)-8*Z.k;c.f1=c.f0+54*Z.k;C.f0=c.f0;C.f1=c.f1;
  if(un){for(var i in c)C[i]=c[i];C.lo=DEC.hasard(-8,34);ronde(C)}else{c.lo=C.lo+(LV===2?0:DEC.hasard(-34,-18));va(c,1050);ronde(c);efface()}etat='question';
  if(LV===1){var g=$('gflags');g.className='choix';g.style.setProperty('--d',un?'.25s':'.42s');g.innerHTML=choices(d).map(function(c,i){return'<button type="button" class="pays" style="--i:'+i+'" data-c="'+c+'">'+drap(c,36)+'<b data-notr></b></button>'}).join('');pastilles();void g.offsetWidth;g.classList.add('vient')}
+ if(un)PC.geste(LV===2?'passeport-carte':'passeport',1100,function(){if(etat!=='question'||touche)return null;if(LV===2){var r=S.getBoundingClientRect(),a=C.lo;return{t:'tourne',x:r.left+C.x,y:r.top+Math.min(C.y,innerHeight*.66),r:Math.min(105,innerWidth*.26),f:function(k){if(!touche)C.lo=a+26*k}}}var b=$('gflags').children;return b.length?{t:'touche',l:[b[0],b[b.length-1]]}:null});
  /* le pays cherché est peint d'avance, pour que le vol commence sans à-coup */
  apres(un?700:1250,function(){if(etat!=='question')return;d.ok.slice(0,1).forEach(function(k){avantDe(k)})})}
 /* le pays cherché est prêt, mais rien ne le montre avant la réponse */

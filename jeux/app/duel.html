@@ -220,6 +220,7 @@ function start(){P=pool();sc=0;good=0;bad=0;st=0;bestSt=0;grid=[];EC=[];onde=0;t
  $('tm').firstChild.textContent='';$('tm').classList.remove('low');pair=null;veut=function(){return 0};AM.forEach(function(q){q.l=0});S.classList.remove('rv','allume');S.classList.add('eteint');$('tout').style.opacity=1;$('c0').disabled=$('c1').disabled=true;place();
  DEC.pret(IM,1800).then(function(){return document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("400 40px 'League Gothic'",'AÉČ'),document.fonts.load("300 40px Jost",'0'),document.fonts.load("400 17px Jost",'Aé'),document.fonts.load("500 18px Jost",'0')]),new Promise(function(r){setTimeout(r,900)})]):0}).then(function(){next();busy=true;
  /* trois, deux, un : les ampoules s'allument tout autour, puis le caisson */
+ PC.geste('duel',40,function(){return{t:'touche',l:[$('c0'),$('c1')]}});
  var t0=performance.now(),D=1950,vu=0;veut=function(i){return i<(performance.now()-t0)/D*N?1:0};
  (function c(){var e=performance.now()-t0,k=3-Math.floor(e/650);if($('gplay').hidden)return;if(k>0&&k!==vu){vu=k;$('tm').firstChild.textContent=k;J.tone(660,.12,'square',.06)}
   if(e<D){feux();$('tout').style.opacity=1-.5*Math.min(1,e/D);requestAnimationFrame(c);return}

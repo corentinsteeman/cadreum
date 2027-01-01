@@ -155,7 +155,7 @@ function complet(e){e.el.querySelector('.cpl').classList.add('on');DEC.sons.tole
 function vague(e,n,h){if(DEC.calme)return;var t=performance.now();e.P.forEach(function(p){p.h=t+p.c*38+DEC.hasard(0,30);p.hh=h||.34});anime(e)}
 /* de temps en temps, un spectateur s'agite */
 var remue=0;function agite(){clearTimeout(remue);if(DEC.calme)return;remue=setTimeout(function(){if($('gplay').hidden)return;var e=E[0];if(e&&e.P.length&&!busy){var p=e.P[Math.floor(Math.random()*e.P.length)];p.h=performance.now();p.hh=.2;anime(e)}agite()},DEC.hasard(500,1300))}
-function demande(){$('btns').classList.remove('off');busy=false}
+function demande(){$('btns').classList.remove('off');busy=false;PC.geste('plusmoins',350,function(){var b=$('btns').children;return busy?null:{t:'touche',l:[b[0],b[1]]}})}
 function start(){P=window.ENTREES.filter(function(f){return !FR||f.fr});score=0;used={};grid=[];busy=true;E=[];$('stack').innerHTML='';$('stack').style.transform='';
  $('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gsc').textContent='0';$('gcombo').classList.remove('on');$('btns').classList.add('off');var b=J.get(KEY());$('grec').textContent=b?b.sc:0;window.scrollTo(0,0);
  A=J.pick(P.filter(function(f){return LV===3?f.n<5e6:f.n>2e6&&f.n<12e6}));used[A.t+A.y]=1;B=pick();used[B.t+B.y]=1;

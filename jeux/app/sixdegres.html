@@ -309,7 +309,7 @@ J.levels('glvls',function(l){LV=l;});
 function stk(l){return +(localStorage.getItem('pc-6d-s-'+l)||0)}
 function start(){var p=tire();G={a:p[0],b:p[1],par:p[2],path:[p[0]],lig:[],hints:0,moves:0,lastR:null,lastSt:3,show:voit(),dT:dist(p[1],9)};busy=false;
  $('gmenu').hidden=true;$('gend').hidden=true;$('gplay').hidden=false;$('gbar').hidden=false;$('gbar').classList.remove('bas');window.scrollTo(0,0);$('gferme').classList.remove('on');$('garr').className='arr';$('garr').innerHTML='';$('glist').innerHTML='';$('gnow').innerHTML='';if(cherche())ouvre(false);raz();lieu('gare');
- DEC.pret(IMG,1500).then(function(){return document.fonts&&document.fonts.load?Promise.race([Promise.all(['600 30px Jost','500 19px Jost','400 17px Jost'].map(function(f){return document.fonts.load(f)})),new Promise(function(ok){setTimeout(ok,700)})]):0}).then(function(){place();girouette();render(true);premiere()})}
+ DEC.pret(IMG,1500).then(function(){return document.fonts&&document.fonts.load?Promise.race([Promise.all(['600 30px Jost','500 19px Jost','400 17px Jost'].map(function(f){return document.fonts.load(f)})),new Promise(function(ok){setTimeout(ok,700)})]):0}).then(function(){place();girouette();render(true);premiere();PC.geste('sixdegres',1500,function(){var b=[].filter.call($('glist').querySelectorAll('button'),function(x){var r=x.getBoundingClientRect();return x.id!=='gmore'&&r.height>20&&r.bottom<innerHeight-70});return busy||G.path.length>1||!b.length?null:{t:'touche',l:b.slice(0,2)}})})}
 function films(){return G.path.length>>1}
 /* combien de noms on montre d'abord : peu en Novice, le reste derrière « Voir les autres » */
 function voit(){var f=!!(G&&G.path.length%2===0);return LV===2?f?8:12:LV===3?f?12:18:PAGE}

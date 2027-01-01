@@ -125,7 +125,7 @@ body.pc-play #gplay:not([hidden]){height:calc(100dvh - 60px - var(--sat))}
 .bilan .peu li span{white-space:normal}
 .suite{background:#fff;box-shadow:0 5px 0 #b9a893,0 14px 24px -10px rgba(0,0,0,.6);visibility:visible;letter-spacing:0}.suite:active{box-shadow:0 1px 0 #b9a893}
 .suite #auto{position:absolute;inset:0;height:auto;margin:0;border-radius:0;background:none}.suite #autob{background:#ffd9a6}
-.doigt{position:absolute;z-index:7;width:46px;pointer-events:none;animation:tape 1.1s ease-in-out infinite;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
+.doigt svg{display:block;width:72px;height:98px;margin:-5px 0 0 -23px;transform:rotate(-16deg);transform-origin:23px 5px}.doigt{position:absolute;z-index:7;width:46px;pointer-events:none;animation:tape 1.1s ease-in-out infinite;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
 @keyframes tape{0%,100%{transform:translate(0,12px)}45%{transform:translate(0,0) scale(.92)}}
 .livre{margin:26px 0 8px}.livre div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}.livre div+div{margin-top:8px}
 .livre i{flex:none;position:relative;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#4a1418}.livre i svg{position:absolute;left:-10px;top:-5px;width:66px}.livre i *{animation:none!important}
@@ -402,7 +402,7 @@ function propose(){var libre=films.filter(function(f){return !vus[id(f)]}),R=has
  $('ask').textContent=picks.length?'Encore un, ou tu sers ?':'Lequel verses-tu ?';bouton();busy=false;aide()}
 function bouton(){var b=$('servir'),n=picks.length?etoiles(total,cible):0;b.disabled=!picks.length;b.classList.toggle('chaud',LV<3&&n===5);$('ets').innerHTML=LV===3||!n?'':[1,2,3,4,5].map(function(i){return i<=n?ET.replace('<svg','<svg class="v"'):ET}).join('')}
 /* une main montre quoi faire pendant les deux premiers clients */
-function aide(){sansAide();if(tuto>1||no>1)return;var c=picks.length?(etoiles(total,cible)>=3?$('servir'):null):$('films').children[0];if(!c||tuto===1&&!picks.length)return;var r=c.getBoundingClientRect(),s=stall.getBoundingClientRect(),h=document.createElement('div');h.className='doigt';h.innerHTML='<svg viewBox="0 0 46 52"><path d="M17 5a5 5 0 0 1 10 0v17l10 2.5c4 1 6 4 5.5 8l-1.7 11c-.7 4.5-4 7.5-8.5 7.5H22c-3 0-5.5-1.3-7.3-3.7L5 33.5c-2-2.8.8-6.5 4.2-5L17 32z" fill="#fff" stroke="#1a0d06" stroke-width="2.6" stroke-linejoin="round"/></svg>';h.style.left=(r.left-s.left+r.width*(picks.length?.8:.62))+'px';h.style.top=(r.top-s.top+r.height*(picks.length?.12:.6))+'px';stall.appendChild(h)}
+function aide(){sansAide();if(tuto>1||no>1)return;var c=picks.length?(etoiles(total,cible)>=3?$('servir'):null):$('films').children[0];if(!c||tuto===1&&!picks.length)return;var r=c.getBoundingClientRect(),s=stall.getBoundingClientRect(),h=document.createElement('div');h.className='doigt';h.innerHTML=PC.main;h.style.left=(r.left-s.left+r.width*(picks.length?.8:.62))+'px';h.style.top=(r.top-s.top+r.height*(picks.length?.12:.6))+'px';stall.appendChild(h)}
 function sansAide(){var d=stall.querySelector('.doigt');if(d)d.remove()}
 
 /* ——— une partie ——— */

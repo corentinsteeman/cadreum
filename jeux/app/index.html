@@ -58,6 +58,7 @@ button:active{transform:scale(.97);transition:transform .07s}
 .view::-webkit-scrollbar{display:none}
 .view.on{opacity:1;transform:none;pointer-events:auto}
 .view.left{transform:translateX(-24px)}
+.view{touch-action:pan-y}.views.gl *{pointer-events:none!important}.views.gl{cursor:grabbing}
 /* profil */
 .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .ring{position:relative;width:54px;height:54px;flex:none}
@@ -764,6 +765,23 @@ $('tcar').onclick=function(){PC.go('cartes.html')};
   [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.setAttribute('aria-selected',String(x===t))});
   order.forEach(function(id,i){var el=$(id);el.classList.toggle('on',id===v);el.classList.toggle('left',i<ni)});if(PC.vitVue)PC.vitVue();if(v==='v-stats')PC.salut()}});
 window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+/* glisser d'un onglet à l'autre : la page suit le doigt, la voisine arrive avec elle. Jouer, Stats, Amis, Réglages */
+(function(){var V=document.querySelector('.views'),g=null,der=0,ici=function(){for(var i=0;i<order.length;i++)if($(order[i]).classList.contains('on'))return i;return 0},
+ pose=function(e,x,o,tr){e.style.transition=tr||'none';e.style.transform='translateX('+x.toFixed(1)+'px)';e.style.opacity=o},
+ nu=function(l){l.forEach(function(e){if(e){e.style.transition='none';e.style.transform=e.style.opacity=e.style.visibility='';void e.offsetWidth;e.style.transition=''}})};
+ /* ce qui se fait déjà glisser garde son geste : rangées, carte de membre, champs */
+ function pris(t){for(;t&&t!==V;t=t.parentElement){if(t.matches('.mc,[role=slider],input[type=range]')||t===document.activeElement&&t.matches('input,textarea'))return true;if(t.scrollWidth>t.clientWidth+6&&/auto|scroll/.test(getComputedStyle(t).overflowX)&&!t.classList.contains('view'))return true}return false}
+ V.addEventListener('pointerdown',function(e){if(g||e.button>0||!e.isPrimary||pris(e.target))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),i:ici(),on:0,dx:0,lx:e.clientX,lt:performance.now(),v:0}});
+ V.addEventListener('pointermove',function(e){if(!g||e.pointerId!==g.id)return;var dx=e.clientX-g.x,dy=e.clientY-g.y,n=performance.now();
+  if(!g.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.4)return;g.on=1;g.W=V.clientWidth;g.x+=dx>0?14:-14;dx=e.clientX-g.x;try{V.setPointerCapture(g.id)}catch(z){}V.classList.add('gl')}
+  g.v=.6*g.v+.4*(e.clientX-g.lx)/Math.max(1,n-g.lt);g.lx=e.clientX;g.lt=n;var k=g.i+(dx<0?1:-1),A=$(order[g.i]),B=order[k]?$(order[k]):null;if(!B)dx*=.28;g.dx=dx;if(g.B&&g.B!==B)nu([g.B]);g.B=B;pose(A,dx,1);if(B){B.style.visibility='visible';pose(B,dx+(dx<0?g.W:-g.W),1)}});
+ function fin(e){if(!g||e.pointerId!==g.id)return;var q=g;g=null;if(!q.on)return;der=Date.now();V.classList.remove('gl');var A=$(order[q.i]),B=q.B,va=B&&e.type==='pointerup'&&(Math.abs(q.dx)>q.W*.28||Math.abs(q.dx)>24&&Math.abs(q.v)>.35&&q.v*q.dx>0),s=q.dx<0?-1:1,T=matchMedia('(prefers-reduced-motion:reduce)').matches?0:240,C='transform '+T+'ms cubic-bezier(.2,.8,.3,1)';
+  if(va){document.querySelector('.tabs [data-v="'+B.id+'"]').click();pose(A,s*q.W,1,C);pose(B,0,1,C)}else{pose(A,0,1,C);if(B)pose(B,-s*q.W,1,C)}
+  setTimeout(function(){if(!g)nu([A,B])},T+20)}
+ V.addEventListener('pointerup',fin);V.addEventListener('pointercancel',fin);
+ /* un glissement n'est pas un toucher : il n'ouvre pas le jeu qui se trouvait sous le doigt */
+ V.addEventListener('click',function(e){if(Date.now()-der<350){e.stopPropagation();e.preventDefault()}},true);
+ V.addEventListener('dragstart',function(e){e.preventDefault()})})();
 /* venu d'un onglet de la page Cartes */
 (function(){var v={'#stats':'v-stats','#amis':'v-amis','#reglages':'v-set'}[location.hash];if(!v)return;document.querySelector('.tabs [data-v="'+v+'"]').click();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return false}if(!$('cfp').hidden){$('cfp').hidden=true;return true}if(!$('crp').hidden){$('crp').hidden=true;return true}if($('lvup').classList.contains('on')){$('lvup').classList.remove('on');return true}if(!$('fdj').hidden){$('fdj').hidden=true;return true}if(!$('vfe').hidden){PC.ficheX();return true}

@@ -165,7 +165,8 @@ function show(){cur=deck[rd];locked=false;order=[];seg();$('gr').textContent=rd+
  var o=$('go'),t0=Math.floor(Math.random()*6);o.innerHTML='';B=films.map(function(f,i){var e=document.createElement('button');e.type='button';e.className='bt air';e.setAttribute('aria-label',f[1]);var s1=DEC.hasard(1.2,2.6)*(i%2?1:-1);e.style.setProperty('--f1',s1.toFixed(2)+'deg');e.style.setProperty('--f2',(-s1*.7).toFixed(2)+'deg');e.style.setProperty('--fd',(-i*.83).toFixed(2)+'s');e.innerHTML='<span class="fl"><i class="om"></i><canvas></canvas><span class="an">'+f[0]+'</span></span>';o.appendChild(e);
   return{i:i,f:f,e:e,c:e.querySelector('canvas'),t:(t0+i)%6,dx:(i%2?1:-1)*DEC.hasard(.006,.026),dr:DEC.hasard(-.4,.4)}});
  B.forEach(peins);range(null,true);
- if(!DEC.calme)B.forEach(function(b,i){b.e.animate([{transform:tr({x:b.p.x+(i%2?1:-1)*Z.W*1.05,y:b.p.y-30,r:(i%2?1:-1)*24})},{transform:tr(b.p)}],{duration:520,delay:i*70,easing:'cubic-bezier(.2,1.1,.35,1)',fill:'backwards'});DEC.sons.vole(.05,i*.07)});hint()}
+ if(!DEC.calme)B.forEach(function(b,i){b.e.animate([{transform:tr({x:b.p.x+(i%2?1:-1)*Z.W*1.05,y:b.p.y-30,r:(i%2?1:-1)*24})},{transform:tr(b.p)}],{duration:520,delay:i*70,easing:'cubic-bezier(.2,1.1,.35,1)',fill:'backwards'});DEC.sons.vole(.05,i*.07)});hint();
+ if(!rd)PC.geste('auteur',1000,function(){if(locked||order.length||!B.length)return null;var b=B[0],p=enPile(b,0);return{t:'glisse',de:b.e,el:b.e,a:{},dx:p.x-b.p.x,dy:p.y-b.p.y}})}
 function hint(){var n=order.length;$('hint').textContent=locked?'':n===0?'Touche le plus ancien':n<NF-1?'Puis le n°'+(n+1):n===NF-1?'Et le dernier':''}
 /* la boîte tombe sur la pile ; celles du dessous encaissent */
 function tombe(b,de,fin,ms){var p=b.but||b.p,k=order.indexOf(b.i);b.e.classList.remove('gl');b.e.classList.add('main');b.p=p;b.e.style.transform=tr(p);
