@@ -173,6 +173,7 @@ td i{display:inline-block;width:22px;height:31px;border-radius:5px;margin-right:
 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;margin:0;font-size:15.5px}
 dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 /* ouverture */
+body.plein #vue,#ouv.dort #scene{visibility:hidden}
 #ouv{position:fixed;inset:0;z-index:20;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #nuit{position:absolute;inset:0;background-color:#07070b}
 #lueur{position:absolute;inset:0;opacity:0}
@@ -198,7 +199,7 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face svg{width:100%;height:100%;display:block}
 .face+.face{transform:rotateY(180deg)}
-.grande .tour{transform:rotateX(var(--ix,0deg)) rotateY(var(--iy,0deg))}.grande.dos .tour{transform:rotateY(180deg)}.grande.vif .tour{transition-duration:.09s;transition-timing-function:linear}.grande .reflet{display:block;opacity:0;transition:opacity .25s}.grande.vif .reflet{opacity:.5}
+.grande .tour{transform:rotateX(var(--ix,0deg)) rotateY(var(--iy,0deg))}.grande.dos .tour{transform:rotateY(180deg)}.grande.vif .tour{transition-duration:.09s;transition-timing-function:linear}.grande .reflet{display:block;opacity:0;transition:opacity .25s}.grande.vif .reflet{opacity:var(--rf,.5)}
 .grande.ecl::before{content:"";position:absolute;inset:-14px;border-radius:30px;background:radial-gradient(closest-side,var(--g),transparent);animation:eclat .9s ease-out both}
 .grande.r3{--g:rgba(255,205,80,.95)}.grande.r2{--g:rgba(200,210,255,.85)}
 @keyframes eclat{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}

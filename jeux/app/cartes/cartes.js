@@ -189,7 +189,7 @@ function achete(k) {
   document.documentElement.style.overflow = 'hidden'; EV = null; $('cont').hidden = true;
   $('ouv').hidden = false; $('nuit').style.backgroundImage = `radial-gradient(ellipse 90% 62% at 50% 52%,${pk.fond2}80,transparent 78%)`;
   const lu = $('lueur'); lu.style.transition = 'none'; lu.style.opacity = 0; lu.style.background = `radial-gradient(ellipse 90% 62% at 50% 52%,${s.fond[0]},${s.fond[1]} 78%)`;
-  $('scene').innerHTML = `<style>${s.css}</style>${s.html}<div id="doigt"></div>`; const ech = taille();
+  $('scene').innerHTML = `<style>${s.css}</style>${s.html}<div id="doigt"></div>`; OUV.peins($('scene'), d); const ech = taille(); setTimeout(() => { if (!$('ouv').hidden) document.body.classList.add('plein'); }, calme ? 0 : 320);
   $('suite').hidden = true; $('suite').textContent = T('Voir les {0} cartes', l.length); $('passer').hidden = true;
   $('aide').hidden = false; $('aide').innerHTML = `${T('Déchire le pack')}<small>${T('Glisse le doigt sur le haut du pack, ou touche-le')}</small>`;
   const A = $('scene').getAnimations({ subtree: true }).filter((x) => x.effect.getTiming().iterations === 1), t = s.t;
@@ -214,12 +214,17 @@ function suit() {
   e('bou', t.bou, () => { allume(.35, vite() ? 1 : .3); SON.boum(); vibre(40); if (vite()) heure(t.st - .02); });
   if (!vite()) t.i.forEach((q, i) => e('i' + i, q, () => { SON.info(i); vibre(12); }));
   e('st', t.st, () => { allume(.25); SON.star(o.d.r); vibre(o.d.r === 'cineaste' ? [60, 40, 120] : 60); });
-  if (x >= t.fin + .3) return finOuv();
+  allege(x); if (x >= t.fin + .3) return finOuv();
   requestAnimationFrame(suit);
 }
-function finOuv() { const o = O; if (!o || o.etat === 'fini') return; if (!o.fait.has('st')) SON.star(o.d.r); o.etat = 'fini'; $('doigt')?.remove(); $('aide').hidden = true; $('passer').hidden = true; allume(0); heure(o.t.T); $('suite').hidden = false; }
+/* ce qui a fini de jouer s'en va : la mémoire graphique du téléphone est comptée, et la carte touchée en a besoin */
+const retire = (q) => $('scene').querySelectorAll(q).forEach((e) => e.remove());
+function allege(x) { const o = O, t = o.t; if (!o.l1 && x > t.bou + 1.1) { o.l1 = 1; retire('.lu0,.lu1,.lu2'); } if (!o.l2 && x > t.st + .12) { o.l2 = 1; retire('.po,.pv,.pbo'); } }
+function finOuv() { const o = O; if (!o || o.etat === 'fini') return; if (!o.fait.has('st')) SON.star(o.d.r); o.etat = 'fini'; $('doigt')?.remove(); $('aide').hidden = true; $('passer').hidden = true; allume(0); retire('.lu0,.lu1,.lu2,.po,.pv,.pbo,.ond,.ecl'); heure(o.t.T); $('suite').hidden = false; }
 /* toucher l'écran avance d'une étape */
 function etape() { const o = O, t = o.t, l = (vite() ? [t.bou, t.st] : [t.bou, ...t.i, t.re, t.fin]).filter((q) => q > o.h + .06); heure(l.length ? l[0] : t.fin + .3); }
+/* la page des packs ne compte plus tant que l'ouverture la recouvre */
+{ const vu = () => { if ($('ouv').hidden && $('cont').hidden) document.body.classList.remove('plein'); }, m = new MutationObserver(vu); ['ouv', 'cont'].forEach((i) => m.observe($(i), { attributes: true, attributeFilter: ['hidden'] })); }
 const zone = $('ouv');
 zone.addEventListener('pointerdown', (e) => { if (!O || e.target.closest('button')) return; O.x = e.clientX; O.x0 = e.clientX; O.t0 = performance.now(); if (O.etat === 'attente') { SON.reveil(); try { zone.setPointerCapture(e.pointerId); } catch { /* sans capture */ } } });
 zone.addEventListener('pointermove', (e) => { const o = O; if (!o || o.etat !== 'attente' || o.x === null) return; const p = Math.min(1, Math.abs(e.clientX - o.x0) / (215 * o.ech)); if (Math.abs(p - o.p) < .004) return; if (p > .06) $('doigt')?.remove(); if (Math.abs(p - o.p) > .035 || p - o.der > .035) SON.dechire(p); o.p = p; heure(o.t.sec + (o.t.bou - o.t.sec) * p); if (p >= 1) { vibre(20); o.der = 99; part(o.t.bou - .01); } });
@@ -302,8 +307,8 @@ function evIncline(ev) {
   if (calme || !g || g.classList.contains('dos') || (d ? d.main || d.i !== i : x < 0 || x > 1 || y < 0 || y > 1)) return evDroit();
   const b = (v) => Math.max(0, Math.min(1, v)); evPenche(g, b(x), b(y), 1);
 }
-function evPenche(g, X, Y, f) {
-  const e = EV; if (!g || g.classList.contains('dos')) return; if (e.inc && e.inc !== g) evDroit(); e.inc = g; const s = g.style; g.classList.add('vif'); s.setProperty('--ix', ((.5 - Y) * 20 * f).toFixed(1) + 'deg'); s.setProperty('--iy', ((X - .5) * 26 * f).toFixed(1) + 'deg'); s.setProperty('--rx', (100 - X * 100).toFixed(1) + '%'); s.setProperty('--ry', (100 - Y * 100).toFixed(1) + '%');
+function evPenche(g, X, Y, f, o) {
+  const e = EV; if (!g || g.classList.contains('dos')) return; if (e.inc && e.inc !== g) evDroit(); e.inc = g; const s = g.style; g.classList.add('vif'); s.setProperty('--ix', ((.5 - Y) * 20 * f).toFixed(1) + 'deg'); s.setProperty('--iy', ((X - .5) * 26 * f).toFixed(1) + 'deg'); s.setProperty('--rx', (100 - X * 100).toFixed(1) + '%'); s.setProperty('--ry', (100 - Y * 100).toFixed(1) + '%'); s.setProperty('--rf', o === undefined ? '.5' : o.toFixed(2));
 }
 function evDroit() { const g = EV && EV.inc; if (!g) return; EV.inc = null; g.classList.remove('vif'); g.style.setProperty('--ix', '0deg'); g.style.setProperty('--iy', '0deg'); }
 function evGlisse(ev) {
@@ -517,6 +522,7 @@ function ouvre(c, de) {
   t.onpointerup = t.onpointercancel = t.onpointerleave = (q) => { if (q.type !== 'pointerleave' || !e.doigt) lache(q); };
   t.onkeydown = (q) => { if (q.key === 'Enter' || q.key === ' ') { q.preventDefault(); fcTourne(); } };
   if (double) { $('offrir').onclick = () => offre(c); $('troc').onclick = () => echange(c); $('vend').onclick = () => { if (qte(c) < 2) return; fcSort(c); rend(c, 1); fcPile(); plus('pc-rev', REV[fam(c)]); ecrit(); bourse(true); SON.rare(2); avis(T('+{0} bobines', REV[fam(c)])); if (qte(c) < 2) setTimeout(() => { if (FC === e) fcRentre(); }, calme ? 0 : 420); }; fcPile(); }
+  if (!$('ouv').hidden) setTimeout(() => { if (FC === e && !e.fin) $('ouv').classList.add('dort'); }, calme ? 0 : 300);                                    // sous la carte ouverte, le décor presque noir s'endort
   incline(true); const p = fcPlace(); if (de) de.style.visibility = 'hidden'; SON.carte(3); vibre(10);
   if (calme) { e.ang = 180; fcPeint(); return; }
   if (p) v.animate([{ transform: p }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.25,.8,.25,1)' }); else v.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'ease-out' });
@@ -536,10 +542,13 @@ function fcSort(c) {
 /* le téléphone qu'on incline déplace la lumière. La position tenue en main sert de repère, et se recale doucement */
 let GY = null;
 function incline(oui) { if (calme || !('DeviceOrientationEvent' in self)) return; removeEventListener('deviceorientation', penche); GY = null; if (oui) addEventListener('deviceorientation', penche); }
+/* on compare la gravité, et non les angles bruts : ceux-ci sautent de 180° dès que le téléphone est tenu droit */
 function penche(q) {
-  if (q.beta === null || q.gamma === null) return; if (!GY || Math.abs(q.gamma - GY.g) > 40 || Math.abs(q.beta - GY.b) > 60) GY = { b0: q.beta, g0: q.gamma }; GY.b = q.beta; GY.g = q.gamma; GY.b0 += (q.beta - GY.b0) * .008; GY.g0 += (q.gamma - GY.g0) * .008;
-  const b = (v) => Math.max(-1, Math.min(1, v / 20)), x = b(q.gamma - GY.g0), y = b(q.beta - GY.b0);
-  if (FC) { if (!FC.doigt && !FC.fin && (FC.gy || Math.hypot(x, y) > .12)) { FC.gy = FC.touche = 1; fcPose(.5 + x * .46, .5 + y * .46); } } else if (EV && !EV.d && EV.cible === null && !$('cont').hidden && (EV.gy || Math.hypot(x, y) > .12)) { EV.gy = 1; evPenche(EV.G.get(evIci()), .5 + x * .5, .5 + y * .5, .5); }
+  if (typeof q.beta !== 'number' || typeof q.gamma !== 'number') return; const R = Math.PI / 180, cb = Math.cos(q.beta * R), lat = Math.asin(cb * Math.sin(q.gamma * R)) / R, lon = Math.atan2(Math.sin(q.beta * R), cb * Math.cos(q.gamma * R)) / R;
+  if (!GY || Math.abs(lon - GY.n) > 120) GY = { l0: lat, n0: lon, l: lat, n: lon }; GY.l += (lat - GY.l) * .25; GY.n += (lon - GY.n) * .25; GY.l0 += (GY.l - GY.l0) * .005; GY.n0 += (GY.n - GY.n0) * .005;
+  const b = (v) => Math.max(-1, Math.min(1, v / 15)), x = b(GY.l - GY.l0), y = b(GY.n - GY.n0), m = Math.hypot(x, y);
+  if (GY.x !== undefined && Math.hypot(x - GY.x, y - GY.y) < .006) return; GY.x = x; GY.y = y;
+  if (FC) { if (!FC.doigt && !FC.fin && (FC.gy || m > .12)) { FC.gy = FC.touche = 1; fcPose(.5 + x * .46, .5 + y * .46); } } else if (EV && !EV.d && EV.cible === null && !$('cont').hidden && (EV.gy || m > .12)) { EV.gy = 1; evPenche(EV.G.get(evIci()), .5 + x * .5, .5 + y * .5, .5, Math.min(.5, m * .9)); }
 }
 /* où elle était, vu de là où elle se pose */
 function fcPlace() { const e = FC, r = e.de && e.de.isConnected && e.de.getBoundingClientRect(), g = e.v.getBoundingClientRect(); return r && r.width > 0 && r.bottom > 0 && r.top < innerHeight ? `translate(${(r.left + r.width / 2 - g.left - g.width / 2).toFixed(1)}px,${(r.top + r.height / 2 - g.top - g.height / 2).toFixed(1)}px) scale(${(r.width / g.width).toFixed(4)})` : ''; }
@@ -555,13 +564,13 @@ function fcVise(q) { const r = FC.v.getBoundingClientRect(), b = (x) => Math.max
 function fcTourne() { const e = FC; if (!e || e.fin) return; e.touche = 1; e.but += 180; SON.carte(3); vibre(10); if (calme) { e.ang = e.but; fcPeint(); } else fcBouge(); }
 /* elle se remet à l'endroit en retournant à sa place */
 function fcRentre() {
-  const e = FC; if (!e || e.fin) return; e.fin = 1; const fin = () => { if (FC === e && $('fiche').open) $('fiche').close(); }; if (calme) return fin();
+  const e = FC; if (!e || e.fin) return; e.fin = 1; $('ouv').classList.remove('dort'); const fin = () => { if (FC === e && $('fiche').open) $('fiche').close(); }; if (calme) return fin();
   e.x = e.y = .5; e.k = 320; e.f = 32; if (e.but % 360) e.but += 180; fcBouge(); const p = fcPlace();
   e.v.animate(p ? [{ transform: 'none' }, { transform: p }] : [{ transform: 'none', opacity: 1 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 360, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }).onfinish = fin;
   $('fc').querySelectorAll('.nuitc,.act,.rond').forEach((z) => z.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' })); setTimeout(fin, 700);
 }
 $('fiche').addEventListener('cancel', (e) => { e.preventDefault(); fcRentre(); });
-$('fiche').addEventListener('close', () => {
+$('fiche').addEventListener('close', () => { $('ouv').classList.remove('dort');
   const e = FC; FC = null; incline(!$('cont').hidden); if (e) { cancelAnimationFrame(e.im); if (e.de) e.de.style.visibility = e.vis; } document.body.append($('avis')); $('fc').textContent = '';
   if (vers !== versF && libre() && (vue[0] === 'album' || vue[0] === 'collection' || vue[0] === 'famille')) { const y = scrollY; montre(); scrollTo(0, y); }
 });
