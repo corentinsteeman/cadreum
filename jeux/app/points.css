@@ -28,6 +28,8 @@ body.pc-play .pcbo{opacity:.55}
 .pc-pts li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0;font-size:14.5px;line-height:1.35;font-weight:500;color:#dcdce2;animation:pp-li .3s ease-out both}
 .pc-pts li::before{display:none!important}
 .pc-pts li em{flex:none;font-style:normal;font-weight:700;color:#ffdf73}
+.pc-pts li.pp-ob{margin-top:6px;padding:8px 12px;border-radius:12px;background:rgba(255,223,115,.13);font-weight:700;color:#fff}
+.pc-pts li.pp-ob em{font:400 18px/1.2 'Anton',Impact,sans-serif}
 @keyframes pp-li{from{opacity:0;transform:translateX(-16px)}}
 .pc-pts .pp-t{margin:14px 0 8px;font:400 18px/1.25 'Anton',Impact,sans-serif;letter-spacing:0;text-transform:uppercase;color:#fff;text-align:left;text-wrap:balance}
 .pc-pts .pp-go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;margin-top:14px;padding:8px 16px;border:0;border-radius:18px;background:linear-gradient(#ffe08a,#ffc53d);color:#2a1a00;font:400 21px/1.2 'Anton',Impact,sans-serif;text-transform:uppercase;text-wrap:balance;box-shadow:0 5px 0 #a8740c;cursor:pointer}

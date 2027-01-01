@@ -166,7 +166,6 @@ button:active{transform:scale(.97);transition:transform .07s}
 .pass2{position:relative;margin-top:14px;border-radius:26px;padding:18px 18px 16px;background:radial-gradient(120% 120% at 100% 0%,rgba(200,255,46,.22),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(43,75,255,.28),transparent 60%),#141416;box-shadow:inset 0 0 0 1.5px #2a2a2e;overflow:hidden}
 .pass2:before,.pass2:after{content:"";position:absolute;top:96px;width:22px;height:22px;border-radius:50%;background:#0a0a0a}
 .pass2:before{left:-11px}.pass2:after{right:-11px}
-.parb{flex:none;height:42px;padding:0 18px;border-radius:12px;background:#ffd247;color:#2a1a00;font:700 14.5px Archivo,sans-serif}
 .avb{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;padding:0;background:#2b2e35;color:#fff;font:400 20px 'Anton',sans-serif;box-shadow:0 0 0 2px rgba(200,255,46,.55);overflow:hidden}
 .avb.avbig{float:right;width:64px;height:64px;font-size:28px;margin:0 0 6px 10px}
 .avb svg,.pass2 .avb svg{width:100%!important;height:100%!important;position:static!important;transform:none!important}
@@ -202,21 +201,28 @@ button:active{transform:scale(.97);transition:transform .07s}
 .wkb span{font-size:11.5px;font-weight:700;color:#7d7d83;text-transform:uppercase}
 .wkb div.td span{color:var(--lime)}
 @keyframes wkg{from{transform:scaleY(0)}}
-.bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.bdg .bd{position:relative;border-radius:20px;padding:14px 8px 12px;text-align:center;background:#141416;box-shadow:inset 0 0 0 1.5px #26262a}
-.bdg .bd .bi{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font:400 22px/1 'Anton',sans-serif;color:#0a0a0a}
-.bdg .bd b{display:block;font-size:12.5px;font-weight:700;line-height:1.2}
-.bdg .bd small{display:block;margin-top:4px;font-size:10.5px;line-height:1.25;color:#7d7d83}
-.bdg .bd.off .bi{background:#232327!important;color:#4a4a50;box-shadow:inset 0 0 0 2px #2e2e33}
-.bdg .bd.off b{color:#6d6d74}
-.bdg .bd.on{box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.35)}
-.bdg .bd.on .bi{box-shadow:0 0 22px rgba(200,255,46,.25)}
-.gms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gm{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:104px;padding:14px;border-radius:22px;text-align:left;overflow:hidden;color:#fff}
-.gm:active{transform:scale(.98)}
-.gm i{position:absolute;right:-6px;bottom:-8px;font:400 62px/1 'Anton',sans-serif;opacity:.12;font-style:normal}
-.gm b{font:400 19px/1.16 'Anton',sans-serif;text-transform:uppercase;max-width:90%}
-.gm .mt{font-size:11.5px;font-weight:700;opacity:.75}
+/* la vitrine : des étagères de médailles qu'on fait défiler du doigt */
+.vit{display:grid;gap:12px}
+.vt{padding:16px 18px 17px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.vt p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;font-size:15px;font-weight:600}
+.vt p b{display:flex;align-items:center;gap:6px;font:400 21px/1.2 'Anton',sans-serif;color:#ffdf73}
+.vt .vb{display:block;height:8px;margin-top:12px;border-radius:5px;background:#2a2a30;overflow:hidden}.vt .vb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ffb92e,#ffe58c)}
+.vp{display:flex;align-items:center;gap:13px;padding:11px 0;border-top:1px solid #28282c}.vp:first-of-type{margin-top:16px}.vp:last-child{padding-bottom:0}
+.vp>svg{flex:none;width:58px;height:58px}.vp div{flex:1;min-width:0}.vp b{display:block;font-size:15.5px;line-height:1.25}.vp small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:#a9a9b0}
+.vp em,.vm em{display:flex;align-items:center;gap:4px;font:400 17px/1.2 'Anton',sans-serif;color:#ffdf73}.vp em{flex:none}
+.ve{position:relative;border-radius:24px;padding:15px 0 16px;background:linear-gradient(#1b1b1f,#121214);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden}
+.ve h3{display:flex;align-items:baseline;justify-content:space-between;margin:0 18px;font:400 20px/1.2 'Anton',sans-serif;text-transform:uppercase}.ve h3 span{font:700 14px 'Archivo',sans-serif;color:#a9a9b0;text-transform:none}
+.vr{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:14px 10px 0}.vr::-webkit-scrollbar{display:none}
+.vm{position:relative;flex:none;width:138px;padding:0 7px;text-align:center}
+.vm>svg{position:relative;display:block;width:88px;height:88px;margin:0 auto}
+/* l'étagère de verre, et l'ombre de la médaille dessus */
+.vm::before{content:"";position:absolute;left:0;right:0;top:91px;height:5px;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.07))}
+.vm:first-child::before{left:-10px}.vm:last-child::before{right:-10px}
+.vm::after{content:"";position:absolute;left:50%;top:86px;width:64px;height:8px;margin-left:-32px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+.vm b{display:block;margin-top:20px;font-size:14px;line-height:1.25;text-wrap:balance}.vm small{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;color:#a9a9b0;text-wrap:balance}
+.vm em{justify-content:center;margin-top:7px}.vm .vn{display:block;margin-top:5px;font-size:12.5px;font-weight:700;color:#d6d6da}
+@media(min-width:620px){.vr{flex-wrap:wrap;row-gap:22px}.vm{width:25%}}
+.vm.ok em{color:#c8ff2e}.vm.ok em svg{width:15px;height:15px}
 .quests{position:relative;overflow:hidden;background:radial-gradient(120% 100% at 100% 0%,rgba(200,255,46,.12),transparent 55%),linear-gradient(160deg,#17190f,#111113 70%);box-shadow:inset 0 0 0 1.5px rgba(200,255,46,.18)}
 .qh .qk{display:inline-flex;align-items:center;gap:6px;font:700 10.5px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0a0a0a;background:var(--lime);border-radius:999px;padding:5px 10px}
 .qh .qk i{width:6px;height:6px;border-radius:50%;background:#0a0a0a}
@@ -387,7 +393,7 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 54 54"><circle class="tr" cx="27" cy="27" r="23"/><circle class="pr" id="rg1" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="lv1">1</b></div>
     <div class="who"><b id="nm">Joueur</b><span id="xp1">0 XP</span></div>
     <div class="chip" id="streak" aria-label="Jours de jeu d’affilée"><svg viewBox="0 0 24 24" fill="#ff8a1f"><path d="M12 2c1 3.6-1.6 5.2-1.6 7.7 0 1.3.9 2.3 2 2.3 1.6 0 2.4-1.5 2.1-3.6 2.6 1.8 4.5 4.6 4.5 8 0 4-3.3 6.6-7 6.6s-7-2.6-7-6.6c0-5 4.9-7.1 7-14.4z"/></svg><span id="st">0</span></div>
-    <button type="button" class="chip pts" id="bourse" aria-label="Tes points et tes cartes"><span id="bpi"></span><b id="bn">0</b></button>
+    <button type="button" class="chip pts" id="bourse" aria-label="Tes bobines et tes cartes"><span id="bpi"></span><b id="bn">0</b></button>
   </div>
   <div class="gr" id="gr">
     <button type="button" class="cs c-jour" id="day" data-go="frise.html#jour"><i style="background-image:url(decors/accueil/v-jour.webp)"></i><span class="tj"><b>La frise du jour</b><span class="res" id="dres" hidden></span><small id="dtm">Nouvelle frise dans <em id="cd">--</em></small><span class="pj" id="dcta"><span id="dct">Jouer</span></span></span></button>
@@ -416,9 +422,7 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
   <div class="h"><b>Ta semaine</b><span id="swk"></span></div>
   <div class="card wk"><div class="wkb" id="wkb"></div></div>
   <div class="h"><b>Ta vitrine</b><span id="sbdg"></span></div>
-  <div class="bdg" id="bdg"></div>
-  <div class="h"><b>Tes jeux</b><span>Touche pour jouer</span></div>
-  <div class="gms" id="gms"></div>
+  <div class="vit" id="vit"></div>
   <div class="h"><b>La frise du jour</b></div>
   <div class="card fj"><div class="big"><div><b id="s1">0</b><span>Jouées</span></div><div><b id="s2">0</b><span>% gagnées</span></div><div><b id="s3">0</b><span>Série</span></div></div>
   <div class="dist" id="dist"></div></div>
@@ -440,7 +444,6 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
     <div class="row"><div>Langue<small>Language · Idioma</small></div><div class="ntfc" id="lang" role="radiogroup" aria-label="Langue" data-notr><button type="button" role="radio" data-l="fr">FR</button><button type="button" role="radio" data-l="en">EN</button><button type="button" role="radio" data-l="es">ES</button></div></div>
     <div class="row"><div>Photo de profil<small>Un dessin pour tes amis</small></div><button type="button" class="avb" id="avb" aria-label="Choisir ta photo de profil"></button></div>
     <div class="row name"><div>Ton prénom<small>Pour les parties à plusieurs</small></div><input id="pn" maxlength="16" placeholder="Joueur" autocomplete="nickname"></div>
-    <div class="row"><div>Code d’un ami<small id="parl"></small></div><button type="button" class="parb" id="parg">Entrer</button></div>
   </div>
   <div class="h"><b>Ta progression</b></div>
   <div id="acct" style="margin-bottom:12px"></div>
@@ -459,7 +462,7 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
   <button class="crb" type="button" id="onbre"><span class="cri" aria-hidden="true" style="background:rgba(200,255,46,.12);color:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="crt"><b>Revoir la présentation</b><small>Les trois écrans du premier lancement</small></span><svg class="crc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button class="danger" type="button" id="wipe">Effacer ma progression</button>
   <button type="button" class="vmaj" id="vmaj" hidden>Vérifier les mises à jour</button>
-  <p class="ver">Version 1.55 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
+  <p class="ver">Version 1.56 · <a href="https://cadreum.fr/">cadreum.fr</a></p>
 </section>
 <div class="crp" id="cfp" role="dialog" aria-modal="true" aria-labelledby="cfh" hidden>
   <div class="crtop"><button type="button" class="crx" id="cfx" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
@@ -477,9 +480,9 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
   <div class="card crs">
     <div class="cr"><span class="crd" style="--c:#4fa3ff"></span><div><b>Ce qui est gardé</b><p>Si tu choisis « Continuer avec Google », on reçoit ton nom, ton adresse e-mail et un identifiant de compte, et une copie de ta progression (niveau, XP, records, séries, cartes) est gardée en ligne pour la retrouver sur tes autres appareils. Tu peux jouer sans compte.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#c8ff2e"></span><div><b>Tes amis</b><p>Avec un compte, tu reçois un code ami. Tes amis voient ton prénom, le dessin choisi comme photo de profil, ton niveau, tes XP de la semaine et de la semaine passée, tes XP, ta série, ton nombre de parties, ton nombre de cartes, tes cartes en double et ton résultat à la frise du jour, et rien d’autre (ni ton e-mail ni ton nom complet). Seules les personnes que tu as ajoutées ou acceptées y ont accès ; la personne dont tu entres le code voit ton prénom dans sa demande. Tu peux retirer un ami à tout moment.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#ffc83a"></span><div><b>Le parrainage</b><p>Quand tu entres le code d’un ami en arrivant, un lien entre vos deux comptes est gardé pour vous donner vos points. L’ami qui t’a invité voit ton prénom quand tu as fini ta première partie, rien d’autre. L’invitation que tu envoies contient ton code et ton prénom. « Supprimer mon compte » efface ces liens.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Les défis</b><p>Quand tu défies un ami, ton prénom, le jeu, ses réglages et ton score lui sont envoyés ; quand tu relèves un défi, ton score est montré à celui qui t’a défié. Quand tu invites un ami à La frise, il reçoit ton prénom et le code de la salle ; l’invitation s’efface quand il la rejoint, sinon elle n’est plus montrée après 30 minutes.</p></div></div>
-    <div class="cr"><span class="crd" style="--c:#ffcf3a"></span><div><b>Les échanges de cartes</b><p>Quand tu proposes un échange à un ami, il reçoit ton prénom et les deux cartes concernées ; quand tu lui offres une carte, ton prénom et cette carte. La proposition est effacée quand elle est terminée. Les points et les cartes n’ont aucune valeur en argent et ne s’achètent jamais.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ffc83a"></span><div><b>Le parrainage</b><p>Quand tu entres le code d’un ami en arrivant, un lien entre vos deux comptes est gardé pour vous donner vos bobines. L’ami qui t’a invité voit ton prénom quand tu as fini ta première partie, rien d’autre. « Supprimer mon compte » efface ces liens.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ffd23f"></span><div><b>Les défis</b><p>Quand tu défies un ami, ton prénom, le jeu, ses réglages, ton score et les bobines de ta partie lui sont envoyés ; quand tu relèves un défi, ton score est montré à celui qui t’a défié. Quand tu invites un ami à La frise, il reçoit ton prénom et le code de la salle ; l’invitation s’efface quand il la rejoint, sinon elle n’est plus montrée après 30 minutes.</p></div></div>
+    <div class="cr"><span class="crd" style="--c:#ffcf3a"></span><div><b>Les échanges de cartes</b><p>Quand tu proposes un échange à un ami, il reçoit ton prénom et les deux cartes concernées ; quand tu lui offres une carte, ton prénom et cette carte. La proposition est effacée quand elle est terminée. Les bobines et les cartes n’ont aucune valeur en argent et ne s’achètent jamais.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ff9f43"></span><div><b>Les statistiques</b><p>Pour savoir quels jeux plaisent, l’appli compte, avec GoatCounter, l’ouverture de l’appli, les parties lancées et terminées, les packs ouverts, les échanges, les parrainages et les défis envoyés. Rien d’autre : pas de cookie, pas d’identifiant, pas de nom ni de score, rien qui permette de te reconnaître ou de te suivre ailleurs. Ces chiffres ne servent qu’à améliorer les jeux.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ffb3d1"></span><div><b>Les défis par lien</b><p>Le lien « Bats mon score » contient la partie, ton score et le prénom que tu choisis. Il n’est stocké nulle part : seules les personnes à qui tu l’envoies le voient.</p></div></div>
     <div class="cr"><span class="crd" style="--c:#ff8a8a"></span><div><b>Les signalements</b><p>Quand tu signales une erreur, l’appli envoie ce que tu as choisi et écrit, le texte de la question concernée, le jeu, la version de l’appli et ton prénom si tu es connecté. Un identifiant anonyme évite les abus. Le signalement est gardé dans Firebase (en Europe) le temps de corriger l’erreur, puis effacé. Seul cadreum peut le lire.</p></div></div>
@@ -549,7 +552,7 @@ html[lang=es] .c-jour b{font-size:min(21px,8cqw)}html[lang=en] .c-jour b{font-si
     </section>
     <section class="onb-s" aria-label="2 sur 3">
       <div class="onb-art"><div class="onb-pk"><span class="ob-f1"><img data-pk="seance" alt="" width="104" height="167"></span><span class="ob-f2"><img data-pk="avant" alt="" width="104" height="167"></span><span class="ob-f3"><img data-pk="tapis" alt="" width="124" height="199"></span><b class="ob-c ob-c1" data-pt="+25"></b><b class="ob-c ob-c2" data-pt="+40"></b><b class="ob-c ob-c3" data-pt="+15"></b></div></div>
-      <div class="onb-tx"><span class="onb-k">Tes cartes</span><h2>Joue, gagne, <em>collectionne</em></h2><p>Chaque partie rapporte des points. Ils ouvrent des packs de cartes : films, acteurs, cinéastes. Et une Séance t’est offerte chaque jour.</p></div>
+      <div class="onb-tx"><span class="onb-k">Tes cartes</span><h2>Joue, gagne, <em>collectionne</em></h2><p>Chaque partie rapporte des bobines. Elles ouvrent des packs de cartes : films, acteurs, cinéastes. Et une Séance t’est offerte chaque jour.</p></div>
     </section>
     <section class="onb-s" aria-label="3 sur 3">
       <div class="onb-art onb-art3"><div class="onb-card"><div class="onb-ch"><span>Moteur !</span><span>Carte de membre</span></div><b id="onbn">Ton prénom</b><div class="onb-cf"><span>Niveau 1</span><span>Spectateur</span></div></div></div>
@@ -576,12 +579,12 @@ function J(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
 function dayN(){var t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),b=new Date(2026,11,17);return Math.round((a-b)/864e5)+1}
 function fmt(n){return PC.nf(n)}
 /* profil */
-var xp=+ls('pc-xp')||0,L=PC.lvl(xp),b0=PC.base(L),b1=PC.need(L),frac=(xp-b0)/(b1-b0);
+var xp=+ls('pc-xp')||0,L=PC.lvl(xp),b0=PC.base(L),b1=PC.need(L),HAUT=L>=PC.NMAX,frac=HAUT?1:(xp-b0)/(b1-b0);
 $('nm').textContent=ls('cadreum-frise-nom')||'Joueur';
 [1,2].forEach(function(i){$('lv'+i).textContent=L;setTimeout(function(){$('rg'+i).style.strokeDashoffset=String(144.5*(1-frac))},150)});
 $('sname').textContent=ls('cadreum-frise-nom')||'Joueur';$('stitle').textContent=PC.title(L);
 $('xp1').textContent='Niveau '+L;
-(function(){var nx=PC.nextTitle(L);$('sxpn').textContent=fmt(xp-b0)+' / '+fmt(b1-b0)+' XP';$('snext').textContent='→ niveau '+(L+1);$('sxp').textContent=fmt(xp);$('sgm').textContent=fmt(+ls('pc-games')||0)})();
+(function(){$('sxpn').textContent=HAUT?'Niveau maximum':fmt(xp-b0)+' / '+fmt(b1-b0)+' XP';$('snext').textContent=HAUT?'':'→ niveau '+(L+1);$('sxp').textContent=fmt(xp);$('sgm').textContent=fmt(+ls('pc-games')||0)})();
 setTimeout(function(){$('xpb').style.width=Math.round(frac*100)+'%'},200);
 var seen=+ls('pc-lvseen')||1;if(L>seen){$('lvb').textContent=L;setTimeout(function(){$('lvup').classList.add('on');PC.tap('HEAVY')},500);$('lvup').onclick=function(){this.classList.remove('on')};}
 ls('pc-lvseen',String(L));
@@ -623,47 +626,24 @@ Ls.forEach(function(r){dd[r.won?Math.min(2,3-r.lives):3]++});
 $('s1').textContent=n;$('s2').textContent=n?Math.round(w/n*100):0;$('s3').textContent=streak;
 var mx=Math.max(1,Math.max.apply(null,dd)),lab=['Sans faute','1 erreur','2 erreurs','Perdue'],me=today?(today.won?Math.min(2,3-today.lives):3):-1;
 $('dist').innerHTML=dd.map(function(v,i){return '<div><span>'+lab[i]+'</span><i class="'+(i===me?'hi':'')+'" style="width:'+Math.max(10,Math.round(v/mx*100))+'%">'+v+'</i></div>'}).join('');
-/* stats : semaine, vitrine, jeux */
-(function(){var RUN=PC.run(),HI=PC.hist(),G=PC.byGame(),GP=PC.plays();$('srun').textContent=RUN.s;
+/* stats : semaine, vitrine */
+(function(){var RUN=PC.run(),HI=PC.hist();$('srun').textContent=RUN.s;
  var DJ=window.PC_LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:window.PC_LANG==='es'?['Dom','Lun','Mar','Mié','Jue','Vie','Sáb']:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],days=[],mx=1,wt=0,wn=0;
  for(var k=6;k>=0;k--){var dd=PC.day(k),h=HI[dd]||{x:0,n:0},dt=new Date(Date.now()-k*864e5);days.push({d:DJ[dt.getDay()],x:h.x,n:h.n,td:k===0});mx=Math.max(mx,h.x);wt+=h.x;wn+=h.n}
  $('wkb').innerHTML=days.map(function(o,i){return '<div class="'+(o.td?'td':'')+'"><em>'+(o.x?o.x:'')+'</em><i class="'+(o.x?'on':'')+'" style="height:'+(o.x?Math.max(8,Math.round(o.x/mx*110)):4)+'px;animation-delay:'+(i*60)+'ms"></i><span>'+o.d+'</span></div>'}).join('');
  $('swk').textContent=wt?fmt(wt)+' XP · '+wn+' partie'+(wn>1?'s':''):'Rien cette semaine';
- function rv(k,f){var v=J(k);return v?(f?f(v):v.sc||0):0}
- function mxk(ks,f){return Math.max.apply(null,ks.map(function(k){return rv(k,f)}).concat([0]))}
- var fr=0;for(var i=0;i<localStorage.length;i++){var kk=localStorage.key(i);if(/^cadreum-frise-rec(?:-\w+)?-pts$/.test(kk))fr=Math.max(fr,+ls(kk)||0)}
- var qz=mxk(['qaf3-filmo-1','qaf3-filmo-2','qaf3-filmo-3','qaf3-robot-1','qaf3-robot-2','qaf3-robot-3'],function(v){return v.g||0});
- var tried=Object.keys(G).length,dd0=(document.getElementById('dist')&&0);
- var Hs=J('cadreum-frise-hist')||{},perfect=Object.keys(Hs).some(function(k){var r=Hs[k];return r&&r.won&&r.lives===3});
- var BD=[
-  ['1','Première séance','Termine ta première partie',(+ls('pc-games')||0)>=1,'#c8ff2e'],
-  ['25','Abonné','25 parties jouées',(+ls('pc-games')||0)>=25,'#c8ff2e'],
-  ['100','Pilier de la salle','100 parties jouées',(+ls('pc-games')||0)>=100,'#c8ff2e'],
-  ['8','Grand écart','Joue à 8 jeux différents',tried>=8,'#8fa2ff'],
-  ['3j','Fidèle','3 jours de jeu d’affilée',(RUN.best||0)>=3,'#ff8a1f'],
-  ['7j','Assidu','7 jours de jeu d’affilée',(RUN.best||0)>=7,'#ff8a1f'],
-  ['✓','Journée complète','Réussis les 3 défis du jour',(+ls('pc-allq')||0)>=1,'#ffd23f'],
-  ['P','Palme d’or','Frise du jour sans faute',perfect,'#ffd23f'],
-  ['10','Œil de lynx','10/10 à Qui a filmé ça ?',qz>=10,'#ff7ab8'],
-  ['6','Correspondances','Relie un duo au niveau Cinéphile',rv('pc-6d-4')>=1,'#ff6a63'],
-  ['15','Boussole du box-office','15 d’affilée à Plus ou moins',mxk(['pc-pm-1','pc-pm-2','pc-pm-3','pc-pm-4','pc-pm-5','pc-pm-6'])>=15,'#ffd23f'],
-  ['✈','Douanier','9/10 à Passeport',mxk(['pc-pp-1','pc-pp-3','pc-pp-5'])>=9||mxk(['pc-pp-2','pc-pp-4','pc-pp-6'])>=8000,'#ffb98a'],
-  ['5','Premier pack','Ouvre un pack de cartes',(+ls('pc-cartes-n')||0)>=1,'#ffcf3a'],
-  ['★','Carte en or','Trouve un cinéaste dans un pack',(+ls('pc-cartes-c')||0)>=1,'#ffcf3a'],
-  ['✓','Collection complète','Finis une collection de cartes',(+ls('pc-cartes-f')||0)>=1,'#ffcf3a']];
- var nb=BD.filter(function(b){return b[3]}).length;$('sbdg').textContent=nb+' / '+BD.length;
- $('bdg').innerHTML=BD.map(function(b){return '<div class="bd '+(b[3]?'on':'off')+'"><span class="bi" style="background:'+b[4]+'">'+b[0]+'</span><b>'+b[1]+'</b><small>'+b[2]+'</small></div>'}).join('');
- var GM=[['frise','La frise','F','frise.html','#2f5a00','#0f1d00',fr?[fmt(fr),'pts']:null],
-  ['quiz','Qui a filmé ça ?','?','quiz.html','#5a1440','#22071a',qz?[qz,'/10']:null],
-  ['intrus','L’intrus','≠','intrus.html','#5a1414','#2a0b0b',(function(){var v=mxk(['pc-intrus-1','pc-intrus-2','pc-intrus-3'],function(v){return v.g||0});return v?[v,'/10']:null})()],
-  ['auteur','La frise d’un auteur','A','auteur.html','#0b4a44','#082522',(function(){var v=mxk(['pc-auteur-4','pc-auteur-5','pc-auteur-6']);return v?[fmt(v),'pts']:null})()],
-  ['duel','Duel','VS','duel.html','#3a1a6e','#170b30',(function(){var v=mxk(['pc-duel-0','pc-duel-1','pc-duel-2']);return v?[v,'pts']:null})()],
-  ['plusmoins','Plus ou moins','±','plusmoins.html','#6b4a00','#2a1c00',(function(){var v=mxk(['pc-pm-1','pc-pm-2','pc-pm-3','pc-pm-4','pc-pm-5','pc-pm-6']);return v?[v,'d’affilée']:null})()],
-  ['arasbord','À ras bord','14','arasbord.html','#7a1d22','#24070a',(function(){var v=mxk(['pc-ab-1','pc-ab-2','pc-ab-3','pc-ab-4','pc-ab-5','pc-ab-6']);return v?[v,'/25']:null})()],
-  ['sixdegres','Correspondances','6','sixdegres.html','#2c51a4','#0f1a33',(function(){var v=mxk(['pc-6d-2','pc-6d-3','pc-6d-4']);return v?[v,'duos de suite']:null})()],
-  ['passeport','Passeport','P','passeport.html','#1c6480','#0b1433',(function(){var a=mxk(['pc-pp-1','pc-pp-3','pc-pp-5']),b=mxk(['pc-pp-2','pc-pp-4','pc-pp-6']);return b?[fmt(b),'pts']:a?[a,'/10']:null})()]];
- $('gms').innerHTML=GM.map(function(g){var xp=G[g[0]]||0,np=GP[g[0]]||0;return '<button type="button" class="gm'+(np?'':' nv')+'" data-go="'+g[3]+'" style="background:linear-gradient(150deg,'+g[4]+','+g[5]+')"><i>'+g[2]+'</i><b>'+g[1]+'</b><span class="mt">'+(xp?fmt(xp)+' XP':'0 XP')+(np?' · '+np+' partie'+(np>1?'s':''):'')+'</span></button>'}).join('');
- [].forEach.call(document.querySelectorAll('#gms [data-go]'),function(b){b.onclick=function(){PC.go(b.getAttribute('data-go'))}});
+ /* ce qui vient d'être atteint est payé, puis fêté une fois l'écran en place (compte.js) */
+ if(window.sessionStorage)try{var N0=PC.objVerif();if(N0.length)sessionStorage.setItem('pc-obj-neufs',JSON.stringify(N0))}catch(e){}
+ PC.vitrine=function(){
+ var V=PC.objectifs(),T=[];V.forEach(function(g){T=T.concat(g.l)});var F=T.filter(function(o){return o.fait}),gg=PC.objN();
+ $('sbdg').textContent=F.length+' / '+T.length;
+ var px=function(s){return PC.piece(s)},ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ /* à ta portée : les trois plus avancés, un par étagère */
+ var P=V.map(function(g){return g.l.filter(function(o){return !o.fait}).sort(function(a,b){return b.v/b.n-a.v/a.n||a.b-b.b})[0]}).filter(Boolean).sort(function(a,b){return b.v/b.n-a.v/a.n||a.b-b.b}).slice(0,3);
+ $('vit').innerHTML='<div class="vt"><p><span>'+(gg?'Gagné avec tes objectifs':'Chaque objectif rapporte des bobines')+'</span>'+(gg?'<b data-notr>'+fmt(gg)+px(20)+'</b>':'')+'</p><span class="vb"><i style="width:'+(F.length/T.length*100).toFixed(1)+'%"></i></span>'
+  +P.map(function(o){return '<div class="vp">'+PC.medaille(o)+'<div><b>'+o.t+'</b><small>'+o.d+(o.n>1?'<br><span data-notr>'+fmt(o.v)+' / '+fmt(o.n)+'</span>':'')+'</small></div><em data-notr>+'+fmt(o.b)+px(17)+'</em></div>'}).join('')+'</div>'
+  +V.map(function(g){var l=g.l.slice().sort(function(a,b){return b.fait-a.fait||b.v/b.n-a.v/a.n||a.b-b.b});return '<section class="ve"><h3>'+g.t+'<span data-notr>'+l.filter(function(o){return o.fait}).length+' / '+l.length+'</span></h3><div class="vr">'
+   +l.map(function(o){return '<div class="vm'+(o.fait?' ok':'')+'">'+PC.medaille(o)+'<b>'+o.t+'</b><small>'+o.d+'</small>'+(!o.fait&&o.n>1?'<span class="vn" data-notr>'+fmt(o.v)+' / '+fmt(o.n)+'</span>':'')+'<em data-notr>'+(o.fait?ck:'+')+fmt(o.b)+px(17)+'</em></div>'}).join('')+'</div></section>'}).join('');};PC.vitrine();
 })();
 /* un titre long passe en petites lettres plutôt que de couper un mot */
 [].forEach.call(document.querySelectorAll('.cs .tx b'),function(b){b.classList.toggle('l',b.textContent.split(/\s/).some(function(m){return m.length>10}))});
@@ -679,8 +659,6 @@ window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()}
 PC.sheet=function(){if(PC.onb&&!$('onb').hidden){if(PC.onb())return true;return false}if(!$('cfp').hidden){$('cfp').hidden=true;return true}if(!$('crp').hidden){$('crp').hidden=true;return true}if($('lvup').classList.contains('on')){$('lvup').classList.remove('on');return true}if(!$('fdj').hidden){$('fdj').hidden=true;return true}
   if(!$('v-play').classList.contains('on')){document.querySelector('.tabs button').click();return true}return false};
 /* réglages */
-/* le code d'un ami s'entre dans l'onglet Amis : on y va, la case prête */
-(function(){$('parl').textContent=PC.nf(PC.PAR)+' points chacun';$('parg').onclick=function(){var A=$('amis'),i0=A.querySelector('#amin'),n=0;document.querySelector('.tabs [data-v="v-amis"]').click();(function f(){var i=A.querySelector('#amin');if(i&&i!==i0){i.scrollIntoView({block:'center'});i.focus({preventScroll:true})}else if(n++<25)setTimeout(f,200)})()}})();
 /* chercher une nouvelle version sans attendre l'annonce */
 (function(){var b=$('vmaj'),t0=b.textContent,k=0;if(!PC.native)return;b.hidden=false;b.onclick=function(){if(k||!window.PCAcct)return;k=1;b.textContent='Un instant…';PCAcct.maj(function(r){k=0;if(r>0){b.textContent=t0;document.querySelector('.tabs [data-v="v-play"]').click();$('v-play').scrollTop=0;return}b.textContent=r<0?'Pas de réseau. Réessaie plus tard.':'Tu as la dernière version.';setTimeout(function(){b.textContent=t0},3500)})}})();
 function sw(id,key,def){var b=$(id),get=function(){var v=ls(key);return v===null?def:v!=='0'};b.setAttribute('aria-checked',String(get()));
@@ -725,9 +703,9 @@ $('crlic').addEventListener('toggle',function(){if(!this.open||this.dataset.ok)r
  /* un code de parrainage : arrivé par le lien, il est déjà là ; sinon on peut le taper */
  var PB=$('onbpb'),PLB=$('onbpl'),PI=$('onbpc'),PM=$('onbpm');
  function code(){var c=ls('pc-par-code'),de=ls('pc-par-de'),ok=!!c&&PC.parNeuf();$('onbpa').classList.toggle('ok',ok);$('onbpa').hidden=!PC.parNeuf();PB.hidden=ok;PLB.hidden=true;PI.value='';
-  PM.innerHTML=ok?PC.piece(30)+'<span><b></b><small>'+PC.nf(PC.PAR)+' points après ta première partie</small></span>':'';if(ok)PM.querySelector('b').textContent=de?'Invitation de '+de:'Code '+c}
+  PM.innerHTML=ok?PC.piece(30)+'<span><b></b><small>'+PC.nf(PC.PAR)+' bobines après ta première partie</small></span>':'';if(ok)PM.querySelector('b').textContent=de?'Invitation de '+de:'Code '+c}
  PB.onclick=function(){PB.hidden=true;PLB.hidden=false;dit();PI.focus()};
- var dit=function(){PM.textContent='Il te fait gagner '+PC.nf(PC.PAR)+' points après ta première partie.'};PI.addEventListener('input',dit);
+ var dit=function(){PM.textContent='Il te fait gagner '+PC.nf(PC.PAR)+' bobines après ta première partie.'};PI.addEventListener('input',dit);
  PI.addEventListener('focus',function(){O.classList.add('kb')});PI.addEventListener('blur',function(){O.classList.remove('kb')});PI.addEventListener('keydown',function(e){if(e.key==='Enter')done()});
  function done(){if(!PLB.hidden&&PI.value.trim()&&!PC.parCode(PI.value)){PM.textContent='Un code a 6 caractères.';PI.focus();return}
   var v=I.value.trim();if(v){ls('cadreum-frise-nom',v);$('nm').textContent=v;$('pn').value=v}

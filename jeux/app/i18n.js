@@ -22,7 +22,7 @@ W.PC_setLang=function(l){ls('pc-lang',l);if(!VOL&&ls('pc-lang')===l&&!/[?&]lang=
 W.PC_lien=function(u){u=String(u);if(!F||garde||/^[a-z]+:|[?&]lang=/i.test(u)||!/\.html(?=$|[?#])/.test(u))return u;return u.replace(/^([^?#]*)(\?[^#]*)?/,function(_,p,s){return p+(s?s+'&':'?')+'lang='+L})};
 if(L==='fr'){W.PC_T=function(s){return s};return}
 var SRC=(d.currentScript&&d.currentScript.src)||'';var BASE=SRC.replace(/[^\/]*$/,'');
-d.write('<script src="'+BASE+'i18n-'+L+'.js?v=4"><\/script><script src="'+BASE+'i18n-'+L+'-titres.js?v=4"><\/script>');
+d.write('<script src="'+BASE+'i18n-'+L+'.js?v=5"><\/script><script src="'+BASE+'i18n-'+L+'-titres.js?v=5"><\/script>');
 var NOTR=new Set(),D=null,P=null,TT=null,H=null,CACHE=new Map(),SPACE=/[\s\u00a0\u202f]+/g;
 function norm(s){return s.replace(SPACE,' ').trim()}
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
