@@ -1,8 +1,8 @@
 {
-  "code": 57,
-  "version": "1.56",
+  "code": 58,
+  "version": "1.57",
   "apk": "https://cadreum.fr/jeux/moteur.apk",
   "taille": "18,5 Mo",
   "play": { "code": 56, "version": "1.55" },
-  "notes": "Cinquante objectifs dans une vitrine toute neuve, un projecteur qui annonce la meilleure carte de ton pack, des cartes qui se retournent sous ton doigt et un podium chaque semaine entre amis. Les points s'appellent maintenant des bobines."
+  "notes": "La grande carte s'affiche de nouveau à la fin de l'ouverture d'un pack, et la lumière des cartes ne saute plus quand tu tiens ton téléphone bien droit."
 }
