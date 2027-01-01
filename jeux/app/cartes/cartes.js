@@ -213,7 +213,7 @@ function etape() { const o = O, t = o.t, l = (vite() ? [t.bou, t.re, t.st] : [t.
 const zone = $('ouv');
 zone.addEventListener('pointerdown', (e) => { if (!O || e.target.closest('button')) return; O.x = e.clientX; O.x0 = e.clientX; O.t0 = performance.now(); if (O.etat === 'attente') { SON.reveil(); try { zone.setPointerCapture(e.pointerId); } catch { /* sans capture */ } } });
 zone.addEventListener('pointermove', (e) => { const o = O; if (!o || o.etat !== 'attente' || o.x === null) return; const p = Math.min(1, Math.abs(e.clientX - o.x0) / (215 * o.ech)); if (Math.abs(p - o.p) < .004) return; if (p > .06) $('doigt')?.remove(); if (Math.abs(p - o.p) > .035 || p - o.der > .035) SON.dechire(p); o.p = p; heure(o.t.sec + (o.t.bou - o.t.sec) * p); if (p >= 1) { vibre(20); o.der = 99; part(o.t.bou - .01); } });
-const leve = () => { const o = O; if (!o || o.x === null) return; const bouge = o.p > .05; o.x = null; if (o.etat === 'joue') { if (performance.now() - o.t0 < 400) etape(); return; } if (o.etat !== 'attente') return; if (!bouge || o.p > .55) return part(o.t.sec + (o.t.bou - o.t.sec) * o.p); const rev = () => { if (O !== o || o.etat !== 'attente' || o.x !== null) return; o.p = Math.max(0, o.p - .09); heure(o.p ? o.t.sec + (o.t.bou - o.t.sec) * o.p : .25); if (o.p) requestAnimationFrame(rev); }; rev(); };
+const leve = (ev) => { const o = O; if (!o || o.x === null) return; const bouge = o.p > .05; o.x = null; if (o.etat === 'joue') { if (performance.now() - o.t0 < 400) etape(); return; } if (o.etat === 'fini') { const s = $('scene').querySelector('.sta'), r = s && s.getBoundingClientRect(); if (r && ev && ev.type === 'pointerup' && performance.now() - o.t0 < 500 && ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) ouvre(o.d.star, s); return; } if (o.etat !== 'attente') return; if (!bouge || o.p > .55) return part(o.t.sec + (o.t.bou - o.t.sec) * o.p); const rev = () => { if (O !== o || o.etat !== 'attente' || o.x !== null) return; o.p = Math.max(0, o.p - .09); heure(o.p ? o.t.sec + (o.t.bou - o.t.sec) * o.p : .25); if (o.p) requestAnimationFrame(rev); }; rev(); };
 zone.addEventListener('pointerup', leve); zone.addEventListener('pointercancel', leve);
 $('passer').onclick = () => finOuv(); $('suite').onclick = () => contenu();
 
@@ -237,7 +237,7 @@ function contenu() {
   $('evf').innerHTML = l.map((c, i) => `<div class="evk petite" data-i="${i}"><span>${i ? D.dos(1, rang(c)) : recto(c, .5, 1)}</span></div>`).join(''); EV.P = [...$('evf').children];
   evPied(false); evMesure(); evPeint(); [1, EV.n - 1].forEach(evGrande);
   if (!calme) $('evf').animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.08)', fill: 'backwards' });
-  const z = $('ev'); z.onpointerdown = evPrend; z.onpointermove = evGlisse; z.onpointerup = z.onpointercancel = evLache;
+  const z = $('ev'); z.onpointerdown = evPrend; z.onpointermove = evGlisse; z.onpointerup = z.onpointercancel = evLache; z.onpointerleave = evDroit;
   z.onclick = (e) => { const b = e.target.closest('[data-pas]'); if (b) evVa(+b.dataset.pas); else if (!e.detail && e.target.closest('.grande')) evOuvre(); };
   $('tout').onclick = () => { const e = EV, r = l.map((c, i) => i).filter((i) => !e.vus.has(l[i])).sort((x, y) => Math.abs(evEcart(x, e.p)) - Math.abs(evEcart(y, e.p))); $('tout').disabled = true; r.forEach((i, j) => setTimeout(() => { if (EV === e) evMontre(i); }, j * (e.n > 10 ? 80 : 130))); };
 }
@@ -257,14 +257,14 @@ function evPose(k) {
 function evGrande(i) {
   const e = EV; let g = e.G.get(i); if (g) return g; const c = e.l[i], v = e.vus.has(c);
   g = document.createElement('button'); g.type = 'button'; g.className = `evk grande r${rang(c)}${v ? '' : ' dos'}`; g.dataset.i = i; g.style.visibility = 'hidden'; g.setAttribute('aria-label', v ? T('{0}, voir la carte', nomDe(c)) : T('Retourner la carte'));
-  g.innerHTML = `<span class="tour"><span class="face">${recto(c, 1, 1)}</span><span class="face">${D.dos(1, rang(c))}</span></span>`; $('evg').append(g); e.G.set(i, g); return g;
+  g.innerHTML = `<span class="tour"><span class="face">${recto(c, 1, 1)}<span class="reflet"></span></span><span class="face">${D.dos(1, rang(c))}</span></span>`; $('evg').append(g); e.G.set(i, g); return g;
 }
 function evPeint() {
   const e = EV, n = Math.round(e.p), ici = evIci();
   for (let i = 0; i < e.n; i++) {
     const k = evEcart(i, e.p), a_ = Math.abs(k), q = evPose(k), haut = a_ < 1, P_ = e.P[i], g = haut ? evGrande(i) : e.G.get(i), vp = haut || q.o < .01 ? 'hidden' : 'visible', z = String(Math.round(1000 - a_ * 50));
     if (P_.style.visibility !== vp) P_.style.visibility = vp;
-    if (!haut) { P_.style.transform = `translate(${(q.x - e.w / 2).toFixed(1)}px,${(q.y - e.w * e.R / 2).toFixed(1)}px) rotate(${q.r.toFixed(2)}deg)`; P_.style.opacity = q.o.toFixed(2); if (P_.style.zIndex !== z) P_.style.zIndex = z; if (g) { if (a_ > 2.5) { g.remove(); e.G.delete(i); } else g.style.visibility = 'hidden'; } } else { g.style.visibility = 'visible'; g.style.zIndex = z; g.style.transform = `translate(${(q.x - e.b / 2).toFixed(1)}px,${(q.y - e.b * e.R / 2).toFixed(1)}px) rotate(${q.r.toFixed(2)}deg) scale(${(q.s / e.b).toFixed(4)})`; g.tabIndex = i === ici ? 0 : -1; }
+    if (!haut) { P_.style.transform = `translate(${(q.x - e.w / 2).toFixed(1)}px,${(q.y - e.w * e.R / 2).toFixed(1)}px) rotate(${q.r.toFixed(2)}deg)`; P_.style.opacity = q.o.toFixed(2); if (P_.style.zIndex !== z) P_.style.zIndex = z; if (g) { if (a_ > 2.5) { g.remove(); e.G.delete(i); } else g.style.visibility = 'hidden'; } } else { g.style.visibility = FC && FC.de === g ? 'hidden' : 'visible'; g.style.zIndex = z; g.style.transform = `translate(${(q.x - e.b / 2).toFixed(1)}px,${(q.y - e.b * e.R / 2).toFixed(1)}px) rotate(${q.r.toFixed(2)}deg) scale(${(q.s / e.b).toFixed(4)})`; g.tabIndex = i === ici ? 0 : -1; }
   }
   const f = Math.abs(e.p - n); if (f < .28) evMontre(ici); $('evc').style.opacity = Math.max(0, 1 - f * 6).toFixed(2);
   if (e.dit !== ici && f < .28) { e.dit = ici; evDit(); }
@@ -278,21 +278,28 @@ function evMontre(i) {
   SON.carte(e.son++ % 14); if (r > 1) { SON.rare(r); vibre(25); }
   if (e.vus.size === e.n) setTimeout(() => { if (EV === e) bilan(e.o); }, 450);
 }
-const evOuvre = () => { const c = EV.l[evIci()]; if (EV.vus.has(c)) ouvre(c); };
+const evOuvre = () => { const c = EV.l[evIci()]; if (EV.vus.has(c)) ouvre(c, EV.G.get(evIci())); };
 function evAnime() { const e = EV; if (!e || e.cible === null || $('cont').hidden) { if (e) e.im = 0; return; } const d = e.cible - e.p; e.p += calme ? d : d * .18; if (Math.abs(d) < .003 || calme) { e.p = e.cible; e.cible = null; } evPeint(); if (e.cible === null) { e.im = 0; [1, -1].forEach((x) => evGrande((evIci() + x + e.n) % e.n)); } else e.im = requestAnimationFrame(evAnime); }
 function evVers(x) { EV.cible = x; if (!EV.im) EV.im = requestAnimationFrame(evAnime); }
 function evVa(d) { evVers(Math.round(EV.cible === null ? EV.p : EV.cible) + d); }
 function evPrend(ev) {
   const e = EV; if (!e || e.d || ev.target.closest('[data-pas],.note')) return; const k = ev.target.closest('.evk'), i = k ? +k.dataset.i : -1, t = performance.now();
-  e.d = { id: ev.pointerId, x: ev.clientX, p: e.p, lx: ev.clientX, lt: t, v: 0, b: 0, i, main: ev.clientY - $('ev').getBoundingClientRect().top > e.b * e.R + 6 }; e.cible = null; try { $('ev').setPointerCapture(ev.pointerId); } catch { /* sans capture */ }
+  e.d = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t0: t, m: 0, p: e.p, lx: ev.clientX, lt: t, v: 0, b: 0, i, main: ev.clientY - $('ev').getBoundingClientRect().top > e.b * e.R + 6 }; e.cible = null; try { $('ev').setPointerCapture(ev.pointerId); } catch { /* sans capture */ } evIncline(ev);
 }
+/* la grande carte suit le doigt, ou la souris qui passe dessus */
+function evIncline(ev) {
+  const e = EV, r = $('ev').getBoundingClientRect(), i = evIci(), g = e.G.get(i), x = (ev.clientX - r.left - (e.W - e.b) / 2) / e.b, y = (ev.clientY - r.top - 4) / (e.b * e.R), d = e.d;
+  if (calme || !g || g.classList.contains('dos') || (d ? d.main || d.i !== i : x < 0 || x > 1 || y < 0 || y > 1)) return evDroit(); if (e.inc && e.inc !== g) evDroit(); e.inc = g;
+  const b = (v) => Math.max(0, Math.min(1, v)), X = b(x), Y = b(y), s = g.style; g.classList.add('vif'); s.setProperty('--ix', ((.5 - Y) * 20).toFixed(1) + 'deg'); s.setProperty('--iy', ((X - .5) * 26).toFixed(1) + 'deg'); s.setProperty('--rx', (100 - X * 100).toFixed(1) + '%'); s.setProperty('--ry', (100 - Y * 100).toFixed(1) + '%');
+}
+function evDroit() { const g = EV && EV.inc; if (!g) return; EV.inc = null; g.classList.remove('vif'); g.style.setProperty('--ix', '0deg'); g.style.setProperty('--iy', '0deg'); }
 function evGlisse(ev) {
-  const e = EV, d = e && e.d; if (!d || ev.pointerId !== d.id) return; const t = performance.now(), dx = ev.clientX - d.x; if (Math.abs(dx) > 6) d.b = 1; if (!d.b) return;
+  const e = EV, d = e && e.d; if (e && !d && ev.pointerType === 'mouse') return ev.target.closest('.note,[data-pas]') ? evDroit() : evIncline(ev); if (!d || ev.pointerId !== d.id) return; evIncline(ev); const t = performance.now(), dx = ev.clientX - d.x; if (Math.abs(dx) > 6) d.b = 1; if (Math.abs(ev.clientY - d.y) > 9) d.m = 1; if (!d.b) return;
   d.v = .7 * d.v + .3 * (ev.clientX - d.lx) / Math.max(1, t - d.lt); d.lx = ev.clientX; d.lt = t; e.p = d.p - dx / (d.main ? e.W * .115 : e.W * .42); if (!e.pe) e.pe = requestAnimationFrame(() => { e.pe = 0; if (EV === e) evPeint(); });
 }
 function evLache(ev) {
-  const e = EV, d = e && e.d; if (!d || ev.pointerId !== d.id) return; e.d = null; const de = Math.round(d.p);
-  if (!d.b) { if (ev.type === 'pointerup' && d.i === evIci() && Math.abs(e.p - de) < .2) { evVers(de); return evOuvre(); } return evVers(de + (d.i >= 0 && ev.type === 'pointerup' ? evEcart(d.i, de) : 0)); }
+  const e = EV, d = e && e.d; if (!d || ev.pointerId !== d.id) return; e.d = null; evDroit(); const de = Math.round(d.p);
+  if (!d.b) { if (ev.type === 'pointerup' && d.i === evIci() && Math.abs(e.p - de) < .2) { evVers(de); return d.m || performance.now() - d.t0 > 500 ? undefined : evOuvre(); } return evVers(de + (d.i >= 0 && ev.type === 'pointerup' ? evEcart(d.i, de) : 0)); }
   const x = e.p - d.v * (d.main ? 3.2 : 1.3); if (d.main) return evVers(Math.round(x)); let c = Math.max(de - 1, Math.min(de + 1, Math.round(x))); if (c === de && Math.abs(e.p - d.p) > .2) c += e.p > d.p ? 1 : -1; evVers(c);
 }
 addEventListener('resize', () => { if (EV && !$('cont').hidden) { evMesure(); evPeint(); } });
@@ -437,19 +444,51 @@ function vAide() {
 <div class="bloc"><h3>${T('Les doubles')}</h3><p>${T('Un double s’échange avec un ami, un film contre un film, un acteur contre un acteur, un cinéaste contre un cinéaste. Il peut aussi s’offrir ou se revendre.')}</p></div>
 ${t ? `<div class="bloc"><h3>${T('Tes tirages jusqu’ici')}</h3><dl><dt>${T('Films')}</dt><dd>${nf(tir[0])} (${pc(tir[0])})</dd><dt>${T('Acteurs')}</dt><dd>${nf(tir[1])} (${pc(tir[1])})</dd><dt>${T('Cinéastes')}</dt><dd>${nf(tir[2])} (${pc(tir[2])})</dd>${K3.map((k, i) => op[i] ? `<dt>${PACKS.PK[k].titre}</dt><dd>${nf(op[i])}</dd>` : '').join('')}<dt>${T('Bobines dépensées')}</dt><dd>${nf(num('pc-dep'))}</dd></dl></div>` : ''}`;
 }
-/* la carte en grand */
-function ouvre(c) {
-  const z = $('fiche').lastElementChild, eu = a(c), film = c < nF, n = qte(c); let s = '';
-  const rangee = (t, l) => l.length ? `<div><h3>${t}</h3><div class="grille">${l.map((x) => case_(x, 1)).join('')}</div></div>` : '';
-  if (film) { const f = F[c]; s = rangee(T(f[3].length > 1 ? 'Ses cinéastes' : 'Son cinéaste'), f[3].map((x) => CIN.get(x)).filter((x) => x !== undefined)) + rangee(T('Ses acteurs'), f[4].map((x) => ACT.get(x)).filter((x) => x !== undefined)) + `<div><h3>${T('Ses collections')}</h3><div class="cols">${colsDe(c).filter((x) => !grande(x)).sort((x, y) => !!y.f - !!x.f || x.l.length - y.l.length).map((x) => `<button type="button" data-k="${esc(x.k)}">${esc(x.n)} <span class="doux">${nf(trouves(x.l))} / ${nf(x.l.length)}</span></button>`).join('')}</div></div>`; } else { const l = P[c - nF][11]; s = `<div><div class="tetec"><h3>${T('Ses films')}</h3><b class="gros v">${trouves(l)} / ${l.length}</b></div><div class="fil"><i style="width:${(trouves(l) / l.length * 100).toFixed(1)}%"></i></div>${l.length >= 3 && !(eu && l.every(a)) ? `<p class="sousc">${T(eu ? 'Un film trouvé s’allume sur la carte. Réunis-les tous pour gagner {0}.' : 'Trouve sa carte et tous ses films pour gagner {0}.', UNPACK(RECOMP(l.length)))}</p>` : ''}<div class="grille">${l.slice().sort((x, y) => a(y) - a(x) || F[y][8] - F[x][8]).slice(0, 60).map((x) => case_(x, 1)).join('')}</div></div><div><h3>${T('Ses collections')}</h3><div class="cols">${colsDe(c).filter((x) => !grande(x)).map((x) => `<button type="button" data-k="${esc(x.k)}">${esc(x.n)} <span class="doux">${nf(trouves(x.l))} / ${nf(x.l.length)}</span></button>`).join('')}</div></div>`; }
-  z.innerHTML = `<div class="grand r${rang(c)}"><div class="tour"><div class="face">${eu ? recto(c, 1) + '<div class="reflet"></div>' : manque(c)}</div>${eu ? `<div class="face">${verso(c)}<div class="reflet"></div></div>` : ''}</div>${eu ? `<button class="gris" type="button" id="verso">${T('Voir le verso')}</button>` : ''}</div><div class="liees"><div><h1>${esc(nomDe(c))}</h1><p class="doux">${n > 1 ? T('Tu as cette carte {0} fois.', n) : eu ? T('Cette carte est dans ton album.') : T('Il te manque cette carte.')}</p>${n > 1 ? `<div class="act"><button class="gris" type="button" id="offrir">${T('Offrir à un ami')}</button><button class="gris" type="button" id="troc">${T('Échanger avec un ami')}</button><button class="gris" type="button" id="vend">${T('Revendre un double')}<span class="px or">+${REV[fam(c)]} ${piece(19)}</span></button></div>` : ''}</div>${s}<button class="lien doux" type="button" id="erreur">${T('Signaler une erreur')}</button></div>`;
-  if (eu) { const g = z.querySelector('.grand'), t = g.querySelector('.tour'); let cote = 0; const pose = (x, y) => { t.style.setProperty('--rx', 100 - x * 100 + '%'); t.style.setProperty('--ry', 100 - y * 100 + '%'); t.style.transform = `rotateY(${cote * 180 + (x - .5) * (cote ? -1 : 1) * 26}deg) rotateX(${(.5 - y) * 20}deg)`; }; g.onpointermove = (e) => { const r = t.getBoundingClientRect(); t.classList.add('vif'); pose(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))); }; g.onpointerleave = () => { t.classList.remove('vif'); pose(.5, .5); }; pose(.34, .4); $('verso').onclick = () => { cote = 1 - cote; t.classList.remove('vif'); pose(.5, .5); $('verso').textContent = T(cote ? 'Voir le recto' : 'Voir le verso'); }; }
-  /* le signalement s'ouvre avec le nom de la carte déjà rempli */
-  $('erreur').onclick = () => { try { sessionStorage.setItem('pc-sig-q-cartes', JSON.stringify([{ s: (film ? 'Film' : p0(c) ? 'Acteur' : 'Cinéaste') + ' n° ' + (film ? c + 1 : P[c - nF][12]) + ' : ' + nomDe(c) + (film ? ' (' + F[c][1] + '), ' + famDe(c).nom : ''), t: Date.now(), m: 'Cartes' }])); } catch { /* rien */ } $('fiche').close(); self.PC_SIGNAL?.open(); };
-  if ($('vend')) { $('vend').onclick = () => { rend(c, 1); plus('pc-rev', REV[fam(c)]); ecrit(); bourse(true); SON.rare(2); avis(T('+{0} bobines', REV[fam(c)])); ouvre(c); }; $('troc').onclick = () => echange(c); $('offrir').onclick = () => offre(c); }
-  if (!$('fiche').open) { versF = vers; $('fiche').showModal(); } $('fiche').scrollTop = 0;
+/* ————— une carte touchée quitte sa place et se retourne : son verso dit tout. Le doigt l'incline, un autre toucher la retourne encore,
+   et toucher à côté la renvoie d'où elle vient. Dans l'onglet Doubles, trois boutons permettent de la donner, de l'échanger ou de la revendre. ————— */
+let FC = null;
+function ouvre(c, de) {
+  if (!a(c)) return avis(T('Il te manque cette carte.')); if (FC) return; const double = vue[0] === 'album' && onglet === 'd' && !mot && $('cont').hidden && $('ouv').hidden && qte(c) > 1;
+  $('fc').innerHTML = `<div class="nuitc" data-ferme></div><div class="vole r${rang(c)}"><div class="tour" role="button" tabindex="0" aria-label="${T('Retourner la carte')}"><div class="face">${recto(c, 1)}<div class="reflet"></div></div><div class="face">${verso(c)}<div class="reflet"></div></div></div></div>${double ? `<div class="act"><button class="gris" type="button" id="offrir">${T('Offrir')}</button><button class="gris" type="button" id="troc">${T('Échanger')}</button><button class="gris" type="button" id="vend">${T('Revendre')}<span class="px or">+${REV[fam(c)]} ${piece(18)}</span></button></div>` : ''}<button class="rond" type="button" data-ferme aria-label="${T('Fermer')}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>`;
+  versF = vers; $('fiche').classList.toggle('db', double); $('fiche').showModal();
+  const v = $('fc').querySelector('.vole'), t = v.firstElementChild, e = FC = { de, vis: de ? de.style.visibility : '', v, t, but: 180, ang: 0, vit: 0, x: .5, y: .5, cx: .5, cy: .5, im: 0, der: 0, doigt: null, touche: 0, fin: 0, k: 130, f: 16 };
+  t.onpointerdown = (q) => { if (q.button || e.fin) return; e.touche = 1; e.doigt = { x: q.clientX, y: q.clientY, b: 0, t: performance.now() }; try { t.setPointerCapture(q.pointerId); } catch { /* sans capture */ } fcVise(q); };
+  t.onpointermove = (q) => { const d = e.doigt; if (d && Math.hypot(q.clientX - d.x, q.clientY - d.y) > 9) d.b = 1; if (d || q.pointerType === 'mouse') { e.touche = 1; fcVise(q); } };
+  const lache = (q) => { const d = e.doigt; e.doigt = null; if (q.pointerType !== 'mouse' || q.type !== 'pointerup') fcPose(.5, .5); if (q.type === 'pointerup' && d && !d.b && performance.now() - d.t < 500) fcTourne(); };
+  t.onpointerup = t.onpointercancel = t.onpointerleave = (q) => { if (q.type !== 'pointerleave' || !e.doigt) lache(q); };
+  t.onkeydown = (q) => { if (q.key === 'Enter' || q.key === ' ') { q.preventDefault(); fcTourne(); } };
+  if (double) { $('offrir').onclick = () => offre(c); $('troc').onclick = () => echange(c); $('vend').onclick = () => { if (qte(c) < 2) return; rend(c, 1); plus('pc-rev', REV[fam(c)]); ecrit(); bourse(true); SON.rare(2); avis(T('+{0} bobines', REV[fam(c)])); if (qte(c) < 2) fcRentre(); }; }
+  const p = fcPlace(); if (de) de.style.visibility = 'hidden'; SON.carte(3); vibre(10);
+  if (calme) { e.ang = 180; fcPeint(); return; }
+  if (p) v.animate([{ transform: p }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.25,.8,.25,1)' }); else v.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'ease-out' });
+  $('fc').querySelectorAll('.nuitc,.act,.rond').forEach((z, n) => z.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: n ? 220 : 0, fill: 'backwards' })); fcPeint(); fcBouge();
+  /* une fois posée, elle se balance un instant : on voit qu'elle bouge */
+  [[620, .78, .4], [860, .26, .58], [1120, .5, .5]].forEach(([q, x, y]) => setTimeout(() => { if (FC === e && !e.touche && !e.fin) fcPose(x, y); }, q));
 }
-$('fiche').addEventListener('close', () => { if (vers !== versF && libre() && (vue[0] === 'album' || vue[0] === 'collection' || vue[0] === 'famille')) { const y = scrollY; montre(); scrollTo(0, y); } });
+/* où elle était, vu de là où elle se pose */
+function fcPlace() { const e = FC, r = e.de && e.de.isConnected && e.de.getBoundingClientRect(), g = e.v.getBoundingClientRect(); return r && r.width > 0 && r.bottom > 0 && r.top < innerHeight ? `translate(${(r.left + r.width / 2 - g.left - g.width / 2).toFixed(1)}px,${(r.top + r.height / 2 - g.top - g.height / 2).toFixed(1)}px) scale(${(r.width / g.width).toFixed(4)})` : ''; }
+function fcPeint() { const e = FC, s = 1 + .05 * Math.abs(Math.sin(e.ang / 57.296)); e.t.style.transform = `rotateX(${((.5 - e.cy) * 22).toFixed(2)}deg) rotateY(${((e.cx - .5) * 28 + e.ang).toFixed(2)}deg) scale(${s.toFixed(3)})`; e.t.style.setProperty('--rx', (100 - e.cx * 100).toFixed(1) + '%'); e.t.style.setProperty('--ry', (100 - e.cy * 100).toFixed(1) + '%'); e.t.style.setProperty('--ro', Math.min(.6, .16 + Math.hypot(e.cx - .5, e.cy - .5) * .9).toFixed(2)); }
+function fcBouge() { if (FC && !FC.im) { FC.der = performance.now(); FC.im = requestAnimationFrame(fcPas); } }
+function fcPas(h) {
+  const e = FC; if (!e) return; const d = Math.min(.05, Math.max(.001, (h - e.der) / 1000)); e.der = h; const q = 1 - Math.exp(-d / (e.doigt ? .05 : .13)); e.cx += (e.x - e.cx) * q; e.cy += (e.y - e.cy) * q;
+  for (let n = 0; n < 4; n++) { e.vit += ((e.but - e.ang) * e.k - e.vit * e.f) * d / 4; e.ang += e.vit * d / 4; }
+  const loin = Math.abs(e.but - e.ang) > .1 || Math.abs(e.vit) > 1 || Math.abs(e.x - e.cx) > .002 || Math.abs(e.y - e.cy) > .002; if (!loin) { e.ang = e.but; e.vit = 0; e.cx = e.x; e.cy = e.y; } fcPeint(); e.im = loin ? requestAnimationFrame(fcPas) : 0;
+}
+function fcPose(x, y) { const e = FC; if (!e) return; e.x = x; e.y = y; if (calme) { e.cx = x; e.cy = y; fcPeint(); } else fcBouge(); }
+function fcVise(q) { const r = FC.v.getBoundingClientRect(), b = (x) => Math.max(0, Math.min(1, x)); if (!FC.fin) fcPose(b((q.clientX - r.left) / r.width), b((q.clientY - r.top) / r.height)); }
+function fcTourne() { const e = FC; if (!e || e.fin) return; e.touche = 1; e.but += 180; SON.carte(3); vibre(10); if (calme) { e.ang = e.but; fcPeint(); } else fcBouge(); }
+/* elle se remet à l'endroit en retournant à sa place */
+function fcRentre() {
+  const e = FC; if (!e || e.fin) return; e.fin = 1; const fin = () => { if (FC === e && $('fiche').open) $('fiche').close(); }; if (calme) return fin();
+  e.x = e.y = .5; e.k = 320; e.f = 32; if (e.but % 360) e.but += 180; fcBouge(); const p = fcPlace();
+  e.v.animate(p ? [{ transform: 'none' }, { transform: p }] : [{ transform: 'none', opacity: 1 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 360, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }).onfinish = fin;
+  $('fc').querySelectorAll('.nuitc,.act,.rond').forEach((z) => z.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' })); setTimeout(fin, 700);
+}
+$('fiche').addEventListener('cancel', (e) => { e.preventDefault(); fcRentre(); });
+$('fiche').addEventListener('close', () => {
+  const e = FC; FC = null; if (e) { cancelAnimationFrame(e.im); if (e.de) e.de.style.visibility = e.vis; } document.body.append($('avis')); $('fc').textContent = '';
+  if (vers !== versF && libre() && (vue[0] === 'album' || vue[0] === 'collection' || vue[0] === 'famille')) { const y = scrollY; montre(); scrollTo(0, y); }
+});
 
 /* ————— les échanges entre amis : un film contre un film, un acteur contre un acteur, un cinéaste contre un cinéaste ————— */
 let ECH = []; const JOURS = (e) => (e.cadeau ? 7 : 2) * 864e5;
@@ -512,7 +551,7 @@ function recu(e) {
 let tAvis; function avis(t) { const z = document.querySelector('dialog[open]'); (z || document.body).append($('avis')); $('avis').textContent = t; $('avis').hidden = false; clearTimeout(tAvis); tAvis = setTimeout(() => { $('avis').hidden = true; }, 3200); }
 document.addEventListener('click', (e) => {
   const q = (s) => e.target.closest(s); let b;
-  if (b = q('[data-ferme]')) return b.closest('dialog').close();
+  if (b = q('[data-ferme]')) return b.closest('#fiche') ? fcRentre() : b.closest('dialog').close();
   if ((b = q('[data-pack]')) && b.closest('.rayon.on')) { const k = b.dataset.pack; return MAN.endroit(() => achete(k)); }
   if (b = q('[data-pack]')) return achete(b.dataset.pack);
   if (b = q('[data-va]')) return va(b.dataset.va);
@@ -523,11 +562,11 @@ document.addEventListener('click', (e) => {
   if (b = q('[data-dit]')) return avis(b.dataset.dit);
   if (b = q('[data-k]')) { $('fiche').close(); ferme(); return va('collection', b.dataset.k); }
   if (b = q('[data-g]')) { const g = NOMS.get(b.dataset.g); return g && (seule(g) ? va('collection', g.f[0].k) : va('famille', g.c)); }
-  if (b = q('[data-c]')) return ouvre(+b.dataset.c);
+  if (b = q('[data-c]')) return ouvre(+b.dataset.c, b.querySelector('svg'));
 });
 $('retour').onclick = () => PC.back();
 /* bouton Retour d'Android et flèche du haut : on remonte d'un cran */
-PC.esc = () => { const d = document.querySelector('dialog[open]'); if (d) { d.close(); return true; } if (!$('ouv').hidden) { if (O && O.etat === 'fini') contenu(); else if (O && O.etat === 'joue') finOuv(); else if (O) part(O.t.sec); return true; } if (!$('cont').hidden) { ferme(); va('album'); return true; } if (vue[0] === 'collection' || vue[0] === 'famille') { const x = vue[0] === 'collection' && collection(vue[1]), g = x && x.f && NOMS.get(x.f.c); if (g && !seule(g)) remonte('famille', g.c); else remonte('album'); return true; } if (vue[0] !== 'packs') { va('packs'); return true; } return false; };
+PC.esc = () => { const d = document.querySelector('dialog[open]'); if (d) { if (d.id === 'fiche') fcRentre(); else d.close(); return true; } if (!$('ouv').hidden) { if (O && O.etat === 'fini') contenu(); else if (O && O.etat === 'joue') finOuv(); else if (O) part(O.t.sec); return true; } if (!$('cont').hidden) { ferme(); va('album'); return true; } if (vue[0] === 'collection' || vue[0] === 'famille') { const x = vue[0] === 'collection' && collection(vue[1]), g = x && x.f && NOMS.get(x.f.c); if (g && !seule(g)) remonte('famille', g.c); else remonte('album'); return true; } if (vue[0] !== 'packs') { va('packs'); return true; } return false; };
 
 /* page retrouvée par le bouton Retour du navigateur : la cagnotte a pu changer entre-temps */
 addEventListener('pageshow', (e) => { if (!e.persisted || !pret) return; lit(); if (libre()) montre(); else bourse(); });

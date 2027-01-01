@@ -183,7 +183,7 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face svg{width:100%;height:100%;display:block}
 .face+.face{transform:rotateY(180deg)}
-.grande.dos .tour{transform:rotateY(180deg)}
+.grande .tour{transform:rotateX(var(--ix,0deg)) rotateY(var(--iy,0deg))}.grande.dos .tour{transform:rotateY(180deg)}.grande.vif .tour{transition-duration:.09s;transition-timing-function:linear}.grande .reflet{display:block;opacity:0;transition:opacity .25s}.grande.vif .reflet{opacity:.5}
 .grande.ecl::before{content:"";position:absolute;inset:-14px;border-radius:30px;background:radial-gradient(closest-side,var(--g),transparent);animation:eclat .9s ease-out both}
 .grande.r3{--g:rgba(255,205,80,.95)}.grande.r2{--g:rgba(200,210,255,.85)}
 @keyframes eclat{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
@@ -198,19 +198,19 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 /* carte en grand, échanges */
 .haut{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:calc(12px + var(--sat)) 14px 12px;pointer-events:none}
 .haut button{pointer-events:auto}
-#fiche>div:last-child{max-width:1080px;margin:auto;padding:0 18px 60px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:26px 46px;align-items:start}
-.grand{display:grid;justify-items:center;gap:18px;perspective:1100px;touch-action:pan-y}
-.grand .tour{position:relative;inset:auto;width:min(320px,76vw);aspect-ratio:300/440}
-.grand .tour.vif{transition:none}
-.reflet{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;background-size:260% 260%;background-position:var(--rx,30%) var(--ry,30%);opacity:.5;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+/* une carte touchée : elle quitte sa place, se retourne, et suit le doigt */
+#fiche{background:none;overflow:hidden;touch-action:none}#fiche::backdrop{background:none}
+#fc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:calc(12px + var(--sat)) 12px calc(12px + var(--sab));-webkit-user-select:none;user-select:none}
+.nuitc{position:absolute;inset:0;background:rgba(5,5,8,.9)}
+.vole{position:relative;flex:none;width:min(420px,92vw,calc((100dvh - 132px - var(--sat) - var(--sab))*.6818));aspect-ratio:300/440;perspective:1200px}
+.db .vole{width:min(420px,92vw,calc((100dvh - 210px - var(--sat) - var(--sab))*.6818))}
+.vole .tour{transition:none;will-change:transform;cursor:pointer;touch-action:none}.vole .tour:focus{outline:none}.vole:has(.tour:focus-visible){outline:3px solid var(--vert);outline-offset:8px;border-radius:14px}
+#fc .rond{position:absolute;right:12px;top:calc(10px + var(--sat));background:rgba(255,255,255,.13)}
+#fc .act{position:relative;display:grid;grid-template-columns:repeat(3,auto);gap:8px;width:min(420px,100%)}#fc .act .gris{padding:8px 6px;gap:6px;font-size:clamp(13.5px,4vw,15.5px);white-space:nowrap}
+.reflet{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;background-size:260% 260%;background-position:var(--rx,30%) var(--ry,30%);opacity:var(--ro,.5);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .r1 .reflet{background-image:linear-gradient(115deg,#0000 38%,rgba(255,255,255,.28) 49%,#0000 60%)}
 .r2 .reflet{background-image:linear-gradient(115deg,#0000 24%,rgba(255,120,220,.34) 36%,rgba(255,255,255,.6) 46%,rgba(110,200,255,.4) 55%,rgba(170,130,255,.3) 64%,#0000 76%)}
 .r3 .reflet{background-image:linear-gradient(115deg,#0000 20%,rgba(255,90,140,.34) 31%,rgba(255,225,90,.5) 41%,rgba(255,255,255,.62) 48%,rgba(110,255,190,.36) 56%,rgba(110,150,255,.36) 65%,#0000 78%)}
-.liees{display:grid;gap:20px}.liees h1+p{margin-top:6px}.liees h3{margin-bottom:10px}.liees .tetec h3{margin:0}
-.liees .grille{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
-.liees .cols{display:flex;flex-wrap:wrap;gap:8px}
-.liees .cols button{border:1px solid var(--trait);background:var(--plan);border-radius:12px;padding:9px 13px;font-weight:700;font-size:14.5px;min-height:44px}
-.act{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.act .gris{flex:1 1 200px}
 #ech>div:last-child{max-width:600px;margin:auto;padding:0 16px 50px;display:grid;gap:16px}
 #ech p{color:#dcdce2}
 .paire{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}
@@ -221,7 +221,6 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 @keyframes cado{0%,72%,100%{rotate:0deg}78%{rotate:-2.4deg}84%{rotate:2.2deg}90%{rotate:-1.4deg}95%{rotate:.8deg}}
 #avis{position:fixed;left:50%;bottom:calc(96px + var(--sab));transform:translateX(-50%);z-index:40;background:#fff;color:#0a0a0a;font-weight:700;font-size:15px;line-height:1.3;border-radius:16px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:max-content;max-width:min(420px,calc(100% - 32px));text-align:center}
 @media(max-width:384px){header h1{font-size:20px}.seg button{padding:0 11px;font-size:20px}}
-@media(max-width:860px){#fiche>div:last-child{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:620px){#vue>.ligne,.avisech{max-width:560px;margin-left:auto;margin-right:auto}}
 @media(min-width:620px){:root{--cw:118px}.grille{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.grille.page{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.tfs{grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:11px}.file button{width:128px}.periodes{gap:28px}}
 @media(min-width:1000px){.grille.page{grid-template-columns:repeat(10,minmax(0,1fr))}.file{flex-wrap:wrap;overflow:hidden;max-height:192px;margin:0;padding:0}}
@@ -243,7 +242,7 @@ dt{color:#dcdce2}dd{margin:0;font-weight:700;text-align:right}
 </div>
 <div id="ouv" data-notr hidden><div id="nuit"></div><div id="lueur"></div><div id="scene"></div><button id="passer" type="button" data-m="Passer">Passer</button><p id="aide"></p><button id="suite" class="vert" type="button" hidden></button></div>
 <div id="cont" data-notr hidden><div></div></div>
-<dialog id="fiche" data-notr aria-label="La carte en grand"><div class="haut"><button class="gris" type="button" data-ferme data-m="Fermer">Fermer</button></div><div></div></dialog>
+<dialog id="fiche" data-notr aria-label="La carte en grand"><div id="fc"></div></dialog>
 <dialog id="ech" data-notr aria-label="Échange de cartes"><div class="haut"><button class="gris" type="button" data-ferme data-m="Fermer">Fermer</button></div><div></div></dialog>
 <div id="avis" role="status" data-notr hidden></div>
 <script src="cartes/langue.js"></script>
