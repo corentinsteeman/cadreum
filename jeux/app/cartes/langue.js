@@ -22,6 +22,7 @@ es:{nl:'es-ES',et:' y ',periode:function(s,a,b,x,y){return s===1?'Años '+a:s===
 };
 /* phrase française : [anglais, espagnol] */
 var M={
+'Ranger':['Put away','Guardar'],'+{0} packs':['+{0} packs','+{0} sobres'],'Nouvelle':['New','Nueva'],'Double':['Duplicate','Repetida'],'Vendue':['Sold','Vendida'],'Carte précédente':['Previous card','Carta anterior'],'Carte suivante':['Next card','Carta siguiente'],
 '{0} objectifs atteints':['{0} goals reached','{0} objetivos logrados'],'{0} collections complètes':['{0} collections complete','{0} colecciones completas'],'Complète':['Complete','Completa'],
 "Derniers cinéastes reçus":["Latest directors","Últimos cineastas"],
 "Derniers acteurs reçus":["Latest actors","Últimos actores"],

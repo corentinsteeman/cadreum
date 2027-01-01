@@ -176,7 +176,7 @@ function achete(k) {
   const gagnes = recompense(l); ecrit(); bourse(true); track('pack-' + k + (m === 'points' ? '' : '-offert'));
   const vol = !calme && libre() && vue[0] === 'packs' && PQ[MAN.devant] === k && document.querySelector('.pq.av:not(.dos)'), v0 = vol && vol.getBoundingClientRect();
   const d = mise(k, l, avant), s = OUV.ouverture(d); SON.reveil();
-  document.documentElement.style.overflow = 'hidden'; $('cont').hidden = true;
+  document.documentElement.style.overflow = 'hidden'; EV = null; $('cont').hidden = true;
   $('ouv').hidden = false; $('nuit').style.backgroundImage = `radial-gradient(ellipse 90% 62% at 50% 52%,${pk.fond2}80,transparent 78%)`;
   const lu = $('lueur'); lu.style.transition = 'none'; lu.style.opacity = 0; lu.style.background = `radial-gradient(ellipse 90% 62% at 50% 52%,${s.fond[0]},${s.fond[1]} 78%)`;
   $('scene').innerHTML = `<style>${s.css}</style>${s.html}<div id="doigt"></div>`; const ech = taille();
@@ -223,33 +223,97 @@ function recompense(l) {
   return [...V.values()].filter((x) => x.l.length >= 3 && !FINI.has(emp(x.k)) && x.l.every(a)).map((x) => { FINI.add(emp(x.k)); const k = RECOMP(x.l.length); plus('pc-cad-' + k, 1); track('collection'); return { x, k }; });
 }
 
-/* ————— tout le contenu du pack : la star est retournée, les autres attendent ————— */
-function contenu() {
-  const o = O, n = o.l.length, star = o.d.star, reste = o.l.filter((c) => c !== star).sort((x, y) => rang(x) - rang(y) || x - y), pk = PACKS.PK[o.k];
-  const carte = (c, v, w) => `<button type="button" class="c r${rang(c)}${v ? ' vue' : ''}" data-d="${c}" style="--l:${w}" aria-label="${v ? esc(T('{0}, voir la carte', nomDe(c))) : T('Retourner la carte')}"><span class="tour"><span class="face">${recto(c, 1, 1)}</span><span class="face">${D.dos(1, rang(c))}</span></span>${o.avant.has(c) ? `<span class="x2">×${qte(c)}</span>` : ''}</button>`;
-  const w = n > 10 ? 'min(150px,calc(25% - 8px))' : 'min(170px,calc(33.3% - 7px))';
-  $('cont').firstElementChild.innerHTML = `<h2>${pk.titre}</h2><p id="dit">${T('Touche les cartes pour les retourner')}</p><div class="tas">${carte(star, 1, 'min(190px,46vw)')}</div><div class="tas" id="tas">${reste.map((c) => carte(c, 0, w)).join('')}</div><div class="pied" id="pied"><button class="gris" type="button" id="tout">${T('Tout retourner')}</button></div>`;
-  $('scene').textContent = ''; $('ouv').hidden = true; $('cont').hidden = false; $('cont').scrollTop = 0; O = null;
-  const B = [...$('tas').querySelectorAll('.c')]; let i = 0;
-  const montreC = (b) => { if (b.classList.contains('vue')) return; const c = +b.dataset.d; b.classList.add('vue'); b.setAttribute('aria-label', T('{0}, voir la carte', nomDe(c))); SON.carte(i++); if (rang(c) > 1) { SON.rare(rang(c)); vibre(25); } if (B.every((x) => x.classList.contains('vue'))) setTimeout(() => bilan(o), 350); };
-  $('cont').querySelectorAll('.c').forEach((b) => { b.onclick = () => b.classList.contains('vue') ? ouvre(+b.dataset.d) : montreC(b); });
-  $('tout').onclick = () => { $('tout').disabled = true; B.filter((b) => !b.classList.contains('vue')).forEach((b, j) => setTimeout(() => montreC(b), j * (n > 10 ? 95 : 140))); };
-}
+/* ————— le contenu du pack, sur un seul écran : une carte en grand, et le reste du paquet tenu en main dessous.
+   On glisse, ou on touche une carte de la main : elle monte et se retourne. Les écarts tournent en rond, la main reste pleine des deux côtés.
+   Dans la main, chaque carte a sa petite image ; la grande n'est dessinée que pour celles qui montent, pour ne pas peser sur le téléphone. ————— */
 const etiquettePack = (k) => PACKS.PK[k].titre, UNPACK = (k) => T({ seance: 'une Séance', avant: 'une Avant-première', tapis: 'un Tapis rouge' }[k]);
-function bilan(o) {
-  if ($('cont').hidden || !$('dit')) return; const neuves = o.l.filter((c) => !o.avant.has(c)), db = o.l.filter((c) => o.avant.has(c)), k = o.k;
-  $('dit').textContent = [neuves.length ? pl(neuves.length, '{0} nouvelle carte', '{0} nouvelles cartes') : '', db.length ? pl(db.length, '{0} double', '{0} doubles') : ''].filter(Boolean).join(', ');
-  /* les objectifs de la vitrine atteints avec ce pack */
-  const ob = PC.objVerif(); if (ob.length) bourse(true);
-  const g = o.gagnes.slice().sort((x, y) => x.x.l.length - y.x.l.length).slice(0, 3), dessine_ = () => {
-    const m = moyen(k), rv = prixDoubles(db), kg = ['tapis', 'avant', 'seance'].find((q) => o.gagnes.some((y) => y.k === q) && cadeaux(q));
-    $('pied').innerHTML = `${ob.length ? `<div class="note">${PC.medaille({ ...ob[0], fait: true })}<span>${ob.length > 1 ? T('{0} objectifs atteints', ob.length) : (self.PC_T || String)(ob[0].t)}</span><em>+${nf(ob.reduce((s, x) => s + x.b, 0))} ${piece(18)}</em></div>` : ''}${g.length ? `<button type="button" class="note" data-k="${esc(g[g.length - 1].x.k)}">${pochette(g[g.length - 1].k)}<span>${g.length > 1 ? T('{0} collections complètes', o.gagnes.length) : esc(nomCol(g[0].x))}</span><em>${T('Complète')}</em></button>` : ''}${kg ? `<button class="vert" type="button" id="gagne">${T('Ouvrir le pack gagné')}</button>` : ''}${m ? `<button class="${kg ? 'gris' : 'vert'}" type="button" id="encore">${T(k === 'tapis' ? 'En ouvrir un autre' : 'En ouvrir une autre')}${m === 'points' ? `<span class="px">${nf(PACKS.PK[k].prix)} ${piece(21)}</span>` : ''}</button>` : ''}${rv ? `<button class="gris" type="button" id="rev">${T(db.length > 1 ? 'Revendre mes doubles' : 'Revendre mon double')}<span class="px or">+${nf(rv)} ${piece(19)}</span></button>` : ''}<button class="${m || kg ? 'gris' : 'vert'}" type="button" id="range">${T('Ranger mes cartes')}</button>`;
-    if ($('encore')) $('encore').onclick = () => achete(k); if ($('gagne')) $('gagne').onclick = () => achete(kg); $('range').onclick = () => { ferme(); va('album'); };
-    if ($('rev')) $('rev').onclick = () => { const n = revend(db); avis(T('+{0} bobines', nf(n))); $('cont').querySelectorAll('.x2').forEach((e) => e.remove()); dessine_(); };
-  };
-  dessine_(); if (g.length) { SON.star('cineaste'); vibre([40, 40, 80]); }
+let EV = null;
+const evEcart = (i, x) => { const n = EV.n, k = ((i - x) % n + n) % n; return k > n / 2 ? k - n : k; }, evIci = () => ((Math.round(EV.p) % EV.n) + EV.n) % EV.n;
+function contenu() {
+  const o = O, star = o.d.star, l = [star].concat(o.l.filter((c) => c !== star).sort((x, y) => rang(x) - rang(y) || x - y)), fl = (d) => `<button type="button" class="fl ${d < 0 ? 'gauche' : 'droite'}" data-pas="${d}" aria-label="${T(d < 0 ? 'Carte précédente' : 'Carte suivante')}">${d < 0 ? FLG : FLD}</button>`;
+  $('cont').firstElementChild.innerHTML = `<div class="evh"><h2>${etiquettePack(o.k)}</h2><div id="evd"><button class="evp" type="button" id="tout">${T('Tout retourner')}</button></div></div><div class="ev" id="ev"><div id="evf"></div><div id="evg"></div>${fl(-1)}${fl(1)}<div class="evc" id="evc" aria-live="polite"><b></b><em></em></div><div id="evn"></div></div><div class="evb" id="pied"></div>`;
+  $('scene').textContent = ''; $('ouv').hidden = true; $('cont').hidden = false; O = null;
+  EV = { o, l, n: l.length, p: 0, cible: null, vus: new Set([star]), P: [], G: new Map(), im: 0, son: 0, d: null, dit: -1 };
+  $('evf').innerHTML = l.map((c, i) => `<div class="evk petite" data-i="${i}"><span>${i ? D.dos(1, rang(c)) : recto(c, .5, 1)}</span></div>`).join(''); EV.P = [...$('evf').children];
+  evPied(false); evMesure(); evPeint(); [1, EV.n - 1].forEach(evGrande);
+  if (!calme) $('evf').animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.08)', fill: 'backwards' });
+  const z = $('ev'); z.onpointerdown = evPrend; z.onpointermove = evGlisse; z.onpointerup = z.onpointercancel = evLache;
+  z.onclick = (e) => { const b = e.target.closest('[data-pas]'); if (b) evVa(+b.dataset.pas); else if (!e.detail && e.target.closest('.grande')) evOuvre(); };
+  $('tout').onclick = () => { const e = EV, r = l.map((c, i) => i).filter((i) => !e.vus.has(l[i])).sort((x, y) => Math.abs(evEcart(x, e.p)) - Math.abs(evEcart(y, e.p))); $('tout').disabled = true; r.forEach((i, j) => setTimeout(() => { if (EV === e) evMontre(i); }, j * (e.n > 10 ? 80 : 130))); };
 }
-function ferme() { $('cont').hidden = true; $('ouv').hidden = true; $('scene').textContent = ''; O = null; document.documentElement.style.overflow = ''; }
+/* les tailles : la grande carte prend les deux tiers de la hauteur, la main le reste, et le compteur passe entre les deux */
+function evMesure() {
+  const z = $('ev'); if (!z || !EV) return; const W_ = z.clientWidth, H = z.clientHeight, R_ = 440 / 300, e = EV; e.W = W_; e.H = H; e.R = R_;
+  e.w = Math.round(Math.min(W_ * .27, H * .165)); e.b = Math.round(Math.min(W_ * .76, H * .655 / R_, (H - e.w * (R_ + .34) - 44) / R_)); e.m = (e.n - 1) / 2; e.f0 = e.w * .56; e.L = Math.min(W_ / 2 - e.w * .34, e.w * .74 * e.m); e.r = W_ * 1.25;
+  z.style.setProperty('--w', e.w + 'px'); z.style.setProperty('--b', e.b + 'px'); z.querySelectorAll('.fl').forEach((f) => { f.style.top = e.b * R_ / 2 - 28 + 'px'; }); $('evc').style.top = e.b * R_ + 9 + 'px';
+  const h = $('cont').querySelector('h2'); h.style.fontSize = ''; for (let s = 25; s > 13 && h.scrollWidth > h.clientWidth; s--) h.style.fontSize = s + 'px';
+}
+/* la place d'une carte selon son écart à celle du milieu */
+function evPose(k) {
+  const e = EV, a_ = Math.abs(k), s = k < 0 ? -1 : 1, dx = s * (a_ <= 1 ? e.f0 * a_ : e.f0 + (e.L - e.f0) * ((a_ - 1) / Math.max(1, e.m - 1)) ** .86), q = { x: e.W / 2 + dx, y: e.H - e.w * e.R * .5 - e.w * .34 + e.r - Math.sqrt(e.r * e.r - dx * dx), r: Math.asin(dx / e.r) * 57.296, s: e.w, o: Math.min(1, Math.max(0, e.m + .5 - a_) * 2) };
+  if (a_ >= 1) return q; let t = Math.min(1, (1 - a_) / .84); t = t * t * (3 - 2 * t); const m = (x, y) => x + (y - x) * t;
+  return { x: m(q.x, e.W / 2), y: m(q.y, e.b * e.R / 2 + 4), r: m(q.r, 0), s: m(q.s, e.b), o: 1 };
+}
+function evGrande(i) {
+  const e = EV; let g = e.G.get(i); if (g) return g; const c = e.l[i], v = e.vus.has(c);
+  g = document.createElement('button'); g.type = 'button'; g.className = `evk grande r${rang(c)}${v ? '' : ' dos'}`; g.dataset.i = i; g.style.visibility = 'hidden'; g.setAttribute('aria-label', v ? T('{0}, voir la carte', nomDe(c)) : T('Retourner la carte'));
+  g.innerHTML = `<span class="tour"><span class="face">${recto(c, 1, 1)}</span><span class="face">${D.dos(1, rang(c))}</span></span>`; $('evg').append(g); e.G.set(i, g); return g;
+}
+function evPeint() {
+  const e = EV, n = Math.round(e.p), ici = evIci();
+  for (let i = 0; i < e.n; i++) {
+    const k = evEcart(i, e.p), a_ = Math.abs(k), q = evPose(k), haut = a_ < 1, P_ = e.P[i], g = haut ? evGrande(i) : e.G.get(i), vp = haut || q.o < .01 ? 'hidden' : 'visible', z = String(Math.round(1000 - a_ * 50));
+    if (P_.style.visibility !== vp) P_.style.visibility = vp;
+    if (!haut) { P_.style.transform = `translate(${(q.x - e.w / 2).toFixed(1)}px,${(q.y - e.w * e.R / 2).toFixed(1)}px) rotate(${q.r.toFixed(2)}deg)`; P_.style.opacity = q.o.toFixed(2); if (P_.style.zIndex !== z) P_.style.zIndex = z; if (g) { if (a_ > 2.5) { g.remove(); e.G.delete(i); } else g.style.visibility = 'hidden'; } } else { g.style.visibility = 'visible'; g.style.zIndex = z; g.style.transform = `translate(${(q.x - e.b / 2).toFixed(1)}px,${(q.y - e.b * e.R / 2).toFixed(1)}px) rotate(${q.r.toFixed(2)}deg) scale(${(q.s / e.b).toFixed(4)})`; g.tabIndex = i === ici ? 0 : -1; }
+  }
+  const f = Math.abs(e.p - n); if (f < .28) evMontre(ici); $('evc').style.opacity = Math.max(0, 1 - f * 6).toFixed(2);
+  if (e.dit !== ici && f < .28) { e.dit = ici; evDit(); }
+}
+function evDit() { const e = EV, c = e.l[e.dit], [b, m] = $('evc').children, d = e.o.avant.has(c); b.textContent = `${e.dit + 1} / ${e.n}`; m.textContent = T(!d ? 'Nouvelle' : e.vendu ? 'Vendue' : 'Double'); m.className = d ? 'dbl' : ''; }
+/* la carte se montre : en grand elle se retourne, dans la main elle change de face */
+function evMontre(i) {
+  const e = EV, c = e.l[i]; if (e.vus.has(c)) return; e.vus.add(c); const g = e.G.get(i), P_ = e.P[i].firstElementChild, r = rang(c);
+  if (g) { g.classList.remove('dos'); if (r > 1) g.classList.add('ecl'); g.setAttribute('aria-label', T('{0}, voir la carte', nomDe(c))); }
+  P_.innerHTML = recto(c, .5, 1); if (!calme && !g) P_.animate([{ transform: 'scaleX(.05)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  SON.carte(e.son++ % 14); if (r > 1) { SON.rare(r); vibre(25); }
+  if (e.vus.size === e.n) setTimeout(() => { if (EV === e) bilan(e.o); }, 450);
+}
+const evOuvre = () => { const c = EV.l[evIci()]; if (EV.vus.has(c)) ouvre(c); };
+function evAnime() { const e = EV; if (!e || e.cible === null || $('cont').hidden) { if (e) e.im = 0; return; } const d = e.cible - e.p; e.p += calme ? d : d * .18; if (Math.abs(d) < .003 || calme) { e.p = e.cible; e.cible = null; } evPeint(); if (e.cible === null) { e.im = 0; [1, -1].forEach((x) => evGrande((evIci() + x + e.n) % e.n)); } else e.im = requestAnimationFrame(evAnime); }
+function evVers(x) { EV.cible = x; if (!EV.im) EV.im = requestAnimationFrame(evAnime); }
+function evVa(d) { evVers(Math.round(EV.cible === null ? EV.p : EV.cible) + d); }
+function evPrend(ev) {
+  const e = EV; if (!e || e.d || ev.target.closest('[data-pas],.note')) return; const k = ev.target.closest('.evk'), i = k ? +k.dataset.i : -1, t = performance.now();
+  e.d = { id: ev.pointerId, x: ev.clientX, p: e.p, lx: ev.clientX, lt: t, v: 0, b: 0, i, main: ev.clientY - $('ev').getBoundingClientRect().top > e.b * e.R + 6 }; e.cible = null; try { $('ev').setPointerCapture(ev.pointerId); } catch { /* sans capture */ }
+}
+function evGlisse(ev) {
+  const e = EV, d = e && e.d; if (!d || ev.pointerId !== d.id) return; const t = performance.now(), dx = ev.clientX - d.x; if (Math.abs(dx) > 6) d.b = 1; if (!d.b) return;
+  d.v = .7 * d.v + .3 * (ev.clientX - d.lx) / Math.max(1, t - d.lt); d.lx = ev.clientX; d.lt = t; e.p = d.p - dx / (d.main ? e.W * .115 : e.W * .42); if (!e.pe) e.pe = requestAnimationFrame(() => { e.pe = 0; if (EV === e) evPeint(); });
+}
+function evLache(ev) {
+  const e = EV, d = e && e.d; if (!d || ev.pointerId !== d.id) return; e.d = null; const de = Math.round(d.p);
+  if (!d.b) { if (ev.type === 'pointerup' && d.i === evIci() && Math.abs(e.p - de) < .2) { evVers(de); return evOuvre(); } return evVers(de + (d.i >= 0 && ev.type === 'pointerup' ? evEcart(d.i, de) : 0)); }
+  const x = e.p - d.v * (d.main ? 3.2 : 1.3); if (d.main) return evVers(Math.round(x)); let c = Math.max(de - 1, Math.min(de + 1, Math.round(x))); if (c === de && Math.abs(e.p - d.p) > .2) c += e.p > d.p ? 1 : -1; evVers(c);
+}
+addEventListener('resize', () => { if (EV && !$('cont').hidden) { evMesure(); evPeint(); } });
+/* les deux boutons du bas : ranger, et ouvrir la suite (le pack gagné d'abord) */
+function evPied(fin) {
+  const k = EV.o.k, m = moyen(k), kg = fin && ['tapis', 'avant', 'seance'].find((q) => EV.o.gagnes.some((y) => y.k === q) && cadeaux(q));
+  $('pied').innerHTML = `<button class="${m || kg ? 'gris' : 'vert'}" type="button" id="range">${T(m || kg ? 'Ranger' : 'Ranger mes cartes')}</button>${kg ? `<button class="vert" type="button" id="gagne">${T('Ouvrir le pack gagné')}</button>` : m ? `<button class="vert" type="button" id="encore">${T(k === 'tapis' ? 'En ouvrir un autre' : 'En ouvrir une autre')}${m === 'points' ? `<span class="px">${nf(PACKS.PK[k].prix)} ${piece(20)}</span>` : ''}</button>` : ''}`;
+  $('pied').classList.toggle('un', !(m || kg)); if ($('encore')) $('encore').onclick = () => achete(k); if ($('gagne')) $('gagne').onclick = () => achete(kg); $('range').onclick = () => { ferme(); va('album'); };
+}
+/* tout est retourné : les doubles à revendre, et ce que le paquet a fait gagner, une ligne à la fois */
+function bilan(o) {
+  if ($('cont').hidden || !EV || EV.o !== o) return; const db = o.l.filter((c) => o.avant.has(c)), rv = prixDoubles(db), e = EV;
+  $('evd').innerHTML = rv ? `<button class="evp" type="button" id="rev">${T(db.length > 1 ? 'Revendre mes doubles' : 'Revendre mon double')}<b>+${nf(rv)}</b>${piece(17)}</button>` : '';
+  if (rv) $('rev').onclick = () => { const n = revend(db); e.vendu = 1; $('evd').innerHTML = ''; evDit(); evMesure(); evPied(true); avis(T('+{0} bobines', nf(n))); };
+  const ob = PC.objVerif(), g = o.gagnes.slice().sort((x, y) => x.x.l.length - y.x.l.length), L_ = [], f = g[g.length - 1]; if (ob.length) bourse(true);
+  if (g.length) L_.push(`<button type="button" class="note" data-k="${esc(f.x.k)}">${pochette(f.k)}<span>${g.length > 1 ? T('{0} collections complètes', g.length) : esc(nomCol(f.x))}</span><em>${g.length > 1 ? T('+{0} packs', g.length) : T('Complète')}</em></button>`);
+  if (ob.length) L_.push(`<div class="note">${PC.medaille({ ...ob[0], fait: true })}<span>${ob.length > 1 ? T('{0} objectifs atteints', ob.length) : (self.PC_T || String)(ob[0].t)}</span><em>+${nf(ob.reduce((s, x) => s + x.b, 0))} ${piece(18)}</em></div>`);
+  evPied(true); evMesure(); if (g.length) { SON.star('cineaste'); vibre([40, 40, 80]); }
+  (function suite() { if (EV !== e || !$('evn')) return; $('evn').innerHTML = L_.shift() || ''; if ($('evn').firstChild) setTimeout(suite, 4200); })();
+}
+function ferme() { EV = null; $('cont').hidden = true; $('ouv').hidden = true; $('scene').textContent = ''; O = null; document.documentElement.style.overflow = ''; }
 const libre = () => $('ouv').hidden && $('cont').hidden && !document.querySelector('dialog[open]');
 
 /* ————— les écrans ————— */
