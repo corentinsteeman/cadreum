@@ -1,5 +1,6 @@
 // Liste de toutes les critiques du site. Pour en ajouter une : une ligne de plus.
 const CRITIQUES = [
+    { titre: "Werwulf", cineaste: "Robert Eggers", sortie: "2027-01-06", accroche: "Cherche le loup, tu auras le choix", page: "critiques/werwulf.html", note: 4, pub: "2027-01-02", likes: 0 },
     { titre: "The Last Pickpocket in New York", cineaste: "Noah Segan", sortie: "2026-12-30", accroche: "Un voleur qui passe son temps à donner", page: "critiques/the-last-pickpocket-in-new-york.html", note: 3.5, pub: "2026-12-31", likes: 0 },
     { titre: "How to Be Normal", cineaste: "Florian Pochlatko", sortie: "2027-01-06", accroche: "Pour être folle, il faut un public", page: "critiques/how-to-be-normal.html", note: 4, pub: "2026-12-31", likes: 0 },
     { titre: "Le Fils idéal", cineaste: "Hirokazu Kore-eda", sortie: "2027-01-06", accroche: "Un jouet haut de gamme", page: "critiques/le-fils-ideal.html", note: 1, pub: "2026-12-30", likes: 0 },
